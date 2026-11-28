@@ -151,6 +151,13 @@ test("pas de bascule en début de set : l'entame, l'échappée, et le break (28 
   // 5-5 → 6-5 : la bascule
   const b = suite([0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0]);
   assert.equal(situationsDuSet(b, 11, 0).prise, "bascule");
+  // 9-9 → 10-9 : le point clé (une balle de set) ; dans le set décisif, celui du match
+  const pc = suite([0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0]);
+  assert.equal(situationsDuSet(pc, 11, 0).prise, "point_cle");
+  const mpc = [{ ...pc[19], type: "match", priorite: 10 }];
+  marquerSet(mpc, pc.map(p => ({ ...p, type: "point", priorite: 0 })), 11, 0, true);
+  assert.ok(mpc.some(m => m.type === "point_cle_match" && m.score[0] === 10 && m.score[1] === 9));
+  assert.equal(situationsDuSet(suite([0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0]), 7, 0).prise, "point_cle", "5-5 → 6-5");
   // le break : dans e, 4-2 ne compte pas (l'autre revient à 6-5) ; c'est 7-5, et l'écart ne redescend plus sous 2 points
   assert.deepEqual(e[re.brk].score, [7, 5]);
   assert.equal(re.situations[re.brk], "break");

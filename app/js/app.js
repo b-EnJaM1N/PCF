@@ -621,9 +621,9 @@ function afficherCoup(signe, signeAdv, auto, { silencieux = false, smash = [fals
 // Les répliques du replay (replay_intro, replay_sauvee…) : une au hasard parmi celles qui sont enregistrées.
 const POOL_REPLAY = { match: "replay_set", set: "replay_set", sauvee_match: "replay_sauvee", sauvee_set: "replay_sauvee", smash: "replay_smash", piege: "replay_serie", serie: "replay_serie", egalites: "replay_serie",
   bascule: "replay_sit_bascule", relance: "replay_sit_relance", bascule_match: "replay_sit_bascule_match", point: "replay_generique",
-  entame: "replay_sit_entame", echappee: "replay_sit_echappee", break: "replay_sit_break" };
+  entame: "replay_sit_entame", echappee: "replay_sit_echappee", break: "replay_sit_break", point_cle: "replay_sit_point_cle", point_cle_match: "replay_sit_point_cle_match" };
 // (21 novembre) Le score du point (replay.js, situationsDuSet) : les situations où l'on peut parler de tournant du set.
-const SIT_TOURNANT = ["serre", "bascule", "relance"];
+const SIT_TOURNANT = ["serre", "bascule", "relance", "point_cle"];
 // role : seulement Roland (« commentateur ») quand la palette suit : c'est Monique qui donne le verdict.
 // type : le temps fort rejoué (une réplique marquée « type » n'est dite que pour lui : « Cinq points d'affilée », pas pour des égalités)
 // (21 novembre) Sur un point du perdant du set (ou du match), pas de réplique qui laisse croire que le point a tout changé
@@ -779,11 +779,11 @@ function jouerReplay(liste, apres = () => {}) {
     // et la bascule du match sont commentées d'après le score ; un tournant (fin serrée, bascule, relance) gagné par le gagnant du
     // set permet de nouveau les dialogues « C'est ici que tout a basculé ! ».
     const sit = mo.situation || null, tournant = !duPerdant && SIT_TOURNANT.includes(sit);
-    const forcerSit = ["bascule", "relance", "bascule_match", "entame", "echappee", "break"].includes(mo.type);
-    const poolSit = mo.type === "bascule_match" ? "replay_sit_bascule_match" : sit ? `replay_sit_${sit}` : null;
+    const forcerSit = ["bascule", "relance", "bascule_match", "entame", "echappee", "break", "point_cle", "point_cle_match"].includes(mo.type);
+    const poolSit = mo.type === "bascule_match" || mo.type === "point_cle_match" ? `replay_sit_${mo.type}` : sit ? `replay_sit_${sit}` : null;
     const candidats = duPerdant ? (plusieurs && (mo.type === "sauvee_match" || mo.type === "sauvee_set") && Math.random() < 0.4 ? ["tf_defense"] : [])
       : !plusieurs ? (Math.random() < 1 / 3 ? ["replay_moment"] : [])
-      : Math.random() < 0.4 ? [i === 2 && "tf_deuxieme", dernier && mo.type === "match" && "tf_balle", mo.type === "bascule_match" && "tf_tournant"].filter(Boolean) : [];
+      : Math.random() < 0.4 ? [i === 2 && "tf_deuxieme", dernier && mo.type === "match" && "tf_balle", (mo.type === "bascule_match" || mo.type === "point_cle_match") && "tf_tournant"].filter(Boolean) : [];
     const dlgNom = candidats[Math.floor(Math.random() * candidats.length)], dlg = dlgNom ? dialogueReplay(dlgNom, genre, tournant) : null;
     const pa0 = mo.palette && !(dlg && !plusieurs) ? paletteDuReplay(mo.palette, mo) : null, lp = pa0 ? lignePalette(pa0, mo) : null, pa = lp ? pa0 : null;
     // (le mot de Monique : sur le perdant (son smash, son retard, ou « il n'a pas démérité »), ou sur le gagnant (le score du point,

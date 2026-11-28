@@ -10,14 +10,15 @@ export const replayVisible = loc => ouvert("replay", loc);
 // (21 novembre, choix du porteur du projet : la bascule et la relance, calculées avec le score, juste après les balles sauvées ;
 // la bascule du set décisif est « la bascule du match » ; « point » : un point sans rien de marquant, gardé pour le calcul)
 // (28 novembre, demande du porteur du projet) La bascule seulement en fin de set (à partir de 5-5) ; plus tôt, c'est l'entame
-// ou l'échappée ; et le break : le point qui donne 2 points d'avance pour de bon.
-export const PRIORITES = { match: 10, bascule_match: 9.5, sauvee_match: 9, sauvee_set: 8, bascule: 7.8, relance: 7.7, smash: 7, break: 6.8, echappee: 6.5,
+// ou l'échappée ; et le break : le point qui donne 2 points d'avance pour de bon. Tout à la fin (à partir de 9-9), c'est le
+// point clé : il donne une balle de set (une balle de match dans le set décisif).
+export const PRIORITES = { match: 10, point_cle_match: 9.5, bascule_match: 9.5, sauvee_match: 9, sauvee_set: 8, point_cle: 7.9, bascule: 7.8, relance: 7.7, smash: 7, break: 6.8, echappee: 6.5,
   set: 6, entame: 5.5, piege: 5, serie: 5, egalites: 4, point: 0 };
 export const TITRES = {
   match: "Balle de match !", sauvee_match: "Balle de match sauvée !", sauvee_set: "Balle de set sauvée !",
   smash: "💥 Le smash !", piege: "🪤 Le piège !", set: "Balle de set !", serie: "Cinq points d'affilée !", egalites: "Enfin, après les égalités !",
   bascule: "La bascule !", relance: "La relance !", bascule_match: "Le point qui a fait basculer le match !", point: "Revoyons ce point !",
-  entame: "La belle entame !", echappee: "L'échappée !", break: "Le break !",
+  entame: "La belle entame !", echappee: "L'échappée !", break: "Le break !", point_cle: "Le point clé !", point_cle_match: "Le point clé du match !",
 };
 
 // L'action marquante d'un coup, ou null. evt : ce que renvoie jouerCoup ; coups : les coups du match (celui-ci compris) ;
@@ -67,6 +68,7 @@ export function tempsFortsMatch(moments, vainqueur, n = 3) {
 //   mene_perd  : il était mené de 2 points ou plus, et il a perdu le set ;
 //   bascule    : le point après lequel le gagnant du set a mené jusqu'au bout (juste avant, il y avait égalité), en fin de set
 //                (28 novembre : à partir de 5-5 dans les sets de 11, de 3-3 dans les sets de 7) ;
+//   point_cle  : le même point, tout à la fin (11 points : à partir de 9-9 ; 7 points : 5-5) : il lui a donné une balle de set ;
 //   entame     : le même point, au début du set (11 points : jusqu'à 2-2 ; 7 points : jusqu'à 1-1) : il est passé devant et il y est resté ;
 //   echappee   : le même point, entre les deux (11 points : 3-3 ou 4-4 ; 7 points : 2-2) ;
 //   break      : le point qui lui a donné 2 points d'avance, sans que l'écart redescende ensuite sous 2 (28 novembre) ;
@@ -74,7 +76,8 @@ export function tempsFortsMatch(moments, vainqueur, n = 3) {
 // Dans les sets de 3 et de 1 point, chaque point compte : « serre ».
 const SEUILS = { 11: { serre: 6, avance: 4, debut: 2, bascule: 5 }, 7: { serre: 4, avance: 3, debut: 1, bascule: 3 } };
 // points : les points du set dans l'ordre ({ gagnant, score : le score après le point }) ; n : points par set ; w : le gagnant du set.
-// → { bascule : le point après lequel il a mené jusqu'au bout, prise : ce qu'on en dit (« bascule », « entame » ou « echappee »),
+// → { bascule : le point après lequel il a mené jusqu'au bout, prise : ce qu'on en dit (« point_cle », « bascule », « entame »
+//     ou « echappee »),
 //     brk : le break, relance (les numéros des points, ou null), situations : une par point (ou null) }
 export function situationsDuSet(points, n, w) {
   const avant = points.map(p => p.score.map((v, j) => (j === p.gagnant ? v - 1 : v)));
@@ -88,9 +91,10 @@ export function situationsDuSet(points, n, w) {
   points.forEach((p, i) => { const retard = avant[i][1 - w] - avant[i][w]; if (p.gagnant === w && retard > pire) { pire = retard; relance = i; } });
   if (relance === bascule) relance = null;
   const t = SEUILS[n];
-  // (28 novembre) Selon l'égalité juste avant : la bascule en fin de set, l'entame au début, l'échappée entre les deux.
+  // (28 novembre) Selon l'égalité juste avant : le point clé tout à la fin (il donne une balle de set : à partir de n-2 partout),
+  // la bascule en fin de set, l'entame au début, l'échappée entre les deux.
   const egalite = bascule === null ? null : avant[bascule][w];
-  const prise = bascule === null ? null : !t || egalite >= t.bascule ? "bascule" : egalite <= t.debut ? "entame" : "echappee";
+  const prise = bascule === null ? null : egalite >= n - 2 ? "point_cle" : !t || egalite >= t.bascule ? "bascule" : egalite <= t.debut ? "entame" : "echappee";
   // Le break : après le dernier point où il avait moins de 2 points d'avance, l'écart est resté de 2 ou plus jusqu'au bout.
   let brk = null;
   if (t) {
@@ -127,8 +131,9 @@ export function marquerSet(moments, tous, n, w, decisif = false, vainqueur = nul
   }
   const { bascule, prise, brk, relance, situations } = situationsDuSet(tous, n, w);
   tous.forEach((p, i) => {
-    // (28 novembre) la bascule du set décisif est celle du match, seulement si c'est une vraie bascule (à partir de 5-5)
-    const nouveau = i === bascule ? (prise === "bascule" && decisif ? "bascule_match" : prise) : i === brk ? "break" : i === relance ? "relance" : null;
+    // (28 novembre) la bascule du set décisif est celle du match, seulement si c'est une vraie bascule (à partir de 5-5) ;
+    // son point clé est celui du match (il donne une balle de match)
+    const nouveau = i === bascule ? (decisif && prise === "bascule" ? "bascule_match" : decisif && prise === "point_cle" ? "point_cle_match" : prise) : i === brk ? "break" : i === relance ? "relance" : null;
     let m = moments.find(x => x.set === p.set && x.coup === p.coup);
     if (!m && nouveau) { m = { ...p }; moments.push(m); }
     if (!m) return;

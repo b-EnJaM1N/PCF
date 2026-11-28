@@ -1851,6 +1851,19 @@ export const MOMENTS = {
   ],
   // (28 novembre, demande du porteur du projet : pas de bascule en début de set ; sur le moment, il ne menait que d'un point ;
   // c'est du replay : au passé)
+  // E sexies. Le point clé : le même point, tout à la fin (11 points : à partir de 9-9 ; 7 points : 5-5) ; il a donné une balle de set
+  replay_sit_point_cle: [
+    { r: "c", t: "Le point clé ! Il s'est offert une balle de set !", f: "Le point clé ! Elle s'est offert une balle de set !" },
+    { r: "c", t: "Le point décisif ! Et il ne l'a pas laissé passer !", f: "Le point décisif ! Et elle ne l'a pas laissé passer !" },
+    { r: "d", t: "Tout s'est joué là. Ce point lui a donné la balle de set." },
+    { r: "d", t: "À ce moment-là, il n'y avait plus de place pour l'erreur. Il a trouvé la solution.", f: "À ce moment-là, il n'y avait plus de place pour l'erreur. Elle a trouvé la solution." },
+  ],
+  // E septies. Le point clé du match (le point clé du set décisif, aux temps forts) : il a donné une balle de match
+  replay_sit_point_cle_match: [
+    { r: "c", t: "Le point clé du match ! Il s'est offert une balle de match !", f: "Le point clé du match ! Elle s'est offert une balle de match !" },
+    { r: "d", t: "Tout le match s'est joué sur ce point. Il lui a donné la balle de match." },
+    { r: "d", t: "Dans ce set décisif, c'est ce point qui a tout décidé." },
+  ],
   // E ter. L'entame : il est passé devant au début du set (11 points : jusqu'à 2-2 ; 7 points : 1-1) et il y est resté
   replay_sit_entame: [
     { r: "c", t: "Belle entame ! Il est passé devant… et il y est resté !", f: "Belle entame ! Elle est passée devant… et elle y est restée !" },
