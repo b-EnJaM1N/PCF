@@ -174,7 +174,8 @@ export function installerAvent(ctx) {
       : `${nbOuvertes(etat)} case${nbOuvertes(etat) > 1 ? "s" : ""} ouverte${nbOuvertes(etat) > 1 ? "s" : ""} sur ${NB_CASES}${j > NB_CASES ? " · Les cases ratées se rattrapent jusqu'au 31 décembre." : ""} · Rattrapages aujourd'hui : ${rattrapagesRestants(etat)} sur ${RATTRAPAGES_PAR_JOUR}`
       + (calendrierComplet(etat) ? " · 🏅 Calendrier complet !" : "")
       + (j >= 25 ? ` · 🎁 Joyeux Noël ! ${Math.min(PLACES_CADEAUX.length, Math.ceil(nbOuvertes(etat) / 3)) || "Aucun"} cadeau${Math.ceil(nbOuvertes(etat) / 3) > 1 ? "x" : ""} sous le sapin` : "");
-    if ($("aventSerie")) $("aventSerie").textContent = texteSerie(etat);
+    // (28 novembre, décision du porteur du projet) le Challenge de Noël, annoncé jusqu'à son ouverture le 15 décembre
+    if ($("aventSerie")) $("aventSerie").textContent = [texteSerie(etat), j < 15 ? "🏆 Le Challenge de Noël commence le 15 décembre !" : ""].filter(Boolean).join(" · ");
     // (le 25 décembre et après : les cadeaux au pied du sapin, un pour 3 cases ouvertes)
     zone.innerHTML = sapin(j >= 25 ? Math.min(PLACES_CADEAUX.length, Math.ceil(nbOuvertes(etat) / 3)) : 0) + places().map(p => {
       const st = statutCase(etat, p.num);
