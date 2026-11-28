@@ -136,6 +136,35 @@ test("le score du point : bascule, relance, fin serrée, avance, début (21 nove
   assert.ok(moments.some(m => m.type === "relance"));
 });
 
+test("pas de bascule en début de set : l'entame, l'échappée, et le break (28 novembre)", async () => {
+  const { situationsDuSet, marquerSet, TITRES } = await import("../app/js/replay.js");
+  const suite = gs => { const sc = [0, 0]; return gs.map((g, i) => { sc[g]++; return { gagnant: g, score: [...sc], coup: i, set: 0 }; }); };
+  // 1-1 → 2-1, puis 0 mène jusqu'au bout (11-6) : l'entame, pas la bascule
+  const e = suite([0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0]);
+  const re = situationsDuSet(e, 11, 0);
+  assert.equal(re.prise, "entame");
+  assert.deepEqual(e[re.bascule].score, [2, 1]);
+  assert.equal(re.situations[re.bascule], "entame");
+  // 4-4 → 5-4 : l'échappée
+  const ec = suite([0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0]);
+  assert.equal(situationsDuSet(ec, 11, 0).prise, "echappee");
+  // 5-5 → 6-5 : la bascule
+  const b = suite([0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0]);
+  assert.equal(situationsDuSet(b, 11, 0).prise, "bascule");
+  // le break : dans e, 4-2 ne compte pas (l'autre revient à 6-5) ; c'est 7-5, et l'écart ne redescend plus sous 2 points
+  assert.deepEqual(e[re.brk].score, [7, 5]);
+  assert.equal(re.situations[re.brk], "break");
+  // sets de 7 : 1-1 → 2-1, l'entame ; 3-3 → 4-3, la bascule
+  assert.equal(situationsDuSet(suite([0, 1, 0, 0, 1, 0, 1, 0]), 7, 0).prise, "entame");
+  assert.equal(situationsDuSet(suite([0, 1, 0, 1, 0, 1, 0, 0, 1, 0]), 7, 0).prise, "bascule");
+  // le set décisif : une entame n'est pas « le point qui a fait basculer le match »
+  const ms = [];
+  marquerSet(ms, e.map(p => ({ ...p, type: "point", priorite: 0 })), 11, 0, true);
+  assert.ok(ms.some(m => m.type === "entame") && ms.some(m => m.type === "break"));
+  assert.ok(!ms.some(m => m.type === "bascule_match" || m.type === "bascule"));
+  assert.ok(TITRES.entame && TITRES.echappee && TITRES.break);
+});
+
 test("une balle sauvée n'est gardée que si elle a servi : le set (balle de set) ou le match (balle de match) gagné (21 novembre)", async () => {
   const { marquerSet } = await import("../app/js/replay.js");
   const pts = [0, 0, 1].map((g, i) => ({ gagnant: g, score: [i < 2 ? i + 1 : 2, i === 2 ? 1 : 0], coup: i, set: 1, type: "point", priorite: 0 }));

@@ -118,7 +118,7 @@ restent lus par la voix de synthèse.
 | `arbitre_partout_dix_neuf_01.mp3` | Dix-neuf partout. Deux points d'écart. |
 | `arbitre_partout_vingt_01.mp3` | Vingt partout. Deux points d'écart. |
 
-## Commentateur — vif, enthousiaste, plein de références (1387 répliques)
+## Commentateur — vif, enthousiaste, plein de références (1401 répliques)
 
 | Fichier | Texte |
 |---|---|
@@ -1148,6 +1148,20 @@ restent lus par la voix de synthèse.
 | `commentateur_replay_sit_bascule_01_f.mp3` | Là, elle est passée devant ! Et elle n'a plus jamais été rejointe ! |
 | `commentateur_replay_sit_bascule_02.mp3` | Le point de la bascule ! Tout est parti de là ! |
 | `commentateur_replay_sit_bascule_match_01.mp3` | Le point qui a fait basculer le match ! |
+| `commentateur_replay_sit_entame_01.mp3` | Belle entame ! Il est passé devant… et il y est resté ! |
+| `commentateur_replay_sit_entame_01_f.mp3` | Belle entame ! Elle est passée devant… et elle y est restée ! |
+| `commentateur_replay_sit_entame_02.mp3` | Belle entame ! Et il n'a plus jamais lâché les commandes ! |
+| `commentateur_replay_sit_entame_02_f.mp3` | Belle entame ! Et elle n'a plus jamais lâché les commandes ! |
+| `commentateur_replay_sit_echappee_01.mp3` | Là, il est passé devant ! Et c'était pour de bon ! |
+| `commentateur_replay_sit_echappee_01_f.mp3` | Là, elle est passée devant ! Et c'était pour de bon ! |
+| `commentateur_replay_sit_echappee_02.mp3` | Un petit point d'avance… et il ne l'a plus jamais rendu ! |
+| `commentateur_replay_sit_echappee_02_f.mp3` | Un petit point d'avance… et elle ne l'a plus jamais rendu ! |
+| `commentateur_replay_sit_break_01.mp3` | Il a fait le break ! |
+| `commentateur_replay_sit_break_01_f.mp3` | Elle a fait le break ! |
+| `commentateur_replay_sit_break_02.mp3` | Deux points d'avance ! Il s'est détaché ! |
+| `commentateur_replay_sit_break_02_f.mp3` | Deux points d'avance ! Elle s'est détachée ! |
+| `commentateur_replay_sit_break_03.mp3` | Et là, il a pris le large ! |
+| `commentateur_replay_sit_break_03_f.mp3` | Et là, elle a pris le large ! |
 | `commentateur_replay_sit_debut_01.mp3` | Il a bien lancé son set ! |
 | `commentateur_replay_sit_debut_01_f.mp3` | Elle a bien lancé son set ! |
 | `commentateur_replay_sit_debut_02.mp3` | Premier coup de semonce dans ce set ! |
@@ -1510,7 +1524,7 @@ restent lus par la voix de synthèse.
 | `commentateur_dialogue_accueil_troisieme_01_f.mp3` | Troisième match ! Mesdames et messieurs, une habituée est en train de naître ! |
 | `commentateur_dialogue_accueil_fin_troisieme_01.mp3` | Trois matchs ! Les jetons, les défis du jour et la boutique sont ouverts ! |
 
-## Commentatrice — glaciale, cinglante, jamais impressionnée (1189 répliques)
+## Commentatrice — glaciale, cinglante, jamais impressionnée (1200 répliques)
 
 | Fichier | Texte |
 |---|---|
@@ -2264,6 +2278,17 @@ restent lus par la voix de synthèse.
 | `commentatrice_replay_sit_bascule_match_01.mp3` | Dans ce set décisif, c'est ce point qui l'a fait passer devant. Il n'a plus jamais été rejoint. |
 | `commentatrice_replay_sit_bascule_match_01_f.mp3` | Dans ce set décisif, c'est ce point qui l'a fait passer devant. Elle n'a plus jamais été rejointe. |
 | `commentatrice_replay_sit_bascule_match_02.mp3` | Tout le match s'est joué sur ce point. |
+| `commentatrice_replay_sit_entame_01.mp3` | Une très belle entame. Il a pris les commandes du set, et ne les a plus lâchées. |
+| `commentatrice_replay_sit_entame_01_f.mp3` | Une très belle entame. Elle a pris les commandes du set, et ne les a plus lâchées. |
+| `commentatrice_replay_sit_entame_02.mp3` | Dès le début, il a donné le ton. Son adversaire n'a jamais pu passer devant. |
+| `commentatrice_replay_sit_entame_02_f.mp3` | Dès le début, elle a donné le ton. Son adversaire n'a jamais pu passer devant. |
+| `commentatrice_replay_sit_echappee_01.mp3` | Sur le moment, ce n'était qu'un point d'avance. Mais son adversaire n'est plus jamais revenu. |
+| `commentatrice_replay_sit_echappee_02.mp3` | À partir de ce point, il a mené jusqu'au bout. |
+| `commentatrice_replay_sit_echappee_02_f.mp3` | À partir de ce point, elle a mené jusqu'au bout. |
+| `commentatrice_replay_sit_break_01.mp3` | Avec ce point, il s'est détaché. Son adversaire n'est plus jamais revenu à moins de deux points. |
+| `commentatrice_replay_sit_break_01_f.mp3` | Avec ce point, elle s'est détachée. Son adversaire n'est plus jamais revenu à moins de deux points. |
+| `commentatrice_replay_sit_break_02.mp3` | Le break est fait. Et il ne l'a plus jamais laissé filer. |
+| `commentatrice_replay_sit_break_02_f.mp3` | Le break est fait. Et elle ne l'a plus jamais laissé filer. |
 | `commentatrice_replay_sit_debut_01.mp3` | Un bon départ, ça l'a mis en confiance. |
 | `commentatrice_replay_sit_debut_01_f.mp3` | Un bon départ, ça l'a mise en confiance. |
 | `commentatrice_replay_sit_debut_02.mp3` | Il a posé les bases dès le début du set. |

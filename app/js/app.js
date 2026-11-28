@@ -620,7 +620,8 @@ function afficherCoup(signe, signeAdv, auto, { silencieux = false, smash = [fals
 // Chaque action : les deux poings se secouent au ralenti, puis les signes s'ouvrent ; le score du moment et le bandeau REPLAY.
 // Les répliques du replay (replay_intro, replay_sauvee…) : une au hasard parmi celles qui sont enregistrées.
 const POOL_REPLAY = { match: "replay_set", set: "replay_set", sauvee_match: "replay_sauvee", sauvee_set: "replay_sauvee", smash: "replay_smash", piege: "replay_serie", serie: "replay_serie", egalites: "replay_serie",
-  bascule: "replay_sit_bascule", relance: "replay_sit_relance", bascule_match: "replay_sit_bascule_match", point: "replay_generique" };
+  bascule: "replay_sit_bascule", relance: "replay_sit_relance", bascule_match: "replay_sit_bascule_match", point: "replay_generique",
+  entame: "replay_sit_entame", echappee: "replay_sit_echappee", break: "replay_sit_break" };
 // (21 novembre) Le score du point (replay.js, situationsDuSet) : les situations où l'on peut parler de tournant du set.
 const SIT_TOURNANT = ["serre", "bascule", "relance"];
 // role : seulement Roland (« commentateur ») quand la palette suit : c'est Monique qui donne le verdict.
@@ -778,7 +779,7 @@ function jouerReplay(liste, apres = () => {}) {
     // et la bascule du match sont commentées d'après le score ; un tournant (fin serrée, bascule, relance) gagné par le gagnant du
     // set permet de nouveau les dialogues « C'est ici que tout a basculé ! ».
     const sit = mo.situation || null, tournant = !duPerdant && SIT_TOURNANT.includes(sit);
-    const forcerSit = ["bascule", "relance", "bascule_match"].includes(mo.type);
+    const forcerSit = ["bascule", "relance", "bascule_match", "entame", "echappee", "break"].includes(mo.type);
     const poolSit = mo.type === "bascule_match" ? "replay_sit_bascule_match" : sit ? `replay_sit_${sit}` : null;
     const candidats = duPerdant ? (plusieurs && (mo.type === "sauvee_match" || mo.type === "sauvee_set") && Math.random() < 0.4 ? ["tf_defense"] : [])
       : !plusieurs ? (Math.random() < 1 / 3 ? ["replay_moment"] : [])
