@@ -66,6 +66,8 @@ try {
     await page.evaluate(() => { localStorage.setItem("pcf:menuComplet", "true"); });
     await page.reload();
     await page.locator('[data-aller="viewMatch"]').first().click({ timeout: 15000 });
+    // (28 novembre) l'entraînement en deux étapes : l'adversaire (celui déjà choisi), puis le format
+    await page.locator('#opps button.opp[aria-pressed="true"]').first().click();
     await page.locator('#segLen button[data-v="11"]').click();
     await page.locator('#segWin button[data-v="1"]').click();
     await page.locator("#startBtn").click();

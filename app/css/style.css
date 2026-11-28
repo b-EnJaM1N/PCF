@@ -1489,3 +1489,12 @@ body.noel-fete .reserve-temps, body.noel.match-noel .reserve-temps { color: #ffe
 .camp-jeu.moi { grid-column: 1; } .camp-jeu.adv { grid-column: 3; }
 .sw .camp-sw { width: 100%; height: 100%; }
 .side.me .camp-zone { right: 0; } .side.bot .camp-zone { left: 0; }
+
+/* (28 novembre, demande du porteur du projet) L'écran d'entraînement : seulement le choix (adversaire, puis format), pas le
+   tableau du dernier match en dessous */
+#viewMatch:has(> #startCard:not([hidden])) > :not(#startCard):not(.retour-hub):not(.coeur-bord),
+#viewMatch:has(> #tourCard:not([hidden])) > :not(#tourCard):not(.retour-hub):not(.coeur-bord) { display: none !important; }
+.adv-choisi { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; }
+.adv-choisi svg { width: 64px; height: 64px; flex: none; }
+.adv-choisi b { font-family: "Barlow Condensed", sans-serif; font-size: 1.5rem; display: block; line-height: 1.1; }
+.adv-choisi small { color: var(--muted); }

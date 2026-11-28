@@ -205,7 +205,7 @@ export function installerAvent(ctx) {
     } else if (st === "perdue") corps = `<p>Cette case n'a pas été ouverte à temps.</p>`;
     else corps = `<div class="avent-cadeau mystere">🔒</div><p>Patience : cette case s'ouvre le ${n} décembre.</p>`;
     el.innerHTML = `<h3>🎄 Case ${n}</h3>${corps}`;
-    $("aventJouer")?.addEventListener("click", e => { const b = e.currentTarget.dataset.bot; if (b) ctx.jouerContre(b); else ctx.aller(DEFI_DU_JOUR[n] === "bot_noel" || DEFI_DU_JOUR[n] === "en_ligne" ? (DEFI_DU_JOUR[n] === "en_ligne" ? "viewRapide" : "viewMatch") : "viewJouer"); });
+    $("aventJouer")?.addEventListener("click", e => { const b = e.currentTarget.dataset.bot; if (b) (ctx.jouerDefi ? ctx.jouerDefi(n, b) : ctx.jouerContre(b)); else ctx.aller(DEFI_DU_JOUR[n] === "bot_noel" || DEFI_DU_JOUR[n] === "en_ligne" ? (DEFI_DU_JOUR[n] === "en_ligne" ? "viewRapide" : "viewMatch") : "viewJouer"); });
     $("aventGardien")?.addEventListener("click", () => ctx.jouerGardien(n, g));
   }
 
