@@ -581,8 +581,10 @@ Les réflexions chiffrées (coûts, prix, revenus, statut) sont gardées par le 
 - **Lancement** : signalement des joueurs et réveil quotidien de Supabase (étape 10) ; notifications (étape 11).
 
 ## Idées notées en chemin
-- **Le Challenge de Noël** (28 novembre, idée et choix du porteur du projet ; *en attente de l'avis d'un testeur*, rien de codé) :
-  un classement du 1er décembre au 6 janvier, avec un compte. Qualité (duels en ligne) : victoire +10, défaite −5, bonus +5
+- **Le Challenge de Noël** (28 novembre, idée et choix du porteur du projet ; *validé*, à construire avant le 15 décembre) :
+  un classement **du 15 décembre au 6 janvier** (décision du 28 novembre : pour les nouveaux venus du Play Store ; date fixe,
+  même si la sortie tarde), avec un compte ; annoncé dès le 1er décembre sur l'écran du calendrier ; cases de l'Avent comptées
+  à partir du 15 (rattrapages compris). Qualité (duels en ligne) : victoire +10, défaite −5, bonus +5
   contre un meilleur niveau officiel, jamais sous 0 ; **3 duels comptés par jour (les 3 premiers), 1 seul contre le même
   adversaire**. Assiduité : case de l'Avent +4, jour joué +2. Diversité : match du jour gagné +3 / perdu +1, journée complète
   (match du jour, case et un duel le même jour) +5. Égalité : le plus de victoires en duel. Récompenses : le 1er, trophée
