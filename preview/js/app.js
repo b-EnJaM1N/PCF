@@ -17,6 +17,7 @@ import { carteDe, notesDe, texteRang, rangDe, texteCoefs, partBots, HUMAINS_POUR
 import { dessinerCarte } from "./carte.js";
 import { installerComparaison } from "./comparer-cartes.js";
 import { installerNoel, noelActif, pouvoirNoel, remettreBoutons, jourDeNoel } from "./noel.js";
+import { DECORS_CAMP, DECORS_BOTS, TOUTE_L_ANNEE, decorVisible, decorCampSVG } from "./decors-camp.js";
 import { STYLES, DELAI_CHOIX_MS, styleValide, styleDuBot, rencontre, compterPoignee, situationPoignee, normaleDe } from "./poignee.js";
 import { installerRapide } from "./ecran-rapide.js";
 import { installerAvent } from "./ecran-avent.js";
@@ -67,7 +68,7 @@ import { replayVisible, momentDuCoup, tempsFortsMatch, momentDuSet, marquerSet, 
 import { FORMAT_DU_JOUR, jourParis, matchDuJour, hasardGraine, grille, serie, texteAPartager, garder, titresSerie, prochainPalier } from "./match-du-jour.js";
 import { installerDefis } from "./ecran-defis.js";
 import { installerBoutique } from "./ecran-boutique.js";
-import { GESTES, CELEBRATIONS, CADRES, ROUTINES, gesteValide, celebrationValide, routineChoisie, articleDe, possede } from "./catalogue.js";
+import { GESTES, CELEBRATIONS, CADRES, ROUTINES, gesteValide, celebrationValide, routineChoisie, articleDe, possede, LIBRES_NOEL } from "./catalogue.js";
 import { gainDuel, exploitsDuMatch, EXPLOITS } from "./jetons-logique.js";
 import { texteClassementFin, texteNiveau, provisoire, divisionDe, texteDivision } from "./social-logique.js";
 import * as serveur from "./duel-serveur.js";
@@ -1294,6 +1295,8 @@ function finir() {
   if (S.matchJour && n) noterMatchDuJour({ gagne, score: m.scoresSets[0] || [0, 0], grille: grille(c) });
   // (24 novembre) les matchs joués pendant les fêtes : « Esprit de Noël » au 12e
   if (n && noelActif()) { const t = accorderTitres(P, compterMatchNoel(P)); nouveaux.push(...t); sauverP(); }
+  // (28 novembre) battre le Bonhomme de neige débloque son décor de camp
+  if (n && noelActif() && gagne && OPP.id === "neige") { nouveaux.push(...accorderTitres(P, ["bonhomme_vaincu"])); sauverP(); }
   // Le calendrier de l'Avent (ecran-avent.js) : ce match ouvre-t-il une case ?
   if (n && noelActif()) aventUI?.apresMatch({ match: m, adv: OPP.id, botNoel: !!OPP.noel, duel: !!S.duel, smashsReussis: S.stats.smashsReussis || 0,
     meilleureSerie: S.stats.meilleureSerie || 0, matchDuJour: !!S.matchJour, rattrapage: S.aventRattrapage || null, abandon: !!special });
@@ -2447,9 +2450,16 @@ $("foBack").addEventListener("click", () => {
 });
 
 // ---------------------------------------------------------------- fiche joueur
+// (28 novembre) Les décors de camp (decors-camp.js) : le mien, celui de l'adversaire (un humain : son choix ; un bot de Noël : le sien).
+function majCamps() {
+  const mien = decorVisible(P.av.camp), sien = decorVisible(OPP?.humain || OPP?.av?.camp ? OPP?.av?.camp : DECORS_BOTS[OPP?.id]);
+  const svgMe = mien ? decorCampSVG(mien) : "", svgAdv = sien ? decorCampSVG(sien) : "";
+  for (const [id, svg] of [["campScoreMe", svgMe], ["campJeuMe", svgMe], ["campScoreAdv", svgAdv], ["campJeuAdv", svgAdv]]) if ($(id) && $(id).innerHTML !== svg) $(id).innerHTML = svg;
+}
 function rafraichirAvatars() {
   $("miniBot").innerHTML = avatarSVG(avAdv()); $("botName").textContent = OPP.nom;
   $("miniAv").innerHTML = avatarSVG(avMoi()); $("pseudoMe").textContent = nomAffiche(P);
+  majCamps();
   majDecouverte();   // (la fiche a pu changer : le menu s'ouvre au fil des matchs)
 }
 
@@ -2682,7 +2692,9 @@ function renderEditeur() {
     // (les objets « bientôt » : seulement sur la version de test, sauf s'il les a déjà)
     el.innerHTML = Object.keys(table).filter(k => !(type === "gant" && k === "fiac" && !P.tenantFiac && P.av.gant !== "fiac") && !(type === "gant" && ["lutin", "renne", "neige", "debutant"].includes(k) && P.av.gant !== k)
       // (les cadeaux du calendrier de l'Avent : visibles, avec un cadenas, pendant les fêtes ; sinon seulement s'il les a)
-      && !(articleDe(type, k)?.avent && !noelActif() && !possede(P, type, k) && P.av[type] !== k)).filter(k => { const b = articleDe(type, k)?.bientot || verrouDe(type, k)?.bientot || (type === "gant" && k === "dossard" ? "dossard" : null); return !b || ouvert(b) || P.av[type] === k; }).map(k => {
+      && !(articleDe(type, k)?.avent && !noelActif() && !possede(P, type, k) && P.av[type] !== k)
+      // (28 novembre) le Pull moche et le Pull sapin, libres pendant les fêtes : hors saison, seulement pour ceux qui les portent
+      && !(LIBRES_NOEL.has(`${type}:${k}`) && !noelActif() && P.av[type] !== k)).filter(k => { const b = articleDe(type, k)?.bientot || verrouDe(type, k)?.bientot || (type === "gant" && k === "dossard" ? "dossard" : null); return !b || ouvert(b) || P.av[type] === k; }).map(k => {
       const ferme = estVerrouille(P, type, k), label = texte ? table[k] : table[k][0];
       return `<button data-k="${k}" class="${texte ? "txt " : ""}${ferme ? "locked" : ""}${articleDe(type, k) ? " boutique" : ""}" aria-pressed="${choisi(type, k)}" aria-label="${label}${ferme ? ", verrouillé" : ""}" title="${label}" ${texte ? "" : `style="background:${table[k][2] || table[k][1]}"`}>${texte ? label : ""}</button>`;
     }).join("");
@@ -2701,13 +2713,18 @@ function renderEditeur() {
       $("lockNote").textContent = "";
       // (27 novembre) les gants de Noël : « Assorti au gant » en les enfilant ; un autre poignet se met par-dessus le leur
       if (type === "poignet") { P.av.poignetSurGant = k !== "assorti"; if (k !== "assorti") P.av.poignet = k; }
+      else if (type === "camp") P.av.camp = k;
       else { if (type === "gant" && GANTS_DESSINES.has(k)) P.av.poignetSurGant = false; P.av[type] = k; }   // (même s'il le portait déjà : le gant complet)
       sauverP(); renderFiche(); rafraichirAvatars();
     }));
   };
   const surGantDessine = GANTS_DESSINES.has(P.av.gant);
   const choisi = (type, k) => type !== "poignet" || !surGantDessine ? P.av[type] === k : k === "assorti" ? !P.av.poignetSurGant : !!P.av.poignetSurGant && P.av.poignet === k;
-  mk($("swSymbole"), "symbole", SYMBOLES, true); mk($("swBg"), "fond", FONDS); mk($("swGlove"), "gant", GANTS); mk($("swWrist"), "poignet", surGantDessine ? { assorti: POIGNET_ASSORTI, ...POIGNETS } : POIGNETS); mk($("swMotif"), "motif", MOTIFS, true); mk($("swGantMotif"), "gantMotif", MOTIFS_GANT, true);
+  mk($("swSymbole"), "symbole", SYMBOLES, true); mk($("swBg"), "fond", FONDS); mk($("swGlove"), "gant", GANTS); mk($("swWrist"), "poignet", surGantDessine ? { assorti: POIGNET_ASSORTI, ...POIGNETS } : POIGNETS);
+  // (28 novembre) le décor de camp : pendant les fêtes (ou la Nuit étoilée, toute l'année, si on l'a)
+  const campsVisibles = Object.fromEntries(Object.entries(DECORS_CAMP).filter(([k]) => noelActif() || k === "aucun" || (TOUTE_L_ANNEE.has(k) && !estVerrouille(P, "camp", k))));
+  $("choixCamp").hidden = $("choixCampTitre").hidden = Object.keys(campsVisibles).length < 2;
+  if (!$("choixCamp").hidden) mk($("swCamp"), "camp", campsVisibles); mk($("swMotif"), "motif", MOTIFS, true); mk($("swGantMotif"), "gantMotif", MOTIFS_GANT, true);
   if ($("swMotifCouleur")) { mk($("swMotifCouleur"), "gantMotifCouleur", MOTIF_COULEURS); $("choixMotifCouleur").hidden = P.av.gant === "nu" || GANTS_DESSINES.has(P.av.gant) || !MOTIFS_COLORABLES.has(P.av.gantMotif); }   // (seulement pour les motifs qui ont une couleur)
   $("choixPoignet").hidden = P.av.gant === "nu";   // pas de bandeau sur la main nue
   for (const [id, nue] of [["choixGantMotif", false], ["choixPeau", true], ["choixOngles", true]]) if ($(id)) $(id).hidden = (P.av.gant === "nu") !== nue;

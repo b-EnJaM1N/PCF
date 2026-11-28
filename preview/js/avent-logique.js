@@ -12,9 +12,10 @@ export const FORMAT_GARDIEN = { pointsParSet: 7, setsGagnants: 1 };
 
 // Les cadeaux, case par case (« jetons:N », ou un objet « type:clé » du catalogue : catalogue.js, CADEAUX_AVENT ; « a+b » : deux
 // cadeaux, possible mais plus utilisé). (27 novembre, demande du porteur du projet : plus de jetons, des breloques, des fonds et
-// des poignets de Noël à la place ; un cadeau par case, les autres récompensent l'assiduité : SERIES.)
+// des poignets de Noël à la place ; un cadeau par case, les autres récompensent l'assiduité : SERIES ; 28 novembre : les cases 1 et 3,
+// des décors de camp, le Pull moche et le Pull sapin devenant libres pendant les fêtes.)
 export const CADEAUX = [null,
-  "gant:pullmoche", "bracelet:breloque_flocon", "gant:pullsapin", "poignet:sucreorge",
+  "camp:guirlande_rouge", "bracelet:breloque_flocon", "camp:sapins", "poignet:sucreorge",
   "gant:pullneige", "fond:chuteneige", "gant:pullrenne", "celebration:neige",
   "gant:pullpere", "bracelet:breloque_bonhomme", "gant:pullcadeau", "fond:nuitnoel",
   "gant:pullsucre", "fond:sapin", "gant:pullpingouin", "poignee:givree",

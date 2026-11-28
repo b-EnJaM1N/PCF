@@ -6,6 +6,8 @@ import { avatarSVG, GANTS_DESSINES } from "./avatar.js";
 import { texteJetons } from "./jetons-logique.js";
 import { texteCri } from "./celebrations.js";
 import { jouerRoutine } from "./routines.js";
+import { apercuDecor } from "./decors-camp.js";
+import { noelActif } from "./noel.js";
 
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -23,6 +25,7 @@ export function equiper(P, x) {
 export function apercu(x, av) {
   // (16 novembre, remarque du porteur du projet : un gant de couleur s'affichait avec le motif qu'on porte, vache par exemple,
   // qui le recouvre : on le montre uni, pour qu'on voie sa couleur)
+  if (x.type === "camp") return apercuDecor(x.cle);   // (28 novembre) un décor de camp
   if (x.categorie === "avatar") return avatarSVG({ ...av, ...(x.type === "gant" ? { gantMotif: "uni" } : {}), [x.type]: x.cle });
   // (une routine d'entrée : sa première image et son mouvement ; elle s'anime une fois la carte affichée, voir animerRoutines)
   if (x.type === "routine") return `<span class="ap-routine" data-routine="${x.cle}"></span>`;
@@ -71,7 +74,7 @@ export function installerBoutique(ctx) {
     $("boutiqueVitrine").innerHTML = uid && etat?.vitrine ? etat.vitrine.filter(v => article(v.id) && !RETIRES.has(v.id) && (!article(v.id).bientot || ctx.nouveautes?.(article(v.id).bientot))).map(v => carte(article(v.id), v.prix_remise)).join("") : "";
     $("boutiqueVitrineCarte").hidden = !(uid && etat?.vitrine);
     $("boutiqueOnglets").innerHTML = CATEGORIES.filter(c => !c.bientot || ctx.nouveautes?.(c.bientot)).map(c => `<button data-cat="${c.id}" aria-pressed="${c.id === categorie}">${c.nom}</button>`).join("");
-    $("boutiqueArticles").innerHTML = ARTICLES.filter(x => x.categorie === categorie && !RETIRES.has(x.id) && (!x.bientot || ctx.nouveautes?.(x.bientot))).map(x => carte(x)).join("");
+    $("boutiqueArticles").innerHTML = ARTICLES.filter(x => x.categorie === categorie && !RETIRES.has(x.id) && (!x.bientot || ctx.nouveautes?.(x.bientot)) && (!x.noel || noelActif())).map(x => carte(x)).join("");
     animerRoutines();
   }
   // Le solde épinglé en haut de l'écran, dès qu'on a fait défiler la boutique (le solde du haut de page n'est plus visible).
