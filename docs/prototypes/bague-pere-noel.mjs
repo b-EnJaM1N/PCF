@@ -37,7 +37,7 @@ const defs = `<defs><linearGradient id="orB" x1="0" y1="0" x2="1" y2="1"><stop o
 <radialGradient id="diam" cx=".35" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#DDEBFF"/><stop offset="1" stop-color="#9FC3F5"/></radialGradient></defs>`;
 // la bague entière, grande : l'anneau en perspective et le chaton
 const grande = `<svg viewBox="0 0 200 220" width="360"><rect width="200" height="220" fill="#0F2C52"/>${defs}
-<ellipse cx="100" cy="150" rx="62" ry="38" fill="none" stroke="url(#orB)" stroke-width="13"/><ellipse cx="100" cy="150" rx="62" ry="38" fill="none" stroke="#7A5A08" stroke-width="1" opacity=".6"/><path id="gravure" d="M52 172 Q100 198 148 172" fill="none"/><text font-family="Georgia, serif" font-size="11" font-weight="700" letter-spacing="2" fill="#7A5A08"><textPath href="#gravure" startOffset="50%" text-anchor="middle">NOËL 2026</textPath></text>
+<ellipse cx="100" cy="150" rx="62" ry="38" fill="none" stroke="url(#orB)" stroke-width="13"/><ellipse cx="100" cy="150" rx="62" ry="38" fill="none" stroke="#7A5A08" stroke-width="1" opacity=".6"/><path id="gravure" d="M52 172 Q100 198 148 172" fill="none"/><text font-family="Georgia, serif" font-size="11" font-weight="700" letter-spacing="3" fill="#7A5A08"><textPath href="#gravure" startOffset="50%" text-anchor="middle">2026</textPath></text>
 ${chatonPereNoel(100, 92, 40)}
 <path d="M40 40 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z M164 58 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z M150 186 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z" fill="#FFF3B0"/></svg>`;
 // sur la main, en petit (taille réelle d'un avatar)
