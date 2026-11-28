@@ -6,10 +6,11 @@ import { CADEAUX_AVENT, articleDe } from "../app/js/catalogue.js";
 import { nouveauMatch, jouerCoup, PIERRE, CISEAUX, FEUILLE } from "../app/js/regles.js";
 import { readFileSync } from "node:fs";
 
-test("24 cases : 12 pulls moches, les objets de Noël, le 24 le Gant du Père Noël ; 11 cadeaux d'assiduité (27 novembre)", () => {
+test("24 cases : 10 pulls moches, 2 décors de camp, les objets de Noël, le 24 le Gant du Père Noël ; 11 cadeaux d'assiduité (27 novembre)", () => {
   assert.equal(CADEAUX.length, NB_CASES + 1);
   const tous = [...CADEAUX.slice(1).flatMap(c => c.split("+")), ...Object.values(SERIES)];
-  assert.equal(tous.filter(c => c.startsWith("gant:pull")).length, 12);
+  assert.equal(tous.filter(c => c.startsWith("gant:pull")).length, 10, "le Pull moche et le Pull sapin : libres (28 novembre)");
+  assert.deepEqual([CADEAUX[1], CADEAUX[3]], ["camp:guirlande_rouge", "camp:sapins"]);
   assert.equal(tous.filter(c => c.startsWith("jetons:")).length, 0, "plus de cases de jetons");
   assert.equal(CADEAUX.slice(1).filter(c => c.includes("+")).length, 0, "un cadeau par case");
   assert.deepEqual(PALIERS, [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23]);
@@ -18,16 +19,16 @@ test("24 cases : 12 pulls moches, les objets de Noël, le 24 le Gant du Père No
   assert.equal(tous.length, new Set(tous).size, "chaque cadeau une seule fois");
   for (const c of tous) assert.ok(articleDe(...c.split(":"))?.avent, c);
   assert.deepEqual(cadeauDe(2), { type: "bracelet", cle: "breloque_flocon", id: "bracelet:breloque_flocon" });
-  assert.deepEqual(cadeauxDe(1).map(c => c.id), ["gant:pullmoche"]);
+  assert.deepEqual(cadeauxDe(1).map(c => c.id), ["camp:guirlande_rouge"]);
   assert.deepEqual(primeDe(3), { type: "bracelet", cle: "breloque_sucre", id: "bracelet:breloque_sucre" });
   assert.equal(primeDe(4), null);
   for (let n = 1; n <= NB_CASES; n++) assert.ok(DEFIS[DEFI_DU_JOUR[n]], `défi de la case ${n}`);
 });
 
-test("les mêmes cadeaux sur le serveur (étape 92)", () => {
-  const sql = readFileSync(new URL("../supabase/etape-92-cadeaux-avent.sql", import.meta.url), "utf8");
+test("les mêmes cadeaux sur le serveur (étape 93)", () => {
+  const sql = readFileSync(new URL("../supabase/etape-93-decors-camp.sql", import.meta.url), "utf8"), sql92 = readFileSync(new URL("../supabase/etape-92-cadeaux-avent.sql", import.meta.url), "utf8");
   for (let n = 1; n <= NB_CASES; n++) assert.ok(sql.includes(`(${n}, '${CADEAUX[n]}')`), `case ${n} : ${CADEAUX[n]}`);
-  for (const [p, c] of Object.entries(SERIES)) assert.ok(sql.includes(`(${p}, '${c}')`), `série de ${p} : ${c}`);
+  for (const [p, c] of Object.entries(SERIES)) assert.ok(sql92.includes(`(${p}, '${c}')`), `série de ${p} : ${c}`);
 });
 
 test("les cadeaux d'assiduité : la case du jour, N jours de suite (27 novembre)", () => {

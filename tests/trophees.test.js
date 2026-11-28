@@ -6,8 +6,9 @@ import { nouvellesStats, suivreCoup } from "../app/js/stats-match.js";
 import { nouveauMatch, jouerCoup, PIERRE, CISEAUX } from "../app/js/regles.js";
 import { FONDS, GANTS, POIGNETS, MOTIFS, MOTIFS_GANT, SYMBOLES, BRACELETS, BAGUES, avatarSVG } from "../app/js/avatar.js";
 import { GESTES, CADRES, CELEBRATIONS } from "../app/js/catalogue.js";
+import { DECORS_CAMP } from "../app/js/decors-camp.js";
 
-const TABLES = { bracelet: BRACELETS, bague: BAGUES, fond: FONDS, gant: GANTS, poignet: POIGNETS, motif: MOTIFS, gantMotif: MOTIFS_GANT, symbole: SYMBOLES, geste: GESTES, cadre: CADRES, celebration: CELEBRATIONS };
+const TABLES = { bracelet: BRACELETS, bague: BAGUES, fond: FONDS, gant: GANTS, poignet: POIGNETS, motif: MOTIFS, gantMotif: MOTIFS_GANT, symbole: SYMBOLES, geste: GESTES, cadre: CADRES, celebration: CELEBRATIONS, camp: DECORS_CAMP };
 
 // Un match joué : "a" = point pour moi, "b" = pour l'adversaire.
 // Un seul point : match en 1 set de 1 point (sinon, 1 set de 11 points).
@@ -18,9 +19,9 @@ function match(suite) {
 }
 const fin = (P, suite, extra = {}) => enregistrerMatch(P, { ...match(suite), devines: 0, lisibles: 0, adversaire: { id: "rocky", elo: 850, nom: "Rocky" }, date: 1, ...extra }).map(t => t.id);
 
-test("50 trophées en 9 familles (Noël : le calendrier de l'Avent complet, l'Esprit de Noël), chaque élément à débloquer existe dans l'avatar", () => {
-  assert.equal(TITRES.length, 50);
-  assert.equal(new Set(TITRES.map(t => t.id)).size, 50);
+test("52 trophées en 9 familles (Noël : le calendrier de l'Avent complet, l'Esprit de Noël), chaque élément à débloquer existe dans l'avatar", () => {
+  assert.equal(TITRES.length, 52);
+  assert.equal(new Set(TITRES.map(t => t.id)).size, 52);
   for (const t of TITRES) assert.ok(FAMILLES.some(f => f.id === t.famille), t.id);
   for (const t of TITRES.filter(x => x.objet)) assert.ok(TABLES[t.objet[0]]?.[t.objet[1]], `${t.id} : ${t.objet}`);
   for (const t of TITRES.filter(x => x.objet2)) assert.ok(TABLES[t.objet2[0]]?.[t.objet2[1]], `${t.id} : ${t.objet2}`);

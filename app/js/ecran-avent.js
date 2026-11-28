@@ -5,6 +5,7 @@ import * as social from "./social-serveur.js";
 import { avatarSVG, GANTS, FONDS, POIGNETS, BRACELETS } from "./avatar.js";
 import { CELEBRATIONS, CADRES } from "./catalogue.js";
 import { versionDeTest } from "./nouveautes.js";
+import { DECORS_CAMP, apercuDecor } from "./decors-camp.js";
 import { noelActif, majGrandJour } from "./noel.js";
 import { jourParis } from "./match-du-jour.js";
 import { NB_CASES, cadeauxDe, defiDe, DEFI_DU_JOUR, gardienDe, jourAvent, statutCase, rattrapagesRestants, nbOuvertes, calendrierComplet,
@@ -26,6 +27,7 @@ export function decrireCadeau(c) {
   if (c.type === "celebration") return { nom: `la célébration « ${CELEBRATIONS[c.cle]?.nom || c.cle} »`, apercu: `<span class="avent-gros">❄️</span>` };
   if (c.type === "cadre") return { nom: `le cadre de carte « ${CADRES[c.cle]?.nom || c.cle} »`, apercu: `<span class="avent-gros">🪪</span>` };
   if (c.type === "poignee") return { nom: "la poignée de main givrée", apercu: `<span class="avent-gros">🤝❄️</span>` };
+  if (c.type === "camp") return { nom: `le décor de camp « ${DECORS_CAMP[c.cle]?.[0] || c.cle} »`, apercu: apercuDecor(c.cle) };
   if (c.type === "bracelet") return { nom: `la breloque « ${(BRACELETS[c.cle]?.[0] || c.cle).replace(/^Breloque /, "")} »`, apercu: avatarSVG({ symbole: "pierre", gant: "blanc", bracelet: c.cle, fond: "court" }) };
   return { nom: c.id, apercu: "🎁" };
 }
@@ -203,7 +205,7 @@ export function installerAvent(ctx) {
     } else if (st === "perdue") corps = `<p>Cette case n'a pas été ouverte à temps.</p>`;
     else corps = `<div class="avent-cadeau mystere">🔒</div><p>Patience : cette case s'ouvre le ${n} décembre.</p>`;
     el.innerHTML = `<h3>🎄 Case ${n}</h3>${corps}`;
-    $("aventJouer")?.addEventListener("click", e => { const b = e.currentTarget.dataset.bot; if (b) ctx.jouerContre(b); else ctx.aller(DEFI_DU_JOUR[n] === "bot_noel" || DEFI_DU_JOUR[n] === "en_ligne" ? (DEFI_DU_JOUR[n] === "en_ligne" ? "viewRapide" : "viewMatch") : "viewJouer"); });
+    $("aventJouer")?.addEventListener("click", e => { const b = e.currentTarget.dataset.bot; if (b) (ctx.jouerDefi ? ctx.jouerDefi(n, b) : ctx.jouerContre(b)); else ctx.aller(DEFI_DU_JOUR[n] === "bot_noel" || DEFI_DU_JOUR[n] === "en_ligne" ? (DEFI_DU_JOUR[n] === "en_ligne" ? "viewRapide" : "viewMatch") : "viewJouer"); });
     $("aventGardien")?.addEventListener("click", () => ctx.jouerGardien(n, g));
   }
 
