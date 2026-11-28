@@ -1849,6 +1849,43 @@ export const MOMENTS = {
     { r: "d", t: "Dans ce set décisif, c'est ce point qui l'a fait passer devant. Il n'a plus jamais été rejoint.", f: "Dans ce set décisif, c'est ce point qui l'a fait passer devant. Elle n'a plus jamais été rejointe." },
     { r: "d", t: "Tout le match s'est joué sur ce point." },
   ],
+  // (28 novembre, demande du porteur du projet : pas de bascule en début de set ; sur le moment, il ne menait que d'un point ;
+  // c'est du replay : au passé)
+  // E sexies. Le point clé : le même point, tout à la fin (11 points : à partir de 9-9 ; 7 points : 5-5) ; il a donné une balle de set
+  replay_sit_point_cle: [
+    { r: "c", t: "Le point clé ! Il s'est offert une balle de set !", f: "Le point clé ! Elle s'est offert une balle de set !" },
+    { r: "c", t: "Le point décisif ! Et il ne l'a pas laissé passer !", f: "Le point décisif ! Et elle ne l'a pas laissé passer !" },
+    { r: "d", t: "Tout s'est joué là. Ce point lui a donné la balle de set." },
+    { r: "d", t: "À ce moment-là, il n'y avait plus de place pour l'erreur. Il a trouvé la solution.", f: "À ce moment-là, il n'y avait plus de place pour l'erreur. Elle a trouvé la solution." },
+  ],
+  // E septies. Le point clé du match (le point clé du set décisif, aux temps forts) : il a donné une balle de match
+  replay_sit_point_cle_match: [
+    { r: "c", t: "Le point clé du match ! Il s'est offert une balle de match !", f: "Le point clé du match ! Elle s'est offert une balle de match !" },
+    { r: "d", t: "Tout le match s'est joué sur ce point. Il lui a donné la balle de match." },
+    { r: "d", t: "Dans ce set décisif, c'est ce point qui a tout décidé." },
+  ],
+  // E ter. L'entame : il est passé devant au début du set (11 points : jusqu'à 2-2 ; 7 points : 1-1) et il y est resté
+  replay_sit_entame: [
+    { r: "c", t: "Belle entame ! Il est passé devant… et il y est resté !", f: "Belle entame ! Elle est passée devant… et elle y est restée !" },
+    { r: "c", t: "Belle entame ! Et il n'a plus jamais lâché les commandes !", f: "Belle entame ! Et elle n'a plus jamais lâché les commandes !" },
+    { r: "d", t: "Une très belle entame. Il a pris les commandes du set, et ne les a plus lâchées.", f: "Une très belle entame. Elle a pris les commandes du set, et ne les a plus lâchées." },
+    { r: "d", t: "Dès le début, il a donné le ton. Son adversaire n'a jamais pu passer devant.", f: "Dès le début, elle a donné le ton. Son adversaire n'a jamais pu passer devant." },
+  ],
+  // E quater. L'échappée : le même point, en milieu de set (11 points : 3-3 ou 4-4 ; 7 points : 2-2)
+  replay_sit_echappee: [
+    { r: "c", t: "Là, il est passé devant ! Et c'était pour de bon !", f: "Là, elle est passée devant ! Et c'était pour de bon !" },
+    { r: "c", t: "Un petit point d'avance… et il ne l'a plus jamais rendu !", f: "Un petit point d'avance… et elle ne l'a plus jamais rendu !" },
+    { r: "d", t: "Sur le moment, ce n'était qu'un point d'avance. Mais son adversaire n'est plus jamais revenu." },
+    { r: "d", t: "À partir de ce point, il a mené jusqu'au bout.", f: "À partir de ce point, elle a mené jusqu'au bout." },
+  ],
+  // E quinquies. Le break : le point qui lui a donné 2 points d'avance, et l'écart n'est plus jamais redescendu sous 2
+  replay_sit_break: [
+    { r: "c", t: "Il a fait le break !", f: "Elle a fait le break !" },
+    { r: "c", t: "Deux points d'avance ! Il s'est détaché !", f: "Deux points d'avance ! Elle s'est détachée !" },
+    { r: "c", t: "Et là, il a pris le large !", f: "Et là, elle a pris le large !" },
+    { r: "d", t: "Avec ce point, il s'est détaché. Son adversaire n'est plus jamais revenu à moins de deux points.", f: "Avec ce point, elle s'est détachée. Son adversaire n'est plus jamais revenu à moins de deux points." },
+    { r: "d", t: "C'est là qu'il a fait le break. Et il ne l'a plus jamais laissé filer.", f: "C'est là qu'elle a fait le break. Et elle ne l'a plus jamais laissé filer." },
+  ],
   // F. Le début du set (11 points : 2 points ou moins chacun ; 7 points : 1 ou moins)
   replay_sit_debut: [
     { r: "c", t: "Il a bien lancé son set !", f: "Elle a bien lancé son set !" },
