@@ -2287,8 +2287,8 @@ restent lus par la voix de synthèse.
 | `commentatrice_replay_sit_echappee_02_f.mp3` | À partir de ce point, elle a mené jusqu'au bout. |
 | `commentatrice_replay_sit_break_01.mp3` | Avec ce point, il s'est détaché. Son adversaire n'est plus jamais revenu à moins de deux points. |
 | `commentatrice_replay_sit_break_01_f.mp3` | Avec ce point, elle s'est détachée. Son adversaire n'est plus jamais revenu à moins de deux points. |
-| `commentatrice_replay_sit_break_02.mp3` | Le break est fait. Et il ne l'a plus jamais laissé filer. |
-| `commentatrice_replay_sit_break_02_f.mp3` | Le break est fait. Et elle ne l'a plus jamais laissé filer. |
+| `commentatrice_replay_sit_break_02.mp3` | C'est là qu'il a fait le break. Et il ne l'a plus jamais laissé filer. |
+| `commentatrice_replay_sit_break_02_f.mp3` | C'est là qu'elle a fait le break. Et elle ne l'a plus jamais laissé filer. |
 | `commentatrice_replay_sit_debut_01.mp3` | Un bon départ, ça l'a mis en confiance. |
 | `commentatrice_replay_sit_debut_01_f.mp3` | Un bon départ, ça l'a mise en confiance. |
 | `commentatrice_replay_sit_debut_02.mp3` | Il a posé les bases dès le début du set. |

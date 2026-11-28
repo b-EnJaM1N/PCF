@@ -1849,7 +1849,8 @@ export const MOMENTS = {
     { r: "d", t: "Dans ce set décisif, c'est ce point qui l'a fait passer devant. Il n'a plus jamais été rejoint.", f: "Dans ce set décisif, c'est ce point qui l'a fait passer devant. Elle n'a plus jamais été rejointe." },
     { r: "d", t: "Tout le match s'est joué sur ce point." },
   ],
-  // (28 novembre, demande du porteur du projet : pas de bascule en début de set ; sur le moment, il ne menait que d'un point)
+  // (28 novembre, demande du porteur du projet : pas de bascule en début de set ; sur le moment, il ne menait que d'un point ;
+  // c'est du replay : au passé)
   // E ter. L'entame : il est passé devant au début du set (11 points : jusqu'à 2-2 ; 7 points : 1-1) et il y est resté
   replay_sit_entame: [
     { r: "c", t: "Belle entame ! Il est passé devant… et il y est resté !", f: "Belle entame ! Elle est passée devant… et elle y est restée !" },
@@ -1870,7 +1871,7 @@ export const MOMENTS = {
     { r: "c", t: "Deux points d'avance ! Il s'est détaché !", f: "Deux points d'avance ! Elle s'est détachée !" },
     { r: "c", t: "Et là, il a pris le large !", f: "Et là, elle a pris le large !" },
     { r: "d", t: "Avec ce point, il s'est détaché. Son adversaire n'est plus jamais revenu à moins de deux points.", f: "Avec ce point, elle s'est détachée. Son adversaire n'est plus jamais revenu à moins de deux points." },
-    { r: "d", t: "Le break est fait. Et il ne l'a plus jamais laissé filer.", f: "Le break est fait. Et elle ne l'a plus jamais laissé filer." },
+    { r: "d", t: "C'est là qu'il a fait le break. Et il ne l'a plus jamais laissé filer.", f: "C'est là qu'elle a fait le break. Et elle ne l'a plus jamais laissé filer." },
   ],
   // F. Le début du set (11 points : 2 points ou moins chacun ; 7 points : 1 ou moins)
   replay_sit_debut: [
