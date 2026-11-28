@@ -581,6 +581,14 @@ Les réflexions chiffrées (coûts, prix, revenus, statut) sont gardées par le 
 - **Lancement** : signalement des joueurs et réveil quotidien de Supabase (étape 10) ; notifications (étape 11).
 
 ## Idées notées en chemin
+- **Le Challenge de Noël** (28 novembre, idée et choix du porteur du projet ; *en attente de l'avis d'un testeur*, rien de codé) :
+  un classement du 1er décembre au 6 janvier, avec un compte. Qualité (duels en ligne) : victoire +10, défaite −5, bonus +5
+  contre un meilleur niveau officiel, jamais sous 0 ; **3 duels comptés par jour (les 3 premiers), 1 seul contre le même
+  adversaire**. Assiduité : case de l'Avent +4, jour joué +2. Diversité : match du jour gagné +3 / perdu +1, journée complète
+  (match du jour, case et un duel le même jour) +5. Égalité : le plus de victoires en duel. Récompenses : le 1er, trophée
+  « Champion de Noël », décor de camp Nuit étoilée et **bague du Champion de Noël** (or, le Père Noël à la barbe fournie dans un
+  médaillon rouge entouré de diamants, maquette validée : `docs/prototypes/bague-pere-noel.mjs`), toute l'année ; le podium, un
+  article dans les Cahiers. Le match du jour serait envoyé au serveur par le téléphone. Étape SQL à prévoir.
 - **Le générique TV** (19 novembre, idée du porteur du projet ; *gardée pour plus tard*, rien de codé) : un générique de 4 à 5 secondes
   avant la retransmission : le logo du club sur le volet blanc cassé et or, un jingle de quelques notes (ElevenLabs Music, 2 ou 3
   versions à écouter avant de choisir ; coût exact à donner avant de lancer), « HandSlam, la retransmission » en dessous. Seulement
