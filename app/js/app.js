@@ -1328,6 +1328,11 @@ function finir() {
   $("revanche").textContent = D?.duel?.enjeu ? "🔁 Revanche, même enjeu" : "🔁 Revanche";   // en un geste, avec le même format et le même enjeu
   $("encoreRapide").hidden = !rapide;
   if (S.contreBotRapide || S.matchJour || S.carriere || S.contreFantome) $("again").hidden = true;
+  // (28 novembre, demande du porteur du projet) Un défi du calendrier (« Bats le Lutin… ») ou un rattrapage perdu : « Réessayer »
+  tentativeAvent = S.aventDefi || (S.aventRattrapage ? { num: S.aventRattrapage, bot: OPP.id, gardien: true } : null);
+  const aventReussi = gagne || OPP.id === "perenoel";   // (le Père Noël : l'affronter suffit)
+  $("aventEncore").hidden = !tentativeAvent || aventReussi || !!special;
+  if (!$("aventEncore").hidden) { $("again").hidden = true; $("aventEncore").textContent = `🔄 Réessayer contre ${OPP.nom}`; }
   $("carSuite").hidden = !S.carriere;
   $("mdjPartagerFin").hidden = !S.matchJour;
   $("voirTournoi").hidden = !tournoiId;
@@ -3752,6 +3757,8 @@ boutiqueUI = installerBoutique({ compte: compteUI, lireP: () => P, sauverP, nouv
 // Le calendrier de l'Avent (24 novembre ; ecran-avent.js) : sa ligne sous les défis du jour, pendant les fêtes ; un rattrapage contre le gardien
 // de la case (un set de 7 points) ; un défi contre un bot de Noël (il est choisi dans l'entraînement).
 // (28 novembre, demande du porteur du projet) Le défi du jour « Bats le Lutin… » : le match se lance tout de suite (un set de 7).
+let tentativeAvent = null;
+$("aventEncore").addEventListener("click", () => { const t = tentativeAvent; if (!t) return; (t.gardien ? jouerGardien : jouerDefi)(t.num, t.bot); });
 function jouerDefi(num, botId) {
   if (D && !D.fini) return;
   voix.arreter(); arreterMinuteur(); if (S) clearTimeout(S.decompte);
@@ -3760,7 +3767,7 @@ function jouerDefi(num, botId) {
   S = {
     match: nouveauMatch({ ...FORMAT_GARDIEN }),
     stats: nouvellesStats(), annonces: avecAudible(nouvelEtatAnnonces({ anciens: commentairesRecents(), genre: P.genre })), suivi: new Suivi(),
-    tour: null, occupe: false, enJeu: false,
+    tour: null, occupe: false, enJeu: false, aventDefi: { num, bot: botId },
   };
   preparerEcranMatch();
   aller("viewMatch");
