@@ -589,6 +589,9 @@ Les réflexions chiffrées (coûts, prix, revenus, statut) sont gardées par le 
   « Champion de Noël », décor de camp Nuit étoilée et **bague du Champion de Noël** (or, le Père Noël à la barbe fournie dans un
   médaillon rouge entouré de diamants, maquette validée : `docs/prototypes/bague-pere-noel.mjs`), toute l'année ; le podium, un
   article dans les Cahiers. Le match du jour serait envoyé au serveur par le téléphone. Étape SQL à prévoir.
+  **Résultats et palmarès : dans les Cahiers** (décision du 28 novembre), pas de nouvelle section : le classement en direct sur
+  l'écran du calendrier pendant le challenge ; à la fin, un article des Cahiers (proposé au porteur du projet avant publication) ;
+  une rubrique « Palmarès » en tête des Cahiers (Champion de Noël 2026, tenants du FIAC Club, champions des cercles…).
 - **Le générique TV** (19 novembre, idée du porteur du projet ; *gardée pour plus tard*, rien de codé) : un générique de 4 à 5 secondes
   avant la retransmission : le logo du club sur le volet blanc cassé et or, un jingle de quelques notes (ElevenLabs Music, 2 ou 3
   versions à écouter avant de choisir ; coût exact à donner avant de lancer), « HandSlam, la retransmission » en dessous. Seulement
