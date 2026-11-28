@@ -62,6 +62,9 @@ export const ARTICLES = [
   a("bracelet", "breloque_pierre", "Breloque Pierre", "rare"), a("bracelet", "breloque_feuille", "Breloque Feuille", "rare"), a("bracelet", "breloque_ciseaux", "Breloque Ciseaux", "rare"),
   a("bague", "saphir", "Bague au saphir", "rare"), a("bague", "emeraude", "Bague à l'émeraude", "rare"), a("bague", "diamant", "Bague au diamant", "epique"),
   a("bague", "signe_pierre", "Chevalière Pierre", "rare"), a("bague", "signe_feuille", "Chevalière Feuille", "rare"), a("bague", "signe_ciseaux", "Chevalière Ciseaux", "rare"),
+  // (28 novembre, choix du porteur du projet) Deux décors de camp de Noël (decors-camp.js), en vente pendant les fêtes
+  { ...a("camp", "guirlande_or", "Décor « Guirlande dorée »", "courant"), noel: true },
+  { ...a("camp", "cadeaux", "Décor « Pile de cadeaux »", "rare"), prix: 500, noel: true },
   // Les routines d'entrée (15 novembre, idée d'un testeur et du porteur du projet ; routines.js) : le salut à la foule est gratuit.
   ...[["shadow", "rare"], ["pianiste", "rare"], ["claque", "rare"], ["trois", "rare"], ["craquer", "rare"], ["vague", "rare"], ["montre", "rare"],
     ["viens", "epique"], ["chut", "epique"]].map(([k, r]) => a("routine", k, ROUTINES[k].nom, r, "routine", "routines")),
@@ -69,9 +72,12 @@ export const ARTICLES = [
 // Les cadeaux du calendrier de l'Avent (24 novembre ; avent.js) : pas en vente, gagnés en ouvrant les cases (le serveur les
 // enregistre comme des achats à 0 jeton : supabase/etape-89-calendrier-avent.sql).
 const cadeau = (type, cle, nom) => ({ id: `${type}:${cle}`, type, cle, nom, avent: true });
+// (28 novembre, choix du porteur du projet) le Pull moche et le Pull sapin deviennent libres pendant les fêtes (LIBRES_NOEL) ;
+// à leur place dans le calendrier, deux décors de camp.
 export const CADEAUX_AVENT = [
-  ...["pullmoche", "pullsapin", "pullneige", "pullrenne", "pullpere", "pullcadeau", "pullsucre", "pullpingouin", "pullchaussette", "pullboule", "pullpain", "pullhandslam"]
-    .map(k => cadeau("gant", k, k === "pullmoche" ? "Pull moche" : null)),
+  cadeau("camp", "guirlande_rouge", "Décor « Guirlande rouge et blanche »"), cadeau("camp", "sapins", "Décor « Forêt de sapins »"),
+  ...["pullneige", "pullrenne", "pullpere", "pullcadeau", "pullsucre", "pullpingouin", "pullchaussette", "pullboule", "pullpain", "pullhandslam"]
+    .map(k => cadeau("gant", k, null)),
   cadeau("celebration", "neige", "Célébration « Boule de neige »"), cadeau("poignee", "givree", "Poignée de main givrée"),
   cadeau("cadre", "guirlande", "Cadre « Guirlande »"), cadeau("fond", "nuitnoel", "Fond « Nuit de Noël »"),
   cadeau("poignet", "sucreorge", "Poignet « Sucre d'orge »"), cadeau("poignet", "fourrure", "Poignet « Fourrure »"),
@@ -83,6 +89,8 @@ export const CADEAUX_AVENT = [
   cadeau("poignet", "houx", "Poignet « Houx »"), cadeau("poignet", "jacquard", "Poignet « Jacquard »"),
   cadeau("poignet", "guirlande", "Poignet « Guirlande »"), cadeau("poignet", "rennes", "Poignet « Rennes »"),
 ];
+// Libres, mais seulement pendant les fêtes (hors saison : seulement pour ceux qui les portent).
+export const LIBRES_NOEL = new Set(["gant:pullmoche", "gant:pullsapin"]);
 // Les articles retirés de la vente (ils restent à ceux qui les ont achetés) : le pouce levé (12 novembre, décision du porteur
 // du projet : le dessin n'était pas assez beau). Plus dans la boutique ni dans la vitrine du jour (étape SQL 73).
 export const RETIRES = new Set(["geste:pouce_leve"]);

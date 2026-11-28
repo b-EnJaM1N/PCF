@@ -155,15 +155,15 @@
 
     <p class="enjeu-bandeau" id="matchEnjeu" hidden></p>
     <section class="board">
-      <div class="side me"><div class="bulle-side" id="bulleSideMe" hidden></div><div class="name"><span class="mini" id="miniAv"></span><span id="pseudoMe">Toi</span></div><div class="score" id="sMe">0</div><div class="sets" id="setsMe"></div></div>
-      <div class="side bot"><div class="bulle-side adv" id="bulleSideAdv" hidden></div><div class="name"><span class="mini" id="miniBot"></span><span id="botName">Le bot</span></div><div class="score" id="sBot">0</div><div class="sets" id="setsBot"></div></div>
+      <div class="side me"><div class="camp-zone" id="campScoreMe"></div><div class="bulle-side" id="bulleSideMe" hidden></div><div class="name"><span class="mini" id="miniAv"></span><span id="pseudoMe">Toi</span></div><div class="score" id="sMe">0</div><div class="sets" id="setsMe"></div></div>
+      <div class="side bot"><div class="camp-zone" id="campScoreAdv"></div><div class="bulle-side adv" id="bulleSideAdv" hidden></div><div class="name"><span class="mini" id="miniBot"></span><span id="botName">Le bot</span></div><div class="score" id="sBot">0</div><div class="sets" id="setsBot"></div></div>
       <div class="status" id="status">Choisis ton premier coup</div>
       <div class="done-sets" id="doneSets"></div>
     </section>
 
 
     <div>
-      <div class="arena"><div class="hand" id="hMe">❔</div><div class="vs">contre</div><div class="hand" id="hBot">❔</div>
+      <div class="arena"><div class="camp-zone camp-jeu moi" id="campJeuMe"></div><div class="camp-zone camp-jeu adv" id="campJeuAdv"></div><div class="hand" id="hMe">❔</div><div class="vs">contre</div><div class="hand" id="hBot">❔</div>
         <div class="cri-bulle" id="criBulle" aria-live="polite" hidden><span class="cri-poing" id="criPoing"></span><span class="cri-texte" id="criTexte"></span></div></div>
       <div class="verdict" id="verdict"></div>
     </div>
@@ -851,6 +851,9 @@
       <p class="vest-groupe">🖼️ Le fond</p>
       <details class="sous-pli" name="avatar"><summary>La couleur du fond</summary><div class="sw" id="swBg"></div></details>
       <details class="sous-pli" name="avatar"><summary>Le motif du fond</summary><div class="sw" id="swMotif"></div></details>
+      <!-- (28 novembre) le décor de camp : decors-camp.js -->
+      <p class="vest-groupe" id="choixCampTitre" hidden>🎄 Le décor de ton camp</p>
+      <details class="sous-pli" name="avatar" id="choixCamp" hidden><summary>Ta moitié du tableau de score et ta case de jeu, en match</summary><div class="sw" id="swCamp"></div></details>
       <p class="hint">🛍️ Plus de gants, de motifs, de bijoux, de fonds et de poignets à la <button class="linkbtn" data-aller="viewBoutique">boutique</button>.</p>
       <p class="locknote" id="lockNote"></p>
     </details>

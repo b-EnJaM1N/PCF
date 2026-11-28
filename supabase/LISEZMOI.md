@@ -543,6 +543,13 @@ en ligne compte toujours les siens.
    accepte le défi, gardé jusqu'à une heure après l'heure prévue (pas de forfait : ensuite, annulé sans vainqueur).
 2. **Mettre à jour la fonction « Notifier »** (même manipulation) : une notification de défi programmé ouvre « Défis »
 
+## 1 nonagies tres. Les décors de camp de Noël (étape 93)
+
+1. Même manipulation que d'habitude avec [`etape-93-decors-camp.sql`](etape-93-decors-camp.sql), **après** l'étape 92
+   (version brute : https://raw.githubusercontent.com/b-EnJaM1N/PCF/main/supabase/etape-93-decors-camp.sql).
+   Deux décors de camp à la boutique (Guirlande dorée 300, Pile de cadeaux 500, pas dans la vitrine du jour) ; dans le
+   calendrier, les cases 1 et 3 donnent la Guirlande rouge et blanche et la Forêt de sapins. À coller avant le 1er décembre.
+
 ## 1 nonagies duo. Les cadeaux de Noël du calendrier de l'Avent (étape 92)
 
 1. Même manipulation que d'habitude avec [`etape-92-cadeaux-avent.sql`](etape-92-cadeaux-avent.sql), **après** l'étape 89
