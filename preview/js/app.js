@@ -2034,7 +2034,7 @@ $("faJouer").addEventListener("click", () => {
   const id = $("faJouer").dataset.bot; $("ficheAdv").classList.remove("show");
   if (!botParId(id) || matchEnCours()) return;
   amicalId = id; ecrire("adversaire", amicalId); OPP = botParId(amicalId);
-  aller("viewMatch"); renderAdversaires(); rafraichirAvatars();
+  aller("viewMatch"); renderAdversaires(); rafraichirAvatars(); etapeEntrainement(true);
 });
 
 // ---------------------------------------------------------------- la carte de joueur (Ma fiche)
@@ -2785,6 +2785,7 @@ function aller(vue) {
   if (!VUES.includes(vue)) return;
   if (vue === "viewOptions" && vueCourante !== "viewOptions") avantOptions = vueCourante;
   if (vue === "viewRapide") rapideUI?.rafraichir();
+  if (vue === "viewMatch" && vueCourante !== "viewMatch") etapeEntrainement(false);   // (on arrive à l'entraînement : d'abord l'adversaire)
   VUES.forEach(v => { $(v).hidden = v !== vue; });
   // (le bouton retour du téléphone : chaque changement d'écran est noté dans l'historique ; voir plus bas)
   if (vue !== vueCourante && !parHistorique) { try { history.pushState({ vue }, "", location.href); } catch { /* sans historique */ } }
@@ -2894,14 +2895,22 @@ function renderAdversaires() {
   $("opps").querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => { d.open ? categoriesOuvertes.add(d.dataset.cat) : categoriesOuvertes.delete(d.dataset.cat); }));
   $("opps").querySelectorAll("button.opp").forEach(x => x.addEventListener("click", () => {
     const b = botParId(x.dataset.id);
-    if (!botDisponible(b, P.faceAFace || {})) { $("oppDesc").textContent = `🔒 ${b.nom} (niveau ${b.elo}) : bats-le en carrière pour le débloquer à l'entraînement.`; return; }
+    if (!botDisponible(b, P.faceAFace || {})) { $("oppVerrou").hidden = false; $("oppVerrou").textContent = `🔒 ${b.nom} (niveau ${b.elo}) : bats-le en carrière pour le débloquer à l'entraînement.`; return; }
     amicalId = b.id; ecrire("adversaire", amicalId);
     OPP = b; renderAdversaires(); rafraichirAvatars();
     if (!matchEnCours()) renderHistoriqueVide();
+    etapeEntrainement(true);   // (28 novembre) l'adversaire choisi : place au format
   }));
   const b = botParId(amicalId); $("oppDesc").textContent = `${b.nom}, ${b.style.toLowerCase()} : ${b.desc}`;
+  $("advChoisi").innerHTML = `${avatarSVG(b.av)}<span><b>${esc(b.nom)}</b><small>Niveau ${b.elo}</small></span>`;
   majDossierBot();
 }
+// (28 novembre, demande du porteur du projet) L'entraînement en deux étapes : l'adversaire, puis le format (en haut de l'écran).
+function etapeEntrainement(format) {
+  $("etapeAdv").hidden = !!format; $("etapeFormat").hidden = !format; $("oppVerrou").hidden = true;
+  if (format) try { window.scrollTo({ top: 0 }); } catch { /* rien */ }
+}
+$("changerAdv").addEventListener("click", () => etapeEntrainement(false));
 // Sous le bot choisi : notre bilan en bref ; le toucher ouvre le face-à-face complet (bilan, ses signes, son dossier).
 function majDossierBot() {
   const f = P.faceAFace[amicalId], v = f?.v || 0, d = f?.d || 0;
@@ -3742,6 +3751,24 @@ boutiqueUI = installerBoutique({ compte: compteUI, lireP: () => P, sauverP, nouv
   apresChangement: () => { rafraichirAvatars(); if (vueCourante === "viewProfile") renderFiche(); } });
 // Le calendrier de l'Avent (24 novembre ; ecran-avent.js) : sa ligne sous les défis du jour, pendant les fêtes ; un rattrapage contre le gardien
 // de la case (un set de 7 points) ; un défi contre un bot de Noël (il est choisi dans l'entraînement).
+// (28 novembre, demande du porteur du projet) Le défi du jour « Bats le Lutin… » : le match se lance tout de suite (un set de 7).
+function jouerDefi(num, botId) {
+  if (D && !D.fini) return;
+  voix.arreter(); arreterMinuteur(); if (S) clearTimeout(S.decompte);
+  amicalId = botId; ecrire("adversaire", amicalId);
+  OPP = botParId(botId); WIN = FORMAT_GARDIEN.setsGagnants;
+  S = {
+    match: nouveauMatch({ ...FORMAT_GARDIEN }),
+    stats: nouvellesStats(), annonces: avecAudible(nouvelEtatAnnonces({ anciens: commentairesRecents(), genre: P.genre })), suivi: new Suivi(),
+    tour: null, occupe: false, enJeu: false,
+  };
+  preparerEcranMatch();
+  aller("viewMatch");
+  $("startCard").hidden = true; $("tourCard").hidden = true;
+  $("ruleTxt").textContent = `🎄 Calendrier de l'Avent : le défi de la case ${num} contre ${OPP.nom} · ${texteFormat(S.match.format)}`;
+  rafraichirAvatars(); render();
+  ouvrirFaceAFace();
+}
 function jouerGardien(num, botId) {
   if (D && !D.fini) return;
   voix.arreter(); arreterMinuteur(); if (S) clearTimeout(S.decompte);
@@ -3763,7 +3790,8 @@ aventUI = installerAvent({ compte: compteUI, lireP: () => P, sauverP, aller,
   musiqueCadeau: () => { if (!sonActif || !bruitagesActifs) return; try { const a = new Audio("audio/noel_cadeau_01.mp3"); a.volume = 0.7; a.play().catch(() => {}); } catch { /* sans son */ } },
   apresChangement: () => { rafraichirAvatars(); if (vueCourante === "viewProfile") renderFiche(); },
   jouerGardien,
-  jouerContre: botId => { amicalId = botId; ecrire("adversaire", amicalId); OPP = botParId(amicalId); renderAdversaires(); rafraichirAvatars(); aller("viewMatch"); },
+  jouerContre: botId => { amicalId = botId; ecrire("adversaire", amicalId); OPP = botParId(amicalId); renderAdversaires(); rafraichirAvatars(); aller("viewMatch"); etapeEntrainement(true); },
+  jouerDefi,
   titres: ids => { const t = accorderTitres(P, ids); if (t.length) { sauverP(); renderFiche(); } },
 });
 aventUI.ligne();
