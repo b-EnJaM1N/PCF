@@ -26,6 +26,9 @@ export const TITRES = [
   // (24 novembre) le calendrier de l'Avent complet (avent-logique.js)
   { id: "avent_complet", famille: "noel", noel: true, nom: "Calendrier complet", desc: "Ouvrir les 24 cases du calendrier de l'Avent." },
   { id: "esprit_noel", famille: "noel", noel: true, nom: "Esprit de Noël", desc: "Jouer 12 matchs pendant les fêtes (du 1er décembre au 6 janvier)." },
+  // (28 novembre) les décors de camp à gagner (decors-camp.js) ; le Champion de Noël : le 1er du Challenge de Noël
+  { id: "bonhomme_vaincu", famille: "noel", noel: true, nom: "Bonhomme fondu", desc: "Battre le Bonhomme de neige pendant les fêtes.", debloque: "le décor de camp « Bonhomme de neige »", objet: ["camp", "bonhomme"] },
+  { id: "champion_noel", famille: "noel", noel: true, nom: "Champion de Noël", desc: "Finir 1er du Challenge de Noël.", debloque: "le décor de camp « Nuit étoilée » (toute l'année)", objet: ["camp", "nuit"] },
   { id: "gentleman", famille: "fairplay", nom: "Gentleman", desc: "Serrer la main franchement ou normalement 10 fois.", debloque: "le geste du check à l'adversaire", objet: ["geste", "check"] },
   { id: "main_tendue", famille: "fairplay", nom: "Main tendue", desc: "Serrer chaleureusement la main après 10 défaites." },
   { id: "glacon", famille: "fairplay", nom: "Glaçon", desc: "Serrer la main froidement 10 fois. Monique approuve." },
@@ -138,7 +141,7 @@ export const estVerrouille = (P, type, cle) => { const t = verrouDe(type, cle); 
 export function profilParDefaut() {
   return {
     v: 1, pseudo: "", drapeau: "🇫🇷",
-    av: { symbole: "pierre", fond: "court", gant: "debutant", peau: "neutre", ongles: "aucun", bracelet: "aucun", bague: "aucune", poignet: "rouge", motif: "uni", gantMotif: "uni", gantMotifCouleur: "defaut", braceletCouleur: "defaut" },   // (27 novembre) le gant du débutant (le « A ») jusqu'au premier match ; avant : la main nue
+    av: { symbole: "pierre", fond: "court", gant: "debutant", peau: "neutre", ongles: "aucun", bracelet: "aucun", bague: "aucune", poignet: "rouge", camp: "aucun", motif: "uni", gantMotif: "uni", gantMotifCouleur: "defaut", braceletCouleur: "defaut" },   // (27 novembre) le gant du débutant (le « A ») jusqu'au premier match ; avant : la main nue
     elo: ELO_DEPART, historiqueElo: [ELO_DEPART],
     matchs: 0, victoires: 0, serieEnCours: 0, meilleureSerieVictoires: 0,
     sets: [0, 0], coups: 0, signes: [0, 0, 0], signesAdv: [0, 0, 0],

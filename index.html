@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="621701e du 28/11/2026">
+<meta name="version" content="44650f6 du 28/11/2026">
 <!-- (15 novembre, choix du porteur du projet : le titre et la description montrés par Google et dans les aperçus de partage) -->
 <title>HandSlam – Pierre-Feuille-Ciseaux devient un sport</title>
 <meta name="description" content="Le Pierre-Feuille-Ciseaux comme un vrai sport : duels entre amis, tournois, classement et gants à collectionner. Gratuit, sans publicité.">
@@ -124,8 +124,15 @@
       <h2>Entraînement contre les bots</h2>
       <div class="seg" id="segMode"><button data-v="amical" aria-pressed="true">Match amical</button><button data-v="tournoi" aria-pressed="false" class="cache-lancement">Tournoi</button></div>
       <div id="amicalBox">
-        <span class="fmt-lbl">Adversaire</span>
-        <div class="opps-bloc" id="opps"></div>
+        <!-- (28 novembre, demande du porteur du projet) en deux étapes : l'adversaire, puis le format, sans faire défiler -->
+        <div id="etapeAdv">
+          <span class="fmt-lbl">Choisis ton adversaire</span>
+          <p class="hint" id="oppVerrou" hidden></p>
+          <div class="opps-bloc" id="opps"></div>
+        </div>
+        <div id="etapeFormat" hidden>
+        <p style="margin:0 0 10px"><button class="linkbtn" id="changerAdv">‹ Changer d'adversaire</button></p>
+        <div class="adv-choisi" id="advChoisi"></div>
         <p class="hint" id="oppDesc" style="margin:0 0 8px"></p>
         <p style="margin:0 0 14px"><button class="linkbtn" id="oppFiche">📊 Notre face-à-face et son dossier</button></p>
         <span class="fmt-lbl">Points par set</span>
@@ -135,6 +142,7 @@
         <div class="seg" id="segWin"><button data-v="1">1 set</button><button data-v="2">2 sets gagnants</button><button data-v="3">3 sets gagnants</button></div>
         <p class="hint" style="margin-bottom:14px" id="fmtHint"></p>
         <button class="btn" id="startBtn">Commencer un match</button>
+        </div>
       </div>
       <div id="tourBox" hidden>
         <p class="hint" style="margin-bottom:14px">Le HandSlam Open : un tournoi à élimination directe contre les bots. Tous les tours en 2 sets gagnants, la finale en 3 sets gagnants, comme un Grand Chelem. Les têtes de série sont placées selon leur niveau.</p>
@@ -155,15 +163,15 @@
 
     <p class="enjeu-bandeau" id="matchEnjeu" hidden></p>
     <section class="board">
-      <div class="side me"><div class="bulle-side" id="bulleSideMe" hidden></div><div class="name"><span class="mini" id="miniAv"></span><span id="pseudoMe">Toi</span></div><div class="score" id="sMe">0</div><div class="sets" id="setsMe"></div></div>
-      <div class="side bot"><div class="bulle-side adv" id="bulleSideAdv" hidden></div><div class="name"><span class="mini" id="miniBot"></span><span id="botName">Le bot</span></div><div class="score" id="sBot">0</div><div class="sets" id="setsBot"></div></div>
+      <div class="side me"><div class="camp-zone" id="campScoreMe"></div><div class="bulle-side" id="bulleSideMe" hidden></div><div class="name"><span class="mini" id="miniAv"></span><span id="pseudoMe">Toi</span></div><div class="score" id="sMe">0</div><div class="sets" id="setsMe"></div></div>
+      <div class="side bot"><div class="camp-zone" id="campScoreAdv"></div><div class="bulle-side adv" id="bulleSideAdv" hidden></div><div class="name"><span class="mini" id="miniBot"></span><span id="botName">Le bot</span></div><div class="score" id="sBot">0</div><div class="sets" id="setsBot"></div></div>
       <div class="status" id="status">Choisis ton premier coup</div>
       <div class="done-sets" id="doneSets"></div>
     </section>
 
 
     <div>
-      <div class="arena"><div class="hand" id="hMe">❔</div><div class="vs">contre</div><div class="hand" id="hBot">❔</div>
+      <div class="arena"><div class="camp-zone camp-jeu moi" id="campJeuMe"></div><div class="camp-zone camp-jeu adv" id="campJeuAdv"></div><div class="hand" id="hMe">❔</div><div class="vs">contre</div><div class="hand" id="hBot">❔</div>
         <div class="cri-bulle" id="criBulle" aria-live="polite" hidden><span class="cri-poing" id="criPoing"></span><span class="cri-texte" id="criTexte"></span></div></div>
       <div class="verdict" id="verdict"></div>
     </div>
@@ -213,7 +221,7 @@
       <button class="btn une-btn" id="btnUne" hidden>📰 Voir la Une du journal</button>
       <button class="btn alt" id="btnTempsForts" hidden>▶️ Les temps forts</button>
       <button class="btn" id="mdjPartagerFin" hidden>📤 Partager mon résultat du jour</button>
-      <p style="margin-top:12px"><button class="btn" id="again">Rejouer un match</button><button class="btn" id="tNext" hidden></button><button class="btn" id="revanche" hidden>🔁 Revanche</button><button class="btn alt" id="retourDuels" hidden>Retour aux duels</button><button class="btn" id="encoreRapide" hidden>Nouvelle partie rapide</button><button class="btn" id="voirTournoi" hidden>Voir le tableau du tournoi</button><button class="btn" id="carSuite" hidden>🏅 Continuer ma carrière</button><button class="btn alt" id="finAccueil">🏠 Retour au menu</button></p>
+      <p style="margin-top:12px"><button class="btn" id="again">Rejouer un match</button><button class="btn" id="aventEncore" hidden>🔄 Réessayer</button><button class="btn" id="tNext" hidden></button><button class="btn" id="revanche" hidden>🔁 Revanche</button><button class="btn alt" id="retourDuels" hidden>Retour aux duels</button><button class="btn" id="encoreRapide" hidden>Nouvelle partie rapide</button><button class="btn" id="voirTournoi" hidden>Voir le tableau du tournoi</button><button class="btn" id="carSuite" hidden>🏅 Continuer ma carrière</button><button class="btn alt" id="finAccueil">🏠 Retour au menu</button></p>
       <p style="text-align:center;margin:6px 0 0" id="signalerZone" hidden><button class="linkbtn" id="signalerAdv">⚑ Signaler ce joueur</button></p>
     </section>
 
@@ -851,6 +859,9 @@
       <p class="vest-groupe">🖼️ Le fond</p>
       <details class="sous-pli" name="avatar"><summary>La couleur du fond</summary><div class="sw" id="swBg"></div></details>
       <details class="sous-pli" name="avatar"><summary>Le motif du fond</summary><div class="sw" id="swMotif"></div></details>
+      <!-- (28 novembre) le décor de camp : decors-camp.js -->
+      <p class="vest-groupe" id="choixCampTitre" hidden>🎄 Le décor de ton camp</p>
+      <details class="sous-pli" name="avatar" id="choixCamp" hidden><summary>Ta moitié du tableau de score et ta case de jeu, en match</summary><div class="sw" id="swCamp"></div></details>
       <p class="hint">🛍️ Plus de gants, de motifs, de bijoux, de fonds et de poignets à la <button class="linkbtn" data-aller="viewBoutique">boutique</button>.</p>
       <p class="locknote" id="lockNote"></p>
     </details>
