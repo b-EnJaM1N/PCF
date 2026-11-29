@@ -13,8 +13,9 @@ export const BRODERIES = {
 };
 
 // Le dessin de la broderie (or brodé : ombre portée, dégradé doré, fin contour) ; id : préfixe unique de l'avatar.
-// fil : "or" (le poignet brodé) ou "rouge" (brodé sur un poignet intégré clair, comme la fourrure du Père Noël : 29 novembre).
-const FILS = { or: ["#FFE9A3", "#E7B53A", "#A8770F", "#5A3C00", "#3A2600"], rouge: ["#FF6B6B", "#D7192E", "#8E0F1E", "#5A0812", "#3A0008"] };
+// fil : "or" (le poignet brodé), "rouge" (sur la fourrure du Père Noël) ou "blanc" (sur l'écharpe rouge du bonhomme de neige) : 29 novembre.
+const FILS = { or: ["#FFE9A3", "#E7B53A", "#A8770F", "#5A3C00", "#3A2600"], rouge: ["#FF6B6B", "#D7192E", "#8E0F1E", "#5A0812", "#3A0008"],
+  blanc: ["#FFFFFF", "#F4F6FA", "#C9D2DE", "#6B0A18", "#3A0008"] };
 export function broderieSVG(b, id, fil = "or") {
   const e = v => (v / b.k).toFixed(1), [c1, c2, c3, bord, ombre] = FILS[fil] || FILS.or;
   return `<defs><linearGradient id="${id}or" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".5" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></linearGradient></defs>`
