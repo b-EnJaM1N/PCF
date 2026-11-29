@@ -70,7 +70,8 @@ export const GANTS_DESSINES = new Set(["perenoel", "lutin", "renne", "neige", "p
 export const POIGNET_ASSORTI = ["Assorti au gant", "#1E8C3A", "linear-gradient(135deg,#1E8C3A 50%,#D7192E 50%)"];
 export const poignetIntegre = a => GANTS_DESSINES.has(a.gant) && !a.poignetSurGant;
 // (29 novembre, demande du porteur du projet) Avec un poignet intégré (fourrure, écharpe, côtes…), le pseudo brodé reste : il est
-// brodé sur ce poignet-là, au lieu de le remplacer par le poignet brodé. Le fil : rouge sur la fourrure blanche du Père Noël, or ailleurs.
+// brodé sur ce poignet-là, au lieu de le remplacer par le poignet brodé. Le fil : rouge sur la fourrure blanche du Père Noël, or ailleurs ;
+// un peu plus petit (ces poignets sont plus étroits que le poignet brodé).
 const FIL_SUR_POIGNET = { perenoel: "rouge" };
 // Les gants à dossard (le dossard épinglé, les coutures d'or) ; le poignet du gant du FIAC Club.
 const A_DOSSARD = new Set(["dossard", "fiac"]);
@@ -593,7 +594,7 @@ export function avatarSVG(a) {
     <rect x="32" y="71.6" width="36" height="1.6" rx=".8" fill="rgba(255,255,255,.45)"/>` : !poignetIntegre(a) ? `<rect x="37" y="72" width="26" height="16" rx="3" fill="${fillPoignet}" stroke="${ink}" stroke-width="1.5"/>
     ${cle === "club" || cle === "an2026" ? "" : `<rect x="37" y="78" width="26" height="3" fill="rgba(255,255,255,.55)"/>`}` : a.gant === "perenoel" ? FOURRURE : a.gant === "lutin" ? LUTIN : a.gant === "renne" ? RENNE : a.gant === "neige" ? NEIGE : a.gant === "pullmoche" ? COTES : PULLS[a.gant] ? cotes(PULLS[a.gant].b, [PULLS[a.gant].z1, PULLS[a.gant].f]) : `<rect x="37" y="72" width="26" height="16" rx="3" fill="${fillPoignet}" stroke="${ink}" stroke-width="1.5"/>
     ${cle === "club" || cle === "an2026" ? "" : `<rect x="37" y="78" width="26" height="3" fill="rgba(255,255,255,.55)"/>`}`}
-    ${a.gant === "renne" ? BOIS : ""}${nue ? `<g${a.sansFond ? "" : ` clip-path="url(#${id})"`}>` : ""}${couture ? cousu(dessinerMain(a, fillGant, ink, nue), couture) : dessinerMain(a, fillGant, ink, nue)}${deco}${accessoires(a, nue)}${marquesSVG(a.symbole, a.degats, nue, fillGant, ink)}${nue ? "</g>" : ""}${brode ? broderieSVG(brode, id, poignetIntegre(a) ? FIL_SUR_POIGNET[a.gant] || "or" : "or") : ""}${centrer ? "</g>" : ""}`}
+    ${a.gant === "renne" ? BOIS : ""}${nue ? `<g${a.sansFond ? "" : ` clip-path="url(#${id})"`}>` : ""}${couture ? cousu(dessinerMain(a, fillGant, ink, nue), couture) : dessinerMain(a, fillGant, ink, nue)}${deco}${accessoires(a, nue)}${marquesSVG(a.symbole, a.degats, nue, fillGant, ink)}${nue ? "</g>" : ""}${!brode ? "" : poignetIntegre(a) ? `<g transform="translate(50 81.5) scale(.72) translate(-50 -81.5)">${broderieSVG(brode, id, FIL_SUR_POIGNET[a.gant] || "or")}</g>` : broderieSVG(brode, id)}${centrer ? "</g>" : ""}`}
   </svg>`;
 }
 
