@@ -69,6 +69,10 @@ export const GANTS_DESSINES = new Set(["perenoel", "lutin", "renne", "neige", "p
 // c'est le choix par défaut. Le joueur peut mettre un autre poignet par-dessus (av.poignetSurGant) ; l'aperçu du choix « Assorti ».
 export const POIGNET_ASSORTI = ["Assorti au gant", "#1E8C3A", "linear-gradient(135deg,#1E8C3A 50%,#D7192E 50%)"];
 export const poignetIntegre = a => GANTS_DESSINES.has(a.gant) && !a.poignetSurGant;
+// (29 novembre, demande du porteur du projet) Avec un poignet intégré (fourrure, écharpe, côtes…), le pseudo brodé reste : il est
+// brodé sur ce poignet-là, au lieu de le remplacer par le poignet brodé. Le fil : rouge sur la fourrure blanche du Père Noël, blanc sur l'écharpe rouge du bonhomme de neige, or ailleurs ;
+// un peu plus petit (ces poignets sont plus étroits que le poignet brodé).
+const FIL_SUR_POIGNET = { perenoel: ["rouge", 0], neige: ["blanc", 2.6] };   // [fil, décalage vers le bas]
 // Les gants à dossard (le dossard épinglé, les coutures d'or) ; le poignet du gant du FIAC Club.
 const A_DOSSARD = new Set(["dossard", "fiac"]);
 export const POIGNET_FIAC = "#1B2140";
@@ -586,11 +590,11 @@ export function avatarSVG(a) {
     ${a.sansFond ? "" : `<circle cx="50" cy="50" r="48" fill="${fillFond}"/>${decorFond}${motif}
     <circle cx="50" cy="50" r="46.5" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3"/>`}
     ${a.sansMain ? "" : `${centrer ? '<g transform="translate(2 -8)">' : ""}
-    ${nue ? "" : brode ? `<rect x="31" y="70" width="38" height="20" rx="3" fill="${fillPoignet}" stroke="${ink}" stroke-width="1.5"/>
+    ${nue ? "" : brode && !poignetIntegre(a) ? `<rect x="31" y="70" width="38" height="20" rx="3" fill="${fillPoignet}" stroke="${ink}" stroke-width="1.5"/>
     <rect x="32" y="71.6" width="36" height="1.6" rx=".8" fill="rgba(255,255,255,.45)"/>` : !poignetIntegre(a) ? `<rect x="37" y="72" width="26" height="16" rx="3" fill="${fillPoignet}" stroke="${ink}" stroke-width="1.5"/>
     ${cle === "club" || cle === "an2026" ? "" : `<rect x="37" y="78" width="26" height="3" fill="rgba(255,255,255,.55)"/>`}` : a.gant === "perenoel" ? FOURRURE : a.gant === "lutin" ? LUTIN : a.gant === "renne" ? RENNE : a.gant === "neige" ? NEIGE : a.gant === "pullmoche" ? COTES : PULLS[a.gant] ? cotes(PULLS[a.gant].b, [PULLS[a.gant].z1, PULLS[a.gant].f]) : `<rect x="37" y="72" width="26" height="16" rx="3" fill="${fillPoignet}" stroke="${ink}" stroke-width="1.5"/>
     ${cle === "club" || cle === "an2026" ? "" : `<rect x="37" y="78" width="26" height="3" fill="rgba(255,255,255,.55)"/>`}`}
-    ${a.gant === "renne" ? BOIS : ""}${nue ? `<g${a.sansFond ? "" : ` clip-path="url(#${id})"`}>` : ""}${couture ? cousu(dessinerMain(a, fillGant, ink, nue), couture) : dessinerMain(a, fillGant, ink, nue)}${deco}${accessoires(a, nue)}${marquesSVG(a.symbole, a.degats, nue, fillGant, ink)}${nue ? "</g>" : ""}${brode ? broderieSVG(brode, id) : ""}${centrer ? "</g>" : ""}`}
+    ${a.gant === "renne" ? BOIS : ""}${nue ? `<g${a.sansFond ? "" : ` clip-path="url(#${id})"`}>` : ""}${couture ? cousu(dessinerMain(a, fillGant, ink, nue), couture) : dessinerMain(a, fillGant, ink, nue)}${deco}${accessoires(a, nue)}${marquesSVG(a.symbole, a.degats, nue, fillGant, ink)}${nue ? "</g>" : ""}${!brode ? "" : poignetIntegre(a) ? `<g transform="translate(50 ${81.5 + ((FIL_SUR_POIGNET[a.gant] || [])[1] || 0)}) scale(.72) translate(-50 -81.5)">${broderieSVG(brode, id, (FIL_SUR_POIGNET[a.gant] || ["or"])[0])}</g>` : broderieSVG(brode, id)}${centrer ? "</g>" : ""}`}
   </svg>`;
 }
 
