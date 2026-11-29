@@ -120,6 +120,9 @@ export const TENSION = { des: 0.45, max: 0.45, echange: 0.4 };
 // Le cœur qui bat (16 novembre) : son volume et celui du public (en part du volume habituel), selon son niveau (1 à 5).
 export const VOLUME_COEUR = [0, 0.8, 0.87, 0.94, 1.02, 1.1];   // (29 novembre : plus fort, demande du porteur du projet)
 export const COEUR_PUBLIC = [1, 0.7, 0.6, 0.5, 0.4, 0.25];
+// (29 novembre) Le cœur discret (effets.js, coeurDiscret) : moins fort, et le public baisse moins.
+export const COEUR_DISCRET_VOLUME = 0.6;
+export const COEUR_DISCRET_PUBLIC = [1, 0.85, 0.8, 0.75];
 
 // L'intensité du moment, de 0 (début de set, rien en jeu) à 1 (point décisif) : le public s'agite peu à peu en fin de set quand
 // le score est serré, encore plus au set décisif, aux balles de set et de match (demande du porteur du projet, 3 novembre).
@@ -461,7 +464,7 @@ export class Ambiance {
   enEchangeCalme() { return this.enEchange && !this.portee(); }
   volumeFond() { return (this.enEchangeCalme() ? FOND.echange : FOND.entrePoints) * (1 + FOND.monte * this.niveau) * (this.portee() ? FOND.chant : 1) * this.sousLeCoeur(); }
   // Pendant que le cœur bat, le public baisse le ton (de plus en plus : au point décisif, presque le silence).
-  sousLeCoeur() { return this.coeurNiveau ? COEUR_PUBLIC[this.coeurNiveau] ?? 1 : 1; }
+  sousLeCoeur() { return !this.coeurNiveau ? 1 : (this.coeurDiscret ? COEUR_DISCRET_PUBLIC : COEUR_PUBLIC)[this.coeurNiveau] ?? 1; }
   volumeTension() {
     const t = Math.max(0, (this.niveau - TENSION.des) / (1 - TENSION.des));
     return TENSION.max * t * (this.enEchangeCalme() ? TENSION.echange : 1) * this.sousLeCoeur();
@@ -476,17 +479,18 @@ export class Ambiance {
     } catch { /* rien */ }
   }
   // Le cœur qui bat (effets.js, niveauCoeur) : niveau 0 l'arrête net. vibrer : le téléphone vibre aussi, à chaque battement.
-  coeur(niveau, { vibrer = false } = {}) {
+  // discret : le cœur des sets qui ne peuvent pas finir le match (effets.js, coeurDiscret), moins fort.
+  coeur(niveau, { vibrer = false, discret = false } = {}) {
     niveau = Math.max(0, Math.min(BPM_COEUR.length - 1, niveau | 0));
-    if (niveau === this.coeurNiveau && (!niveau || this.coeurMinuterie)) return;
+    if (niveau === this.coeurNiveau && discret === !!this.coeurDiscret && (!niveau || this.coeurMinuterie)) return;
     clearTimeout(this.coeurMinuterie); this.coeurMinuterie = null;
-    this.coeurNiveau = niveau;
+    this.coeurNiveau = niveau; this.coeurDiscret = discret;
     this.appliquer(niveau ? 0.5 : 0.2);
     if (!niveau) return;
     const battre = () => {
       const n = this.coeurNiveau;
       if (!n) return;
-      if (this.buf.coeur) this.jouer(this.buf.coeur, VOLUME_COEUR[n], false, { salle: false });
+      if (this.buf.coeur) this.jouer(this.buf.coeur, VOLUME_COEUR[n] * (this.coeurDiscret ? COEUR_DISCRET_VOLUME : 1), false, { salle: false });
       if (vibrer) vibrerTelephone([30, 130, 18]);
       this.coeurMinuterie = setTimeout(battre, 60000 / BPM_COEUR[n]);
     };
