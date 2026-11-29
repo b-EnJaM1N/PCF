@@ -9,9 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       quoi:
-        description: "Voix : essai (10 répliques, refaites), tout (ce qui manque), tout-refaire (les rôles choisis, en entier) ou liste (les répliques de outils/a-refaire.txt). Bruitages du court : sons-essai (3 sons), sons (tous) ou sons-candidats (à écouter avant de choisir). Vidéos : voix-off (outils/voix-off.json, fichier à télécharger, rien dans l'appli)."
+        description: "Voix : essai (10 répliques, refaites), tout (ce qui manque), tout-refaire (les rôles choisis, en entier) ou liste (les répliques de outils/a-refaire.txt). Bruitages du court : sons-essai (3 sons), sons (tous) ou sons-candidats (à écouter avant de choisir). Vidéos : voix-off (outils/voix-off.json, rien dans l'appli : fichier à télécharger et branche voix-off) ; voix-off-recuperer (ids : le numéro d'un passage précédent, sans repayer)."
         type: choice
-        options: [essai, tout, tout-refaire, liste, sons-essai, sons, sons-candidats, voix-off]
+        options: [essai, tout, tout-refaire, liste, sons-essai, sons, sons-candidats, voix-off, voix-off-recuperer]
         default: essai
       roles:
         description: "Les voix à générer (séparées par des virgules)"
@@ -37,7 +37,17 @@ jobs:
         with:
           node-version: 22
 
+      - name: Reprendre une voix off déjà enregistrée (sans repayer)
+        if: inputs.quoi == 'voix-off-recuperer'
+        uses: actions/download-artifact@v4
+        with:
+          name: voix-off
+          path: sortie/voix-off/
+          run-id: ${{ inputs.ids }}
+          github-token: ${{ github.token }}
+
       - name: Générer les voix
+        if: inputs.quoi != 'voix-off-recuperer'
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           QUOI: ${{ inputs.quoi }}
@@ -60,7 +70,8 @@ jobs:
           else node outils/generer-voix.js --roles "$ROLES"
           fi
 
-      # La voix off des vidéos : un fichier à télécharger (onglet Actions, en bas du résumé), rien dans l'appli.
+      # La voix off des vidéos : un fichier à télécharger (onglet Actions, en bas du résumé) et une branche à part, « voix-off »,
+      # qui ne contient que ces fichiers ; rien dans l'appli. (Une branche poussée par le robot ne relance pas la mise en ligne.)
       - name: Mettre la voix off à télécharger
         if: always() && inputs.quoi == 'voix-off'
         uses: actions/upload-artifact@v4
@@ -68,8 +79,19 @@ jobs:
           name: voix-off
           path: sortie/voix-off/
 
+      - name: Ranger la voix off sur la branche voix-off
+        if: always() && startsWith(inputs.quoi, 'voix-off')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/vo && cp sortie/voix-off/*.mp3 /tmp/vo/
+          git checkout -q --orphan voix-off-tmp && git rm -rqf . && git clean -fdxq
+          cp /tmp/vo/*.mp3 . && git add *.mp3
+          git commit -qm "Voix off : $(ls *.mp3 | wc -l) fichier(s)"
+          git push -f origin HEAD:refs/heads/voix-off
+
       - name: Enregistrer les fichiers
-        if: always() && inputs.quoi != 'voix-off'
+        if: always() && !startsWith(inputs.quoi, 'voix-off')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
