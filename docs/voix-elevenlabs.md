@@ -35,6 +35,17 @@ et la journaliste (8) attendront qu'il y ait du monde dans l'appli ; leurs répl
 - Pour refaire une réplique ratée : dans « ids », mettre son identifiant (le nom du fichier sans `.mp3`).
 - Total pour les trois voix : 443 répliques, environ 19 800 caractères (indications de jeu comprises).
 
+## La voix off des vidéos (29 novembre)
+- Pour les vidéos de présentation, pas pour l'appli : une voix à part (Voice ID dans `outils/voix-off.json`, choisie par le porteur
+  du projet), modèle `eleven_multilingual_v2`. Les phrases sont dans `outils/voix-off.json` (identifiants `vo_…`).
+- Robot « Voix », mode **voix-off** : enregistre les phrases (ou seulement celles de « ids »). Rien n'entre dans l'appli : les fichiers
+  sont mis à télécharger (onglet Actions) et rangés sur une branche à part, **voix-off**, qui ne contient qu'eux et ne relance aucune
+  mise en ligne. Une nouvelle séance remplace le contenu de cette branche.
+- Mode **voix-off-recuperer** (« ids » : le numéro d'une séance précédente du robot) : remet sur la branche voix-off les fichiers
+  d'une séance déjà payée, sans repayer.
+- Première vidéo (29 novembre, « le chifoumi devient un sport ») : la voix lit mieux « HandSlam.fr » écrit tel quel que
+  « HandSlam point F R » (pause entre les lettres) ; les phrases sont déjà assez rapides, pas besoin de les accélérer au montage.
+
 ## Les bruitages du court
 - Réglages : `outils/sons.json` (13 sons : un coup de raquette par signe, en version normale et forte pour les balles de set et de match, murmure du public en boucle, tension, « ooh », applaudissements, clameur, fin de set, ovation).
 - Robot « Voix » : choisir **sons-essai** (Pierre normal et fort, applaudissements) puis **sons** (tous). Pour refaire un son : **sons** + son nom dans « ids ».

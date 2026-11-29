@@ -9,9 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       quoi:
-        description: "Voix : essai (10 répliques, refaites), tout (ce qui manque), tout-refaire (les rôles choisis, en entier) ou liste (les répliques de outils/a-refaire.txt). Bruitages du court : sons-essai (3 sons), sons (tous) ou sons-candidats (à écouter avant de choisir)."
+        description: "Voix : essai (10 répliques, refaites), tout (ce qui manque), tout-refaire (les rôles choisis, en entier) ou liste (les répliques de outils/a-refaire.txt). Bruitages du court : sons-essai (3 sons), sons (tous) ou sons-candidats (à écouter avant de choisir). Vidéos : voix-off (outils/voix-off.json, rien dans l'appli : fichier à télécharger et branche voix-off) ; voix-off-recuperer (ids : le numéro d'un passage précédent, sans repayer)."
         type: choice
-        options: [essai, tout, tout-refaire, liste, sons-essai, sons, sons-candidats]
+        options: [essai, tout, tout-refaire, liste, sons-essai, sons, sons-candidats, voix-off, voix-off-recuperer]
         default: essai
       roles:
         description: "Les voix à générer (séparées par des virgules)"
@@ -37,7 +37,17 @@ jobs:
         with:
           node-version: 22
 
+      - name: Reprendre une voix off déjà enregistrée (sans repayer)
+        if: inputs.quoi == 'voix-off-recuperer'
+        uses: actions/download-artifact@v4
+        with:
+          name: voix-off
+          path: sortie/voix-off/
+          run-id: ${{ inputs.ids }}
+          github-token: ${{ github.token }}
+
       - name: Générer les voix
+        if: inputs.quoi != 'voix-off-recuperer'
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           QUOI: ${{ inputs.quoi }}
@@ -46,7 +56,9 @@ jobs:
         run: |
           # Essai du 2 novembre : les surnoms et les présentations, dits par Roland (rôle « speaker », voir outils/voix.json).
           ESSAI="speaker_presente_jaune_01,speaker_presente_rouge_01,speaker_surnom_la_quiche_01,speaker_surnom_du_pmu_01,speaker_surnom_le_menhir_01,speaker_surnom_de_beton_01,speaker_surnom_l_ouragan_01,speaker_surnom_de_l_apero_01,speaker_bot_tictac_01,speaker_finale_01"
-          if [ "$QUOI" = "sons-candidats" ] && [ -n "$IDS" ]; then node outils/generer-sons.js --candidats --ids "$IDS"
+          if [ "$QUOI" = "voix-off" ] && [ -n "$IDS" ]; then node outils/generer-voix-off.js --ids "$IDS"
+          elif [ "$QUOI" = "voix-off" ]; then node outils/generer-voix-off.js
+          elif [ "$QUOI" = "sons-candidats" ] && [ -n "$IDS" ]; then node outils/generer-sons.js --candidats --ids "$IDS"
           elif [ "$QUOI" = "sons-candidats" ]; then node outils/generer-sons.js --candidats
           elif [ "$QUOI" = "sons-essai" ]; then node outils/generer-sons.js --ids "raquette_pierre_01,raquette_pierre_fort_01,public_point_01"
           elif [ "$QUOI" = "sons" ] && [ -n "$IDS" ]; then node outils/generer-sons.js --ids "$IDS" --refaire
@@ -58,8 +70,28 @@ jobs:
           else node outils/generer-voix.js --roles "$ROLES"
           fi
 
+      # La voix off des vidéos : un fichier à télécharger (onglet Actions, en bas du résumé) et une branche à part, « voix-off »,
+      # qui ne contient que ces fichiers ; rien dans l'appli. (Une branche poussée par le robot ne relance pas la mise en ligne.)
+      - name: Mettre la voix off à télécharger
+        if: always() && inputs.quoi == 'voix-off'
+        uses: actions/upload-artifact@v4
+        with:
+          name: voix-off
+          path: sortie/voix-off/
+
+      - name: Ranger la voix off sur la branche voix-off
+        if: always() && startsWith(inputs.quoi, 'voix-off')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/vo && cp sortie/voix-off/*.mp3 /tmp/vo/
+          git checkout -q --orphan voix-off-tmp && git rm -rqf . && git clean -fdxq
+          cp /tmp/vo/*.mp3 . && git add *.mp3
+          git commit -qm "Voix off : $(ls *.mp3 | wc -l) fichier(s)"
+          git push -f origin HEAD:refs/heads/voix-off
+
       - name: Enregistrer les fichiers
-        if: always()
+        if: always() && !startsWith(inputs.quoi, 'voix-off')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
