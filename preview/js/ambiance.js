@@ -118,7 +118,7 @@ export const FOND = { entrePoints: 0.55, echange: 0.25, monte: 1.1, chant: 1.3 }
 // (à partir de « des » d'intensité, jusqu'au volume « max » ; pendant l'échange, il baisse lui aussi).
 export const TENSION = { des: 0.45, max: 0.45, echange: 0.4 };
 // Le cœur qui bat (16 novembre) : son volume et celui du public (en part du volume habituel), selon son niveau (1 à 5).
-export const VOLUME_COEUR = [0, 0.55, 0.62, 0.7, 0.78, 0.9];
+export const VOLUME_COEUR = [0, 0.8, 0.87, 0.94, 1.02, 1.1];   // (29 novembre : plus fort, demande du porteur du projet)
 export const COEUR_PUBLIC = [1, 0.7, 0.6, 0.5, 0.4, 0.25];
 
 // L'intensité du moment, de 0 (début de set, rien en jeu) à 1 (point décisif) : le public s'agite peu à peu en fin de set quand
