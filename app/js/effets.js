@@ -10,7 +10,7 @@
 //   (11-10, 12-11…), de plus en plus vite ; le sommet au point décisif (14 partout : le prochain point gagne le match). Le public
 //   baisse le ton, les bords de l'écran battent en rouge, le téléphone vibre ; au point gagnant, le cœur s'arrête net.
 // Ici, seulement la logique (testée) ; les dessins sont dans app.js et style.css, les sons dans sons.js.
-import { ecartRequis, setDecisif, pointDecisif, balle, egaliteFinDeSet } from "./regles.js";
+import { ecartRequis, pointDecisif, balle, egaliteFinDeSet } from "./regles.js";
 
 export const SEUILS_FEU = [4, 6, 8];
 export const niveauFeu = n => SEUILS_FEU.filter(s => n >= s).length;
@@ -100,21 +100,36 @@ export function feuSVG(niveau, { id = "f", anime = true } = {}) {
 }
 
 // ---------------------------------------------------------------- le cœur qui bat
-// Le niveau du cœur au prochain point : 0 rien ; 1 à 4 les balles de match du set décisif à partir de 10 partout (11-10 : 1,
+// Le niveau du cœur au prochain point : 0 rien ; 1 à 4 à partir de 10 partout dans un set qui peut finir le match (11-10 : 1,
 // 12-11 : 2, 13-12 : 3, 14-13 : 4) ; 5 le point décisif (14 partout). En sets de 7 : à partir de 6 partout, sommet à 9 partout.
-// Entre deux balles de match, à égalité (11 partout, 12 partout…), il continue de battre au rythme du point d'avant : il ne
-// s'arrête qu'au point gagnant. Seulement pour les sets à 2 points d'écart (11 et 7 points).
+// Entre deux balles, à égalité (11 partout, 12 partout…), il continue de battre au rythme du point d'avant : il ne s'arrête qu'au
+// point gagnant. Seulement pour les sets à 2 points d'écart (11 et 7 points).
+// (29 novembre, demande du porteur du projet) Avant, seulement au set décisif : il bat maintenant dans tout set qui peut finir le
+// match (un joueur a déjà les sets qu'il faut, moins un : le 2e set quand l'un mène 1 set à 0). Dans les autres sets, un cœur
+// discret (coeurDiscret) à partir de 11 partout (7 partout en sets de 7).
 export const BPM_COEUR = [0, 66, 80, 96, 114, 138];
 export const COEUR_MAX = 5;
+export const COEUR_DISCRET_MAX = 3;
+const peutFinirLeMatch = m => m.sets.some(s => s === m.format.setsGagnants - 1);
 export function niveauCoeur(m) {
   if (!m || m.termine) return 0;
   const len = m.format.pointsParSet;
-  if (ecartRequis(len) !== 2 || !setDecisif(m)) return 0;
+  if (ecartRequis(len) !== 2 || !peutFinirLeMatch(m)) return 0;
   if (pointDecisif(m)) return COEUR_MAX;
   const bas = Math.min(...m.points);
   if (egaliteFinDeSet(m)) return bas < len ? 0 : Math.min(COEUR_MAX - 1, bas - (len - 1));
-  if (balle(m)?.type !== "match") return 0;
+  // (une balle de match, ou, au set qui peut finir le match, une balle de set pour celui qui est mené : le cœur continue)
+  if (!balle(m)) return 0;
   return bas < len - 1 ? 0 : Math.min(COEUR_MAX - 1, bas - (len - 1) + 1);
+}
+// Le cœur discret (1 à 3) des sets qui ne peuvent pas finir le match : à partir de 11 partout, il accélère à chaque égalité,
+// sans jamais atteindre l'intensité d'une balle de match (plus lent, moins fort : ambiance.js).
+export function coeurDiscret(m) {
+  if (!m || m.termine || niveauCoeur(m)) return 0;
+  const len = m.format.pointsParSet;
+  if (ecartRequis(len) !== 2 || peutFinirLeMatch(m)) return 0;
+  const bas = Math.min(...m.points);
+  return bas < len ? 0 : Math.min(COEUR_DISCRET_MAX, bas - len + 1);
 }
 
 // Faire vibrer le téléphone (motif : [vibre, pause, vibre…] en millisecondes), seulement si l'appli est à l'écran.

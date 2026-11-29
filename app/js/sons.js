@@ -291,7 +291,9 @@ export function battementCoeur(fs) {
       const t = i / fs - t0;
       if (t > 0.22) break;
       const ph = 2 * Math.PI * (f * t + 0.6 * (1 - Math.exp(-t / 0.02)));   // (un léger glissement vers le grave au début)
-      s[i] += a * (Math.sin(ph) + 0.45 * Math.sin(2 * ph) + 0.15 * Math.sin(3 * ph)) * Math.min(1, t / 0.004) * Math.exp(-t / 0.05);
+      // (29 novembre, demande du porteur du projet : plus fort) des harmoniques plus présentes, que le haut-parleur d'un téléphone
+      // sait rendre (il ne joue presque pas les graves, sous 150 Hz environ) : le battement s'entend sans casque.
+      s[i] += a * (Math.sin(ph) + 0.8 * Math.sin(2 * ph) + 0.55 * Math.sin(3 * ph) + 0.35 * Math.sin(4 * ph) + 0.2 * Math.sin(6 * ph)) * Math.min(1, t / 0.004) * Math.exp(-t / 0.05);
     }
   };
   coup(0, 55, 1); coup(0.16, 50, 0.7);
