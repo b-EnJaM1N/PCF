@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { recordsFaceAFace } from "../app/js/records-face-a-face.js";
+import { rejouerDuel } from "../app/js/records-cercle.js";
 import { htmlRecordsFaceAFace } from "../app/js/ecran-cercles.js";
 
 // Un duel en sets de 11 : chaque set écrit en points gagnés par j0 (« 0 ») ou j1 (« 1 »), « = » pour une égalité.
@@ -44,6 +45,13 @@ test("les records d'un face-à-face, vus de mon côté (que je sois j0 ou j1)", 
   assert.match(p(rec, "serre").texte, /^11–9, 11–9 · gagné par \{adv\}/);
   const d4 = duel(["0".repeat(11), "1".repeat(11), "01".repeat(14) + "0"], { quand: "2026-11-04" });   // 11-0, 0-11, 15-14 : 7,7 en moyenne
   assert.match(p(recordsFaceAFace([d4, d2], MOI), "serre").texte, /^0–11, 11–8, 15–14/);   // (au total, les deux étaient à 1 point)
+  // à égalité de moyenne : le plus de coups joués (ici, des égalités en plus), puis le moins d'écart au dernier set, puis ses coups
+  const a = duel(["0".repeat(11) + "1".repeat(9), "1".repeat(9) + "0".repeat(11)], { quand: "2026-11-05" });
+  const b = duel(["==" + "0".repeat(11) + "1".repeat(9), "0".repeat(11) + "1".repeat(9)], { quand: "2026-11-06" });
+  assert.equal(p(recordsFaceAFace([a, b], MOI), "serre").texte.split(" · ")[2], p(recordsFaceAFace([b], MOI), "serre").texte.split(" · ")[2]);
+  // (les coups du dernier set, égalités comprises)
+  const q = duel(["0".repeat(11), "===" + "1".repeat(4) + "0".repeat(11)]);
+  assert.equal(rejouerDuel({ ...q, g: q.coups.map(c => c.g), smash: [] }).coupsDernierSet, 18);
   assert.match(p(rec, "premier").texte, /^11–0, 11–0 · gagné par toi · /);
   assert.match(htmlRecordsFaceAFace(rec, "Emi"), /Nos records/);
   assert.match(p(rec, "egalites").texte, /^7/);
