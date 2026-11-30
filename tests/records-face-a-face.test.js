@@ -40,7 +40,10 @@ test("les records d'un face-à-face, vus de mon côté (que je sois j0 ou j1)", 
   assert.equal(r(rec, "smashs").valeurs[1], 1);                   // son smash du 1er coup du 2e match a marqué
   assert.equal(p(rec, "egalites").texte.split(" ")[0], "7");   // (2 + 5 dans le même match)
   assert.equal(p(rec, "egalites_serie").texte.split(" ")[0], "5");
-  assert.match(p(rec, "serre").texte, /^0–11, 11–8, 15–14 · gagné par toi/);
+  // (30 novembre) le plus serré : le plus petit écart moyen par set : 11-9, 11-9 (2 points) devant 0-11, 11-8, 15-14 (5 points)
+  assert.match(p(rec, "serre").texte, /^11–9, 11–9 · gagné par \{adv\}/);
+  const d4 = duel(["0".repeat(11), "1".repeat(11), "01".repeat(14) + "0"], { quand: "2026-11-04" });   // 11-0, 0-11, 15-14 : 7,7 en moyenne
+  assert.match(p(recordsFaceAFace([d4, d2], MOI), "serre").texte, /^0–11, 11–8, 15–14/);   // (au total, les deux étaient à 1 point)
   assert.match(p(rec, "premier").texte, /^11–0, 11–0 · gagné par toi · /);
   assert.match(htmlRecordsFaceAFace(rec, "Emi"), /Nos records/);
   assert.match(p(rec, "egalites").texte, /^7/);
