@@ -1,5 +1,5 @@
 {
-  "_explication": "La voix off des vidéos de présentation (pas dans l'appli) : le robot « Voix », mode voix-off, enregistre ces phrases et les met dans un fichier à télécharger (artefact « voix-off ») au lieu de les ranger dans app/audio. Voice ID : la voix choisie par le porteur du projet le 29 novembre. Texte validé par lui le 29 novembre (1re phrase et prononciation de l'adresse revues le même jour ; vo_06_fin_b : un essai de prononciation).",
+  "_explication": "La voix off des vidéos de présentation (pas dans l'appli) : le robot « Voix », mode voix-off, enregistre ces phrases et les met dans un fichier à télécharger (artefact « voix-off ») au lieu de les ranger dans app/audio. Voice ID : la voix choisie par le porteur du projet le 29 novembre. Texte validé par lui le 29 novembre (1re phrase et prononciation de l'adresse revues le même jour ; vo_06_fin_b : un essai de prononciation). vo_07 : l'intro de la 2e vidéo (les commentaires), validée le 30 novembre.",
   "voice_id": "ctilxqiD5xHFsAqEwjvS",
   "modele": "eleven_multilingual_v2",
   "format": "mp3_44100_128",
@@ -11,6 +11,7 @@
     "vo_04_carte": "Tu as ta propre carte de joueur, avec tes compétences à faire monter, match après match.",
     "vo_05_stats": "Et tes stats. Parce que le chifoumi, ce n'est pas que du hasard : c'est surtout de la lecture de jeu.",
     "vo_06_fin": "Tu veux savoir si tu es meilleur que tes potes ? Envoie-leur l'invitation. HandSlam point èf-èr. Rejoins le club.",
-    "vo_06_fin_b": "Tu veux savoir si tu es meilleur que tes potes ? Envoie-leur l'invitation. HandSlam.fr. Rejoins le club."
+    "vo_06_fin_b": "Tu veux savoir si tu es meilleur que tes potes ? Envoie-leur l'invitation. HandSlam.fr. Rejoins le club.",
+    "vo_07_intro_commentaires": "Tu connais l'appli HandSlam ? Elle traite le chifoumi comme une vraie discipline sportive… et les commentaires qui vont avec."
   }
 }
