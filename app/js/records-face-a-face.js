@@ -57,11 +57,13 @@ export function recordsFaceAFace(duels, uid) {
     }
     if (sets.length > 1 && (sets[0][0] > sets[0][1] ? 0 : 1) !== g) compter(g, "renversements");
     if (!long || r.coups > long.n) long = { n: r.coups, d };
-    // le plus serré : d'abord un match allé jusqu'au set décisif, puis le moins d'écart dans le dernier set, puis au total
-    const ecart = Math.abs(tot[0] - tot[1]), dernier = sets[sets.length - 1] || [0, 0];
-    const auBout = sets.length === 2 * d.sets_gagnants - 1;
-    const cle = (auBout ? 0 : 1) * 1e6 + Math.abs(dernier[0] - dernier[1]) * 1e3 + ecart;
-    if (!serre || cle < serre.cle) serre = { cle, d, score, g };
+    // le plus serré (30 novembre, choix du porteur du projet) : le plus petit écart moyen de points par set (avant : l'écart au
+    // total, où un 11-0 et un 0-11 s'annulaient) ; à égalité, le plus de coups joués dans le match, puis le moins d'écart au
+    // dernier set (le set décisif s'il y en a eu un), puis le plus de coups joués dans ce dernier set.
+    const moyenne = sets.length ? sets.reduce((s, [x, y]) => s + Math.abs(x - y), 0) / sets.length : 99, dernier = sets[sets.length - 1] || [0, 0];
+    const cle = [Math.round(moyenne * 1000), -r.coups, Math.abs(dernier[0] - dernier[1]), -r.coupsDernierSet];
+    const avant = (x, y) => { for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i] < y[i]; return false; };
+    if (!serre || avant(cle, serre.cle)) serre = { cle, d, score, g };
     if (r.egalites && (!egal || r.egalites > egal.n)) egal = { n: r.egalites, d };
     if (r.serieEgalites && (!egalSerie || r.serieEgalites > egalSerie.n)) egalSerie = { n: r.serieEgalites, d };
   }

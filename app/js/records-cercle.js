@@ -25,8 +25,10 @@ export function rejouerDuel(d) {
   // (18 novembre) la plus longue série de points gagnés d'affilée sans aucune égalité entre eux
   const serieNetteJ = [0, 0]; let nette = { joueur: null, n: 0 };
   let pire = [0, 0];   // le plus gros retard de chacun dans le set en cours
+  let coupsSet = 0, coupsDernierSet = 0;   // (30 novembre) les coups du set en cours, et ceux du dernier set joué
   const finDuSet = (evt) => {
     if (!evt.finSet) return;
+    coupsDernierSet = coupsSet; coupsSet = 0;
     const v = evt.gagnant;
     if ((v === 0 || v === 1) && pire[v] > remontee.n) remontee = { joueur: v, n: pire[v] };
     if (v === 0 || v === 1) remonteeJ[v] = Math.max(remonteeJ[v], pire[v]);
@@ -43,7 +45,7 @@ export function rejouerDuel(d) {
       }
       if (i === g.length || m.termine) break;
       const avant = balle(m), [a, b] = SIGNES_DE(g[i]);
-      const e = jouerCoup(m, a, b);
+      const e = jouerCoup(m, a, b); coupsSet++;
       if (e.gagnant === 0 || e.gagnant === 1) {
         courant = courant.joueur === e.gagnant ? { joueur: e.gagnant, n: courant.n + 1 } : { joueur: e.gagnant, n: 1 };
         if (courant.n > serie.n) serie = { ...courant };
@@ -58,7 +60,7 @@ export function rejouerDuel(d) {
   } catch { /* un duel incohérent : on garde ce qu'on a pu rejouer */ }
   const v = d.vainqueur, tot = [0, 0];
   for (const [x, y] of d.scores_sets || []) { tot[0] += x; tot[1] += y; }
-  return { coups: g.length, serie, remontee, ballesSauvees, points, serieJ, serieNetteJ, remonteeJ, smashsReussis, egalites, serieEgalites, ecart: v === 0 || v === 1 ? tot[v] - tot[1 - v] : 0, perdus: v === 0 || v === 1 ? tot[1 - v] : 0 };
+  return { coups: g.length, coupsDernierSet: coupsDernierSet || coupsSet, serie, remontee, ballesSauvees, points, serieJ, serieNetteJ, remonteeJ, smashsReussis, egalites, serieEgalites, ecart: v === 0 || v === 1 ? tot[v] - tot[1 - v] : 0, perdus: v === 0 || v === 1 ? tot[1 - v] : 0 };
 }
 
 const idDe = (d, j) => (j === 0 ? d.j0 : d.j1);
