@@ -93,9 +93,9 @@ export function recordsFaceAFace(duels, uid) {
     ["remontee", "La plus grosse remontée dans un set"], ["balles", "Le plus de balles de match sauvées"], ["smashs", "Le plus de smashs réussis dans un match"],
     ["taux", `Smashs gagnants contre l'autre (dès ${SMASHS_MIN} tentés)`], ["victoires", "La plus longue série de victoires"],
     ["bulle", "Sets gagnés sans concéder un point"], ["decisifs", "Sets gagnés au point décisif"], ["renversements", "Matchs gagnés après avoir perdu le 1er set"]];
-  // (1er décembre) arrachés : le plus, le mieux ; envolés : le moins, le mieux (inverse). Le texte : « 3 sur 8 (38 %) », le
+  // (1er décembre) arrachés : le plus, le mieux ; envolés : le moins, le mieux (inverse). Le texte : « 38 % (3/8) », comme dans Mon mental, le
   // pourcentage à partir de 3 occasions.
-  const texteOcc = (n, o) => (o ? (o < 3 ? `${n} sur ${o}` : `${n} sur ${o} (${Math.round((100 * n) / o)} %)`) : "–");
+  const texteOcc = (n, o) => (o ? (o < 3 ? `${n} sur ${o}` : `${Math.round((100 * n) / o)} % (${n}/${o})`) : "–");
   for (const [cle, n, o] of [["sets_arraches", "sa", "so"], ["matchs_arraches", "ma", "mo"], ["sets_envoles", "se", "seo"], ["matchs_envoles", "me", "meo"]])
     for (const j of [0, 1]) if (arr[j][o]) max[j][cle] = { v: arr[j][n], t: texteOcc(arr[j][n], arr[j][o]) };
   TITRES.push(["sets_arraches", "Sets arrachés (gagnés après une balle de set contre soi)"], ["matchs_arraches", "Matchs arrachés (gagnés après une balle de match contre soi)"],
