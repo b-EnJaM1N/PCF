@@ -1411,6 +1411,29 @@ body.noel-fete .reserve-temps, body.noel.match-noel .reserve-temps { color: #ffe
 #moves.melange button { animation: noel-melange .4s ease-out; }
 @keyframes noel-melange { from { transform: rotate(-12deg) scale(.85); } }
 @media (prefers-reduced-motion: reduce) { .noel-pouvoir, #moves.melange button { animation: none; } .noel-pouvoir { display: none; } }
+/* (1er décembre, demande du porteur du projet) Une guirlande lumineuse qui clignote autour du cadre du calendrier : deux séries
+   d'ampoules (rouge et or, vert et blanc), décalées, qui s'allument tour à tour. */
+.avent-carte { position: relative; }
+.avent-carte::before, .avent-carte::after { content: ""; position: absolute; inset: -7px; border-radius: 22px; pointer-events: none;
+  --t: 48px; --r: 4.5px; background-repeat: repeat-x, repeat-x, repeat-x, repeat-x, repeat-y, repeat-y, repeat-y, repeat-y; }
+.avent-carte::before { --a: #FF3B4E; --b: #FFD34D; animation: avent-guirlande 1.6s steps(1, end) infinite;
+  background-image: radial-gradient(circle, var(--a) var(--r), transparent calc(var(--r) + 1px)), radial-gradient(circle, var(--b) var(--r), transparent calc(var(--r) + 1px)),
+    radial-gradient(circle, var(--b) var(--r), transparent calc(var(--r) + 1px)), radial-gradient(circle, var(--a) var(--r), transparent calc(var(--r) + 1px)),
+    radial-gradient(circle, var(--b) var(--r), transparent calc(var(--r) + 1px)), radial-gradient(circle, var(--a) var(--r), transparent calc(var(--r) + 1px)),
+    radial-gradient(circle, var(--a) var(--r), transparent calc(var(--r) + 1px)), radial-gradient(circle, var(--b) var(--r), transparent calc(var(--r) + 1px));
+  background-size: var(--t) 14px, var(--t) 14px, var(--t) 14px, var(--t) 14px, 14px var(--t), 14px var(--t), 14px var(--t), 14px var(--t);
+  background-position: 0 0, 24px 0, 0 100%, 24px 100%, 0 12px, 0 36px, 100% 12px, 100% 36px;
+  filter: drop-shadow(0 0 4px rgba(255, 200, 80, .9)); }
+.avent-carte::after { --a: #3BD16F; --b: #F5F7FA; animation: avent-guirlande 1.6s steps(1, end) infinite reverse;
+  background-image: radial-gradient(circle, var(--a) var(--r), transparent calc(var(--r) + 1px)), radial-gradient(circle, var(--b) var(--r), transparent calc(var(--r) + 1px)),
+    radial-gradient(circle, var(--b) var(--r), transparent calc(var(--r) + 1px)), radial-gradient(circle, var(--a) var(--r), transparent calc(var(--r) + 1px)),
+    radial-gradient(circle, var(--b) var(--r), transparent calc(var(--r) + 1px)), radial-gradient(circle, var(--a) var(--r), transparent calc(var(--r) + 1px)),
+    radial-gradient(circle, var(--a) var(--r), transparent calc(var(--r) + 1px)), radial-gradient(circle, var(--b) var(--r), transparent calc(var(--r) + 1px));
+  background-size: var(--t) 14px, var(--t) 14px, var(--t) 14px, var(--t) 14px, 14px var(--t), 14px var(--t), 14px var(--t), 14px var(--t);
+  background-position: 12px 0, 36px 0, 12px 100%, 36px 100%, 0 0, 0 24px, 100% 0, 100% 24px;
+  filter: drop-shadow(0 0 4px rgba(150, 255, 190, .8)); }
+@keyframes avent-guirlande { 0% { opacity: 1; } 50% { opacity: .18; } }
+@media (prefers-reduced-motion: reduce) { .avent-carte::before, .avent-carte::after { animation: none; opacity: .8; } }
 /* Le calendrier de l'Avent (24 novembre ; ecran-avent.js) : le grand sapin et ses 24 portes */
 .avent-msg { font-weight: 600; text-align: center; margin: 8px 0; }
 .avent-serie { text-align: center; font-size: .9rem; margin: 0 0 8px; opacity: .9; }
