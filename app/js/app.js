@@ -156,6 +156,13 @@ const avecAudible = etat => Object.assign(etat, { audible: id => !voix.fichiers.
 const voix = new LecteurVoix();
 voix.surParole = on => ambiance.parole(on);   // la salle baisse sous la voix des commentateurs
 const ambiance = new Ambiance();
+// (1er décembre, remarque d'un testeur : au premier match, un petit silence avant les sons de la présentation) Les sons du court
+// se fabriquent et se chargent dès le premier toucher dans l'appli (l'écran du logo, un menu…), plus seulement au lancement du
+// premier match : quand la présentation s'ouvre, ils sont prêts. (Un toucher, car le navigateur n'autorise le son qu'après un geste.)
+{
+  const preparerSons = () => { try { ambiance.initialiser(); } catch { /* le jeu marche aussi sans son */ } };
+  for (const evt of ["pointerup", "keydown"]) document.addEventListener(evt, preparerSons, { once: true, capture: true, passive: true });
+}
 let sonActif = lire("son", true) !== false;
 // Dans les Options, on peut couper seulement les commentaires (Roland, Monique et la journaliste) ou seulement les bruitages
 // (raquette, public) ; le bouton 🔊 en haut coupe tout. L'arbitre reste tant que le son est allumé.
