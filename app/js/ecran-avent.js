@@ -116,16 +116,17 @@ const SAPIN = `<svg viewBox="0 0 300 400" aria-hidden="true">
 </svg>`;
 
 // Le texte de la ligne du calendrier, sous les défis du jour.
+// (1er décembre, demande du porteur du projet) Le titre sur la 1re ligne, l'état sur la 2e (centrés, avec la guirlande : style.css).
 export function texteLigne(etat) {
-  const t = "🎄 Calendrier de l'Avent";
+  const t = "🎄 Calendrier de l'Avent", l = x => `${t}\n${x} ›`;
   if (!etat) return `${t} ›`;
   const j = etat.jour;
-  if (!j) return `${t} : il s'ouvre le 1er décembre ›`;
+  if (!j) return l("Il s'ouvre le 1er décembre");
   let ratt = 0; for (let n = 1; n <= Math.min(j, NB_CASES); n++) if (statutCase(etat, n) === "rattrapage") ratt++;
   const r = ratt && rattrapagesRestants(etat) ? ` · ${ratt} à rattraper` : "";
-  if (j <= NB_CASES && statutCase(etat, j) === "aujourdhui") return `${t} · Case ${j} à ouvrir aujourd'hui${r} ›`;
-  if (calendrierComplet(etat)) return `${t} · 🏅 Complet ! ›`;
-  return j <= NB_CASES ? `${t} · ✓ Case du jour ouverte${r} ›` : `${t}${r || " · Rattrapages jusqu'au 31 décembre"} ›`;
+  if (j <= NB_CASES && statutCase(etat, j) === "aujourdhui") return l(`Case ${j} à ouvrir aujourd'hui${r}`);
+  if (calendrierComplet(etat)) return l("🏅 Complet !");
+  return j <= NB_CASES ? l(`✓ Case du jour ouverte${r}`) : l(r ? r.slice(3) : "Rattrapages jusqu'au 31 décembre");
 }
 
 // ctx : { compte, lireP, sauverP, apresChangement, jouerGardien(num), jouerContre(botId), aller(vue), titres(P), musiqueCadeau() }
