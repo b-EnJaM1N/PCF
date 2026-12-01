@@ -1679,7 +1679,7 @@ try { vueJeu = localStorage.getItem("hs_vue_jeu") || "humains"; } catch { /* rie
 let recupEnCours = false;
 async function recupererJeuPasse() {
   const uid = compteUI?.session()?.user?.id;
-  if (P.parAdvVersion >= 11 || recupEnCours || !uid) return;
+  if (P.parAdvVersion >= 12 || recupEnCours || !uid) return;
   recupEnCours = true;
   try {
     const duels = [];
@@ -1693,19 +1693,19 @@ async function recupererJeuPasse() {
     const h = jeuDepuisDuels(duels, uid, bots);
     // (27 novembre) le Sang-froid sans les égalités : celui compté contre les bots avec l'ancienne règle repart de zéro
     if (!(P.parAdvVersion >= 10) && P.parAdv?.bots) { P.parAdv.bots.calmeOccasions = 0; P.parAdv.bots.calmePoints = 0; }
-    P.parAdv = { humains: h, bots: jeuMoins(P, h) }; P.parAdvRecupere = Date.now(); P.parAdvVersion = 11;   // (2 : avec les victoires ; 3 : les balles, les sets décisifs, les lectures ; 4 : les lectures ratées ; 5 : le Flair ; 6 : l'Endurance, les égalités ; 7 : les ouvertures ; 8 : le nouveau Flair ; 9 : le Sang-froid ; 10 : le Sang-froid sans les égalités ; 11 : l'entêtement)
+    P.parAdv = { humains: h, bots: jeuMoins(P, h) }; P.parAdvRecupere = Date.now(); P.parAdvVersion = 12;   // (2 : avec les victoires ; 3 : les balles, les sets décisifs, les lectures ; 4 : les lectures ratées ; 5 : le Flair ; 6 : l'Endurance, les égalités ; 7 : les ouvertures ; 8 : le nouveau Flair ; 9 : le Sang-froid ; 10 : le Sang-froid sans les égalités ; 11 : l'entêtement ; 12 : les sets et matchs arrachés ou envolés)
     sauverP();
   } catch (e) { console.warn("Mon jeu : matchs passés", e); }
   recupEnCours = false;
   if (!$("viewProfile").hidden) renderMonJeu();
 }
 function renderMonJeu() {
-  if (!(P.parAdvVersion >= 11) && compteUI?.session()?.user) recupererJeuPasse();
+  if (!(P.parAdvVersion >= 12) && compteUI?.session()?.user) recupererJeuPasse();
   // (sans compte et sans duel joué : tous les matchs passés étaient contre des bots)
-  else if (!(P.parAdvVersion >= 11) && !compteUI?.session()?.user && !P.duelsFinis) {
+  else if (!(P.parAdvVersion >= 12) && !compteUI?.session()?.user && !P.duelsFinis) {
     if (!(P.parAdvVersion >= 10) && P.parAdv?.bots) { P.parAdv.bots.calmeOccasions = 0; P.parAdv.bots.calmePoints = 0; }
     const h = P.parAdv?.humains || jeuVide();
-    P.parAdv = { humains: h, bots: jeuMoins(P, h) }; P.parAdvRecupere = Date.now(); P.parAdvVersion = 11; sauverP();
+    P.parAdv = { humains: h, bots: jeuMoins(P, h) }; P.parAdvRecupere = Date.now(); P.parAdvVersion = 12; sauverP();
   }
   $("gameBody").innerHTML = htmlJeu(P, vueJeu, { enCours: recupEnCours, connecte: !!compteUI?.session()?.user });
   $("gameBody").querySelectorAll(".jeu-vue").forEach(b => b.addEventListener("click", () => {
@@ -1773,7 +1773,19 @@ function htmlMental(Q) {
       ${lnInfo("Finition", pc(Q.ballesConverties, Q.ballesObtenues), "Les balles de set et de match converties : quand on peut conclure le set ou le match, combien de fois on le fait.")}
       <div class="ln"><span>Balles adverses sauvées</span><span>${pc(Q.ballesSauvees, Q.ballesSubies)}</span></div>
       <div class="ln"><span>Sets décisifs gagnés</span><span>${pcRatio(Q.decisifsGagnes, Q.decisifsJoues, "Aucun joué")}</span></div>
-      <div class="ln"><span>Matchs gagnés après avoir perdu le 1er set</span><span>${Q.remontadas}</span></div>`;
+      <div class="ln"><span>Matchs gagnés après avoir perdu le 1er set</span><span>${Q.remontadas}</span></div>
+      ${htmlArraches(Q)}`;
+}
+// Les sets et matchs arrachés et envolés (1er décembre, idée du porteur du projet ; stats-match.js) : contre les joueurs et les
+// bots réunis ; le pourcentage à partir de 3 occasions (avant : « 1 sur 2 »).
+function htmlArraches(Q) {
+  const t = k => (Q.parAdv?.humains?.[k] || 0) + (Q.parAdv?.bots?.[k] || 0);
+  const v = (a, b, vide) => (!b ? vide : b < 3 ? `${a} sur ${b}` : pcRatio(a, b));
+  return `
+      ${lnInfo("Sets arrachés", v(t("setsArraches"), t("setsArrachesOcc"), "Aucune occasion"), "Les sets gagnés après avoir eu au moins une balle de set contre soi : sur tous ces sets, combien il a fini par gagner.")}
+      ${lnInfo("Sets envolés", v(t("setsEnvoles"), t("setsEnvolesOcc"), "Aucune occasion"), "Les sets perdus après avoir eu au moins une balle de set : sur tous ces sets, combien lui ont échappé. Le moins, le mieux.")}
+      ${lnInfo("Matchs arrachés", v(t("matchsArraches"), t("matchsArrachesOcc"), "Aucune occasion"), "Les matchs gagnés après avoir eu au moins une balle de match contre soi.")}
+      ${lnInfo("Matchs envolés", v(t("matchsEnvoles"), t("matchsEnvolesOcc"), "Aucune occasion"), "Les matchs perdus après avoir eu au moins une balle de match. Le moins, le mieux.")}`;
 }
 function htmlRecords(Q) {
   return `

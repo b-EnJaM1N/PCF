@@ -1,6 +1,19 @@
 import { lectureReussie, lectureRatee, Suivi, indiceImprevisibilite } from "./analyse.js";
 // Statistiques « mental » et records d'un match, du point de vue du joueur (côté 0).
 
+// Les sets et matchs arrachés et envolés (1er décembre, idée et choix du porteur du projet) :
+// arraché : un set (un match) gagné après avoir eu au moins une balle de set (de match) contre soi ;
+// envolé : un set (un match) perdu après avoir eu au moins une balle de set (de match).
+// Un même set ne compte qu'une fois : s'il y a eu une balle de match, il compte avec les matchs (à la fin du match).
+// Les « …Occ » comptent les occasions (les sets où l'on a eu une balle contre soi, ou pour soi), pour les pourcentages.
+// Pour la note Mental (carte-logique.js) : chaque arraché ou envolé pèse selon le nombre de balles sauvées ou ratées
+// (POIDS : 1, 2, 3 balles ou plus) ; mentalBonus additionne les arrachés, mentalMalus les envolés.
+export const ARRACHES_CLES = ["setsArraches", "setsArrachesOcc", "setsEnvoles", "setsEnvolesOcc",
+  "matchsArraches", "matchsArrachesOcc", "matchsEnvoles", "matchsEnvolesOcc", "mentalBonus", "mentalMalus"];
+export const POIDS = { set: [3, 4, 5], match: [5, 6, 7] };
+export const poidsArrache = (type, balles) => POIDS[type][Math.min(3, Math.max(1, balles)) - 1];
+const setVide = () => ({ subies: 0, sauvees: 0, obtenues: 0, ratees: 0, balleDeMatch: [false, false] });
+
 export function nouvellesStats() {
   return {
     ballesObtenues: 0, ballesConverties: 0,   // balles de set et de match
@@ -11,6 +24,8 @@ export function nouvellesStats() {
     lecturesReussies: 0,                      // réflexes de l'adversaire lus et contrés
     lecturesRatees: 0,                        // (20 novembre, pour le flair de la carte) la même lecture tentée, mais il a changé
     smashsTentes: 0, smashsReussis: 0,        // mes smashs, et ceux qui ont gagné le point
+    ...Object.fromEntries(ARRACHES_CLES.map(k => [k, 0])),
+    set: setVide(), matchSubies: 0, matchSauvees: 0, matchObtenues: 0, matchRatees: 0,   // (le set en cours, et les balles de match)
   };
 }
 
@@ -23,7 +38,14 @@ export function suivreCoup(st, match, evt) {
   if (ba) {
     if (ba.joueur === 0) { st.ballesObtenues++; if (g === 0) st.ballesConverties++; }
     else { st.ballesSubies++; if (g === 0) { st.ballesSauvees++; if (ba.type === "match") st.ballesDeMatchSauvees++; } }
+    // (les arrachés et envolés) les balles du set en cours, et celles de match
+    const se = (st.set ||= setVide());
+    if (ba.type === "match") se.balleDeMatch[ba.joueur] = true;
+    if (ba.joueur === 0) { se.obtenues++; if (g !== 0) se.ratees++; if (ba.type === "match") { st.matchObtenues = (st.matchObtenues || 0) + 1; if (g !== 0) st.matchRatees = (st.matchRatees || 0) + 1; } }
+    else { se.subies++; if (g === 0) se.sauvees++; if (ba.type === "match") { st.matchSubies = (st.matchSubies || 0) + 1; if (g === 0) st.matchSauvees = (st.matchSauvees || 0) + 1; } }
   }
+  if (evt.finSet) finDuSetArraches(st, g);
+  if (evt.finMatch) finDuMatchArraches(st, match.vainqueur);
   if (g === 0) st.meilleureSerie = Math.max(st.meilleureSerie, st.serie.n);
   const pts = evt.finSet ? evt.scoreSet : match.points;
   st.retardMaxSet = Math.min(st.retardMaxSet, pts[0] - pts[1]);
@@ -33,6 +55,28 @@ export function suivreCoup(st, match, evt) {
     if (match.scoresSets.length === 1 && g === 1) st.premierSetPerdu = true;
   }
   return st;
+}
+
+// Fin d'un set : arraché (gagné après une balle de set contre soi) ou envolé (perdu après une balle de set pour soi), sauf si
+// ce côté a vu une balle de match dans ce set (il compte alors avec les matchs).
+function finDuSetArraches(st, g) {
+  const se = st.set || setVide();
+  for (const k of ARRACHES_CLES) st[k] ||= 0;
+  if (se.subies && !se.balleDeMatch[1]) {
+    st.setsArrachesOcc++;
+    if (g === 0) { st.setsArraches++; st.mentalBonus += poidsArrache("set", se.sauvees); }
+  }
+  if (se.obtenues && !se.balleDeMatch[0]) {
+    st.setsEnvolesOcc++;
+    if (g === 1) { st.setsEnvoles++; st.mentalMalus += poidsArrache("set", se.ratees); }
+  }
+  st.set = setVide();
+}
+// Fin du match : arraché (gagné après une balle de match contre soi) ou envolé (perdu après une balle de match pour soi).
+function finDuMatchArraches(st, vainqueur) {
+  for (const k of ARRACHES_CLES) st[k] ||= 0;
+  if (st.matchSubies) { st.matchsArrachesOcc++; if (vainqueur === 0) { st.matchsArraches++; st.mentalBonus += poidsArrache("match", st.matchSauvees); } }
+  if (st.matchObtenues) { st.matchsEnvolesOcc++; if (vainqueur === 1) { st.matchsEnvoles++; st.mentalMalus += poidsArrache("match", st.matchRatees); } }
 }
 
 // Le panneau des statistiques de fin de match (19 novembre, idée du porteur du projet : comme au tennis à la télé), pour les deux
