@@ -4,7 +4,7 @@
 import { Suivi } from "./analyse.js";
 import { jeuVide, calmeApres2, seriesDe } from "./profil.js";
 import { nouveauMatch, jouerCoup } from "./regles.js";
-import { nouvellesStats, suivreCoup } from "./stats-match.js";
+import { nouvellesStats, suivreCoup, ARRACHES_CLES } from "./stats-match.js";
 import { flairEtEndurance } from "./flair.js";
 import { ouverturesDuel, ajouterOuvertures } from "./ouvertures.js";
 
@@ -51,7 +51,7 @@ export function jeuDepuisDuels(duels, uid, bots = new Set()) {
           if (mien === null || mien === undefined || sien === null || sien === undefined) continue;
           suivreCoup(st, m, jouerCoup(m, mien, sien));
         }
-        for (const k of ["ballesObtenues", "ballesConverties", "ballesSubies", "ballesSauvees", "lecturesReussies", "lecturesRatees"]) j[k] += st[k];
+        for (const k of ["ballesObtenues", "ballesConverties", "ballesSubies", "ballesSauvees", "lecturesReussies", "lecturesRatees", ...ARRACHES_CLES]) j[k] = (j[k] || 0) + (st[k] || 0);
         const sg = d.sets_gagnants || 2;
         if (sg > 1 && m.scoresSets.length === 2 * sg - 1) { j.decisifsJoues++; if (d.vainqueur === moi) j.decisifsGagnes++; }
       } catch { /* un match qu'on ne sait pas rejouer : sans ces compteurs */ }
@@ -66,7 +66,8 @@ export function jeuMoins(P, h) {
   const b = jeuVide(), pos = x => Math.max(0, x);
   if (Array.isArray(P.parAdv?.bots?.ouvertures)) b.ouvertures = [...P.parAdv.bots.ouvertures];
   // (26 novembre) le nouveau Flair non plus : compté contre les bots à partir de ce jour-là
-  for (const k of ["flairOccasions", "flairPoints", "calmeOccasions", "calmePoints", "seriesSignes", "coupsSeries"]) b[k] = P.parAdv?.bots?.[k] || 0;
+  // (1er décembre) ni les sets et matchs arrachés ou envolés
+  for (const k of ["flairOccasions", "flairPoints", "calmeOccasions", "calmePoints", "seriesSignes", "coupsSeries", ...ARRACHES_CLES]) b[k] = P.parAdv?.bots?.[k] || 0;
   b.matchs = pos(P.matchs - h.matchs); b.victoires = pos((P.victoires || 0) - (h.victoires || 0));
   b.signes = P.signes.map((x, i) => pos(x - h.signes[i]));
   for (const k of ["smashsTentes", "smashsReussis", "apresVictoire", "memeApresVictoire", "apresDefaite", "memeApresDefaite", "devines", "lisibles",

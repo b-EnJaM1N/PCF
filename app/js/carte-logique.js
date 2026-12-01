@@ -94,7 +94,10 @@ export function notesDe(P) {
   // (le Punch : les coups qui marquent le point ÷ tous les coups, égalités comprises ; il faut les égalités comptées)
   const gagnes = ok ? (h.apresVictoire || 0) + (h.victoires || 0) : 0, perdusTous = ok ? (h.apresDefaite || 0) + h.matchs - (h.victoires || 0) : 0;
   const points = ok && h.egalites !== undefined ? [gagnes, gagnes + perdusTous + h.egalites] : [0, 0];
-  const sgf = ok ? [(h.ballesConverties || 0) + (h.ballesSauvees || 0) + (h.decisifsGagnes || 0), (h.ballesObtenues || 0) + (h.ballesSubies || 0) + (h.decisifsJoues || 0)] : [0, 0];
+  // (1er décembre, choix du porteur du projet) le Mental compte aussi l'issue : les sets et matchs arrachés (bonus, une réussite
+  // de poids 3 à 7) et envolés (malus, un échec de même poids) ; stats-match.js, POIDS
+  const bonus = ok ? h.mentalBonus || 0 : 0, malus = ok ? h.mentalMalus || 0 : 0;
+  const sgf = ok ? [(h.ballesConverties || 0) + (h.ballesSauvees || 0) + (h.decisifsGagnes || 0) + bonus, (h.ballesObtenues || 0) + (h.ballesSubies || 0) + (h.decisifsJoues || 0) + bonus + malus] : [0, 0];
   const lectures = ok && (h.flairOccasions || 0) >= MINIMUM.FLA ? [h.flairPoints || 0, h.flairOccasions] : [0, 0];   // (26 novembre)
   // (la Résistance, ex-Endurance : ne pas perdre le point quand on ne le gagne pas, égalités ÷ (égalités + points perdus))
   const perdus = ok ? (h.apresDefaite || 0) + h.matchs - (h.victoires || 0) : 0, nonGagnes = (h?.egalites || 0) + perdus;
@@ -112,7 +115,7 @@ export function notesDe(P) {
     { code: "POL", nom: "Polyvalence", valeur: div === null ? rien : `${avecPreuves(noteBareme(div, BAREMES.DIV), h.signes.reduce((x, y) => x + y, 0), PREUVES.POL)}`, aide: "l'équilibre entre tes trois signes",
       calcul: "tes trois signes sont-ils joués autant les uns que les autres ? 40 % / 30 % / 30 % → 70 · 35 / 33 / 32 → 90 · exactement un tiers chacun → 99 · un signe joué 60 % du temps ou plus → 50" },
     { code: "MEN", nom: "Mental", valeur: notePc(...sgf, BAREMES.MEN, PREUVES.MEN), aide: "les moments décisifs que tu remportes",
-      calcul: "dans les moments décisifs (tes balles de set et de match, celles de ton adversaire, les sets décisifs), combien tu en remportes. La moitié → 70 · 6 sur 10 → 90 · 7 sur 10 → 99" },
+      calcul: "dans les moments décisifs (tes balles de set et de match, celles de ton adversaire, les sets décisifs), combien tu en remportes. Un set arraché (gagné après une balle de set contre toi) compte comme 3 à 5 réussites, selon le nombre de balles sauvées, un match arraché comme 5 à 7 ; un set ou un match envolé (perdu après une balle de set ou de match pour toi), comme autant d'échecs. La moitié → 70 · 6 sur 10 → 90 · 7 sur 10 → 99" },
     { code: "FLA", nom: "Flair", valeur: notePc(...lectures, BAREMES.FLA, PREUVES.FLA), aide: "les points que tu marques quand ton adversaire a une habitude",
       calcul: `quand ton adversaire a une habitude bien installée dans le match (par exemple, il rejoue le signe qui vient de gagner), combien de ces coups-là te donnent le point. 1 sur 3 (le hasard) → 70 · 4 sur 10 → 90 · 46 sur 100 → 99 · à partir de ${MINIMUM.FLA} occasions` },
     { code: "RÉS", nom: "Résistance", valeur: notePc(...resistance, BAREMES.RES, PREUVES.RES), aide: "éviter de perdre le point quand tu ne le marques pas",

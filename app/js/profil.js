@@ -5,6 +5,7 @@ import { flairEtEndurance } from "./flair.js";
 import { possede, gesteValide, celebrationValide, cadreValide, routineChoisie } from "./catalogue.js";
 import { additionner, compterMatch } from "./lecture-adversaire.js";
 import { ouverturesVides, compterOuvertures, ajouterOuvertures } from "./ouvertures.js";
+import { ARRACHES_CLES } from "./stats-match.js";
 
 export const ELO_DEPART = 1200;
 export const K_ELO = 32;
@@ -213,6 +214,7 @@ export const jeuVide = () => ({ matchs: 0, victoires: 0, signes: [0, 0, 0], smas
   flairOccasions: 0, flairPoints: 0,   // (26 novembre : le nouveau Flair, flair.js)
   calmeOccasions: 0, calmePoints: 0,
   seriesSignes: 0, coupsSeries: 0,   // (27 novembre : l'entêtement, coups ÷ séries de coups sur le même signe ; seriesDe)   // (26 novembre : le Sang-froid, le coup qui suit deux points perdus d'affilée ; calmeApres2)   // (20 novembre : le Flair et l'Endurance, flair.js)
+  ...Object.fromEntries(ARRACHES_CLES.map(k => [k, 0])),   // (1er décembre : les sets et matchs arrachés et envolés ; stats-match.js)
   ouvertures: ouverturesVides() });   // (25 novembre : le 1er coup de chaque set, gagné, à égalité ou perdu ; ouvertures.js)
 // Le pourcentage de smashs réussis (qui ont gagné le point), ou null si aucun smash joué.
 export const tauxSmash = P => (P.smashsTentes ? Math.round(100 * P.smashsReussis / P.smashsTentes) : null);
@@ -259,7 +261,7 @@ export function enregistrerMatch(P, r) {
   }
   j.devines += r.devines; j.lisibles += r.lisibles;
   j.smashsTentes += stats.smashsTentes || 0; j.smashsReussis += stats.smashsReussis || 0;
-  for (const k of ["ballesObtenues", "ballesConverties", "ballesSubies", "ballesSauvees", "lecturesReussies", "lecturesRatees"]) j[k] = (j[k] || 0) + (stats[k] || 0);
+  for (const k of ["ballesObtenues", "ballesConverties", "ballesSubies", "ballesSauvees", "lecturesReussies", "lecturesRatees", ...ARRACHES_CLES]) j[k] = (j[k] || 0) + (stats[k] || 0);
   const fe = flairEtEndurance(c);
   j.egalites = (j.egalites || 0) + c.filter(x => x.gagnant === null).length;   // (l'Endurance)
   j.ouvertures = ajouterOuvertures(j.ouvertures, compterOuvertures(c, match.debutsSet));   // (25 novembre)
