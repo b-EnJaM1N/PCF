@@ -43,7 +43,8 @@ faut beaucoup de joueurs ; en attendant, on garde le barème actuel (plancher à
      une balle de match) ;
    - affichés en nombre et en pourcentage des occasions (« Sets arrachés : 3 sur 8 (38 %) »), le pourcentage à partir de 3
      occasions ; dans les records du face-à-face (rétroactif ; « envolés » : le moins est le mieux, à part) et dans le dossier ;
-   - dans la note Mental, avec un vrai poids : une balle compte 1 (comme aujourd'hui), un set arraché ou envolé 3, un match 5 ;
+   - dans la note Mental, avec un vrai poids : une balle compte 1 (comme aujourd'hui) ; un set arraché ou envolé 3 (une balle
+     sauvée ou ratée), 4 (deux), 5 (trois ou plus) ; un match : 5, 6, 7 (proposition, 1er décembre) ;
      barème à vérifier d'abord avec la simulation entre bots (`outils/simuler-notes.js`). Compteurs de la note : à partir de la
      mise à jour (pas rétroactif).
 3. **Vidéos** : série « un aspect de l'appli par vidéo », 20 à 30 secondes : les commentaires (prête, Alex contre Titan), puis les
