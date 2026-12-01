@@ -32,6 +32,23 @@ l'entraînement une fois battus (rétroactif), les autres sont grisés avec un c
 milieu, 60 = 25 % des joueurs font moins bien, 80 = 75 %, 90 et plus = le haut du classement). Juste et calibré tout seul, mais il
 faut beaucoup de joueurs ; en attendant, on garde le barème actuel (plancher à 50, décidé le 24 novembre).
 
+## À faire en priorité (décisions du 30 novembre et du 1er décembre)
+
+1. **Les nouveaux venus du site ne jouent pas** (30 novembre : 16 nouveaux du site en trois jours, 2 seulement touchent « Jouer mon
+   premier match »). D'abord mesurer : une étape « a passé l'écran du logo » dans le parcours (anonyme), pour savoir si l'écran
+   « Touche l'écran pour entrer » les fait partir ; puis améliorer l'accueil selon le résultat.
+2. **Sets et matchs arrachés / envolés** (idée et choix du porteur du projet, 1er décembre) :
+   - arraché : set (ou match) gagné après avoir eu au moins une balle de set (de match) contre soi ; envolé : set (match) perdu
+     après avoir eu au moins une balle de set (de match). Un même set ne compte qu'une fois (dans la catégorie match s'il y avait
+     une balle de match) ;
+   - affichés en nombre et en pourcentage des occasions (« Sets arrachés : 3 sur 8 (38 %) »), le pourcentage à partir de 3
+     occasions ; dans les records du face-à-face (rétroactif ; « envolés » : le moins est le mieux, à part) et dans le dossier ;
+   - dans la note Mental, avec un vrai poids : une balle compte 1 (comme aujourd'hui), un set arraché ou envolé 3, un match 5 ;
+     barème à vérifier d'abord avec la simulation entre bots (`outils/simuler-notes.js`). Compteurs de la note : à partir de la
+     mise à jour (pas rétroactif).
+3. **Vidéos** : série « un aspect de l'appli par vidéo », 20 à 30 secondes : les commentaires (prête, Alex contre Titan), puis les
+   stats et la lecture du jeu, les cercles, la personnalisation du gant. Pas de promotion payante avant la sortie sur le Play Store.
+
 ## Pour reprendre (session du 10 novembre au soir)
 
 Test fermé prolongé de 14 jours (refus de Google du 10 novembre) : **nouvelle demande d'accès à la production vers le 24 novembre**,
