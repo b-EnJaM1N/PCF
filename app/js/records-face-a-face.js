@@ -5,7 +5,8 @@
 // Ici, seulement le calcul (testé) ; l'affichage est dans ecran-cercles.js. Sur la version de test d'abord (nouveautes.js).
 import { rejouerDuel, SMASHS_MIN } from "./records-cercle.js";
 import { maPlace } from "./duel-logique.js";
-import { plafondSet } from "./regles.js";
+import { plafondSet, nouveauMatch, jouerCoup } from "./regles.js";
+import { nouvellesStats, suivreCoup } from "./stats-match.js";
 import { ouvert } from "./nouveautes.js";
 
 export const recordsFaceAFaceVisibles = loc => ouvert("recordsFaceAFace", loc);
@@ -13,6 +14,20 @@ export const recordsFaceAFaceVisibles = loc => ouvert("recordsFaceAFace", loc);
 // Un duel (ligne de la table « duels ») au format de rejouerDuel.
 const pourRejouer = d => ({ ...d, g: (d.coups || []).map(c => (c.g === 0 || c.g === 1 ? c.g : null)),
   smash: (d.coups || []).map(c => c.smash || [false, false]), penalites: d.penalites || [] });
+
+// (1er décembre) Les sets et matchs arrachés et envolés d'un duel, vus du côté j (0 ou 1) : on rejoue le score (stats-match.js).
+function arrachesDuel(d, j) {
+  const m = nouveauMatch({ pointsParSet: d.points_par_set, setsGagnants: d.sets_gagnants || 2 }), st = nouvellesStats();
+  try {
+    for (const c of d.coups || []) {
+      if (m.termine) break;
+      const mien = j === 0 ? c.a : c.b, sien = j === 0 ? c.b : c.a;
+      if (mien === null || mien === undefined || sien === null || sien === undefined) continue;
+      suivreCoup(st, m, jouerCoup(m, mien, sien));
+    }
+  } catch { /* un duel qu'on ne sait pas rejouer : ce qu'on a pu compter */ }
+  return st;
+}
 
 // → { lignes: [{ cle, titre, valeurs: [moi, lui] (nombres ou null), textes: [moi, lui], mieux: 0 | 1 | null }],
 //     partages: [{ cle, titre, texte }] } ; null s'il n'y a aucun duel. (Vu de mon côté : 0 c'est moi, 1 c'est lui.)
@@ -24,6 +39,7 @@ export function recordsFaceAFace(duels, uid) {
   const garder = (j, cle, valeur, texte = String(valeur)) => { if (valeur > 0 && (!max[j][cle] || valeur > max[j][cle].v)) max[j][cle] = { v: valeur, t: texte }; };
   const compter = (j, cle, n = 1) => { max[j][cle] = { v: (max[j][cle]?.v || 0) + n }; max[j][cle].t = String(max[j][cle].v); };
   const tentes = [0, 0], reussis = [0, 0];
+  const arr = [0, 1].map(() => ({ sa: 0, so: 0, se: 0, seo: 0, ma: 0, mo: 0, me: 0, meo: 0 }));   // (les arrachés et envolés)
   let long = null, serre = null, egal = null, egalSerie = null;
   const series = [0, 0];
   const an = new Date().getFullYear();
@@ -34,6 +50,11 @@ export function recordsFaceAFace(duels, uid) {
     series[g]++; series[1 - g] = 0; garder(g, "victoires", series[g]);
     (d.coups || []).forEach(c => { for (const j of [0, 1]) if (c.smash?.[j]) { tentes[vu(j)]++; if (c.g === j) reussis[vu(j)]++; } });
     if (d.fin !== "score") continue;
+    for (const jd of [0, 1]) {
+      const st = arrachesDuel(d, jd), a = arr[vu(jd)];
+      a.sa += st.setsArraches; a.so += st.setsArrachesOcc; a.se += st.setsEnvoles; a.seo += st.setsEnvolesOcc;
+      a.ma += st.matchsArraches; a.mo += st.matchsArrachesOcc; a.me += st.matchsEnvoles; a.meo += st.matchsEnvolesOcc;
+    }
     const r = rejouerDuel(pourRejouer(d)), sets = (d.scores_sets || []).map(([x, y]) => (moi === 0 ? [x, y] : [y, x]));
     const tot = sets.reduce((s, [x, y]) => [s[0] + x, s[1] + y], [0, 0]);
     const score = sets.map(([x, y]) => (g === 0 ? `${x}–${y}` : `${y}–${x}`)).join(", ");
@@ -72,10 +93,18 @@ export function recordsFaceAFace(duels, uid) {
     ["remontee", "La plus grosse remontée dans un set"], ["balles", "Le plus de balles de match sauvées"], ["smashs", "Le plus de smashs réussis dans un match"],
     ["taux", `Smashs gagnants contre l'autre (dès ${SMASHS_MIN} tentés)`], ["victoires", "La plus longue série de victoires"],
     ["bulle", "Sets gagnés sans concéder un point"], ["decisifs", "Sets gagnés au point décisif"], ["renversements", "Matchs gagnés après avoir perdu le 1er set"]];
+  // (1er décembre) arrachés : le plus, le mieux ; envolés : le moins, le mieux (inverse). Le texte : « 3 sur 8 (38 %) », le
+  // pourcentage à partir de 3 occasions.
+  const texteOcc = (n, o) => (o ? (o < 3 ? `${n} sur ${o}` : `${n} sur ${o} (${Math.round((100 * n) / o)} %)`) : "–");
+  for (const [cle, n, o] of [["sets_arraches", "sa", "so"], ["matchs_arraches", "ma", "mo"], ["sets_envoles", "se", "seo"], ["matchs_envoles", "me", "meo"]])
+    for (const j of [0, 1]) if (arr[j][o]) max[j][cle] = { v: arr[j][n], t: texteOcc(arr[j][n], arr[j][o]) };
+  TITRES.push(["sets_arraches", "Sets arrachés (gagnés après une balle de set contre soi)"], ["matchs_arraches", "Matchs arrachés (gagnés après une balle de match contre soi)"],
+    ["sets_envoles", "Sets envolés (perdus après une balle de set) : le moins, le mieux"], ["matchs_envoles", "Matchs envolés (perdus après une balle de match) : le moins, le mieux"]);
+  const INVERSES = new Set(["sets_envoles", "matchs_envoles"]);
   const lignes = TITRES.map(([cle, titre]) => {
     const valeurs = [max[0][cle]?.v ?? null, max[1][cle]?.v ?? null], textes = [max[0][cle]?.t ?? "–", max[1][cle]?.t ?? "–"];
     const [a, b] = valeurs.map(v => v ?? 0);
-    return { cle, titre, valeurs, textes, mieux: a === b ? null : a > b ? 0 : 1 };
+    return { cle, titre, valeurs, textes, mieux: a === b ? null : (a > b) !== INVERSES.has(cle) ? 0 : 1 };
   });
   const premier = tries[0], qui = j => (j === 0 ? "toi" : "{adv}");   // ({adv} : son pseudo, mis à l'affichage)
   // (17 novembre, demande du porteur du projet : avec le score, vu du vainqueur)

@@ -4,11 +4,13 @@
 // puis, pour chaque note, son lien avec le pourcentage de victoires (corrélation : 1 = lien parfait, 0 = aucun lien).
 // Le 26 novembre (4 tours, 252 matchs par bot) : Punch 0,93 ; Flair (nouveau) 0,91 ; Sang-froid 0,91 ; Polyvalence 0,90
 // (trompeur : les bots faibles sont conçus pour s'accrocher à un signe) ; Entame 0,52 ; Imprévisibilité 0,51 ; Résistance 0,30.
+// Le 1er décembre, le Mental avec les sets et matchs arrachés et envolés (poids 3-4-5 et 5-6-7) : 0,89 (sans : 0,91 ; poids
+// 1-2-3 et 2-3-4 : 0,90 ; poids 6-8-10 et 10-12-14 : 0,85) ; le pourcentage de sets et matchs arrachés seul : 0,90.
 // À refaire avec de vrais matchs entre joueurs quand il y en aura assez.
 import { TOUS_LES_BOTS, choisirCoup, contexteBot } from "../app/js/bots.js";
 import { nouveauMatch, jouerCoup } from "../app/js/regles.js";
 import { profilParDefaut, enregistrerMatch } from "../app/js/profil.js";
-import { nouvellesStats, suivreCoup } from "../app/js/stats-match.js";
+import { nouvellesStats, suivreCoup, POIDS } from "../app/js/stats-match.js";
 import { Suivi } from "../app/js/analyse.js";
 import { diversification } from "../app/js/carte-logique.js";
 
@@ -17,6 +19,8 @@ const rng = () => { graine = (graine * 1103515245 + 12345) % 2147483648; return 
 const bots = TOUS_LES_BOTS.filter(b => !b.modele);
 const fiches = new Map(bots.map(b => [b.id, profilParDefaut()]));
 const tours = Number(process.argv[2] || 4);
+// (1er décembre) d'autres poids pour les sets et matchs arrachés ou envolés : node outils/simuler-notes.js 4 '{"set":[1,2,3],"match":[2,3,4]}'
+if (process.argv[3]) Object.assign(POIDS, JSON.parse(process.argv[3]));
 const res = (g, j) => (g === null ? "e" : g === j ? "g" : "p");
 
 function jouer(b0, b1) {
@@ -50,6 +54,10 @@ const lignes = bots.map(b => {
     IMP: (-100 * h.devines) / h.lisibles,   // (moins deviné, c'est mieux)
     POL: diversification(h.signes),
     SGF: (100 * (h.ballesConverties + h.ballesSauvees + h.decisifsGagnes)) / (h.ballesObtenues + h.ballesSubies + h.decisifsJoues),
+    // (1er décembre) le Mental avec les sets et matchs arrachés (bonus) et envolés (malus)
+    MEN: (100 * (h.ballesConverties + h.ballesSauvees + h.decisifsGagnes + h.mentalBonus)) / (h.ballesObtenues + h.ballesSubies + h.decisifsJoues + h.mentalBonus + h.mentalMalus),
+    ARR: (100 * (h.setsArraches + h.matchsArraches)) / Math.max(1, h.setsArrachesOcc + h.matchsArrachesOcc),
+    ENV: (100 * (h.setsEnvoles + h.matchsEnvoles)) / Math.max(1, h.setsEnvolesOcc + h.matchsEnvolesOcc),
     FLA: (100 * h.flairPoints) / h.flairOccasions,
     RES: (100 * h.egalites) / (h.egalites + perdus),
     ENT: (100 * o[0]) / (o[0] + o[1] + o[2]),
@@ -62,10 +70,10 @@ const correlation = (xs, ys) => {
   return sxy / Math.sqrt(sx * sy);
 };
 console.log(`${bots.length} bots, ${lignes.length && fiches.get(bots[0].id).parAdv.humains.matchs} matchs chacun`);
-for (const c of ["PUN", "FLA", "SGF", "POL", "ENT", "IMP", "RES"]) {
+for (const c of ["PUN", "FLA", "SGF", "MEN", "ARR", "ENV", "POL", "ENT", "IMP", "RES"]) {
   const l = lignes.filter(x => Number.isFinite(x.v[c]));
   console.log(`${c} : ${correlation(l.map(x => x.v[c]), l.map(x => x.v.VIC)).toFixed(2)}`);
 }
 const tri = [...lignes].sort((a, b) => b.v.VIC - a.v.VIC), f = x => String(Math.round(x)).padStart(4);
-console.log(`\n${"bot".padEnd(12)}  VIC  PUN  FLA  SGF  POL  ENT  IMP  RES`);
-for (const x of [...tri.slice(0, 8), ...tri.slice(-5)]) console.log(`${x.id.padEnd(12)}${["VIC", "PUN", "FLA", "SGF", "POL", "ENT", "IMP", "RES"].map(c => f(x.v[c])).join(" ")}`);
+console.log(`\n${"bot".padEnd(12)}  VIC  SGF  MEN  ARR  ENV  PUN  FLA`);
+for (const x of [...tri.slice(0, 8), ...tri.slice(-5)]) console.log(`${x.id.padEnd(12)}${["VIC", "SGF", "MEN", "ARR", "ENV", "PUN", "FLA"].map(c => f(x.v[c])).join(" ")}`);
