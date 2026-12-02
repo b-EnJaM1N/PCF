@@ -12,8 +12,9 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   comptait le temps de jeu pour Chrome, et la Play Console ne voyait que quelques secondes d'utilisation par jour pour tous les
   testeurs (716 matchs dans l'appli en un mois) → deux refus « testeurs pas assez engagés » (10 et 24 novembre).
 - **Play Store : nouveau test fermé en cours** avec l'appli WebView et des testeurs en plus (le porteur du projet garde les
-  détails de son côté) : **6e jour le 2 décembre** (début vers le 27 novembre) → 14 jours atteints vers le **10 décembre**, puis
-  nouvelle demande d'accès à la production (Google : pas avant le 8 décembre). Vérifier dans Play Console › Statistiques que la
+  détails de son côté) : **6e jour sur 16 le 2 décembre** (le programme du test dure 16 jours) → fin vers le **12 décembre**,
+  puis nouvelle demande d'accès à la production (Google : pas avant le 8 décembre). 15 testeurs sur 15. Version 1.1.3
+  annoncée aux testeurs le 2 décembre. Vérifier dans Play Console › Statistiques que la
   durée d'utilisation est enfin comptée. Réponses et journal : `docs/play-store/demande-production.md`.
 - Dernière fusion en ligne : **#464** (2 décembre). Événement de Noël actif (calendrier de l'Avent, guirlande).
 - **Priorité 1 en cours** : mesure « a passé l'écran du logo » dans le parcours des nouveaux (2 décembre, étape SQL 94) ;
