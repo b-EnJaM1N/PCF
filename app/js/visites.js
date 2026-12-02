@@ -2,7 +2,7 @@
 // dit « j'ai ouvert l'appli », avec son origine (site, appli Android, appli installée), s'il s'agit de la toute première fois
 // et s'il était déjà venu la veille ; une seule fois, « je viens de jouer mon 3e match » ; et « un match terminé » à chaque match.
 // Le parcours des nouveaux (etape-58-parcours-nouveaux.sql) : le téléphone garde son jour d'arrivée et signale, rangé à ce jour,
-// le lancement de son premier match, son premier coup, la fin de son premier match, son retour le lendemain et son retour une semaine plus tard (du 7e au 13e jour).
+// le passage de l'écran du logo (« Touche l'écran pour entrer »), le lancement de son premier match, son premier coup, la fin de son premier match, son retour le lendemain et son retour une semaine plus tard (du 7e au 13e jour).
 // Rien d'autre n'est envoyé : ni compte, ni identifiant.
 import { lire, ecrire } from "./stockage.js";
 import { jourParis } from "./match-du-jour.js";
@@ -66,7 +66,11 @@ export function compterVisite(envoyer, premiereFois, envoyerParcours = null) {
     envoyer(origine, nouveau, dernierJour === veille(jour)).then(() => {
       ecrire("visiteJour", jour);
       if (!envoyerParcours) return;
-      if (nouveau) { ecrire("visiteArrivee", { jour, origine }); envoyerParcours(origine, jour, "arrive").catch(() => {}); return; }
+      if (nouveau) {
+        ecrire("visiteArrivee", { jour, origine }); envoyerParcours(origine, jour, "arrive").catch(() => {});
+        if (lire("visiteEntreAttente", false)) { ecrire("visiteEntreAttente", null); compterEtapePremier(envoyerParcours, "entre"); }   // (écran du logo touché avant la réponse du serveur)
+        return;
+      }
       const a = lire("visiteArrivee", null);
       for (const etape of retoursParcours({ arrivee: a?.jour, jour, retour7Fait: !!lire("visiteRetour7", false) })) {
         envoyerParcours(a.origine, a.jour, etape).then(() => { if (etape === "retour_7j") ecrire("visiteRetour7", true); }).catch(() => {});
@@ -75,13 +79,16 @@ export function compterVisite(envoyer, premiereFois, envoyerParcours = null) {
   } catch { /* sans réseau ou sans stockage : tant pis */ }
 }
 
-// Une étape du premier match d'un nouveau, signalée une seule fois, rangée à son jour d'arrivée : « premier_lance » (il touche
+// Une étape du premier match d'un nouveau, signalée une seule fois, rangée à son jour d'arrivée : « entre » (il touche l'écran du
+// logo, « Touche l'écran pour entrer », étape 94 : décidé le 30 novembre, savoir si cet écran fait partir les nouveaux), « premier_lance » (il touche
 // « Jouer mon premier match », étape 59), « premier_coup » (il y joue un coup, étape 59), « premier_match » (il finit un match, étape 58).
-const CLES_PREMIER = { premier_lance: "visitePremierLance", premier_coup: "visitePremierCoup", premier_match: "visitePremierMatch" };
+const CLES_PREMIER = { entre: "visiteEntre", premier_lance: "visitePremierLance", premier_coup: "visitePremierCoup", premier_match: "visitePremierMatch" };
 export function compterEtapePremier(envoyerParcours, etape) {
   try {
     const a = lire("visiteArrivee", null), cle = CLES_PREMIER[etape];
-    if (!a || !cle || lire(cle, false) || !aCompter({ dernierJour: null, jour: "", chemin: location.pathname, hote: location.hostname, robot: robotIci() })) return;
+    if (!cle || lire(cle, false) || !aCompter({ dernierJour: null, jour: "", chemin: location.pathname, hote: location.hostname, robot: robotIci() })) return;
+    // (toute première ouverture : le jour d'arrivée n'est noté qu'à la réponse du serveur ; l'étape partira à ce moment-là)
+    if (!a) { if (etape === "entre" && lire("visiteJour", null) === null) ecrire("visiteEntreAttente", true); return; }
     if (ecartJours(a.jour, jourParis()) > 30) { ecrire(cle, true); return; }
     ecrire(cle, true);   // (marqué tout de suite : un seul envoi, même si on touche deux fois)
     envoyerParcours(a.origine, a.jour, etape).catch(() => ecrire(cle, false));
