@@ -1741,7 +1741,7 @@ function htmlJeu(Q, vue, { enCours = false, connecte = true, autre = null } = {}
   return `${entete}${nbMatchs}<div class="bars">${barres(V.signes, tot)}</div>
       <div class="lines">
         <div class="ln"><span>Signe favori</span><span>${fav === null ? "–" : `${EMOJI[fav]} ${NOM[fav]}`}</span></div>
-        ${lnInfo("Taux de réussite", (() => { const [g, t] = pointsDe(V); return pcRatio(g, t, "–"); })(), "Les points gagnés sur les points joués, sans compter les égalités. Au hasard : 50 % (autant de points gagnés que perdus).")}
+        ${lnInfo("Taux de réussite", (() => { const [g, t] = pointsDe(V); return pcRatio(g, t, "–"); })(), "Le ratio points gagnés sur points joués (points gagnés ÷ (points gagnés + points perdus)). Les égalités ne comptent pas. Exemple : 60 points gagnés et 40 perdus → 60 ÷ 100 = 60 %. Au hasard : 50 %.")}
         ${lnInfo("Punch", (() => { const [g, t] = pointsDe(V); return V.egalites === undefined ? "–" : pcRatio(g, t + V.egalites, "–"); })(), "Les points marqués sur tous les coups joués : ni égalité, ni point perdu. Au hasard : 33 %.")}
         ${lnInfo("Sang-froid", (() => { const c = calmeDe(Q, vue, V); return pcRatio(c[0], c[1], "–"); })(), "Après deux points perdus d'affilée, le point suivant gagné quand même (beaucoup paniquent et deviennent prévisibles). Les égalités ne comptent pas. Au hasard : 50 %. Contre les bots, compté depuis le 27 novembre 2026.")}
         <div class="ln"><span>Ouvertures gagnées</span><span>${(() => { const o = ouverturesDe(Q, vue, V) || []; return pcRatio(o[0] || 0, (o[0] || 0) + (o[1] || 0) + (o[2] || 0)); })()}</span></div>
@@ -1767,7 +1767,7 @@ const ouverturesDe = (Q, vue, V) => (vue === "total" ? (Q.parAdv ? ajouterOuvert
 // parenthèses brouillaient la lecture).
 const lnInfo = (titre, valeur, explication) => `<details class="ln-info"><summary class="ln"><span>${titre} <i class="ln-i" aria-hidden="true">ⓘ</i></span><span>${valeur}</span></summary><p class="ln-explication">${explication}</p></details>`;
 // Le punch (26 novembre, demande du porteur du projet) : les points marqués sur tous les coups joués, égalités comprises
-// (au hasard : 33 %) ; avant, le « taux de réussite » ne comptait pas les égalités (au hasard : 50 %).
+// (au hasard : 33 %) ; le « taux de réussite » (explication revue le 2 décembre à la demande des testeurs) ne compte pas les égalités (au hasard : 50 %).
 // Les points gagnés et joués (sans les égalités) d'une fiche, exacts : après chaque point, on sait s'il était gagné (apresVictoire,
 // apresDefaite) ; seul manque le dernier point de chaque match, toujours gagné par le vainqueur du match (20 novembre).
 const pointsDe = V => [(V.apresVictoire || 0) + (V.victoires || 0), (V.apresVictoire || 0) + (V.apresDefaite || 0) + (V.matchs || 0)];
