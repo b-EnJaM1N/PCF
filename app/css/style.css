@@ -956,7 +956,13 @@ body[data-decouverte="3"] [data-palier="5"] { display: none !important; }
 }
 /* (2 décembre) Avec 📤 (partager) et ⭐ (avis, appli Android), la ligne du haut ne tient plus sur un téléphone : le nom
    « HandSlam » s'efface (le logo reste), puis, sur les plus petits, le compteur des joueurs en ligne. */
-@media (max-width: 480px) { header .marque h1, header .marque .rule { display: none; } }
+/* (2 décembre, demande du porteur du projet) Sur téléphone, « HandSlam » écrit en petit sous le logo, centré dessous (au lieu
+   d'être effacé), pour que la ligne du haut tienne avec les icônes. */
+@media (max-width: 480px) {
+  header .marque { flex-direction: column; gap: 2px; align-items: center; }
+  header .marque h1 { display: block; font-size: 1.05rem; letter-spacing: .02em; }
+  header .marque .rule { display: none; }
+}
 @media (max-width: 440px) { header .en-ligne { display: none; } }
 
 /* Le pseudo proposé sur l'écran de fin (tant que le joueur n'en a pas) */
