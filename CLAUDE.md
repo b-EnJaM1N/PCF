@@ -18,4 +18,9 @@
 
 ## Où en est le projet
 Voir `docs/feuille-de-route.md` (étapes faites, décisions, prochain lot à faire).
+- **Transmission entre sessions (demande du 2 décembre)** : la session suivante ne sait que ce qui est écrit. Dès qu'une décision
+  importante est prise ou qu'une démarche avance (Play Store, changement de technique, test en cours, choix du porteur du projet),
+  mettre à jour **le jour même** le bloc « Où on en est » en haut de la feuille de route (avec la date), pas seulement un fichier
+  annexe ni le message de commit. Une démarche qu'il garde pour lui (prestataire…) s'y note sans détails : ce qui se passe et les
+  dates, sans nom ni prix.
 HandSlam Invaders (jeu à part, prototype `docs/prototypes/handslam-invaders.html`) : voir `docs/invaders.md`. Il est suivi dans une session à part ; ne pas y toucher depuis une session HandSlam (et inversement).
