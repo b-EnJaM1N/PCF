@@ -6,25 +6,17 @@ Appli : https://handslam.fr/ · version de test : https://handslam.fr/preview/ �
 l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie inconnue restante : des groupes qui ne connaissent pas
 le porteur du projet jouent-ils entre eux dans la durée ?
 
-**Où on en est (25 novembre, pour la session suivante)** :
-- Demande de fusion **#430** (les pulls moches gardent leur tricot avec un motif de gant choisi) : fusionnée et en ligne le 24 au soir. Étapes SQL 89 et 90 collées, « Notifier » à jour (calendrier de l'Avent et annonce du 1er décembre).
-- **Les Cahiers** : l'entretien croisé Panzerfaust – La Main Baladeuse (Master d'Ankara, chroniques du court central) mis en
-  page le 25 novembre (`app/revue-entretien-panzerfaust-main-baladeuse.html`, images dans `app/revue/`), texte du document fourni.
-- **Play Store** : deuxième refus le 24 novembre ; la suite est à décider avec le porteur du projet.
-  **Diagnostic du 25 novembre** : nos chiffres (table `visites`, 25 octobre - 24 novembre) : 716 matchs dans l'appli du Play Store
-  contre 7 sur le site. Play Console › Statistiques : 11 à 15 testeurs ayant l'appli installée, aucune désinstallation (« Perte
-  d'utilisateurs » à 0), **2 à 6 appareils actifs par jour**, et surtout une **durée totale d'utilisation de quelques secondes par
-  jour** (0,005 à 0,02 h, tous testeurs confondus) alors que nos testeurs jouent environ 23 matchs par jour. Explication probable :
-  dans une TWA, l'appli ne fait que lancer Chrome, qui affiche le jeu ; Android compte le temps passé pour Chrome, pas pour
-  HandSlam. Google voit les ouvertures, mais presque aucun temps d'utilisation → « testeurs pas assez engagés ». Des testeurs payés
-  n'y changeraient rien tant que l'appli reste une TWA. **Décidé : l'appli est passée en version WebView** le 25 novembre
-  (dossier `android/`, voir `android/LISEZMOI.md` ; sans notifications, version 1.1.0 puis 1.1.1, 1.1.2, 1.1.3).
-
-**Play Store, nouveau test fermé (point du 2 décembre)** : nouvelle phase de test avec l'appli WebView, **6e jour le 2 décembre**
-(début vers le 27 novembre) → 14 jours atteints vers le **10 décembre** ; nouvelle demande d'accès à la production ensuite (Google :
-pas avant le 8 décembre). Vérifier dans Play Console › Statistiques que la durée d'utilisation est enfin comptée. Réponses et
-journal : `docs/play-store/demande-production.md`. (L'ancien projet d'un paquet PWABuilder n° 6 pour l'icône des notifications
-est abandonné : la WebView n'a pas de notifications.)
+**Où on en est (2 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Appli Android : version WebView depuis le 25 novembre** (dossier `android/`, mode d'emploi dans `android/LISEZMOI.md`) ; plus
+  de PWABuilder. Sans notifications. Versions : 1.1.0 (paquet 6), 1.1.1, 1.1.2, 1.1.3 (2 décembre). Pourquoi : en TWA, Android
+  comptait le temps de jeu pour Chrome, et la Play Console ne voyait que quelques secondes d'utilisation par jour pour tous les
+  testeurs (716 matchs dans l'appli en un mois) → deux refus « testeurs pas assez engagés » (10 et 24 novembre).
+- **Play Store : nouveau test fermé en cours** avec l'appli WebView et des testeurs en plus (le porteur du projet garde les
+  détails de son côté) : **6e jour le 2 décembre** (début vers le 27 novembre) → 14 jours atteints vers le **10 décembre**, puis
+  nouvelle demande d'accès à la production (Google : pas avant le 8 décembre). Vérifier dans Play Console › Statistiques que la
+  durée d'utilisation est enfin comptée. Réponses et journal : `docs/play-store/demande-production.md`.
+- Dernière fusion en ligne : **#464** (2 décembre). Événement de Noël actif (calendrier de l'Avent, guirlande).
+- Abandonné : le paquet PWABuilder n° 6 pour l'icône des notifications (la WebView n'en a pas).
 
 **Entraînement (24 novembre au soir, amélioration demandée par le porteur du projet)** : les bots rangés en Débutants, Confirmés,
 Experts (catégories repliées), le bot choisi et les derniers affrontés en haut ; les bots de la carrière se débloquent à
