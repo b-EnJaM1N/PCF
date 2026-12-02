@@ -1722,7 +1722,12 @@ function renderMonJeu() {
 }
 // « Mon jeu » (ou « Son jeu », sur la fiche d'un autre joueur ; 19 novembre) : Q, une fiche de joueur ; vue : humains, bots ou total.
 // Sans la séparation joueurs / bots (une fiche d'un joueur qui n'a pas encore la dernière version), seulement le total.
-function htmlJeu(Q, vue, { enCours = false, connecte = true, autre = null } = {}) {
+// (2 décembre, demande du porteur du projet) duels : les stats des duels en ligne d'un autre joueur (fiche_joueur) ; dans la vue
+// 👥 Joueurs, on n'en garde que ce qui n'est pas ailleurs : les duels officiels et la meilleure série en duel.
+const lignesDuels = d => (d?.joues ? `<div class="lines">
+        <div class="ln"><span>Duels officiels</span><span>${d.officiels ? pcRatio(d.officiels_v, d.officiels) : "Aucun"}</span></div>
+        <div class="ln"><span>Meilleure série de victoires en duel</span><span>${d.meilleure_serie || 0}</span></div></div>` : "");
+function htmlJeu(Q, vue, { enCours = false, connecte = true, autre = null, duels = null } = {}) {
   const separe = !autre || !!Q.parAdvRecupere;
   if (!separe) vue = "total";
   const V = vue === "total" ? Q : (Q.parAdv?.[vue] || jeuVide());
@@ -1738,7 +1743,7 @@ function htmlJeu(Q, vue, { enCours = false, connecte = true, autre = null } = {}
   const mv = V.apresVictoire ? Math.round(100 * V.memeApresVictoire / V.apresVictoire) : null;
   const md = V.apresDefaite ? Math.round(100 * V.memeApresDefaite / V.apresDefaite) : null;
   const nbMatchs = vue === "total" ? "" : `<p class="hint">${V.matchs} match${V.matchs > 1 ? "s" : ""} ${vue === "humains" ? "contre des joueurs" : "contre des bots"}${autre || Q.parAdvRecupere ? "" : ", depuis le 19 novembre"}.</p>`;
-  return `${entete}${nbMatchs}<div class="bars">${barres(V.signes, tot)}</div>
+  return `${entete}${nbMatchs}${vue === "humains" ? lignesDuels(duels) : ""}<div class="bars">${barres(V.signes, tot)}</div>
       <div class="lines">
         <div class="ln"><span>Signe favori</span><span>${fav === null ? "–" : `${EMOJI[fav]} ${NOM[fav]}`}</span></div>
         ${lnInfo("Taux de réussite", (() => { const [g, t] = pointsDe(V); return pcRatio(g, t, "–"); })(), "Le ratio points gagnés sur points joués (points gagnés ÷ (points gagnés + points perdus)). Les égalités ne comptent pas. Exemple : 60 points gagnés et 40 perdus → 60 ÷ 100 = 60 %. Au hasard : 50 %.")}
@@ -1940,17 +1945,19 @@ async function ongletsJoueur(el, uid, nom, { encore = () => true, bot = false } 
   const Q = ligne ? profilDepuisLigne(ligne) : null, elle = Q?.genre === "f", il = elle ? "Elle" : "Il";
   // 📊 Stats
   const ficheOk = fiche && !fiche.erreur;
-  const enLigne = ficheOk ? `<h3 class="ff-titre">🌐 En ligne</h3>${htmlStatsEnLigne(fiche, nom)}` : "";
+  // (2 décembre, demande du porteur du projet : le bloc « 🌐 En ligne » faisait doublon ; ses chiffres propres, les duels officiels
+  // et la meilleure série en duel, vont dans « Son jeu », vue 👥 Joueurs ; sans statistiques de jeu, ils restent seuls, sans titre)
+  const statsDuels = ficheOk ? fiche.stats : null, enLigne = ficheOk && !Q?.matchs ? htmlStatsEnLigne(fiche, nom) : "";
   if (Q?.matchs) {
     let vue = Q.parAdvRecupere ? "humains" : "total";
     const pctV = Math.round((100 * Q.victoires) / Q.matchs);
     zone(1).innerHTML = `<div class="fa-chiffres"><div><b>${Q.matchs}</b><span>matchs</span></div><div><b>${pctV} %</b><span>victoires</span></div><div><b>${Q.serieEnCours}</b><span>série en cours</span></div></div>`
       + `<h3 class="ff-titre">📊 Son jeu</h3><div class="fa-jeu"></div>`
       + `<h3 class="ff-titre">🧠 Son mental</h3><div class="lines">${htmlMental(Q)}</div>`
-      + `<h3 class="ff-titre">🏅 Ses records</h3><div class="lines">${htmlRecords(Q)}</div>${enLigne}`;
+      + `<h3 class="ff-titre">🏅 Ses records</h3><div class="lines">${htmlRecords(Q)}</div>`;
     const jeu = zone(1).querySelector(".fa-jeu");
     const dessiner = () => {
-      jeu.innerHTML = htmlJeu(Q, vue, { autre: nom });
+      jeu.innerHTML = htmlJeu(Q, vue, { autre: nom, duels: statsDuels });
       jeu.querySelectorAll(".jeu-vue").forEach(b => b.addEventListener("click", () => { vue = b.dataset.vue; dessiner(); }));
     };
     dessiner();
