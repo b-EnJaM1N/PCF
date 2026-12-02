@@ -18,6 +18,10 @@ le porteur du projet jouent-ils entre eux dans la durée ?
 - Dernière fusion en ligne : **#464** (2 décembre). Événement de Noël actif (calendrier de l'Avent, guirlande).
 - **Priorité 1 en cours** : mesure « a passé l'écran du logo » dans le parcours des nouveaux (2 décembre, étape SQL 94) ;
   chiffres à lire vers le 9 décembre. Bracelets posés sur le poignet du gant (fusion #467).
+- **Vidéos (2 décembre)** : « Lecture et hasard » montée (Alex contre Léa, 25 s, version retenue le 2 décembre). Choix du porteur
+  du projet : pour la voix off, le **modèle expressif `eleven_v3`** (indication `[excited]` en tête de phrase, voir
+  `outils/voix-off.json`) sonne bien mieux ; préférer aussi les affirmations aux questions (dites à plat). Vidéos suivantes
+  envisagées : « Personne ne bat le Père Noël », la sortie Play Store, « Défie ta famille au réveillon ».
 - Abandonné : le paquet PWABuilder n° 6 pour l'icône des notifications (la WebView n'en a pas).
 
 **Entraînement (24 novembre au soir, amélioration demandée par le porteur du projet)** : les bots rangés en Débutants, Confirmés,

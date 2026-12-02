@@ -15,6 +15,53 @@
     "vo_07_intro_commentaires": "Tu connais l'appli HandSlam ? Elle traite le chifoumi comme une vraie discipline sportive… et les commentaires qui vont avec.",
     "vo_08a_fin_public": "Le public… les commentateurs… la balle de match…",
     "vo_08b_fin_pression": "Tu sauras résister à la pression ?",
-    "vo_08c_fin_club": "Viens jouer sur HandSlam.fr. Rejoins le club."
+    "vo_08c_fin_club": "Viens jouer sur HandSlam.fr. Rejoins le club.",
+    "vo_09a_hasard": "Le chifoumi, c'est du hasard ?",
+    "vo_09b_dossier": "Dans HandSlam, chaque adversaire a son dossier : ses habitudes, ses réflexes.",
+    "vo_09c_change": "Léa vient de perdre un point… et après un point perdu, elle change toujours.",
+    "vo_09d_toi": "Mais HandSlam lit aussi ton jeu. Et toi… qu'est-ce que tu laisses voir ?",
+    "vo_09e_fin": "Défie tes amis sur HandSlam point èf-èr.",
+    "vo_09a_hasard_energie": {
+      "texte": "Le chifoumi… c'est du hasard ?!",
+      "stability": 0.3,
+      "style": 0.6
+    },
+    "vo_09a_hasard_energie_b": {
+      "texte": "Alors, le chifoumi ? C'est du hasard ?!",
+      "stability": 0.3,
+      "style": 0.6
+    },
+    "vo_09f_fin_club": {
+      "texte": "Défie tes amis sur HandSlam point èf-èr. Rejoins le club !",
+      "stability": 0.35,
+      "style": 0.5
+    },
+    "vo_09d_toi_energie": {
+      "texte": "Mais HandSlam lit aussi ton jeu ! Et toi, qu'est-ce que tu laisses voir ?",
+      "stability": 0.3,
+      "style": 0.6
+    },
+    "vo_09g_fin_site": {
+      "texte": "Défie tes amis sur HandSlam poin èf èr.",
+      "stability": 0.35,
+      "style": 0.5
+    },
+    "vo_09h_club": {
+      "texte": "Rejoins le club !",
+      "stability": 0.25,
+      "style": 0.8
+    },
+    "vo_09a_hasard_naturel": "Alors, le chifoumi ? C'est du hasard ?",
+    "vo_09d_toi_naturel": "Mais HandSlam lit aussi ton jeu. Et toi, qu'est-ce que tu laisses voir ?",
+    "vo_10a_debut": "Le chifoumi, c'est pas du hasard. Regarde bien !",
+    "vo_10a_debut_v3": {
+      "texte": "[excited] Le chifoumi, c'est pas du hasard. Regarde bien !",
+      "modele": "eleven_v3"
+    },
+    "vo_10b_fin": "Mais attention : HandSlam lit aussi ton jeu. À toi de ne rien laisser voir !",
+    "vo_10b_fin_v3": {
+      "texte": "[excited] Mais attention : HandSlam lit aussi ton jeu. À toi de ne rien laisser voir !",
+      "modele": "eleven_v3"
+    }
   }
 }
