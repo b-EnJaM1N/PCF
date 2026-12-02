@@ -52,6 +52,9 @@
       <button class="en-ligne" id="enLigne" type="button" hidden title="Joueurs sur HandSlam en ce moment">🟢 <span id="enLigneN">0</span></button>
       <button class="jetons-haut" id="jetonsHaut" data-palier="3" data-aller="viewBoutique" hidden title="Tes jetons (fictifs : ils ne s'achètent pas et ne s'échangent pas) · touche pour la boutique">🪙 <span id="jetonsSolde">…</span></button>
       <label class="son-haut icone" title="Son"><input type="checkbox" id="snd" checked aria-label="Son"><span class="snd-on" aria-hidden="true">🔊</span><span class="snd-off" aria-hidden="true">🔇</span></label>
+      <!-- (2 décembre, retours des testeurs : partager l'appli, et donner son avis sur le Play Store depuis l'appli Android) -->
+      <button class="icone" id="btnPartagerAppli" type="button" aria-label="Partager HandSlam" title="Partager HandSlam">📤</button>
+      <a class="icone" id="btnAvisPlay" href="https://play.google.com/store/apps/details?id=fr.handslam.app" target="_blank" rel="noopener" hidden aria-label="Donner mon avis sur le Play Store" title="Donner mon avis sur le Play Store">⭐</a>
       <button class="icone" id="btnOptions" aria-label="Options" title="Options">⚙️</button>
     </div>
   </header>
@@ -61,6 +64,11 @@
   <button class="rapide-bandeau" id="rapideBandeau" hidden>🔎 Recherche d'un adversaire… <span id="rapideBandeauChrono">0:00</span> <small>· le match se lancera tout seul</small></button>
 
   <div class="view" id="viewJouer">
+    <!-- (2 décembre) Dans l'appli Android, dès la 2e journée d'ouverture : donner son avis sur le Play Store (app.js, avisPlay) -->
+    <div class="avis-bandeau" id="avisBandeau" hidden>
+      <p>⭐ <b>Ton avis compte !</b> Dis-nous ce que tu penses de HandSlam sur le Play Store.</p>
+      <div><a class="btn" id="avisBandeauOui" href="https://play.google.com/store/apps/details?id=fr.handslam.app" target="_blank" rel="noopener">Donner mon avis</a><button class="btn alt" id="avisBandeauPlusTard" type="button">Plus tard</button></div>
+    </div>
     <div id="hubAlertes"></div>
     <section class="card accueil" id="accueil" hidden>
       <img class="accueil-logo" src="icons/logo.svg" alt="HandSlam, club de Pierre · Feuille · Ciseaux, fondé en 2026" width="220" height="220">
@@ -699,6 +707,7 @@
       <button class="btn" id="avisEnvoyer" style="margin-top:10px">Envoyer</button>
       <p class="locknote" id="avisMsg" role="status"></p>
       <p class="hint">Lu par l'équipe de HandSlam uniquement. Ton pseudo est joint, rien d'autre.</p>
+      <p class="hint" id="avisPlayLigne" hidden>Tu peux aussi le dire sur le Play Store ⭐ <a href="https://play.google.com/store/apps/details?id=fr.handslam.app" target="_blank" rel="noopener">Donner mon avis</a></p>
     </details>
     <details class="card pli" id="cNotifs">
       <summary><h2>🔔 Notifications</h2><span class="pli-resume">Défis et matchs de tournoi, appli fermée</span></summary>

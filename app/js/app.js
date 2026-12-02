@@ -3949,6 +3949,34 @@ const ouvrirDepuisNotification = cible => { if (cible === "avent") aller("viewAv
 renderNotifs();
 placerCompte(!!compteUI.session()?.user);
 
+// ---------------------------------------------------------------- partager l'appli, donner son avis (2 décembre)
+// (retours des testeurs du test fermé) 📤 en haut : partager HandSlam ; dans l'appli Android seulement : ⭐ en haut, un bandeau
+// sur l'accueil dès la 2e journée d'ouverture (sans condition de matchs : les testeurs ouvrent l'appli mais jouent peu ;
+// « Donner mon avis » le fait disparaître, « Plus tard » le cache 3 jours) et une ligne sous « 💬 Ton avis ».
+$("btnPartagerAppli").addEventListener("click", async () => {
+  const texte = "HandSlam : le chifoumi devient un sport 🎾 https://handslam.fr";
+  try {
+    if (navigator.share) { await navigator.share({ title: "HandSlam", text: texte }); return; }
+    await navigator.clipboard.writeText(texte); alert("Lien copié : colle-le dans un message.");
+  } catch (e) { if (e?.name !== "AbortError") alert(texte); }
+});
+{
+  const appliAndroid = /HandSlamApp\//.test(navigator.userAgent || "");
+  if (appliAndroid) {
+    $("btnAvisPlay").hidden = false; $("avisPlayLigne").hidden = false;
+    const jour = new Date().toISOString().slice(0, 10);
+    const jours = (lire("avisJours", []) || []).filter(Boolean);
+    if (!jours.includes(jour)) { jours.push(jour); ecrire("avisJours", jours.slice(-3)); }
+    const plusTard = lire("avisPlusTard", 0) || 0;
+    const montrer = jours.length >= 2 && !lire("avisDonne", false) && Date.now() - plusTard > 3 * 864e5;
+    $("avisBandeau").hidden = !montrer;
+    const donne = () => { ecrire("avisDonne", true); $("avisBandeau").hidden = true; };
+    $("avisBandeauOui").addEventListener("click", donne);
+    $("btnAvisPlay").addEventListener("click", donne);
+    $("avisBandeauPlusTard").addEventListener("click", () => { ecrire("avisPlusTard", Date.now()); $("avisBandeau").hidden = true; });
+  }
+}
+
 // ---------------------------------------------------------------- les tutos (app/js/tutos.js)
 // Pas pendant un match ni par-dessus une autre fenêtre (sauf la fenêtre « Défier », qui a son tuto).
 const tutos = installerTutos({
