@@ -32,6 +32,24 @@ l'entraînement une fois battus (rétroactif), les autres sont grisés avec un c
 milieu, 60 = 25 % des joueurs font moins bien, 80 = 75 %, 90 et plus = le haut du classement). Juste et calibré tout seul, mais il
 faut beaucoup de joueurs ; en attendant, on garde le barème actuel (plancher à 50, décidé le 24 novembre).
 
+## Pour reprendre (2 décembre, fin de session)
+
+- **En attente du porteur du projet** : fusionner la demande n° 464 (explication du taux de réussite ; bloc « En ligne » retiré de
+  la fiche d'un ami, duels officiels et meilleure série en duel dans « Son jeu », vue Joueurs).
+- **Play Store** : la version 1.1.3 (📤 partager, ⭐ avis sur le Play Store, bouton retour) est validée par Google. Reste à envoyer
+  pour examen la **fiche** (nouvelle description dans `docs/play-store/description.txt`, description courte dans `fiche.md`,
+  capture n° 4 de la carte à 8 notes) et le **message aux testeurs** (rédigé, en français et en anglais). **Nouvelle demande de
+  production : pas avant le 8 décembre** ; réponses du questionnaire à rédiger ensemble, exactes et personnelles (journal des
+  retours, versions 1.1.1 à 1.1.3).
+- **Google Search Console** (2 décembre) : sitemap lu (8 pages), 3 pages indexées, 5 « détectées, non indexées » (les articles des
+  Cahiers) ; indexation demandée pour l'accueil et les 6 pages de la revue. Revoir « Indexation des pages » vers le 9 décembre.
+- **Vidéos** : 1re (présentation) et 2e (les commentaires) publiées sur YouTube (@HandSlam) et Instagram (@handslam.app). Suite :
+  les stats et la lecture du jeu, les cercles, le gant (20 à 30 s chacune), avec textes, à programmer d'avance (Meta Business
+  Suite). Le robot Voix a un mode « voix-off » (`outils/voix-off.json`, `docs/voix-elevenlabs.md`).
+- **Les nouveaux venus du site ne jouent pas** : mesurer d'abord l'écran du logo (voir plus bas).
+- **Le Challenge de Noël** (15 décembre → 6 janvier) : barème validé, encore à construire (version de test vers le 8 décembre).
+- **Économiser les crédits** : une session par sujet ; demandes regroupées ; captures recadrées, ou chiffres recopiés en texte.
+
 ## À faire en priorité (décisions du 30 novembre et du 1er décembre)
 
    - **À la sortie publique** : la vidéo de présentation pour la fiche du Play Store (champ « Vidéo », lien YouTube au format
