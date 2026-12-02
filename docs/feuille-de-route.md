@@ -17,12 +17,14 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   jour** (0,005 à 0,02 h, tous testeurs confondus) alors que nos testeurs jouent environ 23 matchs par jour. Explication probable :
   dans une TWA, l'appli ne fait que lancer Chrome, qui affiche le jeu ; Android compte le temps passé pour Chrome, pas pour
   HandSlam. Google voit les ouvertures, mais presque aucun temps d'utilisation → « testeurs pas assez engagés ». Des testeurs payés
-  n'y changeraient rien tant que l'appli reste une TWA. Pistes à décider avec le porteur du projet : une version WebView (sans
-  les notifications), le compte organisation, ou en rester au site. Question posée aussi sur le forum d'aide Google Play.
+  n'y changeraient rien tant que l'appli reste une TWA. **Décidé : l'appli est passée en version WebView** le 25 novembre
+  (dossier `android/`, voir `android/LISEZMOI.md` ; sans notifications, version 1.1.0 puis 1.1.1, 1.1.2, 1.1.3).
 
-**À faire après la réponse de Google sur la production (décision du 24 novembre)** : un paquet Android 6 (PWABuilder, comme
-d'habitude), pour la petite icône des notifications (le V de l'appli, `app/icons/icon-monochrome-512.png`, « purpose: monochrome »
-dans le manifeste) : aujourd'hui, l'appli du Play Store montre un carré blanc.
+**Play Store, nouveau test fermé (point du 2 décembre)** : nouvelle phase de test avec l'appli WebView, **6e jour le 2 décembre**
+(début vers le 27 novembre) → 14 jours atteints vers le **10 décembre** ; nouvelle demande d'accès à la production ensuite (Google :
+pas avant le 8 décembre). Vérifier dans Play Console › Statistiques que la durée d'utilisation est enfin comptée. Réponses et
+journal : `docs/play-store/demande-production.md`. (L'ancien projet d'un paquet PWABuilder n° 6 pour l'icône des notifications
+est abandonné : la WebView n'a pas de notifications.)
 
 **Entraînement (24 novembre au soir, amélioration demandée par le porteur du projet)** : les bots rangés en Débutants, Confirmés,
 Experts (catégories repliées), le bot choisi et les derniers affrontés en haut ; les bots de la carrière se débloquent à
