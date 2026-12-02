@@ -52,6 +52,16 @@
       "style": 0.8
     },
     "vo_09a_hasard_naturel": "Alors, le chifoumi ? C'est du hasard ?",
-    "vo_09d_toi_naturel": "Mais HandSlam lit aussi ton jeu. Et toi, qu'est-ce que tu laisses voir ?"
+    "vo_09d_toi_naturel": "Mais HandSlam lit aussi ton jeu. Et toi, qu'est-ce que tu laisses voir ?",
+    "vo_10a_debut": "Le chifoumi, c'est pas du hasard. Regarde bien !",
+    "vo_10a_debut_v3": {
+      "texte": "[excited] Le chifoumi, c'est pas du hasard. Regarde bien !",
+      "modele": "eleven_v3"
+    },
+    "vo_10b_fin": "Mais attention : HandSlam lit aussi ton jeu. À toi de ne rien laisser voir !",
+    "vo_10b_fin_v3": {
+      "texte": "[excited] Mais attention : HandSlam lit aussi ton jeu. À toi de ne rien laisser voir !",
+      "modele": "eleven_v3"
+    }
   }
 }

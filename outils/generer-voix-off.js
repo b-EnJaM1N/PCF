@@ -1,7 +1,7 @@
 // La voix off des vidéos de présentation (lancé par le robot GitHub « Voix », mode voix-off ; voir outils/voix-off.json).
 // Les fichiers vont dans sortie/voix-off/ (pas dans l'appli) : le robot les met dans un fichier à télécharger.
-// Une phrase est un texte, ou { texte, stability, style } pour régler son ton (2 décembre : une stabilité plus basse et un
-// « style » plus haut donnent une voix plus énergique).
+// Une phrase est un texte, ou { texte, stability, style, modele } pour régler son ton (2 décembre : une stabilité plus basse et un
+// « style » plus haut donnent une voix plus énergique ; modele « eleven_v3 », plus expressif, accepte des indications de ton entre crochets, ex. [excited]).
 // Usage : ELEVENLABS_API_KEY=… node outils/generer-voix-off.js [--ids vo_01_appli,vo_03_amis]
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
@@ -22,7 +22,7 @@ async function principal() {
     const reponse = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${config.voice_id}?output_format=${config.format}`, {
       method: "POST",
       headers: { "xi-api-key": cle, "content-type": "application/json", accept: "audio/mpeg" },
-      body: JSON.stringify({ text: texte, model_id: config.modele, voice_settings: { stability: reglage.stability ?? config.stability, similarity_boost: 0.75, ...(reglage.style !== undefined ? { style: reglage.style } : {}) } }),
+      body: JSON.stringify({ text: texte, model_id: reglage.modele ?? config.modele, voice_settings: { stability: reglage.stability ?? config.stability, similarity_boost: 0.75, ...(reglage.style !== undefined ? { style: reglage.style } : {}) } }),
     });
     if (!reponse.ok) { console.error(`❌ ${id} : erreur ${reponse.status} ${(await reponse.text()).slice(0, 300)}`); if (reponse.status === 401 || reponse.status === 402) break; continue; }
     writeFileSync(new URL(`${id}.mp3`, dossier), Buffer.from(await reponse.arrayBuffer()));
