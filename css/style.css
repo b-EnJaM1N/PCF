@@ -1405,6 +1405,9 @@ body.noel-fete .noel-flocons, body.noel.match-noel .noel-flocons { display: bloc
 @keyframes noel-clignote { 50% { filter: brightness(1.6) saturate(1.3); } }
 @media (prefers-reduced-motion: reduce) { .noel-guirlande { animation: none; } }
 /* Le houx touffu aux quatre coins */
+/* (2 décembre) Le houx dépasse des coins du tableau de score : sans ceci, la page devenait plus large que l'écran (25 px),
+   et la présentation du match était coupée à droite sur téléphone. */
+html, body { overflow-x: clip; }
 .noel-houx { position: absolute; width: 74px; height: 74px; pointer-events: none; z-index: 2; }
 .noel-houx.hg { left: -28px; top: -30px; transform: rotate(-35deg); }
 .noel-houx.hd { right: -28px; top: -30px; transform: rotate(35deg); }
