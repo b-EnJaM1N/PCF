@@ -14,11 +14,15 @@ Tout ce qu'il faut copier dans la Play Console (Croissance › Présence sur le 
 
 **Mise à jour du 6 novembre** (avant la sortie, accord du porteur du projet) : nouvelle description courte avec « chifoumi », description complète sans « Des tournois chaque jour » (le bouton Tournois est caché pour le lancement), avec le stade et les répliques, et les 6 captures refaites. **Envoyé pour examen le 6 novembre.**
 
-**Description courte** (80 caractères au plus, choisie le 6 novembre) :
+**Mise à jour du 2 décembre** (retours des testeurs : la description manquait de mots-clés ; accord du porteur du projet) :
+« chifoumi (ou shifumi, ou pierre-feuille-ciseaux) » dès la première phrase, « jeu de stratégie », « en ligne », une partie
+« Lis ton adversaire, suis tes stats », « Défie tes amis, joue en ligne » avant la carrière solo. Envoyée avec la version 1.1.3.
 
-> Le chifoumi devient un sport : duels, carrière et matchs commentés en direct.
+**Description courte** (80 caractères au plus, choisie le 2 décembre) :
 
-(77 caractères. Ancienne, du 22 octobre : « Pierre-Feuille-Ciseaux devient un sport : duels et tournois commentés en direct. »)
+> Le chifoumi (shifumi) devient un sport : duels en ligne et matchs commentés.
+
+(77 caractères. Avant : « Le chifoumi devient un sport : duels, carrière et matchs commentés en direct. » (6 novembre) ; « Pierre-Feuille-Ciseaux devient un sport : duels et tournois commentés en direct. » (22 octobre).)
 
 **Description complète** (4 000 caractères au plus ; le texte seul, prêt à copier, est dans `description.txt`) :
 
