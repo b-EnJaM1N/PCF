@@ -141,11 +141,17 @@ public class MainActivity extends ComponentActivity {
         });
         vue.setDownloadListener((adresse, agent, disposition, type, taille) -> ouvrirAilleurs(Uri.parse(adresse)));
 
+        // (2 décembre, retour des testeurs : le bouton retour fermait l'appli d'un coup depuis l'accueil) Sur l'accueil, il faut
+        // appuyer deux fois en moins de 2 secondes ; la première fois, un message le dit.
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            private long dernierRetour = 0;
             @Override
             public void handleOnBackPressed() {
-                if (vue.canGoBack()) vue.goBack();
-                else moveTaskToBack(true);
+                if (vue.canGoBack()) { vue.goBack(); return; }
+                long maintenant = System.currentTimeMillis();
+                if (maintenant - dernierRetour < 2000) { moveTaskToBack(true); return; }
+                dernierRetour = maintenant;
+                Toast.makeText(MainActivity.this, "Appuie encore une fois pour quitter", Toast.LENGTH_SHORT).show();
             }
         });
 

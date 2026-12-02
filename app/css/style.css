@@ -540,6 +540,13 @@ h2 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1
 
 /* Navigation : menu « Jouer », pages et match en plein écran */
 .icone { font-size: 1.25rem; line-height: 1; background: none; border: 1px solid rgba(255, 255, 255, .25); border-radius: 10px; padding: 6px 8px; cursor: pointer; }
+a.icone { text-decoration: none; display: inline-flex; align-items: center; }
+/* (2 décembre) Le bandeau « Ton avis compte ! » de l'appli Android (app.js, avisPlay) */
+.avis-bandeau { margin: 0 0 12px; padding: 12px 14px; border-radius: 14px; background: rgba(244, 197, 66, .12); border: 1px solid rgba(244, 197, 66, .45); text-align: center; }
+.avis-bandeau[hidden] { display: none; }
+.avis-bandeau p { margin: 0 0 10px; }
+.avis-bandeau > div { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.avis-bandeau .btn { margin: 0; text-decoration: none; }
 .retour-hub { margin: 0 0 10px; }
 /* Le bouton « ← Retour » bien visible (12 novembre, demande du porteur du projet : il était trop discret). */
 .retour-hub .linkbtn { font-size: 1rem; font-weight: 700; color: var(--line); text-decoration: none; padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .22); }
@@ -947,6 +954,10 @@ body[data-decouverte="3"] [data-palier="5"] { display: none !important; }
   .haut-droite .icone { padding: 5px 6px; font-size: 1.1rem; }
   .jetons-haut { padding: 4px 8px; font-size: .82rem; }
 }
+/* (2 décembre) Avec 📤 (partager) et ⭐ (avis, appli Android), la ligne du haut ne tient plus sur un téléphone : le nom
+   « HandSlam » s'efface (le logo reste), puis, sur les plus petits, le compteur des joueurs en ligne. */
+@media (max-width: 480px) { header .marque h1, header .marque .rule { display: none; } }
+@media (max-width: 440px) { header .en-ligne { display: none; } }
 
 /* Le pseudo proposé sur l'écran de fin (tant que le joueur n'en a pas) */
 .nom-fin { margin: 12px 0; padding: 12px; border: 1px solid var(--me); border-radius: 10px; }
