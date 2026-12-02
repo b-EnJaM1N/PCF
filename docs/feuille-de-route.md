@@ -17,7 +17,10 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   annoncée aux testeurs le 2 décembre. Consignes du service de test : publier 2 à 3 mises à jour pendant le test (faites :
   1.1.1 et 1.1.2 le 27 novembre, 1.1.3 le 2 décembre ; en prévoir une petite de plus vers le 7 décembre) ; **au 14e jour (vers le
   10 décembre)**, télécharger leur rapport (onglet Reports, réponses pré-remplies) et faire la demande de production dans la
-  Play Console sans attendre la fin des 16 jours. Vérifier dans Play Console › Statistiques que la
+  Play Console sans attendre la fin des 16 jours.
+  Bon signe (2 décembre) : dans le Play Store du porteur du projet, « Réussites Play » (le temps de jeu compté par Google)
+  avance depuis le passage en WebView (9 heures), alors qu'il ne bougeait presque pas lors des deux tests précédents en TWA :
+  Google compte enfin le temps passé dans HandSlam. Vérifier dans Play Console › Statistiques que la
   durée d'utilisation est enfin comptée. Réponses et journal : `docs/play-store/demande-production.md`.
 - Dernière fusion en ligne : **#464** (2 décembre). Événement de Noël actif (calendrier de l'Avent, guirlande).
 - **Priorité 1 en cours** : mesure « a passé l'écran du logo » dans le parcours des nouveaux (2 décembre, étape SQL 94) ;
