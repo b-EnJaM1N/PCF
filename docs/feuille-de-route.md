@@ -20,7 +20,10 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   Play Console sans attendre la fin des 16 jours.
   Bon signe (2 décembre) : dans le Play Store du porteur du projet, « Réussites Play » (le temps de jeu compté par Google)
   avance depuis le passage en WebView (9 heures), alors qu'il ne bougeait presque pas lors des deux tests précédents en TWA :
-  Google compte enfin le temps passé dans HandSlam. Vérifier dans Play Console › Statistiques que la
+  Google compte enfin le temps passé dans HandSlam. **Confirmé dans la Play Console › Statistiques (vu le 3 décembre)** : durée
+  d'utilisation à 0 h tous les jours jusqu'au 24 novembre, puis 0,92 h le 25 et 3,31 h le 26 (les jours suivants pas encore
+  remplis : Google a quelques jours de retard) ; durée moyenne par appareil actif passée d'environ 0 à près de 50 min par jour ;
+  11 à 14 utilisateurs ayant installé l'appli (France, 1 à 2 en Indonésie). Vérifier dans Play Console › Statistiques que la
   durée d'utilisation est enfin comptée. Réponses et journal : `docs/play-store/demande-production.md`.
 - Dernière fusion en ligne : **#464** (2 décembre). Événement de Noël actif (calendrier de l'Avent, guirlande).
 - **Priorité 1 en cours** : mesure « a passé l'écran du logo » dans le parcours des nouveaux (2 décembre, étape SQL 94) ;
