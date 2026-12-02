@@ -20,6 +20,21 @@
     "vo_09b_dossier": "Dans HandSlam, chaque adversaire a son dossier : ses habitudes, ses réflexes.",
     "vo_09c_change": "Léa vient de perdre un point… et après un point perdu, elle change toujours.",
     "vo_09d_toi": "Mais HandSlam lit aussi ton jeu. Et toi… qu'est-ce que tu laisses voir ?",
-    "vo_09e_fin": "Défie tes amis sur HandSlam point èf-èr."
+    "vo_09e_fin": "Défie tes amis sur HandSlam point èf-èr.",
+    "vo_09a_hasard_energie": {
+      "texte": "Le chifoumi… c'est du hasard ?!",
+      "stability": 0.3,
+      "style": 0.6
+    },
+    "vo_09a_hasard_energie_b": {
+      "texte": "Alors, le chifoumi ? C'est du hasard ?!",
+      "stability": 0.3,
+      "style": 0.6
+    },
+    "vo_09f_fin_club": {
+      "texte": "Défie tes amis sur HandSlam point èf-èr. Rejoins le club !",
+      "stability": 0.35,
+      "style": 0.5
+    }
   }
 }
