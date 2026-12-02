@@ -204,6 +204,7 @@ document.addEventListener("pointerdown", jouerIntroHymne, { once: true, capture:
   const entrer = () => {
     if (el.classList.contains("entre")) return;
     el.classList.add("entre");
+    compterEtapePremier(envoyerParcours, "entre");   // (le parcours des nouveaux, anonyme : il a passé l'écran du logo ; étape 94)
     jouerIntroHymne();
     setTimeout(() => { el.classList.add("part"); setTimeout(() => { el.hidden = true; }, 950); }, reduitMouvement() ? 300 : 2800);
   };
