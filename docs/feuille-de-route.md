@@ -14,7 +14,10 @@ le porteur du projet jouent-ils entre eux dans la durée ?
 - **Play Store : nouveau test fermé en cours** avec l'appli WebView et des testeurs en plus (le porteur du projet garde les
   détails de son côté) : **6e jour sur 16 le 2 décembre** (le programme du test dure 16 jours) → fin vers le **12 décembre**,
   puis nouvelle demande d'accès à la production (Google : pas avant le 8 décembre). 15 testeurs sur 15. Version 1.1.3
-  annoncée aux testeurs le 2 décembre. Vérifier dans Play Console › Statistiques que la
+  annoncée aux testeurs le 2 décembre. Consignes du service de test : publier 2 à 3 mises à jour pendant le test (faites :
+  1.1.1 et 1.1.2 le 27 novembre, 1.1.3 le 2 décembre ; en prévoir une petite de plus vers le 7 décembre) ; **au 14e jour (vers le
+  10 décembre)**, télécharger leur rapport (onglet Reports, réponses pré-remplies) et faire la demande de production dans la
+  Play Console sans attendre la fin des 16 jours. Vérifier dans Play Console › Statistiques que la
   durée d'utilisation est enfin comptée. Réponses et journal : `docs/play-store/demande-production.md`.
 - Dernière fusion en ligne : **#464** (2 décembre). Événement de Noël actif (calendrier de l'Avent, guirlande).
 - **Priorité 1 en cours** : mesure « a passé l'écran du logo » dans le parcours des nouveaux (2 décembre, étape SQL 94) ;
