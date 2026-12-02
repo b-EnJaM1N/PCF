@@ -34,6 +34,9 @@ faut beaucoup de joueurs ; en attendant, on garde le barème actuel (plancher à
 
 ## À faire en priorité (décisions du 30 novembre et du 1er décembre)
 
+   - **À la sortie publique** : la vidéo de présentation pour la fiche du Play Store (champ « Vidéo », lien YouTube au format
+     watch?v=…), avec un écran de fin « Disponible sur le Play Store et sur handslam.fr » au lieu de « Bientôt sur le Play
+     Store » ; voir si une version horizontale s'affiche mieux sur la fiche.
 1. **Les nouveaux venus du site ne jouent pas** (30 novembre : 16 nouveaux du site en trois jours, 2 seulement touchent « Jouer mon
    premier match »). D'abord mesurer : une étape « a passé l'écran du logo » dans le parcours (anonyme), pour savoir si l'écran
    « Touche l'écran pour entrer » les fait partir ; puis améliorer l'accueil selon le résultat.
