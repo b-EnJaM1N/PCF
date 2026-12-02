@@ -35,6 +35,21 @@
       "texte": "Défie tes amis sur HandSlam point èf-èr. Rejoins le club !",
       "stability": 0.35,
       "style": 0.5
+    },
+    "vo_09d_toi_energie": {
+      "texte": "Mais HandSlam lit aussi ton jeu ! Et toi, qu'est-ce que tu laisses voir ?",
+      "stability": 0.3,
+      "style": 0.6
+    },
+    "vo_09g_fin_site": {
+      "texte": "Défie tes amis sur HandSlam poin èf èr.",
+      "stability": 0.35,
+      "style": 0.5
+    },
+    "vo_09h_club": {
+      "texte": "Rejoins le club !",
+      "stability": 0.25,
+      "style": 0.8
     }
   }
 }
