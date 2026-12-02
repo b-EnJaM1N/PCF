@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Le plan du site pour les moteurs de recherche (15 novembre). Ajouter ici chaque nouvel article des Cahiers. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://handslam.fr/</loc></url>
+  <url><loc>https://handslam.fr/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://handslam.fr/mentions.html</loc></url>
   <url><loc>https://handslam.fr/revue-humain-trop-humain.html</loc></url>
   <url><loc>https://handslam.fr/revue-ouverture-feinte-contre-feinte.html</loc></url>
