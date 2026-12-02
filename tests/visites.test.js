@@ -65,3 +65,30 @@ test("les robots connus ne comptent pas comme visiteurs ; les vrais téléphones
   ];
   for (const ua of vrais) assert.equal(estRobot({ ua }), false, ua);
 });
+
+test("le parcours des nouveaux : l'écran du logo passé, compté une seule fois, même touché avant la réponse du serveur", async () => {
+  const { compterVisite, compterEtapePremier } = await import("../app/js/visites.js");
+  const memoire = new Map();
+  globalThis.localStorage = { getItem: k => memoire.has(k) ? memoire.get(k) : null, setItem: (k, v) => memoire.set(k, String(v)), removeItem: k => memoire.delete(k) };
+  globalThis.location = { pathname: "/", hostname: "handslam.fr" };
+  globalThis.document ??= { referrer: "" };
+  globalThis.matchMedia ??= () => ({ matches: false });
+  const envois = [];
+  const parcours = (origine, arrivee, etape) => { envois.push(etape); return Promise.resolve(); };
+  try {
+    // un ancien joueur (déjà venu, sans jour d'arrivée de nouveau) : rien
+    memoire.set("pcf:visiteJour", JSON.stringify("2026-11-01"));
+    compterEtapePremier(parcours, "entre");
+    assert.deepEqual(envois, []);
+    memoire.clear();
+    // un nouveau touche l'écran du logo avant que le serveur ait noté son arrivée : l'étape part juste après « arrive »
+    compterEtapePremier(parcours, "entre");
+    assert.deepEqual(envois, []);
+    compterVisite(() => Promise.resolve(), true, parcours);
+    await new Promise(r => setTimeout(r, 0));
+    assert.deepEqual(envois, ["arrive", "entre"]);
+    // touché une deuxième fois : rien de plus
+    compterEtapePremier(parcours, "entre");
+    assert.deepEqual(envois, ["arrive", "entre"]);
+  } finally { delete globalThis.localStorage; delete globalThis.location; }
+});

@@ -543,6 +543,13 @@ en ligne compte toujours les siens.
    accepte le défi, gardé jusqu'à une heure après l'heure prévue (pas de forfait : ensuite, annulé sans vainqueur).
 2. **Mettre à jour la fonction « Notifier »** (même manipulation) : une notification de défi programmé ouvre « Défis »
 
+## 1 nonagies quattuor. L'écran du logo dans le parcours des nouveaux (étape 94)
+
+1. Même manipulation que d'habitude avec [`etape-94-ecran-logo.sql`](etape-94-ecran-logo.sql), **après** l'étape 59
+   (version brute : https://raw.githubusercontent.com/b-EnJaM1N/PCF/main/supabase/etape-94-ecran-logo.sql).
+   Une colonne « entre » dans le parcours des nouveaux : ceux qui ont touché l'écran du logo (« Touche l'écran pour entrer »).
+   Anonyme, comme le reste du parcours. La requête pour lire les chiffres est en tête du fichier.
+
 ## 1 nonagies tres. Les décors de camp de Noël (étape 93)
 
 1. Même manipulation que d'habitude avec [`etape-93-decors-camp.sql`](etape-93-decors-camp.sql), **après** l'étape 92

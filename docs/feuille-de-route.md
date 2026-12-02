@@ -16,6 +16,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   nouvelle demande d'accès à la production (Google : pas avant le 8 décembre). Vérifier dans Play Console › Statistiques que la
   durée d'utilisation est enfin comptée. Réponses et journal : `docs/play-store/demande-production.md`.
 - Dernière fusion en ligne : **#464** (2 décembre). Événement de Noël actif (calendrier de l'Avent, guirlande).
+- **Priorité 1 en cours** : mesure « a passé l'écran du logo » dans le parcours des nouveaux (2 décembre, étape SQL 94) ;
+  chiffres à lire vers le 9 décembre. Bracelets posés sur le poignet du gant (fusion #467).
 - Abandonné : le paquet PWABuilder n° 6 pour l'icône des notifications (la WebView n'en a pas).
 
 **Entraînement (24 novembre au soir, amélioration demandée par le porteur du projet)** : les bots rangés en Débutants, Confirmés,
@@ -34,6 +36,9 @@ faut beaucoup de joueurs ; en attendant, on garde le barème actuel (plancher à
 1. **Les nouveaux venus du site ne jouent pas** (30 novembre : 16 nouveaux du site en trois jours, 2 seulement touchent « Jouer mon
    premier match »). D'abord mesurer : une étape « a passé l'écran du logo » dans le parcours (anonyme), pour savoir si l'écran
    « Touche l'écran pour entrer » les fait partir ; puis améliorer l'accueil selon le résultat.
+   **2 décembre : la mesure est faite** (étape SQL 94, colonne `entre` du parcours, envoyée au toucher de l'écran du logo, une
+   seule fois par téléphone). Lire les chiffres d'ici une semaine environ (requête en tête de `supabase/etape-94-ecran-logo.sql`) :
+   si beaucoup de nouveaux n'entrent pas, alléger ou retirer l'écran du logo pour eux ; sinon, regarder l'accueil lui-même.
 2. **Sets et matchs arrachés / envolés** (idée et choix du porteur du projet, 1er décembre) :
    - arraché : set (ou match) gagné après avoir eu au moins une balle de set (de match) contre soi ; envolé : set (match) perdu
      après avoir eu au moins une balle de set (de match). Un même set ne compte qu'une fois (dans la catégorie match s'il y avait
