@@ -24,6 +24,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
 - **Table des notes (3 décembre, demande du porteur du projet)** : sous la carte, pli « 📊 Table des notes », comme une table
   hongroise : chaque note de 99 à 50 et le % qu'il faut (Imprévisibilité, Punch, Flair, Mental, Sang-froid, Résistance,
   Victoires), tirée des barèmes (`tableDesNotes`) ; les notes du joueur surlignées.
+  Le même jour : la table des bonus en dessous (de +5 à −5 points, la fourchette de % ; `tableDesBonus`) et, sous la carte, le
+  détail de chaque note du joueur (« 35,8 % → 89 au barème · ramenée à … faute de preuves · smashs +3 · ouvertures +2 = 94 »).
 - **Appli Android : version WebView depuis le 25 novembre** (dossier `android/`, mode d'emploi dans `android/LISEZMOI.md`) ; plus
   de PWABuilder. Sans notifications. Versions : 1.1.0 (paquet 6), 1.1.1, 1.1.2, 1.1.3 (2 décembre). Pourquoi : en TWA, Android
   comptait le temps de jeu pour Chrome, et la Play Console ne voyait que quelques secondes d'utilisation par jour pour tous les

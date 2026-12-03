@@ -93,6 +93,13 @@ export function pourcentagePour(bareme, note) {
   }
   return null;
 }
+// (3 décembre, demande du porteur du projet) La table des bonus : pour chaque nombre de points (de +5 à −5), la fourchette de %
+// qui le donne (bonus complet ; le bonus est arrondi, d'où les fourchettes de 2 %). → [{ points, pc: { cle: [de, à] ou null } }],
+// de : null = « moins de », à : null = « et plus ».
+export const BONUS_TABLE = [["smash", "Smashs gagnants (Flair)", 100 / 3, 5, SMASHS_FLAIR, "smashs"], ["ouv", "Ouvertures contre les habitués (Flair)", 100 / 3, 3, OUVERTURES_FLAIR, "ouvertures"],
+  ["rep", "Smashs repoussés (Imprévisibilité)", 200 / 3, 3, SMASHS_IMP, "smashs encaissés"]];
+export const tableDesBonus = () => [5, 4, 3, 2, 1, 0, -1, -2, -3, -4, -5].map(points => ({ points, pc: Object.fromEntries(BONUS_TABLE.map(([cle, , centre, max]) =>
+  [cle, Math.abs(points) > max ? null : [points === -max ? null : centre + 2 * points - 1, points === max ? null : centre + 2 * points + 1]])) }));
 export const tableDesNotes = () => Array.from({ length: 50 }, (_, i) => 99 - i).map(note => ({ note, pc: Object.fromEntries(COLONNES_TABLE.map(([c]) => [c, pourcentagePour(BAREMES[c], note)])) }));
 // Les repères, en clair (« Le détail du calcul », sous la carte).
 const reperes = (b, unite = " %") => b.filter(([, n]) => [50, 90, 99].includes(n)).map(([x, n]) => `${Math.round(x)}${unite} = ${n}`).join(" · ");
@@ -151,23 +158,35 @@ export function notesDe(P) {
   // (3 décembre) le Flair, avec le bonus de smash (seulement quand le Flair a sa note)
   const flairBase = notePc(...lectures, BAREMES.FLA, PREUVES.FLA);
   const flair = flairBase === rien ? rien : `${Math.max(NOTE_MIN, Math.min(99, Number(flairBase) + bonusSmash(h.smashsReussis || 0, h.smashsTentes || 0) + bonusOuvertures(h.ouverturesConnues)))}`;
+  // (3 décembre, demande du porteur du projet) le détail de ma note : le %, la note du barème, l'effet des preuves, les bonus
+  const fmt = x => (Math.round(x * 10) / 10).toLocaleString("fr-FR");
+  const detail = (pc, n, bareme, besoin, bonus = [], unite = " %") => {
+    if (pc === null || pc === undefined || !n) return null;
+    const base = noteBareme(pc, bareme), prouvee = avecPreuves(base, n, besoin), plus = bonus.filter(([, b]) => b);
+    let t = `${fmt(pc)}${unite} → ${base} au barème`;
+    if (prouvee !== base) t += ` · ramenée à ${prouvee} faute de preuves (${Math.round(n).toLocaleString("fr-FR")} sur les ${besoin.toLocaleString("fr-FR")} qu'il faut)`;
+    if (plus.length) t += plus.map(([nom, b]) => ` · ${nom} ${b > 0 ? "+" : "−"}${Math.abs(b)}`).join("") + ` = ${Math.max(NOTE_MIN, Math.min(99, prouvee + plus.reduce((s, [, b]) => s + b, 0)))}`;
+    return t;
+  };
+  const dPc = ([a, b], bareme, besoin, bonus) => (b ? detail((100 * a) / b, b, bareme, besoin, bonus) : null);
+  const bonusFlair = ok ? [["smashs", bonusSmash(h.smashsReussis || 0, h.smashsTentes || 0)], ["ouvertures", bonusOuvertures(h.ouverturesConnues)]] : [];
   // (20 novembre : une phrase courte par note ; le calcul, à déplier à part ; textes validés par le porteur du projet)
   return [
-    { code: "IMP", nom: "Imprévisibilité", valeur: imp === null ? rien : `${Math.max(NOTE_MIN, Math.min(99, avecPreuves(noteBareme(imp, BAREMES.IMP), h.lisibles, PREUVES.IMP) + bonusRepousses(h.smashsRepousses || 0, h.smashsSubis || 0)))}`, aide: "ton jeu est-il difficile à deviner ?",
+    { detail: imp === null ? null : detail(imp, h.lisibles, BAREMES.IMP, PREUVES.IMP, [["smashs repoussés", bonusRepousses(h.smashsRepousses || 0, h.smashsSubis || 0)]]), code: "IMP", nom: "Imprévisibilité", valeur: imp === null ? rien : `${Math.max(NOTE_MIN, Math.min(99, avecPreuves(noteBareme(imp, BAREMES.IMP), h.lisibles, PREUVES.IMP) + bonusRepousses(h.smashsRepousses || 0, h.smashsSubis || 0)))}`, aide: "ton jeu est-il difficile à deviner ?",
       calcul: "l'appli essaie de deviner ton prochain coup à partir de tes habitudes. Moins elle y arrive, mieux c'est. Deviné 7 coups sur 10 ou plus → 50 · 1 sur 2 → 67 · un peu moins d'1 sur 2 → 70 · 1 sur 3 (comme le hasard) → 90 · 1 sur 5 → 99. Plus un petit bonus (jusqu'à +3) si tu repousses les smashs des joueurs plus souvent que le hasard (2 sur 3), ou un malus (jusqu'à −3) sinon, complet à partir de 100 smashs encaissés." },
-    { code: "PUN", nom: "Punch", valeur: notePc(...points, BAREMES.PUN, PREUVES.PUN), aide: "combien de tes coups marquent le point",
+    { detail: dPc(points, BAREMES.PUN, PREUVES.PUN), code: "PUN", nom: "Punch", valeur: notePc(...points, BAREMES.PUN, PREUVES.PUN), aide: "combien de tes coups marquent le point",
       calcul: "sur tous tes coups, égalités comprises, combien marquent le point. 31 sur 100 ou moins → 50 · 1 sur 3 (le hasard) → 70 · 36 sur 100 → 90 · 38,5 sur 100 → 99 · la note ne s'éloigne de 70 qu'avec beaucoup de coups joués" },
-    { code: "POL", nom: "Polyvalence", valeur: div === null ? rien : `${avecPreuves(noteBareme(div, BAREMES.DIV), h.signes.reduce((x, y) => x + y, 0), PREUVES.POL)}`, aide: "l'équilibre entre tes trois signes",
+    { detail: div === null ? null : detail(div, h.signes.reduce((x, y) => x + y, 0), BAREMES.DIV, PREUVES.POL, [], " sur 100 (l'équilibre de tes signes)"), code: "POL", nom: "Polyvalence", valeur: div === null ? rien : `${avecPreuves(noteBareme(div, BAREMES.DIV), h.signes.reduce((x, y) => x + y, 0), PREUVES.POL)}`, aide: "l'équilibre entre tes trois signes",
       calcul: "tes trois signes sont-ils joués autant les uns que les autres ? 40 % / 30 % / 30 % → 70 · 35 / 33 / 32 → 90 · exactement un tiers chacun → 99 · un signe joué 60 % du temps ou plus → 50" },
-    { code: "MEN", nom: "Mental", valeur: notePc(...sgf, BAREMES.MEN, PREUVES.MEN), aide: "les moments décisifs que tu remportes",
+    { detail: dPc(sgf, BAREMES.MEN, PREUVES.MEN), code: "MEN", nom: "Mental", valeur: notePc(...sgf, BAREMES.MEN, PREUVES.MEN), aide: "les moments décisifs que tu remportes",
       calcul: "dans les moments décisifs (tes balles de set et de match, celles de ton adversaire, les sets décisifs), combien tu en remportes. Un set arraché (gagné après une balle de set contre toi) compte comme 3 à 5 réussites, selon le nombre de balles sauvées, un match arraché comme 5 à 7 ; un set ou un match envolé (perdu après une balle de set ou de match pour toi), comme autant d'échecs. 44 sur 100 ou moins → 50 · la moitié → 70 · 56 sur 100 → 90 · 62 sur 100 → 99" },
-    { code: "FLA", nom: "Flair", valeur: flair, aide: "les points que tu marques quand ton adversaire a une habitude",
+    { detail: dPc(lectures, BAREMES.FLA, PREUVES.FLA, bonusFlair), code: "FLA", nom: "Flair", valeur: flair, aide: "les points que tu marques quand ton adversaire a une habitude",
       calcul: `quand ton adversaire a une habitude bien installée dans le match (par exemple, il rejoue le signe qui vient de gagner), combien de ces coups-là te donnent le point. 31 sur 100 ou moins → 50 · 1 sur 3 (le hasard) → 70 · 36 sur 100 → 90 · 38,5 sur 100 → 99 · à partir de ${MINIMUM.FLA} occasions. Bonus des smashs (on smashe quand on croit avoir lu l'adversaire) : 1 point de plus tous les 2 % de smashs gagnants au-dessus d'un tiers (1 point de moins en dessous), au plus ±5, pleinement à partir de ${SMASHS_FLAIR} smashs. Bonus des ouvertures (le 1er coup de chaque set, contre un joueur déjà affronté au moins 3 fois : tu connais ses habitudes) : 1 point de plus tous les 2 % d'ouvertures gagnées au-dessus d'un tiers (1 point de moins en dessous), au plus ±3, pleinement à partir de ${OUVERTURES_FLAIR} ouvertures` },
-    { code: "RÉS", nom: "Résistance", valeur: notePc(...resistance, BAREMES.RES, PREUVES.RES), aide: "éviter de perdre le point quand tu ne le marques pas",
+    { detail: dPc(resistance, BAREMES.RES, PREUVES.RES), code: "RÉS", nom: "Résistance", valeur: notePc(...resistance, BAREMES.RES, PREUVES.RES), aide: "éviter de perdre le point quand tu ne le marques pas",
       calcul: `quand tu ne marques pas le point, combien de fois tu évites de le perdre (une égalité plutôt qu'un point perdu). 45 sur 100 ou moins → 50 · la moitié (le hasard) → 70 · 55 sur 100 → 90 · 6 sur 10 → 99 · à partir de ${MINIMUM.RES} coups` },
-    { code: "SGF", nom: "Sang-froid", valeur: notePc(...calme, BAREMES.SGF, PREUVES.SGF), aide: "garder ton calme après deux points perdus d'affilée",
+    { detail: dPc(calme, BAREMES.SGF, PREUVES.SGF), code: "SGF", nom: "Sang-froid", valeur: notePc(...calme, BAREMES.SGF, PREUVES.SGF), aide: "garder ton calme après deux points perdus d'affilée",
       calcul: `après deux points perdus d'affilée (les égalités ne comptent pas), combien de fois tu gagnes le point suivant (beaucoup paniquent et deviennent prévisibles). 44 sur 100 ou moins → 50 · la moitié (le hasard) → 70 · 56 sur 100 → 90 · 62 sur 100 → 99 · à partir de ${MINIMUM.SGF} occasions` },
-    { code: "VIC", nom: "Victoires", valeur: notePc(...vic, BAREMES.VIC, PREUVES.VIC), aide: "les matchs que tu gagnes",
+    { detail: dPc(vic, BAREMES.VIC, PREUVES.VIC), code: "VIC", nom: "Victoires", valeur: notePc(...vic, BAREMES.VIC, PREUVES.VIC), aide: "les matchs que tu gagnes",
       calcul: "sur tous tes matchs, combien tu en gagnes. Aucun → 50 · la moitié → 70 · 6 sur 10 → 90 · 7 sur 10 → 99" },
   ];
 }

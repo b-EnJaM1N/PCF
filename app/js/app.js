@@ -13,7 +13,7 @@ import { histoireDuMatch } from "./une-logique.js";
 import { filVisible, matchDuDuel, hasardFixe, etapeDuDuel } from "./fil-cercle.js";
 import { dessinerUne } from "./une.js";
 import { dessinerStats } from "./image-stats.js";
-import { carteDe, notesDe, texteRang, rangDe, texteCoefs, partBots, HUMAINS_POUR_CARTE, tableDesNotes, COLONNES_TABLE } from "./carte-logique.js";
+import { carteDe, notesDe, texteRang, rangDe, texteCoefs, partBots, HUMAINS_POUR_CARTE, tableDesNotes, COLONNES_TABLE, tableDesBonus, BONUS_TABLE } from "./carte-logique.js";
 import { dessinerCarte } from "./carte.js";
 import { installerComparaison } from "./comparer-cartes.js";
 import { installerNoel, noelActif, pouvoirNoel, remettreBoutons, jourDeNoel } from "./noel.js";
@@ -2091,9 +2091,11 @@ function renderCarte() {
     const kb = partBots(P), nh = P.parAdv?.humains?.matchs || 0;
     $("carteNotes").innerHTML = (kb > 0 && c.generale !== null ? `<li>🤖 Tes matchs contre les bots comptent encore pour ${Math.round(100 * kb)} % (${nh} match${nh > 1 ? "s" : ""} contre des joueurs sur ${HUMAINS_POUR_CARTE}).</li>` : "")
       + `<li><b>GÉNÉRAL ${c.generale ?? "–"}</b> · la moyenne de tes huit notes (${esc(texteCoefs())} ; une note pas encore calculée compte 70)</li>`
-      + notes.map(n => `<li><b>${n.code} ${n.valeur}</b> · ${esc(n.nom)} : ${esc(n.aide)}</li>`).join("");
+      + notes.map(n => `<li><b>${n.code} ${n.valeur}</b> · ${esc(n.nom)} : ${esc(n.aide)}${n.detail ? `<br><small class="note-detail">${esc(n.detail)}</small>` : ""}</li>`).join("");   // (3 décembre : le détail de ma note)
     $("carteCalcul").innerHTML = notes.map(n => `<li><b>${esc(n.nom)}</b> : ${esc(n.calcul)}</li>`).join("");   // (« Le détail du calcul »)
     // (3 décembre) la table des notes (tirée des barèmes) ; les notes de ce joueur, surlignées
+    const pcBonus = x => (Math.round(x * 10) / 10).toLocaleString("fr-FR");
+    $("tableBonus").innerHTML = `<table><thead><tr><th>Points</th>${BONUS_TABLE.map(([, nom]) => `<th>${nom}</th>`).join("")}</tr></thead><tbody>${tableDesBonus().map(l => `<tr${l.points === 0 ? ' class="repere"' : ""}><th>${l.points > 0 ? "+" : l.points < 0 ? "−" : ""}${Math.abs(l.points)}</th>${BONUS_TABLE.map(([c]) => { const r = l.pc[c]; return `<td>${!r ? "–" : r[0] === null ? `moins de ${pcBonus(r[1])} %` : r[1] === null ? `${pcBonus(r[0])} % et plus` : `${pcBonus(r[0])} à ${pcBonus(r[1])} %`}</td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
     const miennes = Object.fromEntries(notes.map(n => [n.code === "RÉS" ? "RES" : n.code, Number(n.valeur)]));
     $("tableNotes").innerHTML = `<table><thead><tr><th>Note</th>${COLONNES_TABLE.map(([, nom]) => `<th>${nom}</th>`).join("")}</tr></thead><tbody>${tableDesNotes().map(l => `<tr${[50, 70, 90, 99].includes(l.note) ? ' class="repere"' : ""}><th>${l.note}</th>${COLONNES_TABLE.map(([c]) => `<td${miennes[c] === l.note ? ' class="moi"' : ""}>${l.pc[c] === null ? "–" : `${(Math.round(l.pc[c] * 10) / 10).toLocaleString("fr-FR")} %`}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
     await preparerPartage(canvas, { img: $("carteImg"), partager: $("cartePartager"), enregistrer: $("carteEnregistrer"), msg: $("carteMsg"),
