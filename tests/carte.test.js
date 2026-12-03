@@ -155,3 +155,36 @@ test("Flair : le bonus des ouvertures contre les habitués (±3 au plus, complet
   assert.equal(bonusOuvertures([30, 60, 60]), -3, "20 % : au plus −3");
   assert.equal(bonusOuvertures([12, 10, 8]), 1, "40 % sur 30 ouvertures : +3 réduit à 20 %");
 });
+
+// (3 décembre, demande du porteur du projet) la table des notes : l'inverse des barèmes, note par note
+test("table des notes : de 99 à 50, le % qu'il faut ; il redonne la note avec le barème", async () => {
+  const { tableDesNotes, COLONNES_TABLE, BAREMES, noteBareme } = await import("../app/js/carte-logique.js");
+  const t = tableDesNotes();
+  assert.equal(t.length, 50); assert.equal(t[0].note, 99); assert.equal(t.at(-1).note, 50);
+  const l90 = t.find(l => l.note === 90);
+  assert.equal(l90.pc.PUN, 36); assert.equal(Math.round(l90.pc.IMP * 10) / 10, 33.3); assert.equal(l90.pc.VIC, 60);
+  for (const l of t) for (const [c] of COLONNES_TABLE) if (l.pc[c] !== null) assert.equal(noteBareme(l.pc[c], BAREMES[c]), l.note, `${c} ${l.note}`);
+});
+
+// (3 décembre, demande du porteur du projet) le détail de chaque note (barème, preuves, bonus) et la table des bonus
+test("le détail d'une note retombe sur la note ; la table des bonus donne le bon nombre de points", async () => {
+  const { tableDesBonus, bonusSmash, bonusRepousses } = await import("../app/js/carte-logique.js");
+  const P = profilParDefaut();
+  P.parAdv = { humains: { ...jeuVide(), matchs: 40, victoires: 25, signes: [400, 350, 300], apresVictoire: 500, apresDefaite: 450, egalites: 350,
+    devines: 300, lisibles: 1000, flairOccasions: 600, flairPoints: 215, smashsTentes: 150, smashsReussis: 60, ouverturesConnues: [40, 30, 30],
+    smashsSubis: 50, smashsRepousses: 37, calmeOccasions: 100, calmePoints: 55 }, bots: jeuVide() };
+  for (const n of notesDe(P)) {
+    if (!n.detail) continue;
+    const fin = n.detail.includes(" = ") ? n.detail.split(" = ").at(-1) : (n.detail.match(/ramenée à (\d+)/) || n.detail.match(/→ (\d+)/))[1];
+    assert.equal(fin, n.valeur, `${n.code} : ${n.detail}`);
+  }
+  const fla = notesDe(P).find(n => n.code === "FLA").detail;
+  assert.match(fla, /smashs \+\d · ouvertures \+\d = /);
+  // la table : le milieu de chaque fourchette donne bien ce nombre de points (bonus complet)
+  for (const l of tableDesBonus()) {
+    const [de, a] = l.pc.smash, x = de === null ? a - 0.5 : a === null ? de + 0.5 : (de + a) / 2;
+    assert.equal(bonusSmash(x * 3, 300), l.points, `smash ${l.points}`);
+    if (l.pc.rep) { const [d2, a2] = l.pc.rep, y = d2 === null ? a2 - 0.5 : a2 === null ? d2 + 0.5 : (d2 + a2) / 2; assert.equal(bonusRepousses(y * 2, 200), l.points, `rep ${l.points}`); }
+    else assert.ok(Math.abs(l.points) > 3);
+  }
+});
