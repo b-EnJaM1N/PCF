@@ -1689,7 +1689,7 @@ try { vueJeu = localStorage.getItem("hs_vue_jeu") || "humains"; } catch { /* rie
 let recupEnCours = false;
 async function recupererJeuPasse() {
   const uid = compteUI?.session()?.user?.id;
-  if (P.parAdvVersion >= 13 || recupEnCours || !uid) return;
+  if (P.parAdvVersion >= 14 || recupEnCours || !uid) return;
   recupEnCours = true;
   try {
     const duels = [];
@@ -1703,19 +1703,19 @@ async function recupererJeuPasse() {
     const h = jeuDepuisDuels(duels, uid, bots);
     // (27 novembre) le Sang-froid sans les égalités : celui compté contre les bots avec l'ancienne règle repart de zéro
     if (!(P.parAdvVersion >= 10) && P.parAdv?.bots) { P.parAdv.bots.calmeOccasions = 0; P.parAdv.bots.calmePoints = 0; }
-    P.parAdv = { humains: h, bots: jeuMoins(P, h) }; P.parAdvRecupere = Date.now(); P.parAdvVersion = 13;   // (2 : avec les victoires ; 3 : les balles, les sets décisifs, les lectures ; 4 : les lectures ratées ; 5 : le Flair ; 6 : l'Endurance, les égalités ; 7 : les ouvertures ; 8 : le nouveau Flair ; 9 : le Sang-froid ; 10 : le Sang-froid sans les égalités ; 11 : l'entêtement ; 12 : les sets et matchs arrachés ou envolés ; 13 : les smashs adverses repoussés)
+    P.parAdv = { humains: h, bots: jeuMoins(P, h) }; P.parAdvRecupere = Date.now(); P.parAdvVersion = 14;   // (2 : avec les victoires ; 3 : les balles, les sets décisifs, les lectures ; 4 : les lectures ratées ; 5 : le Flair ; 6 : l'Endurance, les égalités ; 7 : les ouvertures ; 8 : le nouveau Flair ; 9 : le Sang-froid ; 10 : le Sang-froid sans les égalités ; 11 : l'entêtement ; 12 : les sets et matchs arrachés ou envolés ; 13 : les smashs adverses repoussés ; 14 : les ouvertures contre les joueurs déjà affrontés)
     sauverP();
   } catch (e) { console.warn("Mon jeu : matchs passés", e); }
   recupEnCours = false;
   if (!$("viewProfile").hidden) renderMonJeu();
 }
 function renderMonJeu() {
-  if (!(P.parAdvVersion >= 13) && compteUI?.session()?.user) recupererJeuPasse();
+  if (!(P.parAdvVersion >= 14) && compteUI?.session()?.user) recupererJeuPasse();
   // (sans compte et sans duel joué : tous les matchs passés étaient contre des bots)
-  else if (!(P.parAdvVersion >= 13) && !compteUI?.session()?.user && !P.duelsFinis) {
+  else if (!(P.parAdvVersion >= 14) && !compteUI?.session()?.user && !P.duelsFinis) {
     if (!(P.parAdvVersion >= 10) && P.parAdv?.bots) { P.parAdv.bots.calmeOccasions = 0; P.parAdv.bots.calmePoints = 0; }
     const h = P.parAdv?.humains || jeuVide();
-    P.parAdv = { humains: h, bots: jeuMoins(P, h) }; P.parAdvRecupere = Date.now(); P.parAdvVersion = 13; sauverP();
+    P.parAdv = { humains: h, bots: jeuMoins(P, h) }; P.parAdvRecupere = Date.now(); P.parAdvVersion = 14; sauverP();
   }
   $("gameBody").innerHTML = htmlJeu(P, vueJeu, { enCours: recupEnCours, connecte: !!compteUI?.session()?.user });
   $("gameBody").querySelectorAll(".jeu-vue").forEach(b => b.addEventListener("click", () => {
@@ -1754,6 +1754,7 @@ function htmlJeu(Q, vue, { enCours = false, connecte = true, autre = null, duels
         ${lnInfo("Sang-froid", (() => { const c = calmeDe(Q, vue, V); return pcRatio(c[0], c[1], "–"); })(), "Après deux points perdus d'affilée, le point suivant gagné quand même (beaucoup paniquent et deviennent prévisibles). Les égalités ne comptent pas. Au hasard : 50 %. Contre les bots, compté depuis le 27 novembre 2026.")}
         <div class="ln"><span>Ouvertures gagnées</span><span>${(() => { const o = ouverturesDe(Q, vue, V) || []; return pcRatio(o[0] || 0, (o[0] || 0) + (o[1] || 0) + (o[2] || 0)); })()}</span></div>
         <div class="ln"><span>Smashs gagnants</span><span>${pcRatio(V.smashsReussis, V.smashsTentes, "Aucun pour l'instant")}</span></div>
+        ${vue === "bots" ? "" : (() => { const o = (vue === "total" ? Q.parAdv?.humains : V)?.ouverturesConnues || []; return lnInfo("Ouvertures contre les habitués", pcRatio(o[0] || 0, (o[0] || 0) + (o[1] || 0) + (o[2] || 0), "Aucune pour l'instant"), "Le 1er coup de chaque set, gagné, contre un joueur que tu avais déjà affronté au moins 3 fois : tu connais ses habitudes. Compte un peu dans ton Flair. Au hasard : 33 %."); })()}
         ${vue === "bots" ? "" : (() => { const H = vue === "total" ? Q.parAdv?.humains || {} : V; return lnInfo("Smashs repoussés", pcRatio(H.smashsRepousses || 0, H.smashsSubis || 0, "Aucun pour l'instant"), "Contre les joueurs : les smashs de ton adversaire qui ne lui ont pas donné le point (égalité, ou point pour toi). Un joueur smashe quand il croit te lire : les repousser, c'est rester imprévisible au bon moment. Au hasard : 67 %."); })()}
         <div class="ln"><span>Même signe après une victoire</span><span>${mv === null ? "–" : mv + " %"}</span></div>
         <div class="ln"><span>Même signe après une défaite</span><span>${md === null ? "–" : md + " %"}</span></div>
