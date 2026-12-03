@@ -68,8 +68,8 @@ import { ouvert, proposerAvis } from "./nouveautes.js";   // (les nouveautés : 
 import { replayVisible, momentDuCoup, tempsFortsMatch, momentDuSet, marquerSet, signesOK, TITRES as TITRES_REPLAY, VERDICTS, texteHabitude } from "./replay.js";
 import { FORMAT_DU_JOUR, jourParis, matchDuJour, hasardGraine, grille, serie, texteAPartager, garder, titresSerie, prochainPalier } from "./match-du-jour.js";
 import { installerDefis } from "./ecran-defis.js";
-import { installerBoutique } from "./ecran-boutique.js";
-import { GESTES, CELEBRATIONS, CADRES, ROUTINES, gesteValide, celebrationValide, routineChoisie, articleDe, possede, LIBRES_NOEL } from "./catalogue.js";
+import { installerBoutique, apercu } from "./ecran-boutique.js";
+import { GESTES, CELEBRATIONS, CADRES, ROUTINES, gesteValide, celebrationValide, routineChoisie, articleDe, possede, LIBRES_NOEL, RETIRES } from "./catalogue.js";
 import { gainDuel, exploitsDuMatch, EXPLOITS } from "./jetons-logique.js";
 import { texteClassementFin, texteNiveau, provisoire, divisionDe, texteDivision } from "./social-logique.js";
 import * as serveur from "./duel-serveur.js";
@@ -2650,26 +2650,70 @@ function renderSurnom() {
   }).join("");
   document.querySelectorAll("#segGenre button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === P.genre)));
   document.querySelectorAll("#segPoignee button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === P.poignee)));
-  // Les cris gratuits, et ceux achetés à la boutique ; de même pour le geste, la célébration et le cadre.
-  $("inCri").innerHTML = CRIS.filter(c => possede(P, "cri", c.id)).map(c => `<option value="${c.id}"${c.id === P.cri ? " selected" : ""}>${esc(libelleCri(c.id))}${c.boutique ? " 🛍️" : ""}</option>`).join("");
-  const options = (type, table, actuel) => Object.keys(table).filter(k => !estVerrouille(P, type, k)).map(k => `<option value="${k}"${k === actuel ? " selected" : ""}>${esc(table[k].nom)}</option>`).join("");
-  $("inGeste").innerHTML = options("geste", GESTES, P.geste);
-  $("routineZone").hidden = !ouvert("routines");   // (les routines d'entrée : routines.js, 15 novembre)
-  $("inRoutine").innerHTML = options("routine", ROUTINES, P.routine);
-  $("inCelebration").innerHTML = options("celebration", CELEBRATIONS, P.celebration);
-  $("inCadre").innerHTML = options("cadre", CADRES, P.cadre);
+  renderCelebrations();
 }
+// Mes célébrations (3 décembre, demande du porteur du projet) : comme le Vestiaire, une tuile par célébration ; la toucher ouvre
+// des cartes comme à la boutique (l'aperçu de la boutique). Toucher une carte, c'est la choisir ; verrouillée : comment l'obtenir.
+const CELEB = [
+  { type: "routine", titre: "Entrée", icone: "🚶", aide: "Pendant la présentation du match, ta main fait sa routine. En duel, ton adversaire la voit.", valide: routineChoisie },
+  { type: "cri", titre: "Cri de victoire", icone: "📣", aide: "Dans une bulle quand tu gagnes un set, en grand avec des confettis quand tu gagnes le match. En duel, ton adversaire le voit.", valide: criValide },
+  { type: "geste", titre: "Geste de victoire", icone: "✊", aide: "Ta main, quand tu gagnes un set ou le match.", valide: gesteValide },
+  { type: "celebration", titre: "Célébration", icone: "🎊", aide: "Ce qui tombe sur l'écran quand tu gagnes le match.", valide: celebrationValide },
+  { type: "cadre", titre: "Cadre de ta carte", icone: "🖼️", aide: "Le liseré de ta carte de joueur.", valide: k => (k in CADRES ? k : "aucun") },
+];
+let celebOuvert = null, arretsCeleb = [];
+const nomCeleb = (type, k) => (type === "cri" ? libelleCri(k) : { routine: ROUTINES, geste: GESTES, celebration: CELEBRATIONS, cadre: CADRES }[type][k]?.nom || k);
+// Les choix qu'on montre : ceux qu'on a, et ceux qu'on peut obtenir maintenant (en vente, ou avec un trophée qu'on peut gagner).
+function choixCeleb(type) {
+  const cles = type === "cri" ? CRIS.map(c => c.id) : Object.keys({ routine: ROUTINES, geste: GESTES, celebration: CELEBRATIONS, cadre: CADRES }[type]);
+  return cles.filter(k => {
+    if (P[type] === k || !estVerrouille(P, type, k)) return true;
+    const x = articleDe(type, k), t = verrouDe(type, k);
+    if (x) return !RETIRES.has(x.id) && (!x.bientot || ouvert(x.bientot)) && (!x.noel || noelActif()) && (!x.avent || noelActif());
+    return !!t && (!t.bientot || ouvert(t.bientot)) && (!t.noel || noelActif());
+  });
+}
+function apercuCeleb(type, k) {
+  if (type === "celebration" && !CELEBRATIONS[k].formes) return `<span class="ap-celeb">${couleursConfettis(P.av).slice(1).map(c => `<i style="color:${c}">■</i>`).join("")}</span>`;   // (les confettis aux couleurs du gant)
+  if (type === "cri") return `<span class="ap-cri">${esc(libelleCri(k))}</span>`;   // (le cri : son texte, une seule fois sur la carte)
+  return apercu({ categorie: "celebration", type, cle: k }, avMoi());
+}
+function messageCeleb(type, k) {
+  const x = articleDe(type, k), t = verrouDe(type, k);
+  return x?.avent ? `🎄 « ${esc(x.nom)} » est à gagner dans le calendrier de l'Avent. <button class="linkbtn" data-aller="viewAvent">Voir le calendrier</button>`
+    : t ? `🔒 Obtiens le titre « ${esc(t.nom)} » : ${esc(t.desc.charAt(0).toLowerCase() + t.desc.slice(1))}`
+    : x ? `🛍️ « ${esc(x.nom)} » est en vente à la boutique : ${x.prix} jetons. <button class="linkbtn" data-aller="viewBoutique">Voir la boutique</button>` : "🔒 Pas encore débloqué.";
+}
+function renderCelebrations() {
+  arretsCeleb.forEach(f => f()); arretsCeleb = [];
+  const parties = CELEB.filter(c => c.type !== "routine" || ouvert("routines"));   // (les routines d'entrée : routines.js, 15 novembre)
+  if (!parties.some(c => c.type === celebOuvert)) celebOuvert = null;
+  const ouverte = parties.find(c => c.type === celebOuvert);
+  $("celebrations").innerHTML = `<div class="vest-tuiles">${parties.map(c => `<button class="vest-tuile" data-partie="${c.type}" aria-expanded="${celebOuvert === c.type}"><span class="vest-pastille">${c.icone}</span><span class="vest-titre">${c.titre}</span><span class="vest-choix">${esc(nomCeleb(c.type, P[c.type]))}</span></button>`).join("")}</div>`
+    + (!ouverte ? "" : `<div class="vest-panneau" data-type="${ouverte.type}"><p class="hint" style="margin:0 0 8px">${ouverte.aide}</p><p class="locknote" id="celebNote" role="status"></p><div class="articles">${choixCeleb(ouverte.type).map(k => {
+      const x = articleDe(ouverte.type, k), ferme = estVerrouille(P, ouverte.type, k), on = P[ouverte.type] === k;
+      const etat = on ? "Choisi ✓" : !ferme ? "" : x?.avent ? "🔒 Calendrier" : x && !verrouDe(ouverte.type, k) ? `🔒 Boutique · 🪙 ${x.prix}` : "🔒 À débloquer";
+      return `<button class="article vest-carte${ferme ? " ferme" : ""}" data-k="${esc(k)}" aria-pressed="${on}"><span class="ap">${apercuCeleb(ouverte.type, k)}</span>${ouverte.type === "cri" ? "" : `<span class="art-nom">${esc(nomCeleb(ouverte.type, k))}</span>`}<span class="art-rarete">${etat}</span></button>`;
+    }).join("")}</div></div>`);
+  // (les entrées s'animent dans leur carte, comme à la boutique)
+  if (!reduitMouvement()) $("celebrations").querySelectorAll(".ap-routine[data-routine]").forEach(el => arretsCeleb.push(jouerRoutine(el, el.dataset.routine, s => avatarSVG({ ...avMoi(), symbole: s }))));
+}
+$("celebrations").addEventListener("click", e => {
+  const tuile = e.target.closest(".vest-tuile");
+  if (tuile) { celebOuvert = celebOuvert === tuile.dataset.partie ? null : tuile.dataset.partie; renderCelebrations(); return; }
+  const carte = e.target.closest(".vest-carte");
+  if (!carte) return;
+  const type = carte.closest(".vest-panneau").dataset.type, k = carte.dataset.k;
+  if (estVerrouille(P, type, k)) { $("celebNote").innerHTML = messageCeleb(type, k); return; }
+  P[type] = CELEB.find(c => c.type === type).valide(k);
+  sauverP(); renderFiche();
+});
 const choisirSurnom = () => { P.surnom = { nom: $("inSurnomNom").value, complement: $("inSurnomComp").value }; sauverP(); renderSurnom(); };
 $("surnomHasard").addEventListener("click", () => { P.surnom = surnomAuHasard(P); sauverP(); renderSurnom(); });
 $("inSurnomNom").addEventListener("change", choisirSurnom);
 $("inSurnomComp").addEventListener("change", choisirSurnom);
 document.querySelectorAll("#segGenre button").forEach(b => b.addEventListener("click", () => { P.genre = b.dataset.v; sauverP(); renderSurnom(); }));
 document.querySelectorAll("#segPoignee button").forEach(b => b.addEventListener("click", () => { P.poignee = b.dataset.v; sauverP(); renderSurnom(); }));
-$("inCri").addEventListener("change", e => { P.cri = criValide(e.target.value); sauverP(); });
-$("inGeste").addEventListener("change", e => { P.geste = gesteValide(e.target.value); sauverP(); });
-$("inRoutine").addEventListener("change", e => { P.routine = routineChoisie(e.target.value); sauverP(); });
-$("inCelebration").addEventListener("change", e => { P.celebration = celebrationValide(e.target.value); sauverP(); });
-$("inCadre").addEventListener("change", e => { P.cadre = e.target.value in CADRES ? e.target.value : "aucun"; sauverP(); renderCarte(); });
 
 function renderFiche() {
   renderSurnom(); renderCarte();
