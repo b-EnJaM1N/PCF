@@ -2756,7 +2756,8 @@ function messageVerrou(type, k) {
 function apercuChoix(type, k) {
   if (type === "campScore") return apercuDecor(k);
   if (type === "campJeu") return apercuDecorJeu(k, avatarSVG(avMoi()));
-  return avatarSVG(avecChoix(avMoi(), type, k));
+  // (3 décembre, remarque du porteur du projet) les gants, unis : un motif qui couvre tout le gant (vache…) cachait leur couleur
+  return avatarSVG({ ...avecChoix(avMoi(), type, k), ...(type === "gant" ? { gantMotif: "uni" } : {}) });
 }
 function carteVestiaire(type, k) {
   const obj = typeObjet(type), ferme = estVerrouille(P, obj, k), on = porte(P.av, type, k), x = articleDe(obj, k);
