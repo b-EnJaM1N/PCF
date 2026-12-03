@@ -21,6 +21,9 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   ouvertures (`bonusOuvertures`) ; retrouvées dans les duels passés (`parAdvVersion` 14) ; ligne « Ouvertures contre les
   habitués » dans Mon jeu. **Idée gardée pour plus tard** (son choix) : le point qui suit un smash adverse gagnant (on est
   « sonné ») compterait dans le **Sang-froid** (au hasard : 1 sur 2).
+- **Table des notes (3 décembre, demande du porteur du projet)** : sous la carte, pli « 📊 Table des notes », comme une table
+  hongroise : chaque note de 99 à 50 et le % qu'il faut (Imprévisibilité, Punch, Flair, Mental, Sang-froid, Résistance,
+  Victoires), tirée des barèmes (`tableDesNotes`) ; les notes du joueur surlignées.
 - **Appli Android : version WebView depuis le 25 novembre** (dossier `android/`, mode d'emploi dans `android/LISEZMOI.md`) ; plus
   de PWABuilder. Sans notifications. Versions : 1.1.0 (paquet 6), 1.1.1, 1.1.2, 1.1.3 (2 décembre). Pourquoi : en TWA, Android
   comptait le temps de jeu pour Chrome, et la Play Console ne voyait que quelques secondes d'utilisation par jour pour tous les

@@ -795,6 +795,13 @@
         <p class="hint">Chaque note va de 50 à 99. 50, c'est le plus bas ; 70, c'est la moyenne : le niveau d'un joueur qui jouerait au hasard ; 90, c'est excellent ; au-delà, c'est hors norme. Ce sont tes matchs contre de vrais joueurs qui comptent. Tant que tu en as joué moins de 20, tes matchs contre les bots comptent aussi, de moins en moins à chaque match contre un joueur. Au début, les notes restent proches de 70 : elles s'en éloignent au fil des matchs, quand il y a assez de preuves.</p>
         <ul id="carteNotes"></ul>
         <details class="carte-aide"><summary>Le détail du calcul</summary><ul class="hint" id="carteCalcul"></ul></details>
+        <!-- (3 décembre, demande du porteur du projet) la table des notes : tableDesNotes (carte-logique.js) -->
+        <details class="carte-aide" id="tableNotesPli"><summary>📊 Table des notes</summary>
+          <p class="hint">Le pourcentage qu'il faut pour chaque note. Pour l'Imprévisibilité, c'est la part de tes coups que l'appli devine : moins, c'est mieux. Entre deux lignes, la note se calcule au prorata.</p>
+          <div class="table-notes" id="tableNotes"></div>
+          <p class="hint">Tant que tu n'as pas assez joué, ta note reste plus proche de 70 : il faut des preuves (par exemple, 1 000 coups pour que le Punch compte entièrement). Bonus : les smashs gagnants et les ouvertures contre les habitués (Flair), les smashs repoussés (Imprévisibilité).</p>
+          <p class="hint">La Polyvalence n'est pas un pourcentage, mais la répartition de tes signes : 40 / 30 / 30 → 70 ; 35 / 33 / 32 → 90 ; un tiers chacun → 99.</p>
+        </details>
       </details>
       <p class="hint" id="carteMsg" role="status"></p>
       <button class="btn" id="cartePartager">Partager ma carte</button>

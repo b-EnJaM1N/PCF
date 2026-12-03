@@ -155,3 +155,13 @@ test("Flair : le bonus des ouvertures contre les habitués (±3 au plus, complet
   assert.equal(bonusOuvertures([30, 60, 60]), -3, "20 % : au plus −3");
   assert.equal(bonusOuvertures([12, 10, 8]), 1, "40 % sur 30 ouvertures : +3 réduit à 20 %");
 });
+
+// (3 décembre, demande du porteur du projet) la table des notes : l'inverse des barèmes, note par note
+test("table des notes : de 99 à 50, le % qu'il faut ; il redonne la note avec le barème", async () => {
+  const { tableDesNotes, COLONNES_TABLE, BAREMES, noteBareme } = await import("../app/js/carte-logique.js");
+  const t = tableDesNotes();
+  assert.equal(t.length, 50); assert.equal(t[0].note, 99); assert.equal(t.at(-1).note, 50);
+  const l90 = t.find(l => l.note === 90);
+  assert.equal(l90.pc.PUN, 36); assert.equal(Math.round(l90.pc.IMP * 10) / 10, 33.3); assert.equal(l90.pc.VIC, 60);
+  for (const l of t) for (const [c] of COLONNES_TABLE) if (l.pc[c] !== null) assert.equal(noteBareme(l.pc[c], BAREMES[c]), l.note, `${c} ${l.note}`);
+});

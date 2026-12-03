@@ -13,7 +13,7 @@ import { histoireDuMatch } from "./une-logique.js";
 import { filVisible, matchDuDuel, hasardFixe, etapeDuDuel } from "./fil-cercle.js";
 import { dessinerUne } from "./une.js";
 import { dessinerStats } from "./image-stats.js";
-import { carteDe, notesDe, texteRang, rangDe, texteCoefs, partBots, HUMAINS_POUR_CARTE } from "./carte-logique.js";
+import { carteDe, notesDe, texteRang, rangDe, texteCoefs, partBots, HUMAINS_POUR_CARTE, tableDesNotes, COLONNES_TABLE } from "./carte-logique.js";
 import { dessinerCarte } from "./carte.js";
 import { installerComparaison } from "./comparer-cartes.js";
 import { installerNoel, noelActif, pouvoirNoel, remettreBoutons, jourDeNoel } from "./noel.js";
@@ -2093,6 +2093,9 @@ function renderCarte() {
       + `<li><b>GÉNÉRAL ${c.generale ?? "–"}</b> · la moyenne de tes huit notes (${esc(texteCoefs())} ; une note pas encore calculée compte 70)</li>`
       + notes.map(n => `<li><b>${n.code} ${n.valeur}</b> · ${esc(n.nom)} : ${esc(n.aide)}</li>`).join("");
     $("carteCalcul").innerHTML = notes.map(n => `<li><b>${esc(n.nom)}</b> : ${esc(n.calcul)}</li>`).join("");   // (« Le détail du calcul »)
+    // (3 décembre) la table des notes (tirée des barèmes) ; les notes de ce joueur, surlignées
+    const miennes = Object.fromEntries(notes.map(n => [n.code === "RÉS" ? "RES" : n.code, Number(n.valeur)]));
+    $("tableNotes").innerHTML = `<table><thead><tr><th>Note</th>${COLONNES_TABLE.map(([, nom]) => `<th>${nom}</th>`).join("")}</tr></thead><tbody>${tableDesNotes().map(l => `<tr${[50, 70, 90, 99].includes(l.note) ? ' class="repere"' : ""}><th>${l.note}</th>${COLONNES_TABLE.map(([c]) => `<td${miennes[c] === l.note ? ' class="moi"' : ""}>${l.pc[c] === null ? "–" : `${(Math.round(l.pc[c] * 10) / 10).toLocaleString("fr-FR")} %`}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
     await preparerPartage(canvas, { img: $("carteImg"), partager: $("cartePartager"), enregistrer: $("carteEnregistrer"), msg: $("carteMsg"),
       fichier: "ma-carte.png", alt: `Carte de joueur de ${nomAffiche(P)} : ${c.typeNiveau.toLowerCase()} ${c.niveau}, ${c.notes.map(n => `${n.nom} ${n.valeur}`).join(", ")}.`, titre: MARQUE.nom });
   }, 250);

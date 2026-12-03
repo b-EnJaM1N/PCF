@@ -83,6 +83,17 @@ export function bonusOuvertures(o) {
 }
 export const avecPreuves = (note, n, besoin) => (note === null ? null : Math.round(70 + (note - 70) * Math.min(1, n / besoin)));
 const notePc = (a, b, bareme, besoin) => (b ? `${avecPreuves(noteBareme((100 * a) / b, bareme), b, besoin)}` : "–");
+// (3 décembre, demande du porteur du projet) La table des notes, comme une table hongroise : pour chaque note de 50 à 99, le % qu'il
+// faut (l'inverse du barème ; entre deux repères, au prorata). → [{ note, pc: { code: % ou null } }]. L'Imprévisibilité : moins, c'est mieux.
+export const COLONNES_TABLE = [["IMP", "Imprévisibilité"], ["PUN", "Punch"], ["FLA", "Flair"], ["MEN", "Mental"], ["SGF", "Sang-froid"], ["RES", "Résistance"], ["VIC", "Victoires"]];
+export function pourcentagePour(bareme, note) {
+  for (let k = 1; k < bareme.length; k++) {
+    const [x0, y0] = bareme[k - 1], [x1, y1] = bareme[k];
+    if (y0 !== y1 && (note - y0) * (note - y1) <= 0) return x0 + ((note - y0) * (x1 - x0)) / (y1 - y0);
+  }
+  return null;
+}
+export const tableDesNotes = () => Array.from({ length: 50 }, (_, i) => 99 - i).map(note => ({ note, pc: Object.fromEntries(COLONNES_TABLE.map(([c]) => [c, pourcentagePour(BAREMES[c], note)])) }));
 // Les repères, en clair (« Le détail du calcul », sous la carte).
 const reperes = (b, unite = " %") => b.filter(([, n]) => [50, 90, 99].includes(n)).map(([x, n]) => `${Math.round(x)}${unite} = ${n}`).join(" · ");
 
