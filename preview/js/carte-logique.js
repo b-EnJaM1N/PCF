@@ -19,13 +19,14 @@ export const BAREMES = {
   // (3 décembre, demande du porteur du projet : entre vrais joueurs, les écarts au hasard sont de 1 à 3 points ; le barème est
   // resserré autour de 70, dans les deux sens, et il faut deux fois plus de preuves, voir PREUVES ; Punch, Mental, Sang-froid,
   // Flair et Résistance)
-  PUN: [[29.6, 50], [100 / 3, 70], [37, 90], [40, 99]],
+  // (3 décembre au soir, choix du porteur du projet : encore resserré pour le Punch et le Flair, 36 % = 90, 38,5 % = 99)
+  PUN: [[30.67, 50], [100 / 3, 70], [36, 90], [38.5, 99]],
   // le Mental (ex-Sang-froid jusqu'au 26 novembre) : les moments décisifs remportés ; la moitié = 70
   MEN: [[44, 50], [50, 70], [56, 90], [62, 99]],
   // (26 novembre) le Sang-froid : après deux points perdus d'affilée, le point suivant gagné (les égalités ignorées) ; au hasard, la moitié
   SGF: [[44, 50], [50, 70], [56, 90], [62, 99]],
   // (26 novembre) le Flair : les points marqués quand l'adversaire a une habitude installée ; au hasard, 1 sur 3 (meilleurs bots : 45 %)
-  FLA: [[29.6, 50], [100 / 3, 70], [37, 90], [40, 99]],
+  FLA: [[30.67, 50], [100 / 3, 70], [36, 90], [38.5, 99]],
   // la Résistance : quand on ne marque pas, la part d'égalités (plutôt que de points perdus) ; au hasard, la moitié
   RES: [[45, 50], [50, 70], [55, 90], [60, 99]],
   // l'imprévisibilité : la part de tes coups que l'analyse devine (moins, c'est mieux) ; 1 sur 3 (le hasard) = 90, choix du porteur du projet
@@ -115,13 +116,13 @@ export function notesDe(P) {
     { code: "IMP", nom: "Imprévisibilité", valeur: imp === null ? rien : `${avecPreuves(noteBareme(imp, BAREMES.IMP), h.lisibles, PREUVES.IMP)}`, aide: "ton jeu est-il difficile à deviner ?",
       calcul: "l'appli essaie de deviner ton prochain coup à partir de tes habitudes. Moins elle y arrive, mieux c'est. Deviné 7 coups sur 10 ou plus → 50 · 1 sur 2 → 67 · un peu moins d'1 sur 2 → 70 · 1 sur 3 (comme le hasard) → 90 · 1 sur 5 → 99" },
     { code: "PUN", nom: "Punch", valeur: notePc(...points, BAREMES.PUN, PREUVES.PUN), aide: "combien de tes coups marquent le point",
-      calcul: "sur tous tes coups, égalités comprises, combien marquent le point. moins de 30 sur 100 → 50 · 1 sur 3 (le hasard) → 70 · 37 sur 100 → 90 · 4 sur 10 → 99 · la note ne s'éloigne de 70 qu'avec beaucoup de coups joués" },
+      calcul: "sur tous tes coups, égalités comprises, combien marquent le point. 31 sur 100 ou moins → 50 · 1 sur 3 (le hasard) → 70 · 36 sur 100 → 90 · 38,5 sur 100 → 99 · la note ne s'éloigne de 70 qu'avec beaucoup de coups joués" },
     { code: "POL", nom: "Polyvalence", valeur: div === null ? rien : `${avecPreuves(noteBareme(div, BAREMES.DIV), h.signes.reduce((x, y) => x + y, 0), PREUVES.POL)}`, aide: "l'équilibre entre tes trois signes",
       calcul: "tes trois signes sont-ils joués autant les uns que les autres ? 40 % / 30 % / 30 % → 70 · 35 / 33 / 32 → 90 · exactement un tiers chacun → 99 · un signe joué 60 % du temps ou plus → 50" },
     { code: "MEN", nom: "Mental", valeur: notePc(...sgf, BAREMES.MEN, PREUVES.MEN), aide: "les moments décisifs que tu remportes",
       calcul: "dans les moments décisifs (tes balles de set et de match, celles de ton adversaire, les sets décisifs), combien tu en remportes. Un set arraché (gagné après une balle de set contre toi) compte comme 3 à 5 réussites, selon le nombre de balles sauvées, un match arraché comme 5 à 7 ; un set ou un match envolé (perdu après une balle de set ou de match pour toi), comme autant d'échecs. 44 sur 100 ou moins → 50 · la moitié → 70 · 56 sur 100 → 90 · 62 sur 100 → 99" },
     { code: "FLA", nom: "Flair", valeur: notePc(...lectures, BAREMES.FLA, PREUVES.FLA), aide: "les points que tu marques quand ton adversaire a une habitude",
-      calcul: `quand ton adversaire a une habitude bien installée dans le match (par exemple, il rejoue le signe qui vient de gagner), combien de ces coups-là te donnent le point. moins de 30 sur 100 → 50 · 1 sur 3 (le hasard) → 70 · 37 sur 100 → 90 · 4 sur 10 → 99 · à partir de ${MINIMUM.FLA} occasions` },
+      calcul: `quand ton adversaire a une habitude bien installée dans le match (par exemple, il rejoue le signe qui vient de gagner), combien de ces coups-là te donnent le point. 31 sur 100 ou moins → 50 · 1 sur 3 (le hasard) → 70 · 36 sur 100 → 90 · 38,5 sur 100 → 99 · à partir de ${MINIMUM.FLA} occasions` },
     { code: "RÉS", nom: "Résistance", valeur: notePc(...resistance, BAREMES.RES, PREUVES.RES), aide: "éviter de perdre le point quand tu ne le marques pas",
       calcul: `quand tu ne marques pas le point, combien de fois tu évites de le perdre (une égalité plutôt qu'un point perdu). 45 sur 100 ou moins → 50 · la moitié (le hasard) → 70 · 55 sur 100 → 90 · 6 sur 10 → 99 · à partir de ${MINIMUM.RES} coups` },
     { code: "SGF", nom: "Sang-froid", valeur: notePc(...calme, BAREMES.SGF, PREUVES.SGF), aide: "garder ton calme après deux points perdus d'affilée",
