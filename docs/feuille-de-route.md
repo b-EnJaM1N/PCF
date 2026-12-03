@@ -14,8 +14,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   (le même jour) ; la poignée de main habituelle garde ses 4 boutons.
 - **Smashs repoussés (3 décembre, demande du porteur du projet)** : dans « Mon jeu » (vue 👥 Joueurs et Tout), le % des smashs
   adverses qui n'ont pas donné le point (au hasard : 67 %), retrouvé dans les duels passés (`parAdvVersion` 13). Seulement
-  affiché : il ne compte pas dans l'Imprévisibilité (les bots smashent au hasard, et trop peu de smashs pour l'instant) ; à revoir
-  quand il y en aura au moins 100.
+  Le même jour, choix du porteur du projet : il compte un peu dans l'Imprévisibilité de la carte, bonus ou malus
+  = (% repoussés − 67) ÷ 2, au plus ±3, complet à partir de 100 smashs encaissés (`bonusRepousses`, carte-logique.js).
 - **Appli Android : version WebView depuis le 25 novembre** (dossier `android/`, mode d'emploi dans `android/LISEZMOI.md`) ; plus
   de PWABuilder. Sans notifications. Versions : 1.1.0 (paquet 6), 1.1.1, 1.1.2, 1.1.3 (2 décembre). Pourquoi : en TWA, Android
   comptait le temps de jeu pour Chrome, et la Play Console ne voyait que quelques secondes d'utilisation par jour pour tous les
