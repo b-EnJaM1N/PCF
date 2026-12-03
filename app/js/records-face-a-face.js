@@ -42,12 +42,14 @@ export function recordsFaceAFace(duels, uid) {
   const arr = [0, 1].map(() => ({ sa: 0, so: 0, se: 0, seo: 0, ma: 0, mo: 0, me: 0, meo: 0 }));   // (les arrachés et envolés)
   let long = null, serre = null, egal = null, egalSerie = null;
   const series = [0, 0];
+  let mains = 0;   // (3 décembre, demande du porteur du projet) le nombre de mains jouées ensemble, tous nos duels terminés
   const an = new Date().getFullYear();
   const date = d => { const x = new Date(d.maj_le); return x.toLocaleDateString("fr-FR", { day: "numeric", month: "short", ...(x.getFullYear() !== an ? { year: "numeric" } : {}) }); };
   for (const d of tries) {
     const moi = maPlace(d, uid), vu = j => (moi === 0 ? j : 1 - j);   // vu(j du duel) → 0 moi, 1 lui
     const g = vu(d.vainqueur);
     series[g]++; series[1 - g] = 0; garder(g, "victoires", series[g]);
+    mains += (d.coups || []).length;
     (d.coups || []).forEach(c => { for (const j of [0, 1]) if (c.smash?.[j]) { tentes[vu(j)]++; if (c.g === j) reussis[vu(j)]++; } });
     if (d.fin !== "score") continue;
     for (const jd of [0, 1]) {
@@ -114,6 +116,7 @@ export function recordsFaceAFace(duels, uid) {
     return `${sc ? `${sc}${fin} · ` : ""}gagné par ${qui(maPlace(premier, uid) === v ? 0 : 1)} · ${date(premier)}`;
   }
   const partages = [
+    { cle: "mains", titre: "Mains jouées ensemble", texte: `${mains.toLocaleString("fr-FR")} · en ${tries.length} match${tries.length > 1 ? "s" : ""}` },
     long && { cle: "long", titre: "Le match le plus long", texte: `${long.n} coups · ${date(long.d)}` },
     serre && { cle: "serre", titre: "Le match le plus serré", texte: `${serre.score} · gagné par ${qui(serre.g)} · ${date(serre.d)}` },
     egal && { cle: "egalites", titre: "Le plus d'égalités dans un match", texte: `${egal.n} · ${date(egal.d)}` },

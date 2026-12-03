@@ -22,12 +22,12 @@ test("les stats de la carte : seulement contre les joueurs, en pourcentages", ()
     bots: jeuVide() };   // (aucun match contre les bots : la carte ne compte que les joueurs)
   assert.equal(note(P, "POL"), "70");              // 40 / 30 / 30
   assert.equal(note(P, "MEN"), "70");              // (5 + 3 + 2) / (10 + 8 + 2) = 50 % : la moyenne (le Mental)
-  assert.equal(note(P, "FLA"), "80");              // 40 points sur 100 occasions = 40 % (90), 100 occasions sur 200 : 70 + 20 × 0,5
+  assert.equal(note(P, "FLA"), "77");              // 40 points sur 100 occasions = 40 % (99), 100 occasions sur 400 : 70 + 29 × 0,25 (3 décembre)
   assert.equal(note(P, "RÉS"), "–", "les égalités pas encore comptées : pas de note");
   assert.equal(note(P, "PUN"), "–", "le Punch aussi a besoin des égalités");
   P.parAdv.humains.egalites = 54;                  // marqués : 56 ; perdus : 40 + 10 - 6 = 44
-  assert.equal(note(P, "PUN"), "73");              // 56 sur 154 coups = 36,4 % (79), 154 coups sur 500 : 70 + 9 × 0,308
-  assert.equal(note(P, "RÉS"), "73");              // 54 sur 98 = 55,1 % (80), 98 sur 300 : 70 + 10 × 0,327
+  assert.equal(note(P, "PUN"), "73");              // 56 sur 154 coups = 36,4 % (87), 154 coups sur 1 000 : 70 + 17 × 0,154 (3 décembre)
+  assert.equal(note(P, "RÉS"), "73");              // 54 sur 98 = 55,1 % (90), 98 sur 600 : 70 + 20 × 0,163 (3 décembre)
   assert.equal(avecPreuves(90, 20, 100), 74); assert.equal(avecPreuves(90, 50, 100), 80); assert.equal(avecPreuves(90, 300, 100), 90);
   assert.equal(note(P, "IMP"), "–", "pas encore assez de coups lus");
   assert.equal(diversification([100, 100, 100]), 100);
@@ -36,7 +36,7 @@ test("les stats de la carte : seulement contre les joueurs, en pourcentages", ()
   assert.equal(diversification([60, 20, 20]), 0);
   // le barème façon FIFA : 50 = le hasard, 99 au repère, 1 autant en dessous
   // les trois paliers : 70 = la moyenne (le hasard), 90 = excellent, 99 = hors norme
-  assert.equal(noteBareme(100 / 3, BAREMES.PUN), 70); assert.equal(noteBareme(40, BAREMES.PUN), 90); assert.equal(noteBareme(45, BAREMES.PUN), 99);
+  assert.equal(noteBareme(100 / 3, BAREMES.PUN), 70); assert.equal(noteBareme(36, BAREMES.PUN), 90); assert.equal(noteBareme(38.5, BAREMES.PUN), 99); assert.equal(noteBareme(34, BAREMES.PUN), 75);   // (3 décembre : resserré)
   assert.equal(noteBareme(60, BAREMES.PUN), 99); assert.equal(noteBareme(15, BAREMES.PUN), 50); assert.equal(noteBareme(20, BAREMES.RES), 50);   // (24 novembre : le plus bas, 50)
   assert.equal(noteBareme(0, BAREMES.PUN), 50, "jamais moins de 50");
   // l'imprévisibilité (la part de coups devinés) : 1 sur 3 = 90 (choix du porteur du projet), 99 seulement à 20 %
@@ -96,15 +96,16 @@ test("les Victoires et le Sang-froid (26 novembre) : 0 % = 50, la moyenne = 70, 
   const { noteBareme, BAREMES } = await import("../app/js/carte-logique.js");
   const { calmeApres2 } = await import("../app/js/profil.js");
   assert.equal(noteBareme(0, BAREMES.VIC), 50); assert.equal(noteBareme(50, BAREMES.VIC), 70); assert.equal(noteBareme(60, BAREMES.VIC), 90); assert.equal(noteBareme(70, BAREMES.VIC), 99);
-  assert.equal(noteBareme(50, BAREMES.SGF), 70); assert.equal(noteBareme(60, BAREMES.SGF), 90);
+  assert.equal(noteBareme(50, BAREMES.SGF), 70); assert.equal(noteBareme(56, BAREMES.SGF), 90); assert.equal(noteBareme(44, BAREMES.SGF), 50);   // (3 décembre : resserré)
+  assert.equal(noteBareme(55, BAREMES.RES), 90); assert.equal(noteBareme(51, BAREMES.RES), 74); assert.equal(noteBareme(56, BAREMES.MEN), 90); assert.equal(noteBareme(36, BAREMES.FLA), 90);
   // les égalités ignorées : perdu, perdu, gagné (1 sur 1) ; perdu, égalité, perdu, égalité, gagné (2 sur 2) ; perdu, perdu, perdu (2 sur 3)
   const g = x => ({ gagnant: x });
   assert.deepEqual(calmeApres2([g(1), g(1), g(0), g(1), g(null), g(1), g(null), g(0), g(1), g(1), g(1)]), [2, 3]);
   const P = profilParDefaut();
-  P.parAdv = { humains: { ...jeuVide(), matchs: 100, victoires: 60, calmeOccasions: 200, calmePoints: 120, egalites: 0 }, bots: jeuVide() };
+  P.parAdv = { humains: { ...jeuVide(), matchs: 100, victoires: 60, calmeOccasions: 400, calmePoints: 224, egalites: 0 }, bots: jeuVide() };
   const n = Object.fromEntries(carteDe(P).notes.map(x => [x.code, x.valeur]));
   assert.equal(n.VIC, "90", "60 % de victoires sur 100 matchs");
-  assert.equal(n.SGF, "90", "60 % après deux points perdus, sur 200 occasions");
+  assert.equal(n.SGF, "90", "56 % après deux points perdus, sur 400 occasions (3 décembre)");
   assert.equal(n.ENT, undefined, "l'Entame n'est plus sur la carte");
 });
 

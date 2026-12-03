@@ -39,6 +39,7 @@ test("les records d'un face-à-face, vus de mon côté (que je sois j0 ou j1)", 
   assert.equal(r(rec, "victoires").valeurs[0], 2);
   assert.equal(r(rec, "victoires").valeurs[1], 1);
   assert.equal(r(rec, "smashs").valeurs[1], 1);                   // son smash du 1er coup du 2e match a marqué
+  assert.equal(p(rec, "mains").texte, "128 · en 3 matchs");   // (3 décembre : 22 + 59 + 47 mains)
   assert.equal(p(rec, "egalites").texte.split(" ")[0], "7");   // (2 + 5 dans le même match)
   assert.equal(p(rec, "egalites_serie").texte.split(" ")[0], "5");
   // (30 novembre) le plus serré : le plus petit écart moyen par set : 11-9, 11-9 (2 points) devant 0-11, 11-8, 15-14 (5 points)
