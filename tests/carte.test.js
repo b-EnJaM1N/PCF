@@ -114,3 +114,23 @@ test("l'entêtement de Mon jeu : le nombre de séries sur le même signe (27 nov
   assert.equal(seriesDe([0, 0, 2, 2, 2, 1]), 3);
   assert.equal(seriesDe([]), 0);
 });
+
+test("le bonus de smash du Flair (3 décembre) : 1 point tous les 2 % au-dessus d'un tiers, au plus ±5, selon le nombre de smashs", async () => {
+  const { bonusSmash, SMASHS_FLAIR } = await import("../app/js/carte-logique.js");
+  assert.equal(SMASHS_FLAIR, 150);
+  assert.equal(bonusSmash(0, 0), 0);
+  assert.equal(bonusSmash(50, 150), 0);       // 33,3 % : le hasard
+  assert.equal(bonusSmash(105, 300), 1);      // 35 %
+  assert.equal(bonusSmash(111, 300), 2);      // 37 %
+  assert.equal(bonusSmash(129, 300), 5);      // 43 %
+  assert.equal(bonusSmash(150, 300), 5, "au plus +5");
+  assert.equal(bonusSmash(69, 300), -5);      // 23 %
+  assert.equal(bonusSmash(93, 300), -1);      // 31 %
+  assert.equal(bonusSmash(60, 75), 3, "80 % sur 75 smashs : +5 réduit de moitié, arrondi");
+  const P = profilParDefaut();
+  P.parAdv = { humains: { ...jeuVide(), matchs: 60, victoires: 30, flairOccasions: 400, flairPoints: 144, smashsTentes: 150, smashsReussis: 63 }, bots: jeuVide() };
+  const n = Object.fromEntries(carteDe(P).notes.map(x => [x.code, x.valeur]));
+  assert.equal(n.FLA, "94", "36 % de Flair (90) + 42 % de smashs gagnants (+4)");
+  P.parAdv.humains.flairOccasions = 10;
+  assert.equal(Object.fromEntries(carteDe(P).notes.map(x => [x.code, x.valeur])).FLA, "–", "pas de Flair : pas de bonus non plus");
+});

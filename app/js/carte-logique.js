@@ -55,6 +55,15 @@ export function noteBareme(p, bareme) {
 // assez de situations (sinon, un joueur chanceux sur peu de matchs aurait 90) : on garde n ÷ PREUVES de l'écart à 70.
 // (3 décembre, avec le barème resserré : deux fois plus de preuves pour le Punch, le Mental, le Sang-froid, le Flair et la Résistance)
 export const PREUVES = { IMP: 300, PUN: 1000, POL: 300, MEN: 200, SGF: 400, FLA: 400, RES: 600, ENT: 100, VIC: 50 };
+// (3 décembre, idée du porteur du projet) Le bonus de smash du Flair : on smashe quand on croit avoir lu l'adversaire ; au hasard,
+// un smash gagne 1 fois sur 3. 1 point de Flair tous les 2 points de réussite au-dessus (ou en dessous) d'un tiers, au plus ±5,
+// et seulement en proportion des smashs joués (pleinement à partir de SMASHS_FLAIR : sur peu de smashs, c'est surtout de la chance).
+export const SMASHS_FLAIR = 150;
+export function bonusSmash(reussis, tentes) {
+  if (!tentes) return 0;
+  const brut = Math.max(-5, Math.min(5, ((100 * reussis) / tentes - 100 / 3) / 2));
+  return Math.round(brut * Math.min(1, tentes / SMASHS_FLAIR));
+}
 export const avecPreuves = (note, n, besoin) => (note === null ? null : Math.round(70 + (note - 70) * Math.min(1, n / besoin)));
 const notePc = (a, b, bareme, besoin) => (b ? `${avecPreuves(noteBareme((100 * a) / b, bareme), b, besoin)}` : "–");
 // Les repères, en clair (« Le détail du calcul », sous la carte).
@@ -111,6 +120,9 @@ export function notesDe(P) {
   const vic = ok ? [h.victoires || 0, h.matchs] : [0, 0];
   // (26 novembre) le Sang-froid : après deux points perdus d'affilée
   const calme = ok && (h.calmeOccasions || 0) >= MINIMUM.SGF ? [h.calmePoints || 0, h.calmeOccasions] : [0, 0];
+  // (3 décembre) le Flair, avec le bonus de smash (seulement quand le Flair a sa note)
+  const flairBase = notePc(...lectures, BAREMES.FLA, PREUVES.FLA);
+  const flair = flairBase === rien ? rien : `${Math.max(NOTE_MIN, Math.min(99, Number(flairBase) + bonusSmash(h.smashsReussis || 0, h.smashsTentes || 0)))}`;
   // (20 novembre : une phrase courte par note ; le calcul, à déplier à part ; textes validés par le porteur du projet)
   return [
     { code: "IMP", nom: "Imprévisibilité", valeur: imp === null ? rien : `${avecPreuves(noteBareme(imp, BAREMES.IMP), h.lisibles, PREUVES.IMP)}`, aide: "ton jeu est-il difficile à deviner ?",
@@ -121,8 +133,8 @@ export function notesDe(P) {
       calcul: "tes trois signes sont-ils joués autant les uns que les autres ? 40 % / 30 % / 30 % → 70 · 35 / 33 / 32 → 90 · exactement un tiers chacun → 99 · un signe joué 60 % du temps ou plus → 50" },
     { code: "MEN", nom: "Mental", valeur: notePc(...sgf, BAREMES.MEN, PREUVES.MEN), aide: "les moments décisifs que tu remportes",
       calcul: "dans les moments décisifs (tes balles de set et de match, celles de ton adversaire, les sets décisifs), combien tu en remportes. Un set arraché (gagné après une balle de set contre toi) compte comme 3 à 5 réussites, selon le nombre de balles sauvées, un match arraché comme 5 à 7 ; un set ou un match envolé (perdu après une balle de set ou de match pour toi), comme autant d'échecs. 44 sur 100 ou moins → 50 · la moitié → 70 · 56 sur 100 → 90 · 62 sur 100 → 99" },
-    { code: "FLA", nom: "Flair", valeur: notePc(...lectures, BAREMES.FLA, PREUVES.FLA), aide: "les points que tu marques quand ton adversaire a une habitude",
-      calcul: `quand ton adversaire a une habitude bien installée dans le match (par exemple, il rejoue le signe qui vient de gagner), combien de ces coups-là te donnent le point. 31 sur 100 ou moins → 50 · 1 sur 3 (le hasard) → 70 · 36 sur 100 → 90 · 38,5 sur 100 → 99 · à partir de ${MINIMUM.FLA} occasions` },
+    { code: "FLA", nom: "Flair", valeur: flair, aide: "les points que tu marques quand ton adversaire a une habitude",
+      calcul: `quand ton adversaire a une habitude bien installée dans le match (par exemple, il rejoue le signe qui vient de gagner), combien de ces coups-là te donnent le point. 31 sur 100 ou moins → 50 · 1 sur 3 (le hasard) → 70 · 36 sur 100 → 90 · 38,5 sur 100 → 99 · à partir de ${MINIMUM.FLA} occasions. Bonus des smashs (on smashe quand on croit avoir lu l'adversaire) : 1 point de plus tous les 2 % de smashs gagnants au-dessus d'un tiers (1 point de moins en dessous), au plus ±5, pleinement à partir de ${SMASHS_FLAIR} smashs` },
     { code: "RÉS", nom: "Résistance", valeur: notePc(...resistance, BAREMES.RES, PREUVES.RES), aide: "éviter de perdre le point quand tu ne le marques pas",
       calcul: `quand tu ne marques pas le point, combien de fois tu évites de le perdre (une égalité plutôt qu'un point perdu). 45 sur 100 ou moins → 50 · la moitié (le hasard) → 70 · 55 sur 100 → 90 · 6 sur 10 → 99 · à partir de ${MINIMUM.RES} coups` },
     { code: "SGF", nom: "Sang-froid", valeur: notePc(...calme, BAREMES.SGF, PREUVES.SGF), aide: "garder ton calme après deux points perdus d'affilée",
