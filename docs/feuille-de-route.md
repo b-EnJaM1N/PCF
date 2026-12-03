@@ -16,6 +16,11 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   adverses qui n'ont pas donné le point (au hasard : 67 %), retrouvé dans les duels passés (`parAdvVersion` 13). Seulement
   Le même jour, choix du porteur du projet : il compte un peu dans l'Imprévisibilité de la carte, bonus ou malus
   = (% repoussés − 67) ÷ 2, au plus ±3, complet à partir de 100 smashs encaissés (`bonusRepousses`, carte-logique.js).
+- **Ouvertures dans le Flair (3 décembre, choix du porteur du projet)** : les ouvertures de set gagnées en duel contre un joueur
+  déjà affronté au moins 3 fois (`RENCONTRES_OUVERTURES`) : bonus ou malus = (% gagnées − 33) ÷ 2, au plus ±3, complet à 150
+  ouvertures (`bonusOuvertures`) ; retrouvées dans les duels passés (`parAdvVersion` 14) ; ligne « Ouvertures contre les
+  habitués » dans Mon jeu. **Idée gardée pour plus tard** (son choix) : le point qui suit un smash adverse gagnant (on est
+  « sonné ») compterait dans le **Sang-froid** (au hasard : 1 sur 2).
 - **Appli Android : version WebView depuis le 25 novembre** (dossier `android/`, mode d'emploi dans `android/LISEZMOI.md`) ; plus
   de PWABuilder. Sans notifications. Versions : 1.1.0 (paquet 6), 1.1.1, 1.1.2, 1.1.3 (2 décembre). Pourquoi : en TWA, Android
   comptait le temps de jeu pour Chrome, et la Play Console ne voyait que quelques secondes d'utilisation par jour pour tous les

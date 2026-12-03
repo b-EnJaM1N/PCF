@@ -6,13 +6,13 @@ import { jeuVide, calmeApres2, seriesDe } from "./profil.js";
 import { nouveauMatch, jouerCoup } from "./regles.js";
 import { nouvellesStats, suivreCoup, ARRACHES_CLES } from "./stats-match.js";
 import { flairEtEndurance } from "./flair.js";
-import { ouverturesDuel, ajouterOuvertures } from "./ouvertures.js";
+import { ouverturesDuel, ajouterOuvertures, RENCONTRES_OUVERTURES } from "./ouvertures.js";
 
 export const estBotEnLigne = pseudo => String(pseudo || "").includes("🤖");
 
 // duels : les duels terminés (j0, j1, coups, vainqueur, points_par_set, sets_gagnants) ; uid : moi ; bots : l'ensemble des identifiants des bots.
 export function jeuDepuisDuels(duels, uid, bots = new Set()) {
-  const j = jeuVide();
+  const j = jeuVide(), vus = new Map();   // (les duels, du plus ancien au plus récent : combien de fois on avait déjà joué chacun)
   for (const d of duels || []) {
     const moi = d.j0 === uid ? 0 : d.j1 === uid ? 1 : -1, adv = moi === 0 ? d.j1 : d.j0;
     const coups = d.coups || [];
@@ -38,6 +38,8 @@ export function jeuDepuisDuels(duels, uid, bots = new Set()) {
     const fe = flairEtEndurance(coups.map(c => ({ a: moi === 0 ? c.a : c.b, b: moi === 0 ? c.b : c.a, gagnant: c.g === null || c.g === undefined ? null : c.g === moi ? 0 : 1 })));
     j.egalites += coups.filter(c => c.g === null || c.g === undefined).length;
     j.ouvertures = ajouterOuvertures(j.ouvertures, ouverturesDuel(d, moi));   // (25 novembre : le 1er coup de chaque set)
+    if ((vus.get(adv) || 0) >= RENCONTRES_OUVERTURES) j.ouverturesConnues = ajouterOuvertures(j.ouverturesConnues, ouverturesDuel(d, moi));   // (3 décembre)
+    vus.set(adv, (vus.get(adv) || 0) + 1);
     j.flairTentees += fe.tentees; j.flairReussies += fe.reussies; j.flairOccasions += fe.occasions; j.flairPoints += fe.points;
     const ca = calmeApres2(coups.map(c => ({ gagnant: c.g === null || c.g === undefined ? null : c.g === moi ? 0 : 1 }))); j.calmePoints += ca[0]; j.calmeOccasions += ca[1];
     const mesSignes = coups.map(c => (moi === 0 ? c.a : c.b)).filter(x => x !== null && x !== undefined);

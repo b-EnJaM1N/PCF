@@ -48,3 +48,16 @@ test("ouvertures dans Mon jeu (fin de match, duels passés) et dans le face-à-f
   // Le face-à-face : mes ouvertures (les siennes en sont l'inverse).
   assert.deepEqual(statsFaceAFace([duel], "ami").ouvertures, [1, 1, 0]);
 });
+
+test("fin de match : les ouvertures contre un habitué (déjà 3 matchs contre lui)", async () => {
+  const { profilParDefaut, enregistrerMatch } = await import("../app/js/profil.js");
+  const { nouveauMatch, jouerCoup } = await import("../app/js/regles.js");
+  const { nouvellesStats } = await import("../app/js/stats-match.js");
+  const P = profilParDefaut();
+  P.faceAFace["h:ami"] = { v: 2, d: 0, signes: [0, 0, 0] };
+  const jouer = () => { const m = nouveauMatch({ pointsParSet: 1, setsGagnants: 1 }); jouerCoup(m, 0, 1); return m; };
+  enregistrerMatch(P, { match: jouer(), stats: nouvellesStats(), adversaire: { id: "h:ami", nom: "Ami" } });
+  assert.deepEqual(P.parAdv.humains.ouverturesConnues, [0, 0, 0], "2 matchs avant : pas encore");
+  enregistrerMatch(P, { match: jouer(), stats: nouvellesStats(), adversaire: { id: "h:ami", nom: "Ami" } });
+  assert.deepEqual(P.parAdv.humains.ouverturesConnues, [1, 0, 0], "3 matchs avant : compté");
+});

@@ -4,7 +4,7 @@ import { CRI_DEFAUT, criValide } from "./celebrations.js";
 import { flairEtEndurance } from "./flair.js";
 import { possede, gesteValide, celebrationValide, cadreValide, routineChoisie } from "./catalogue.js";
 import { additionner, compterMatch } from "./lecture-adversaire.js";
-import { ouverturesVides, compterOuvertures, ajouterOuvertures } from "./ouvertures.js";
+import { ouverturesVides, compterOuvertures, ajouterOuvertures, RENCONTRES_OUVERTURES } from "./ouvertures.js";
 import { ARRACHES_CLES } from "./stats-match.js";
 
 export const ELO_DEPART = 1200;
@@ -219,7 +219,7 @@ export const jeuVide = () => ({ matchs: 0, victoires: 0, signes: [0, 0, 0], smas
   calmeOccasions: 0, calmePoints: 0,
   seriesSignes: 0, coupsSeries: 0,   // (27 novembre : l'entêtement, coups ÷ séries de coups sur le même signe ; seriesDe)   // (26 novembre : le Sang-froid, le coup qui suit deux points perdus d'affilée ; calmeApres2)   // (20 novembre : le Flair et l'Endurance, flair.js)
   ...Object.fromEntries(ARRACHES_CLES.map(k => [k, 0])),   // (1er décembre : les sets et matchs arrachés et envolés ; stats-match.js)
-  ouvertures: ouverturesVides() });   // (25 novembre : le 1er coup de chaque set, gagné, à égalité ou perdu ; ouvertures.js)
+  ouvertures: ouverturesVides(), ouverturesConnues: ouverturesVides() });   // (25 novembre : le 1er coup de chaque set, gagné, à égalité ou perdu ; ouvertures.js)
 // Le pourcentage de smashs réussis (qui ont gagné le point), ou null si aucun smash joué.
 export const tauxSmash = P => (P.smashsTentes ? Math.round(100 * P.smashsReussis / P.smashsTentes) : null);
 export const titresObtenus = P => TITRES.filter(t => P.titres[t.id]).sort((a, b) => P.titres[b.id] - P.titres[a.id]);
@@ -244,6 +244,7 @@ export function enregistrerMatch(P, r) {
   P.sets[0] += match.sets[0]; P.sets[1] += match.sets[1]; P.coups += n;
   c.forEach(x => { P.signes[x.a]++; P.signesAdv[x.b]++; });
   const f = (P.faceAFace[r.adversaire.id] ||= { v: 0, d: 0, signes: [0, 0, 0] });
+  const dejaVu = (f.v || 0) + (f.d || 0);   // (3 décembre : les matchs déjà joués contre lui, pour les ouvertures du Flair)
   gagne ? f.v++ : f.d++; c.forEach(x => f.signes[x.b]++);
   f.lect = additionner(f.lect, compterMatch(c));   // ses habitudes, pour son dossier d'avant-match
   const tournoi = !!(r.finaleTournoi && gagne); if (tournoi) P.tournoisGagnes++;
@@ -270,6 +271,7 @@ export function enregistrerMatch(P, r) {
   const fe = flairEtEndurance(c);
   j.egalites = (j.egalites || 0) + c.filter(x => x.gagnant === null).length;   // (l'Endurance)
   j.ouvertures = ajouterOuvertures(j.ouvertures, compterOuvertures(c, match.debutsSet));   // (25 novembre)
+  if (j === P.parAdv.humains && dejaVu >= RENCONTRES_OUVERTURES) j.ouverturesConnues = ajouterOuvertures(j.ouverturesConnues, compterOuvertures(c, match.debutsSet));   // (3 décembre)
   j.flairTentees = (j.flairTentees || 0) + fe.tentees; j.flairReussies = (j.flairReussies || 0) + fe.reussies;
   j.flairOccasions = (j.flairOccasions || 0) + fe.occasions; j.flairPoints = (j.flairPoints || 0) + fe.points;
   const ca = calmeApres2(c); j.calmeOccasions = (j.calmeOccasions || 0) + ca[1]; j.calmePoints = (j.calmePoints || 0) + ca[0];
