@@ -1559,8 +1559,10 @@ body.noel-fete .reserve-temps, body.noel.match-noel .reserve-temps { color: #ffe
 .table-notes { overflow-x: auto; margin: 6px 0 8px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .12); }
 .table-notes table { border-collapse: collapse; font-size: .78rem; white-space: nowrap; width: 100%; }
 .table-notes th, .table-notes td { padding: 4px 8px; text-align: right; border-bottom: 1px solid rgba(255, 255, 255, .06); }
-.table-notes thead th { position: sticky; top: 0; background: var(--panel); color: var(--muted); font-weight: 600; }
-.table-notes tbody th { position: sticky; left: 0; background: var(--panel); color: var(--line); text-align: center; }
+.table-notes thead th { position: sticky; top: 0; background: var(--court-deep); color: var(--muted); font-weight: 600; }
+/* (3 décembre, remarque du porteur du projet) la colonne des notes : fond plein et chiffres en gras, bien visibles quand on fait défiler */
+.table-notes tbody th, .table-notes thead th:first-child { position: sticky; left: 0; z-index: 2; background: var(--court-deep); background-clip: padding-box; text-align: center; box-shadow: 2px 0 0 rgba(255, 255, 255, .25), 6px 0 8px rgba(0, 0, 0, .45); }
+.table-notes tbody th { color: var(--line); font-weight: 800; font-size: .95rem; }
 .table-notes tr.repere th, .table-notes tr.repere td { font-weight: 700; color: var(--me); }
-.table-notes td.moi { background: var(--me); color: #0F2C52 !important; border-radius: 6px; font-weight: 700; }
+.table-notes td.moi { position: relative; z-index: 0; background: var(--me); color: #0F2C52 !important; border-radius: 6px; font-weight: 700; }
 .note-detail { color: var(--muted); }
