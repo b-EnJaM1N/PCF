@@ -36,7 +36,7 @@ test("les stats de la carte : seulement contre les joueurs, en pourcentages", ()
   assert.equal(diversification([60, 20, 20]), 0);
   // le barème façon FIFA : 50 = le hasard, 99 au repère, 1 autant en dessous
   // les trois paliers : 70 = la moyenne (le hasard), 90 = excellent, 99 = hors norme
-  assert.equal(noteBareme(100 / 3, BAREMES.PUN), 70); assert.equal(noteBareme(37, BAREMES.PUN), 90); assert.equal(noteBareme(40, BAREMES.PUN), 99);   // (3 décembre : resserré)
+  assert.equal(noteBareme(100 / 3, BAREMES.PUN), 70); assert.equal(noteBareme(36, BAREMES.PUN), 90); assert.equal(noteBareme(38.5, BAREMES.PUN), 99); assert.equal(noteBareme(34, BAREMES.PUN), 75);   // (3 décembre : resserré)
   assert.equal(noteBareme(60, BAREMES.PUN), 99); assert.equal(noteBareme(15, BAREMES.PUN), 50); assert.equal(noteBareme(20, BAREMES.RES), 50);   // (24 novembre : le plus bas, 50)
   assert.equal(noteBareme(0, BAREMES.PUN), 50, "jamais moins de 50");
   // l'imprévisibilité (la part de coups devinés) : 1 sur 3 = 90 (choix du porteur du projet), 99 seulement à 20 %
@@ -97,7 +97,7 @@ test("les Victoires et le Sang-froid (26 novembre) : 0 % = 50, la moyenne = 70, 
   const { calmeApres2 } = await import("../app/js/profil.js");
   assert.equal(noteBareme(0, BAREMES.VIC), 50); assert.equal(noteBareme(50, BAREMES.VIC), 70); assert.equal(noteBareme(60, BAREMES.VIC), 90); assert.equal(noteBareme(70, BAREMES.VIC), 99);
   assert.equal(noteBareme(50, BAREMES.SGF), 70); assert.equal(noteBareme(56, BAREMES.SGF), 90); assert.equal(noteBareme(44, BAREMES.SGF), 50);   // (3 décembre : resserré)
-  assert.equal(noteBareme(55, BAREMES.RES), 90); assert.equal(noteBareme(51, BAREMES.RES), 74); assert.equal(noteBareme(56, BAREMES.MEN), 90); assert.equal(noteBareme(37, BAREMES.FLA), 90);
+  assert.equal(noteBareme(55, BAREMES.RES), 90); assert.equal(noteBareme(51, BAREMES.RES), 74); assert.equal(noteBareme(56, BAREMES.MEN), 90); assert.equal(noteBareme(36, BAREMES.FLA), 90);
   // les égalités ignorées : perdu, perdu, gagné (1 sur 1) ; perdu, égalité, perdu, égalité, gagné (2 sur 2) ; perdu, perdu, perdu (2 sur 3)
   const g = x => ({ gagnant: x });
   assert.deepEqual(calmeApres2([g(1), g(1), g(0), g(1), g(null), g(1), g(null), g(0), g(1), g(1), g(1)]), [2, 3]);

@@ -36,7 +36,7 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   `outils/voix-off.json`) sonne bien mieux ; préférer aussi les affirmations aux questions (dites à plat). Vidéos suivantes
   envisagées : « Personne ne bat le Père Noël », la sortie Play Store, « Défie ta famille au réveillon ».
 - **Notes de la carte (3 décembre, choix du porteur du projet)** : barème resserré autour de 70 pour le Punch, le Flair, le Mental,
-  la Résistance et le Sang-froid (entre vrais joueurs, les écarts au hasard ne sont que de 1 à 3 points : ex. Punch 37 % = 90,
+  la Résistance et le Sang-froid (entre vrais joueurs, les écarts au hasard ne sont que de 1 à 3 points : ex. Punch et Flair 36 % = 90, 38,5 % = 99,
   Résistance 55 % = 90, 30 % / 45 % = 50), et deux fois plus de preuves avant qu'une note compte pleinement (pour ne pas
   récompenser la chance sur peu de matchs). `app/js/carte-logique.js`.
 - Abandonné : le paquet PWABuilder n° 6 pour l'icône des notifications (la WebView n'en a pas).
