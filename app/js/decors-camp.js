@@ -78,3 +78,10 @@ export function decorCampSVG(cle) {
 // Un petit aperçu (pour la boutique et le calendrier) : le décor sur un bout de tableau de score.
 export const apercuDecor = cle => `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="${W}" height="${H}" rx="14" fill="#0F2C52"/>`
   + `${(DECORS_CAMP[cle] || DECORS_CAMP.aucun)[1]}<text x="100" y="105" text-anchor="middle" font-size="64" font-weight="800" fill="#F4C542" font-family="Barlow Condensed, sans-serif">7</text></svg>`;
+// (3 décembre, demande du porteur du projet) Deux décors au choix : celui de ta moitié du tableau de score (av.campScore) et celui de
+// ta case de jeu (av.campJeu). Avant, un seul (av.camp), qui servait aux deux : on le lit encore (une fiche ancienne, un adversaire
+// qui n'a pas encore la nouvelle version).
+export const decorsDe = av => ({ score: av?.campScore ?? av?.camp ?? "aucun", jeu: av?.campJeu ?? av?.camp ?? "aucun" });
+// L'aperçu d'un décor de case de jeu (le Vestiaire) : le décor, avec la main dedans.
+export const apercuDecorJeu = (cle, main) => `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="${W}" height="${H}" rx="14" fill="#0F2C52"/>`
+  + `${(DECORS_CAMP[cle] || DECORS_CAMP.aucun)[1]}${String(main).replace("<svg", `<svg x="55" y="28" width="90" height="90"`)}</svg>`;

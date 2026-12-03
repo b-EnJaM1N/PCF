@@ -17,7 +17,8 @@ import { carteDe, notesDe, texteRang, rangDe, texteCoefs, partBots, HUMAINS_POUR
 import { dessinerCarte } from "./carte.js";
 import { installerComparaison } from "./comparer-cartes.js";
 import { installerNoel, noelActif, pouvoirNoel, remettreBoutons, jourDeNoel } from "./noel.js";
-import { DECORS_CAMP, DECORS_BOTS, TOUTE_L_ANNEE, decorVisible, decorCampSVG } from "./decors-camp.js";
+import { DECORS_CAMP, DECORS_BOTS, TOUTE_L_ANNEE, decorVisible, decorCampSVG, decorsDe, apercuDecor, apercuDecorJeu } from "./decors-camp.js";
+import { GROUPES, porte, avecChoix, partieVisible } from "./vestiaire-logique.js";
 import { STYLES, DELAI_CHOIX_MS, styleValide, styleDuBot, rencontre, compterPoignee, situationPoignee, normaleDe } from "./poignee.js";
 import { installerRapide } from "./ecran-rapide.js";
 import { installerAvent } from "./ecran-avent.js";
@@ -29,7 +30,7 @@ import { MARQUE } from "./marque.js";
 import { nouvellesStats, suivreCoup, statsDuMatch } from "./stats-match.js";
 import { estFiac } from "./profil.js";
 import { jouerRoutine } from "./routines.js";
-import { TITRES, FAMILLES, accorderTitres, compterMatchNoel, titresAnnee, titresEnLigne, normaliserProfil, enregistrerMatch, remettreAZero, verrouDe, estVerrouille, gantAttendPremierMatch, reserveAuTenant, nomAffiche, titresObtenus, dernierTitre, signeFavori, tauxSmash, jeuVide } from "./profil.js";
+import { TITRES, FAMILLES, accorderTitres, compterMatchNoel, titresAnnee, titresEnLigne, normaliserProfil, enregistrerMatch, remettreAZero, verrouDe, typeObjet, estVerrouille, gantAttendPremierMatch, reserveAuTenant, nomAffiche, titresObtenus, dernierTitre, signeFavori, tauxSmash, jeuVide } from "./profil.js";
 import { tourDe, nouveauTournoi, monMatch, enregistrerMonMatch, terminerTour } from "./tournoi.js";
 import { CIRCUITS, QUALIFIES, BARRAGISTE, FORMULE, deuxMontent, NOMS_TOURS, coupeApres, nouvelleCarriere, prochainMatch, enregistrerMonMatch as enregistrerCarriere, classement as classementCarriere, saisonSuivante, texteBilan, bilanCarriere, resumePalmares, resumeCoupe, vitrine, TOURS_COUPE, texteCoupe, coupesML, titresCarriere, coupCarriere, migrerCarriere } from "./carriere-logique.js";
 import { coupeSVG, bouclierSVG, coupeMLSVG } from "./coupes.js";
@@ -2486,9 +2487,10 @@ $("foBack").addEventListener("click", () => {
 // ---------------------------------------------------------------- fiche joueur
 // (28 novembre) Les décors de camp (decors-camp.js) : le mien, celui de l'adversaire (un humain : son choix ; un bot de Noël : le sien).
 function majCamps() {
-  const mien = decorVisible(P.av.camp), sien = decorVisible(OPP?.humain || OPP?.av?.camp ? OPP?.av?.camp : DECORS_BOTS[OPP?.id]);
-  const svgMe = mien ? decorCampSVG(mien) : "", svgAdv = sien ? decorCampSVG(sien) : "";
-  for (const [id, svg] of [["campScoreMe", svgMe], ["campJeuMe", svgMe], ["campScoreAdv", svgAdv], ["campJeuAdv", svgAdv]]) if ($(id) && $(id).innerHTML !== svg) $(id).innerHTML = svg;
+  // (3 décembre) deux décors par joueur : en haut (le tableau de score) et en bas (la case de jeu) ; un bot de Noël : le même aux deux
+  const bot = DECORS_BOTS[OPP?.id], mien = decorsDe(P.av), sien = OPP?.humain || !bot ? decorsDe(OPP?.av) : { score: bot, jeu: bot };
+  const svg = cle => { const v = decorVisible(cle); return v ? decorCampSVG(v) : ""; };
+  for (const [id, cle] of [["campScoreMe", mien.score], ["campJeuMe", mien.jeu], ["campScoreAdv", sien.score], ["campJeuAdv", sien.jeu]]) { const x = svg(cle); if ($(id) && $(id).innerHTML !== x) $(id).innerHTML = x; }
 }
 function rafraichirAvatars() {
   $("miniBot").innerHTML = avatarSVG(avAdv()); $("botName").textContent = OPP.nom;
@@ -2720,52 +2722,74 @@ function renderFiche() {
   renderEditeur();
 }
 
+// Le Vestiaire (3 décembre, demande du porteur du projet ; vestiaire-logique.js) : une tuile par partie ; la toucher ouvre, sous
+// son groupe, des cartes comme à la boutique (la main dessinée avec chaque choix). Toucher une carte, c'est la porter.
+let vestOuvert = null;
+// Les choix d'une partie (clé → [nom, couleur, aperçu] ou nom), et ce qu'on y montre.
+function tableVestiaire(type) {
+  if (type === "campScore" || type === "campJeu") return Object.fromEntries(Object.entries(DECORS_CAMP).filter(([k]) => noelActif() || k === "aucun" || (TOUTE_L_ANNEE.has(k) && !estVerrouille(P, "camp", k))));
+  if (type === "poignet") return GANTS_DESSINES.has(P.av.gant) ? { assorti: POIGNET_ASSORTI, ...POIGNETS } : POIGNETS;
+  return { symbole: SYMBOLES, gant: GANTS, gantMotif: MOTIFS_GANT, gantMotifCouleur: MOTIF_COULEURS, peau: PEAUX, ongles: ONGLES, bracelet: BRACELETS, braceletCouleur: MOTIF_COULEURS, bague: BAGUES, fond: FONDS, motif: MOTIFS }[type];
+}
+const nomChoix = (table, k) => { const v = table[k]; return v === undefined ? k : typeof v === "string" ? v : v[0]; };
+// Les choix qu'on montre (les objets cachés hors saison ou pas encore ouverts : seulement pour ceux qui les portent).
+function choixVisibles(type) {
+  const table = tableVestiaire(type), obj = typeObjet(type);
+  return Object.keys(table).filter(k => !(type === "gant" && k === "fiac" && !P.tenantFiac && P.av.gant !== "fiac") && !(type === "gant" && ["lutin", "renne", "neige", "debutant"].includes(k) && P.av.gant !== k)
+    // (les cadeaux du calendrier de l'Avent : visibles, avec un cadenas, pendant les fêtes ; sinon seulement s'il les a)
+    && !(articleDe(obj, k)?.avent && !noelActif() && !possede(P, obj, k) && P.av[type] !== k)
+    // (28 novembre) le Pull moche et le Pull sapin, libres pendant les fêtes : hors saison, seulement pour ceux qui les portent
+    && !(LIBRES_NOEL.has(`${obj}:${k}`) && !noelActif() && P.av[type] !== k))
+    .filter(k => { const b = articleDe(obj, k)?.bientot || verrouDe(obj, k)?.bientot || (type === "gant" && k === "dossard" ? "dossard" : null); return !b || ouvert(b) || P.av[type] === k; });
+}
+// Comment obtenir un objet verrouillé.
+function messageVerrou(type, k) {
+  const obj = typeObjet(type), x = articleDe(obj, k), t = verrouDe(obj, k);
+  return gantAttendPremierMatch(P, obj, k) ? "🧤 Les gants de couleur se débloquent après ton premier match. En attendant : le gant du débutant (ou la main nue) !"
+    : reserveAuTenant(P, obj, k) && k === "fiac" ? "🏆 Le gant en or du FIAC Club se porte seulement quand tu es tenant du titre du FIAC Club : gagne son prochain tournoi !"
+    : reserveAuTenant(P, obj, k) ? "🟨 Le Dossard 1 se porte seulement quand tu es tenant du titre d'un de tes cercles : gagne le prochain tournoi de ton cercle, il est à toi jusqu'au tournoi suivant !"
+    : x?.avent ? `🎄 ${(n => (n.includes("«") ? n : `« ${n} »`))(esc(x.nom || nomChoix(tableVestiaire(type), k)))} est à gagner dans le calendrier de l'Avent. <button class="linkbtn" data-aller="viewAvent">Voir le calendrier</button>`
+    : t ? `🔒 Obtiens le titre « ${esc(t.nom)} » : ${esc(t.desc.charAt(0).toLowerCase() + t.desc.slice(1))}`
+    : x ? `🛍️ « ${esc(x.nom)} » est en vente à la boutique : ${x.prix} jetons. <button class="linkbtn" data-aller="viewBoutique">Voir la boutique</button>` : "🔒 Pas encore débloqué.";
+}
+// L'aperçu d'une carte : la main avec ce choix (un décor : le bout de tableau de score, ou la case de jeu avec la main dedans).
+function apercuChoix(type, k) {
+  if (type === "campScore") return apercuDecor(k);
+  if (type === "campJeu") return apercuDecorJeu(k, avatarSVG(avMoi()));
+  // (3 décembre, remarque du porteur du projet) les gants, unis : un motif qui couvre tout le gant (vache…) cachait leur couleur
+  return avatarSVG({ ...avecChoix(avMoi(), type, k), ...(type === "gant" ? { gantMotif: "uni" } : {}) });
+}
+function carteVestiaire(type, k) {
+  const obj = typeObjet(type), ferme = estVerrouille(P, obj, k), on = porte(P.av, type, k), x = articleDe(obj, k);
+  const etat = on ? "Porté ✓" : !ferme ? "" : x?.avent ? "🔒 Calendrier" : x && !verrouDe(obj, k) && !gantAttendPremierMatch(P, obj, k) && !reserveAuTenant(P, obj, k) ? `🔒 Boutique · 🪙 ${x.prix}` : "🔒 À débloquer";
+  return `<button class="article vest-carte${ferme ? " ferme" : ""}" data-k="${esc(k)}" aria-pressed="${on}">
+    <span class="ap${type === "campScore" || type === "campJeu" ? " decor" : ""}">${apercuChoix(type, k)}</span>
+    <span class="art-nom">${esc(nomChoix(tableVestiaire(type), k))}</span><span class="art-rarete">${etat}</span></button>`;
+}
 function renderEditeur() {
   $("avApercu").innerHTML = avatarSVG(avMoi());             // l'aperçu reste visible pendant qu'on fait défiler les choix
-  const mk = (el, type, table, texte) => {
-    // (les objets « bientôt » : seulement sur la version de test, sauf s'il les a déjà)
-    el.innerHTML = Object.keys(table).filter(k => !(type === "gant" && k === "fiac" && !P.tenantFiac && P.av.gant !== "fiac") && !(type === "gant" && ["lutin", "renne", "neige", "debutant"].includes(k) && P.av.gant !== k)
-      // (les cadeaux du calendrier de l'Avent : visibles, avec un cadenas, pendant les fêtes ; sinon seulement s'il les a)
-      && !(articleDe(type, k)?.avent && !noelActif() && !possede(P, type, k) && P.av[type] !== k)
-      // (28 novembre) le Pull moche et le Pull sapin, libres pendant les fêtes : hors saison, seulement pour ceux qui les portent
-      && !(LIBRES_NOEL.has(`${type}:${k}`) && !noelActif() && P.av[type] !== k)).filter(k => { const b = articleDe(type, k)?.bientot || verrouDe(type, k)?.bientot || (type === "gant" && k === "dossard" ? "dossard" : null); return !b || ouvert(b) || P.av[type] === k; }).map(k => {
-      const ferme = estVerrouille(P, type, k), label = texte ? table[k] : table[k][0];
-      return `<button data-k="${k}" class="${texte ? "txt " : ""}${ferme ? "locked" : ""}${articleDe(type, k) ? " boutique" : ""}" aria-pressed="${choisi(type, k)}" aria-label="${label}${ferme ? ", verrouillé" : ""}" title="${label}" ${texte ? "" : `style="background:${table[k][2] || table[k][1]}"`}>${texte ? label : ""}</button>`;
-    }).join("");
-    el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
-      const k = b.dataset.k, t = verrouDe(type, k);
-      if (estVerrouille(P, type, k)) {
-        const x = articleDe(type, k);
-        $("lockNote").innerHTML = gantAttendPremierMatch(P, type, k) ? "🧤 Les gants de couleur se débloquent après ton premier match. En attendant : le gant du débutant (ou la main nue) !"
-          : reserveAuTenant(P, type, k) && k === "fiac" ? "🏆 Le gant en or du FIAC Club se porte seulement quand tu es tenant du titre du FIAC Club : gagne son prochain tournoi !"
-          : reserveAuTenant(P, type, k) ? "🟨 Le Dossard 1 se porte seulement quand tu es tenant du titre d'un de tes cercles : gagne le prochain tournoi de ton cercle, il est à toi jusqu'au tournoi suivant !"
-          : x?.avent ? `🎄 « ${esc(x.nom || (type === "gant" ? GANTS[k][0] : k))} » est à gagner dans le calendrier de l'Avent. <button class="linkbtn" data-aller="viewAvent">Voir le calendrier</button>`
-          : t ? `Verrouillé. Obtiens le titre « ${esc(t.nom)} » : ${esc(t.desc.charAt(0).toLowerCase() + t.desc.slice(1))}`
-          : `🛍️ « ${esc(x.nom)} » est en vente à la boutique : ${x.prix} jetons. <button class="linkbtn" data-aller="viewBoutique">Voir la boutique</button>`;
-        return;
-      }
-      $("lockNote").textContent = "";
-      // (27 novembre) les gants de Noël : « Assorti au gant » en les enfilant ; un autre poignet se met par-dessus le leur
-      if (type === "poignet") { P.av.poignetSurGant = k !== "assorti"; if (k !== "assorti") P.av.poignet = k; }
-      else if (type === "camp") P.av.camp = k;
-      else { if (type === "gant" && GANTS_DESSINES.has(k)) P.av.poignetSurGant = false; P.av[type] = k; }   // (même s'il le portait déjà : le gant complet)
-      sauverP(); renderFiche(); rafraichirAvatars();
-    }));
-  };
-  const surGantDessine = GANTS_DESSINES.has(P.av.gant);
-  const choisi = (type, k) => type !== "poignet" || !surGantDessine ? P.av[type] === k : k === "assorti" ? !P.av.poignetSurGant : !!P.av.poignetSurGant && P.av.poignet === k;
-  mk($("swSymbole"), "symbole", SYMBOLES, true); mk($("swBg"), "fond", FONDS); mk($("swGlove"), "gant", GANTS); mk($("swWrist"), "poignet", surGantDessine ? { assorti: POIGNET_ASSORTI, ...POIGNETS } : POIGNETS);
-  // (28 novembre) le décor de camp : pendant les fêtes (ou la Nuit étoilée, toute l'année, si on l'a)
-  const campsVisibles = Object.fromEntries(Object.entries(DECORS_CAMP).filter(([k]) => noelActif() || k === "aucun" || (TOUTE_L_ANNEE.has(k) && !estVerrouille(P, "camp", k))));
-  $("choixCamp").hidden = $("choixCampTitre").hidden = Object.keys(campsVisibles).length < 2;
-  if (!$("choixCamp").hidden) mk($("swCamp"), "camp", campsVisibles); mk($("swMotif"), "motif", MOTIFS, true); mk($("swGantMotif"), "gantMotif", MOTIFS_GANT, true);
-  if ($("swMotifCouleur")) { mk($("swMotifCouleur"), "gantMotifCouleur", MOTIF_COULEURS); $("choixMotifCouleur").hidden = P.av.gant === "nu" || GANTS_DESSINES.has(P.av.gant) || !MOTIFS_COLORABLES.has(P.av.gantMotif); }   // (seulement pour les motifs qui ont une couleur)
-  $("choixPoignet").hidden = P.av.gant === "nu";   // pas de bandeau sur la main nue
-  for (const [id, nue] of [["choixGantMotif", false], ["choixPeau", true], ["choixOngles", true]]) if ($(id)) $(id).hidden = (P.av.gant === "nu") !== nue;
-  if ($("choixGantMotif") && GANTS_DESSINES.has(P.av.gant)) $("choixGantMotif").hidden = true;   // (un pull moche, un gant de Noël : tout dessiné)   // (la peau et le vernis : main nue ; le motif : avec un gant)
-  mk($("swPeau"), "peau", PEAUX); mk($("swOngles"), "ongles", ONGLES); mk($("swBracelet"), "bracelet", BRACELETS); mk($("swBague"), "bague", BAGUES);
-  if ($("swBraceletCouleur")) { mk($("swBraceletCouleur"), "braceletCouleur", MOTIF_COULEURS); $("choixBraceletCouleur").hidden = !BRACELETS_COLORABLES.has(P.av.bracelet); }   // (cuir et perles : la couleur au choix)
+  const opts = { motifsColorables: MOTIFS_COLORABLES, braceletsColorables: BRACELETS_COLORABLES };
+  // (le groupe Noël : pendant les fêtes, ou s'il a la Nuit étoilée, toute l'année)
+  const parties = GROUPES.map(g => ({ ...g, parties: g.parties.filter(([type]) => partieVisible(P.av, type, opts) && (g.id !== "noel" || choixVisibles(type).length > 1)) })).filter(g => g.parties.length);
+  if (!parties.some(g => g.parties.some(([type]) => type === vestOuvert))) vestOuvert = null;
+  $("vestiaire").innerHTML = parties.map(g => `<p class="vest-groupe">${g.titre}</p><div class="vest-tuiles">${g.parties.map(([type, titre]) => {
+    const table = tableVestiaire(type), k = type === "poignet" && GANTS_DESSINES.has(P.av.gant) && !P.av.poignetSurGant ? "assorti" : P.av[type], v = table[k];
+    const fond = Array.isArray(v) ? v[2] || v[1] : null, icone = type === "symbole" ? String(v).split(" ")[0] : type.startsWith("camp") ? "🎄" : !fond ? (Array.isArray(v) ? "✖️" : "🎨") : "";
+    const pastille = `<span class="vest-pastille"${fond ? ` style="background:${fond}"` : ""}>${icone}</span>`;
+    return `<button class="vest-tuile" data-partie="${type}" aria-expanded="${vestOuvert === type}">${pastille}<span class="vest-titre">${titre}</span><span class="vest-choix">${esc(nomChoix(table, k))}</span></button>`;
+  }).join("")}</div>${g.parties.some(([type]) => type === vestOuvert) ? `<div class="vest-panneau" data-type="${vestOuvert}"><p class="locknote" id="lockNote" role="status"></p><div class="articles">${choixVisibles(vestOuvert).map(k => carteVestiaire(vestOuvert, k)).join("")}</div></div>` : ""}`).join("");
 }
+$("vestiaire").addEventListener("click", e => {
+  const tuile = e.target.closest(".vest-tuile");
+  if (tuile) { vestOuvert = vestOuvert === tuile.dataset.partie ? null : tuile.dataset.partie; renderEditeur(); return; }
+  const carte = e.target.closest(".vest-carte");
+  if (!carte) return;
+  const type = carte.closest(".vest-panneau").dataset.type, k = carte.dataset.k;
+  if (estVerrouille(P, typeObjet(type), k)) { $("lockNote").innerHTML = messageVerrou(type, k); return; }
+  // (le gant de Noël avec son poignet ; même s'il le portait déjà : le gant complet)
+  P.av = avecChoix(P.av, type, k);
+  sauverP(); renderFiche(); rafraichirAvatars();
+});
 $("inFlag").innerHTML = PAYS.map(([f, n]) => `<option value="${f}">${f} ${n}</option>`).join("");
 $("inFlag").value = P.drapeau;
 $("inFlag").addEventListener("change", e => { P.drapeau = e.target.value; sauverP(); renderFiche(); });

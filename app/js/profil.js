@@ -127,6 +127,8 @@ export function titresEnLigne({ cercles = [], tournois = [], duelsCercle = 0, cr
 }
 
 // Titre qui débloque un élément d'avatar (ou undefined si l'élément est libre).
+// Le type d'objet d'un réglage de l'avatar : les deux décors de camp (tableau de score, case de jeu) sont des décors « camp ».
+export const typeObjet = k => (k === "campScore" || k === "campJeu" ? "camp" : k);
 export const verrouDe = (type, cle) => TITRES.find(t => [t.objet, t.objet2].some(o => o && o[0] === type && o[1] === cle));
 // Verrouillé : réservé à un trophée pas encore obtenu, ou article de la boutique pas encore acheté.
 // Les gants : après le premier match (avant, la main nue).
@@ -142,7 +144,7 @@ export const estVerrouille = (P, type, cle) => { const t = verrouDe(type, cle); 
 export function profilParDefaut() {
   return {
     v: 1, pseudo: "", drapeau: "🇫🇷",
-    av: { symbole: "pierre", fond: "court", gant: "debutant", peau: "neutre", ongles: "aucun", bracelet: "aucun", bague: "aucune", poignet: "rouge", camp: "aucun", motif: "uni", gantMotif: "uni", gantMotifCouleur: "defaut", braceletCouleur: "defaut" },   // (27 novembre) le gant du débutant (le « A ») jusqu'au premier match ; avant : la main nue
+    av: { symbole: "pierre", fond: "court", gant: "debutant", peau: "neutre", ongles: "aucun", bracelet: "aucun", bague: "aucune", poignet: "rouge", campScore: "aucun", campJeu: "aucun", motif: "uni", gantMotif: "uni", gantMotifCouleur: "defaut", braceletCouleur: "defaut" },   // (27 novembre) le gant du débutant (le « A ») jusqu'au premier match ; avant : la main nue
     elo: ELO_DEPART, historiqueElo: [ELO_DEPART],
     matchs: 0, victoires: 0, serieEnCours: 0, meilleureSerieVictoires: 0,
     sets: [0, 0], coups: 0, signes: [0, 0, 0], signesAdv: [0, 0, 0],
@@ -176,6 +178,8 @@ export function normaliserProfil(brut) {
   const d = profilParDefaut();
   if (!brut || typeof brut !== "object") return d;
   const P = { ...d, ...brut, av: { ...d.av, ...(brut.av || {}) }, heures: { ...d.heures, ...(brut.heures || {}) }, poignees: { ...d.poignees, ...(brut.poignees || {}) } };
+  // (3 décembre) le décor de camp, en deux : celui du tableau de score et celui de la case de jeu (avant, un seul pour les deux)
+  if (brut.av && "camp" in brut.av) { for (const k of ["campScore", "campJeu"]) if (!(k in brut.av)) P.av[k] = brut.av.camp; delete P.av.camp; }
   if (P.genre !== "f") P.genre = "m";
   if (!["franche", "normale", "legere", "froide"].includes(P.poignee)) P.poignee = "normale";
   P.cri = criValide(P.cri);
@@ -325,7 +329,7 @@ export function remettreAZero(P) {
   N.pseudo = P.pseudo; N.drapeau = P.drapeau;
   // Les achats de la boutique sont gardés (ils sont aussi enregistrés sur le serveur) ; les éléments des trophées repartent.
   N.achats = [...(P.achats || [])];
-  for (const k of Object.keys(N.av)) N.av[k] = verrouDe(k, P.av[k]) || !possede(N, k, P.av[k]) ? N.av[k] : P.av[k];
+  for (const k of Object.keys(N.av)) { const t = typeObjet(k); N.av[k] = verrouDe(t, P.av[k]) || !possede(N, t, P.av[k]) ? N.av[k] : P.av[k]; }
   for (const k of ["cri", "geste", "celebration", "cadre", "routine"]) N[k] = P[k] ?? N[k];
   return N;
 }
