@@ -29,6 +29,7 @@ export function jeuDepuisDuels(duels, uid, bots = new Set()) {
         else if (prec.g === 1) { j.apresDefaite++; if (mien === prec.mien) j.memeApresDefaite++; }
       }
       if (c.smash?.[moi]) { j.smashsTentes++; if (g === 0) j.smashsReussis++; }
+      if (c.smash?.[1 - moi]) { j.smashsSubis = (j.smashsSubis || 0) + 1; if (g !== 1) j.smashsRepousses = (j.smashsRepousses || 0) + 1; }   // (3 décembre)
       suivi.figer(); suivi.enregistrer(mien, g === null ? "e" : g === 0 ? "g" : "p");
       prec = { mien, g };
     }

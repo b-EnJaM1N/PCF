@@ -12,6 +12,10 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   Le décor de Noël est en deux : celui du tableau de score (`av.campScore`) et celui de la case de jeu (`av.campJeu`) ; l'ancien
   `av.camp` sert aux deux pour une fiche ancienne. « Mes célébrations » (entrée, cri, geste, célébration, cadre) passe aussi en tuiles et en cartes
   (le même jour) ; la poignée de main habituelle garde ses 4 boutons.
+- **Smashs repoussés (3 décembre, demande du porteur du projet)** : dans « Mon jeu » (vue 👥 Joueurs et Tout), le % des smashs
+  adverses qui n'ont pas donné le point (au hasard : 67 %), retrouvé dans les duels passés (`parAdvVersion` 13). Seulement
+  affiché : il ne compte pas dans l'Imprévisibilité (les bots smashent au hasard, et trop peu de smashs pour l'instant) ; à revoir
+  quand il y en aura au moins 100.
 - **Appli Android : version WebView depuis le 25 novembre** (dossier `android/`, mode d'emploi dans `android/LISEZMOI.md`) ; plus
   de PWABuilder. Sans notifications. Versions : 1.1.0 (paquet 6), 1.1.1, 1.1.2, 1.1.3 (2 décembre). Pourquoi : en TWA, Android
   comptait le temps de jeu pour Chrome, et la Play Console ne voyait que quelques secondes d'utilisation par jour pour tous les

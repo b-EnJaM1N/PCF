@@ -23,3 +23,17 @@ test("Mon jeu contre les joueurs, retrouvé dans les duels passés (les bots en 
   const b = jeuMoins(P, h);
   assert.equal(b.matchs, 8); assert.deepEqual(b.signes, [8, 8, 9]); assert.equal(b.apresVictoire, 4); assert.equal(b.smashsTentes, 0, "jamais en dessous de zéro");
 });
+
+// (3 décembre, demande du porteur du projet) les smashs adverses repoussés : égalité ou point pour moi
+test("les smashs adverses repoussés, retrouvés dans les duels passés", () => {
+  const duels = [{ j0: "moi", j1: "ami", coups: [
+    { a: 0, b: 1, g: 1, smash: [false, true] },    // son smash gagne : pas repoussé
+    { a: 0, b: 0, g: null, smash: [false, true] }, // égalité : repoussé
+    { a: 1, b: 0, g: 0, smash: [true, true] },     // les deux smashent, je gagne : repoussé
+    { a: 1, b: 0, g: 0, smash: [true, false] },    // mon smash seul : rien
+  ] }];
+  const h = jeuDepuisDuels(duels, "moi");
+  assert.equal(h.smashsSubis, 3); assert.equal(h.smashsRepousses, 2);
+  const vu = jeuDepuisDuels([{ ...duels[0], j0: "ami", j1: "moi" }], "moi");
+  assert.equal(vu.smashsSubis, 2, "vu de l'autre côté : ses smashs à lui"); assert.equal(vu.smashsRepousses, 0);
+});
