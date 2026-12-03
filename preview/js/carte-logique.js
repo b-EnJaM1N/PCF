@@ -72,6 +72,15 @@ export function bonusRepousses(repousses, subis) {
   const brut = Math.max(-3, Math.min(3, ((100 * repousses) / subis - 200 / 3) / 2));
   return Math.round(brut * Math.min(1, subis / SMASHS_IMP));
 }
+// (3 décembre, choix du porteur du projet) Le Flair : un petit bonus (ou malus) selon les ouvertures de set gagnées contre un joueur
+// déjà affronté au moins 3 fois (ouvertures.js ; au hasard : 1 sur 3), au plus ±3, pleinement à partir de OUVERTURES_FLAIR ouvertures.
+export const OUVERTURES_FLAIR = 150;
+export function bonusOuvertures(o) {
+  const n = (o?.[0] || 0) + (o?.[1] || 0) + (o?.[2] || 0);
+  if (!n) return 0;
+  const brut = Math.max(-3, Math.min(3, ((100 * o[0]) / n - 100 / 3) / 2));
+  return Math.round(brut * Math.min(1, n / OUVERTURES_FLAIR));
+}
 export const avecPreuves = (note, n, besoin) => (note === null ? null : Math.round(70 + (note - 70) * Math.min(1, n / besoin)));
 const notePc = (a, b, bareme, besoin) => (b ? `${avecPreuves(noteBareme((100 * a) / b, bareme), b, besoin)}` : "–");
 // Les repères, en clair (« Le détail du calcul », sous la carte).
@@ -130,7 +139,7 @@ export function notesDe(P) {
   const calme = ok && (h.calmeOccasions || 0) >= MINIMUM.SGF ? [h.calmePoints || 0, h.calmeOccasions] : [0, 0];
   // (3 décembre) le Flair, avec le bonus de smash (seulement quand le Flair a sa note)
   const flairBase = notePc(...lectures, BAREMES.FLA, PREUVES.FLA);
-  const flair = flairBase === rien ? rien : `${Math.max(NOTE_MIN, Math.min(99, Number(flairBase) + bonusSmash(h.smashsReussis || 0, h.smashsTentes || 0)))}`;
+  const flair = flairBase === rien ? rien : `${Math.max(NOTE_MIN, Math.min(99, Number(flairBase) + bonusSmash(h.smashsReussis || 0, h.smashsTentes || 0) + bonusOuvertures(h.ouverturesConnues)))}`;
   // (20 novembre : une phrase courte par note ; le calcul, à déplier à part ; textes validés par le porteur du projet)
   return [
     { code: "IMP", nom: "Imprévisibilité", valeur: imp === null ? rien : `${Math.max(NOTE_MIN, Math.min(99, avecPreuves(noteBareme(imp, BAREMES.IMP), h.lisibles, PREUVES.IMP) + bonusRepousses(h.smashsRepousses || 0, h.smashsSubis || 0)))}`, aide: "ton jeu est-il difficile à deviner ?",
@@ -142,7 +151,7 @@ export function notesDe(P) {
     { code: "MEN", nom: "Mental", valeur: notePc(...sgf, BAREMES.MEN, PREUVES.MEN), aide: "les moments décisifs que tu remportes",
       calcul: "dans les moments décisifs (tes balles de set et de match, celles de ton adversaire, les sets décisifs), combien tu en remportes. Un set arraché (gagné après une balle de set contre toi) compte comme 3 à 5 réussites, selon le nombre de balles sauvées, un match arraché comme 5 à 7 ; un set ou un match envolé (perdu après une balle de set ou de match pour toi), comme autant d'échecs. 44 sur 100 ou moins → 50 · la moitié → 70 · 56 sur 100 → 90 · 62 sur 100 → 99" },
     { code: "FLA", nom: "Flair", valeur: flair, aide: "les points que tu marques quand ton adversaire a une habitude",
-      calcul: `quand ton adversaire a une habitude bien installée dans le match (par exemple, il rejoue le signe qui vient de gagner), combien de ces coups-là te donnent le point. 31 sur 100 ou moins → 50 · 1 sur 3 (le hasard) → 70 · 36 sur 100 → 90 · 38,5 sur 100 → 99 · à partir de ${MINIMUM.FLA} occasions. Bonus des smashs (on smashe quand on croit avoir lu l'adversaire) : 1 point de plus tous les 2 % de smashs gagnants au-dessus d'un tiers (1 point de moins en dessous), au plus ±5, pleinement à partir de ${SMASHS_FLAIR} smashs` },
+      calcul: `quand ton adversaire a une habitude bien installée dans le match (par exemple, il rejoue le signe qui vient de gagner), combien de ces coups-là te donnent le point. 31 sur 100 ou moins → 50 · 1 sur 3 (le hasard) → 70 · 36 sur 100 → 90 · 38,5 sur 100 → 99 · à partir de ${MINIMUM.FLA} occasions. Bonus des smashs (on smashe quand on croit avoir lu l'adversaire) : 1 point de plus tous les 2 % de smashs gagnants au-dessus d'un tiers (1 point de moins en dessous), au plus ±5, pleinement à partir de ${SMASHS_FLAIR} smashs. Bonus des ouvertures (le 1er coup de chaque set, contre un joueur déjà affronté au moins 3 fois : tu connais ses habitudes) : 1 point de plus tous les 2 % d'ouvertures gagnées au-dessus d'un tiers (1 point de moins en dessous), au plus ±3, pleinement à partir de ${OUVERTURES_FLAIR} ouvertures` },
     { code: "RÉS", nom: "Résistance", valeur: notePc(...resistance, BAREMES.RES, PREUVES.RES), aide: "éviter de perdre le point quand tu ne le marques pas",
       calcul: `quand tu ne marques pas le point, combien de fois tu évites de le perdre (une égalité plutôt qu'un point perdu). 45 sur 100 ou moins → 50 · la moitié (le hasard) → 70 · 55 sur 100 → 90 · 6 sur 10 → 99 · à partir de ${MINIMUM.RES} coups` },
     { code: "SGF", nom: "Sang-froid", valeur: notePc(...calme, BAREMES.SGF, PREUVES.SGF), aide: "garder ton calme après deux points perdus d'affilée",
