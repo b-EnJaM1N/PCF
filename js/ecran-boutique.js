@@ -17,6 +17,7 @@ const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 // qui recouvre tout le gant, vache par exemple, cachait la nouvelle couleur) ; on remet le motif dans le Vestiaire.
 export function equiper(P, x) {
   if (x.categorie !== "avatar") { P[x.type] = x.cle; return; }
+  if (x.type === "camp") { P.av.campScore = P.av.campJeu = x.cle; return; }   // (3 décembre) un décor de camp : en haut et en bas, on change ensuite dans le Vestiaire
   P.av[x.type] = x.cle;
   if (x.type === "gant") P.av.gantMotif = "uni";
   if (x.type === "gant" && GANTS_DESSINES.has(x.cle)) P.av.poignetSurGant = false;   // (27 novembre : un gant de Noël avec son poignet)
@@ -55,7 +56,7 @@ export function installerBoutique(ctx) {
     render();
   }
 
-  const utilise = (P, x) => (x.categorie === "avatar" ? P.av[x.type] === x.cle : P[x.type] === x.cle);
+  const utilise = (P, x) => (x.type === "camp" ? P.av.campScore === x.cle && P.av.campJeu === x.cle : x.categorie === "avatar" ? P.av[x.type] === x.cle : P[x.type] === x.cle);
   function carte(x, prixVitrine) {
     const P = ctx.lireP(), a = (P.achats || []).includes(x.id), prix = prixVitrine ?? x.prix;
     const bouton = !uid ? "" : a ? (utilise(P, x) ? `<button class="petit alt" disabled>Utilisé ✓</button>` : `<button class="petit" data-utiliser="${x.id}">Utiliser</button>`)
