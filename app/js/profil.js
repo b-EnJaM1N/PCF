@@ -210,7 +210,7 @@ export function calmeApres2(coups) {
 }
 // Mon jeu, contre les joueurs et contre les bots (19 novembre, demande du porteur du projet) : les mêmes compteurs que le total,
 // tenus à part à partir de cette date (avant, rien ne les distinguait).
-export const jeuVide = () => ({ matchs: 0, victoires: 0, signes: [0, 0, 0], smashsTentes: 0, smashsReussis: 0, apresVictoire: 0, memeApresVictoire: 0,
+export const jeuVide = () => ({ matchs: 0, victoires: 0, signes: [0, 0, 0], smashsTentes: 0, smashsReussis: 0, smashsSubis: 0, smashsRepousses: 0, apresVictoire: 0, memeApresVictoire: 0,
   apresDefaite: 0, memeApresDefaite: 0, devines: 0, lisibles: 0,
   // (20 novembre : pour la carte, le sang-froid et le flair)
   ballesObtenues: 0, ballesConverties: 0, ballesSubies: 0, ballesSauvees: 0, decisifsJoues: 0, decisifsGagnes: 0, lecturesReussies: 0, lecturesRatees: 0,
@@ -265,6 +265,7 @@ export function enregistrerMatch(P, r) {
   }
   j.devines += r.devines; j.lisibles += r.lisibles;
   j.smashsTentes += stats.smashsTentes || 0; j.smashsReussis += stats.smashsReussis || 0;
+  j.smashsSubis = (j.smashsSubis || 0) + (stats.smashsSubis || 0); j.smashsRepousses = (j.smashsRepousses || 0) + (stats.smashsRepousses || 0);   // (3 décembre ; affiché contre les joueurs)
   for (const k of ["ballesObtenues", "ballesConverties", "ballesSubies", "ballesSauvees", "lecturesReussies", "lecturesRatees", ...ARRACHES_CLES]) j[k] = (j[k] || 0) + (stats[k] || 0);
   const fe = flairEtEndurance(c);
   j.egalites = (j.egalites || 0) + c.filter(x => x.gagnant === null).length;   // (l'Endurance)

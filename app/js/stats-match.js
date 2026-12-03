@@ -24,6 +24,7 @@ export function nouvellesStats() {
     lecturesReussies: 0,                      // réflexes de l'adversaire lus et contrés
     lecturesRatees: 0,                        // (20 novembre, pour le flair de la carte) la même lecture tentée, mais il a changé
     smashsTentes: 0, smashsReussis: 0,        // mes smashs, et ceux qui ont gagné le point
+    smashsSubis: 0, smashsRepousses: 0,       // (3 décembre) les smashs de l'adversaire, et ceux qui ne lui ont pas donné le point
     ...Object.fromEntries(ARRACHES_CLES.map(k => [k, 0])),
     set: setVide(), matchSubies: 0, matchSauvees: 0, matchObtenues: 0, matchRatees: 0,   // (le set en cours, et les balles de match)
   };
