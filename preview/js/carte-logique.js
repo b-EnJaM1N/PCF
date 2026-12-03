@@ -64,6 +64,14 @@ export function bonusSmash(reussis, tentes) {
   const brut = Math.max(-5, Math.min(5, ((100 * reussis) / tentes - 100 / 3) / 2));
   return Math.round(brut * Math.min(1, tentes / SMASHS_FLAIR));
 }
+// (3 décembre, choix du porteur du projet) L'Imprévisibilité : un petit bonus (ou malus) selon les smashs adverses repoussés en
+// duel (égalité ou point pour soi ; au hasard : 2 sur 3), au plus ±3, pleinement à partir de SMASHS_IMP smashs encaissés.
+export const SMASHS_IMP = 100;
+export function bonusRepousses(repousses, subis) {
+  if (!subis) return 0;
+  const brut = Math.max(-3, Math.min(3, ((100 * repousses) / subis - 200 / 3) / 2));
+  return Math.round(brut * Math.min(1, subis / SMASHS_IMP));
+}
 export const avecPreuves = (note, n, besoin) => (note === null ? null : Math.round(70 + (note - 70) * Math.min(1, n / besoin)));
 const notePc = (a, b, bareme, besoin) => (b ? `${avecPreuves(noteBareme((100 * a) / b, bareme), b, besoin)}` : "–");
 // Les repères, en clair (« Le détail du calcul », sous la carte).
@@ -125,8 +133,8 @@ export function notesDe(P) {
   const flair = flairBase === rien ? rien : `${Math.max(NOTE_MIN, Math.min(99, Number(flairBase) + bonusSmash(h.smashsReussis || 0, h.smashsTentes || 0)))}`;
   // (20 novembre : une phrase courte par note ; le calcul, à déplier à part ; textes validés par le porteur du projet)
   return [
-    { code: "IMP", nom: "Imprévisibilité", valeur: imp === null ? rien : `${avecPreuves(noteBareme(imp, BAREMES.IMP), h.lisibles, PREUVES.IMP)}`, aide: "ton jeu est-il difficile à deviner ?",
-      calcul: "l'appli essaie de deviner ton prochain coup à partir de tes habitudes. Moins elle y arrive, mieux c'est. Deviné 7 coups sur 10 ou plus → 50 · 1 sur 2 → 67 · un peu moins d'1 sur 2 → 70 · 1 sur 3 (comme le hasard) → 90 · 1 sur 5 → 99" },
+    { code: "IMP", nom: "Imprévisibilité", valeur: imp === null ? rien : `${Math.max(NOTE_MIN, Math.min(99, avecPreuves(noteBareme(imp, BAREMES.IMP), h.lisibles, PREUVES.IMP) + bonusRepousses(h.smashsRepousses || 0, h.smashsSubis || 0)))}`, aide: "ton jeu est-il difficile à deviner ?",
+      calcul: "l'appli essaie de deviner ton prochain coup à partir de tes habitudes. Moins elle y arrive, mieux c'est. Deviné 7 coups sur 10 ou plus → 50 · 1 sur 2 → 67 · un peu moins d'1 sur 2 → 70 · 1 sur 3 (comme le hasard) → 90 · 1 sur 5 → 99. Plus un petit bonus (jusqu'à +3) si tu repousses les smashs des joueurs plus souvent que le hasard (2 sur 3), ou un malus (jusqu'à −3) sinon, complet à partir de 100 smashs encaissés." },
     { code: "PUN", nom: "Punch", valeur: notePc(...points, BAREMES.PUN, PREUVES.PUN), aide: "combien de tes coups marquent le point",
       calcul: "sur tous tes coups, égalités comprises, combien marquent le point. 31 sur 100 ou moins → 50 · 1 sur 3 (le hasard) → 70 · 36 sur 100 → 90 · 38,5 sur 100 → 99 · la note ne s'éloigne de 70 qu'avec beaucoup de coups joués" },
     { code: "POL", nom: "Polyvalence", valeur: div === null ? rien : `${avecPreuves(noteBareme(div, BAREMES.DIV), h.signes.reduce((x, y) => x + y, 0), PREUVES.POL)}`, aide: "l'équilibre entre tes trois signes",
