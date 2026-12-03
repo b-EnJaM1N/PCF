@@ -37,6 +37,7 @@ const FICHIERS = [
   "js/tournoi.js",
   "js/avatar.js",
   "js/decors-camp.js",
+  "js/vestiaire-logique.js",
   "js/ambiance.js",
   "js/presentation.js",
   "js/sons.js",
