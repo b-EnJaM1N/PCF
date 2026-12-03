@@ -4,6 +4,9 @@
 import { nouveauMatch, jouerCoup, penaliser } from "./regles.js";
 
 export const ouverturesVides = () => [0, 0, 0];
+// (3 décembre, choix du porteur du projet) Les ouvertures contre un joueur déjà affronté au moins 3 fois avant ce match : les
+// gagner, c'est lire ses habitudes d'un match à l'autre (le Flair de la carte, carte-logique.js). Contre un nouveau : du hasard.
+export const RENCONTRES_OUVERTURES = 3;
 
 // coups : [{ gagnant: 0 (moi), 1 (l'autre) ou null }] ; debutsSet : l'index du premier coup de chaque set (regles.js).
 // Un set commencé par une pénalité a pour ouverture son premier coup joué.

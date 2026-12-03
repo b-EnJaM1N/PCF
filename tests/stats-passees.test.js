@@ -37,3 +37,10 @@ test("les smashs adverses repoussés, retrouvés dans les duels passés", () => 
   const vu = jeuDepuisDuels([{ ...duels[0], j0: "ami", j1: "moi" }], "moi");
   assert.equal(vu.smashsSubis, 2, "vu de l'autre côté : ses smashs à lui"); assert.equal(vu.smashsRepousses, 0);
 });
+
+// (3 décembre) les ouvertures contre un joueur déjà affronté au moins 3 fois (le Flair de la carte)
+test("les ouvertures contre les habitués : à partir du 4e duel contre le même joueur", () => {
+  const duel = { j0: "moi", j1: "ami", vainqueur: 0, coups: [{ a: 0, b: 1, g: 0 }] };
+  const h = jeuDepuisDuels([duel, duel, duel, duel, { ...duel, j1: "autre" }], "moi");
+  assert.deepEqual(h.ouverturesConnues, [1, 0, 0], "seulement le 4e contre ami ; pas le 1er contre autre");
+});

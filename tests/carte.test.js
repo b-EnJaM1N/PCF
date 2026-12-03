@@ -145,3 +145,13 @@ test("Imprévisibilité : le bonus des smashs repoussés (±3 au plus, complet �
   assert.equal(bonusRepousses(70, 100), 2, "70 % : +1,7 arrondi");
   assert.equal(bonusRepousses(30, 40), 1, "75 % sur 40 smashs : +3 réduit à 40 %");
 });
+
+// (3 décembre, choix du porteur du projet) les ouvertures contre les joueurs déjà affrontés : un petit bonus de Flair
+test("Flair : le bonus des ouvertures contre les habitués (±3 au plus, complet à 150 ouvertures)", async () => {
+  const { bonusOuvertures } = await import("../app/js/carte-logique.js");
+  assert.equal(bonusOuvertures(undefined), 0);
+  assert.equal(bonusOuvertures([50, 50, 50]), 0, "1 sur 3 : le hasard");
+  assert.equal(bonusOuvertures([60, 45, 45]), 3, "40 % : +3");
+  assert.equal(bonusOuvertures([30, 60, 60]), -3, "20 % : au plus −3");
+  assert.equal(bonusOuvertures([12, 10, 8]), 1, "40 % sur 30 ouvertures : +3 réduit à 20 %");
+});
