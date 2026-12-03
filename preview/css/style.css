@@ -1563,3 +1563,4 @@ body.noel-fete .reserve-temps, body.noel.match-noel .reserve-temps { color: #ffe
 .table-notes tbody th { position: sticky; left: 0; background: var(--panel); color: var(--line); text-align: center; }
 .table-notes tr.repere th, .table-notes tr.repere td { font-weight: 700; color: var(--me); }
 .table-notes td.moi { background: var(--me); color: #0F2C52 !important; border-radius: 6px; font-weight: 700; }
+.note-detail { color: var(--muted); }
