@@ -134,3 +134,14 @@ test("le bonus de smash du Flair (3 décembre) : 1 point tous les 2 % au-dessus 
   P.parAdv.humains.flairOccasions = 10;
   assert.equal(Object.fromEntries(carteDe(P).notes.map(x => [x.code, x.valeur])).FLA, "–", "pas de Flair : pas de bonus non plus");
 });
+
+// (3 décembre, choix du porteur du projet) les smashs adverses repoussés en duel : un petit bonus d'Imprévisibilité
+test("Imprévisibilité : le bonus des smashs repoussés (±3 au plus, complet à 100 smashs encaissés)", async () => {
+  const { bonusRepousses } = await import("../app/js/carte-logique.js");
+  assert.equal(bonusRepousses(0, 0), 0);
+  assert.equal(bonusRepousses(200, 300), 0, "2 sur 3 : le hasard");
+  assert.equal(bonusRepousses(75, 100), 3, "75 % : au plus +3");
+  assert.equal(bonusRepousses(55, 100), -3, "55 % : au plus −3");
+  assert.equal(bonusRepousses(70, 100), 2, "70 % : +1,7 arrondi");
+  assert.equal(bonusRepousses(30, 40), 1, "75 % sur 40 smashs : +3 réduit à 40 %");
+});
