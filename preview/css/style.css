@@ -1555,3 +1555,11 @@ body.noel-fete .reserve-temps, body.noel.match-noel .reserve-temps { color: #ffe
 .adv-choisi svg { width: 64px; height: 64px; flex: none; }
 .adv-choisi b { font-family: "Barlow Condensed", sans-serif; font-size: 1.5rem; display: block; line-height: 1.1; }
 .adv-choisi small { color: var(--muted); }
+/* (3 décembre) la table des notes, sous la carte : défile sur le côté, la colonne des notes reste visible */
+.table-notes { overflow-x: auto; margin: 6px 0 8px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .12); }
+.table-notes table { border-collapse: collapse; font-size: .78rem; white-space: nowrap; width: 100%; }
+.table-notes th, .table-notes td { padding: 4px 8px; text-align: right; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+.table-notes thead th { position: sticky; top: 0; background: var(--panel); color: var(--muted); font-weight: 600; }
+.table-notes tbody th { position: sticky; left: 0; background: var(--panel); color: var(--line); text-align: center; }
+.table-notes tr.repere th, .table-notes tr.repere td { font-weight: 700; color: var(--me); }
+.table-notes td.moi { background: var(--me); color: #0F2C52 !important; border-radius: 6px; font-weight: 700; }
