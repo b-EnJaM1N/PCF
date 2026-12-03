@@ -85,7 +85,7 @@ export const avecPreuves = (note, n, besoin) => (note === null ? null : Math.rou
 const notePc = (a, b, bareme, besoin) => (b ? `${avecPreuves(noteBareme((100 * a) / b, bareme), b, besoin)}` : "–");
 // (3 décembre, demande du porteur du projet) La table des notes, comme une table hongroise : pour chaque note de 50 à 99, le % qu'il
 // faut (l'inverse du barème ; entre deux repères, au prorata). → [{ note, pc: { code: % ou null } }]. L'Imprévisibilité : moins, c'est mieux.
-export const COLONNES_TABLE = [["IMP", "Imprévisibilité"], ["PUN", "Punch"], ["FLA", "Flair"], ["MEN", "Mental"], ["SGF", "Sang-froid"], ["RES", "Résistance"], ["VIC", "Victoires"]];
+export const COLONNES_TABLE = [["IMP", "Imprévi\u00ADsibilité"], ["PUN", "Punch"], ["FLA", "Flair"], ["MEN", "Mental"], ["SGF", "Sang-froid"], ["RES", "Résistance"], ["VIC", "Victoires"]];   // (le trait d'union discret : Imprévi-sibilité passe à la ligne)
 export function pourcentagePour(bareme, note) {
   for (let k = 1; k < bareme.length; k++) {
     const [x0, y0] = bareme[k - 1], [x1, y1] = bareme[k];
