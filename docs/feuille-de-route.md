@@ -10,7 +10,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
 - **Vestiaire refait (3 décembre, demande du porteur du projet)** : une tuile par partie (la main, les bijoux, le fond, Noël) ;
   la toucher ouvre des cartes comme à la boutique (la main dessinée avec chaque choix, « Porté ✓ », 🔒 et comment l'obtenir).
   Le décor de Noël est en deux : celui du tableau de score (`av.campScore`) et celui de la case de jeu (`av.campJeu`) ; l'ancien
-  `av.camp` sert aux deux pour une fiche ancienne. Prochaine étape décidée : le même principe pour « Mes célébrations ».
+  `av.camp` sert aux deux pour une fiche ancienne. « Mes célébrations » (entrée, cri, geste, célébration, cadre) passe aussi en tuiles et en cartes
+  (le même jour) ; la poignée de main habituelle garde ses 4 boutons.
 - **Appli Android : version WebView depuis le 25 novembre** (dossier `android/`, mode d'emploi dans `android/LISEZMOI.md`) ; plus
   de PWABuilder. Sans notifications. Versions : 1.1.0 (paquet 6), 1.1.1, 1.1.2, 1.1.3 (2 décembre). Pourquoi : en TWA, Android
   comptait le temps de jeu pour Chrome, et la Play Console ne voyait que quelques secondes d'utilisation par jour pour tous les
