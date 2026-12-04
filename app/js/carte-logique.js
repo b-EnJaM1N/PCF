@@ -164,8 +164,8 @@ export function notesDe(P) {
   const vic = ok ? [h.victoires || 0, h.matchs] : [0, 0];
   // (26 novembre) le Sang-froid : après deux points perdus d'affilée
   // (4 décembre) plus les points décisifs, de poids 2 (set) ou 4 (match) ; stats-match.js, POIDS_DECISIF
-  const occCalme = ok ? (h.calmeOccasions || 0) + (h.pointsDecisifsOcc || 0) : 0;
-  const calme = ok && occCalme >= MINIMUM.SGF ? [(h.calmePoints || 0) + (h.pointsDecisifsGagnes || 0), occCalme] : [0, 0];
+  const occCalme = ok ? (h.calmeOccasions || 0) + (h.pointsDecisifsPoids || 0) : 0;
+  const calme = ok && occCalme >= MINIMUM.SGF ? [(h.calmePoints || 0) + (h.pointsDecisifsPoidsGagnes || 0), occCalme] : [0, 0];
   const bSgf = ok ? bonusApresSmash(h.apresSmashPoints || 0, h.apresSmashOcc || 0) : 0, sgfBase = notePc(...calme, BAREMES.SGF, PREUVES.SGF);
   // (3 décembre) le Flair, avec le bonus de smash (seulement quand le Flair a sa note)
   const flairBase = notePc(...lectures, BAREMES.FLA, PREUVES.FLA);
@@ -197,7 +197,7 @@ export function notesDe(P) {
     { detail: dPc(resistance, BAREMES.RES, PREUVES.RES), code: "RÉS", nom: "Résistance", valeur: notePc(...resistance, BAREMES.RES, PREUVES.RES), aide: "éviter de perdre le point quand tu ne le marques pas",
       calcul: `quand tu ne marques pas le point, combien de fois tu évites de le perdre (une égalité plutôt qu'un point perdu). 45 sur 100 ou moins → 50 · la moitié (le hasard) → 70 · 55 sur 100 → 90 · 6 sur 10 → 99 · à partir de ${MINIMUM.RES} coups` },
     { detail: dPc(calme, BAREMES.SGF, PREUVES.SGF, [["après un smash", bSgf]]), code: "SGF", nom: "Sang-froid", valeur: sgfBase === rien ? rien : `${Math.max(NOTE_MIN, Math.min(99, Number(sgfBase) + bSgf))}`, aide: "garder ton calme dans les moments durs",
-      calcul: `après deux points perdus d'affilée (les égalités ne comptent pas), combien de fois tu gagnes le point suivant (beaucoup paniquent et deviennent prévisibles). Les points décisifs comptent aussi (à égalité en fin de set, le point qui donne le set) : chacun pour ${POIDS_DECISIF.set}, pour ${POIDS_DECISIF.match} s'il donne le match. 44 sur 100 ou moins → 50 · la moitié (le hasard) → 70 · 56 sur 100 → 90 · 62 sur 100 → 99 · à partir de ${MINIMUM.SGF} occasions. Plus un petit bonus (jusqu'à +3) si tu gagnes le point qui suit un smash gagnant de ton adversaire plus souvent que le hasard (1 sur 2), ou un malus (jusqu'à −3) sinon, complet à partir de ${APRES_SMASH_SGF} points après un smash` },
+      calcul: `après deux points perdus d'affilée (les égalités ne comptent pas), combien de fois tu gagnes le point suivant (beaucoup paniquent et deviennent prévisibles). Les points décisifs comptent aussi (à 14 partout en sets de 11, à 9 partout en sets de 7 : le point qui donne le set) : chacun pour ${POIDS_DECISIF.set}, pour ${POIDS_DECISIF.match} s'il donne le match ; à 9 partout, moitié moins. 44 sur 100 ou moins → 50 · la moitié (le hasard) → 70 · 56 sur 100 → 90 · 62 sur 100 → 99 · à partir de ${MINIMUM.SGF} occasions. Plus un petit bonus (jusqu'à +3) si tu gagnes le point qui suit un smash gagnant de ton adversaire plus souvent que le hasard (1 sur 2), ou un malus (jusqu'à −3) sinon, complet à partir de ${APRES_SMASH_SGF} points après un smash` },
     { detail: dPc(vic, BAREMES.VIC, PREUVES.VIC), code: "VIC", nom: "Victoires", valeur: notePc(...vic, BAREMES.VIC, PREUVES.VIC), aide: "les matchs que tu gagnes",
       calcul: "sur tous tes matchs, combien tu en gagnes. Aucun → 50 · la moitié → 70 · 6 sur 10 → 90 · 7 sur 10 → 99" },
   ];

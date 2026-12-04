@@ -5,11 +5,22 @@
 
 import { nouveauMatch, jouerCoup } from "./regles.js";
 import { flairEtEndurance } from "./flair.js";
+import { finiAuPointDecisif } from "./stats-match.js";
 export const NOMS = ["Pierre", "Ciseaux", "Feuille"];
 export const EMOJIS = ["🪨", "✂️", "📄"];
 const NOMS_LE = ["la Pierre", "les Ciseaux", "la Feuille"];
 export const quiBat = x => (x + 2) % 3;          // le signe qui bat x
 const pct = (k, n) => Math.round((100 * k) / n);
+// (4 décembre, demande du porteur du projet : 35 + 35 + 31 faisait 101) Des pourcentages arrondis qui font toujours 100 : on
+// arrondit vers le bas, puis on donne les points qui manquent aux plus grands restes. → un tableau d'entiers (ou de null si total nul).
+export function centPourCent(valeurs) {
+  const t = valeurs.reduce((a, b) => a + b, 0);
+  if (!t) return valeurs.map(() => null);
+  const brut = valeurs.map(v => (100 * v) / t), r = brut.map(Math.floor);
+  let manque = 100 - r.reduce((a, b) => a + b, 0);
+  for (const i of brut.map((b, i) => i).sort((x, y) => (brut[y] - r[y]) - (brut[x] - r[x]) || x - y)) { if (manque <= 0) break; r[i]++; manque--; }
+  return r;
+}
 
 // Combien de fois il a joué chaque signe.
 export function repartition(coups) {
@@ -191,11 +202,11 @@ export function dossierDetaille(matchs, { elle = false, toi = false } = {}) {
   }
   const favEg = signeEg.indexOf(Math.max(...signeEg)), totDeb = debuts[0] + debuts[1] + debuts[2], favDeb = debuts.indexOf(Math.max(...debuts));
   const egalite = apresEg >= 6 ? { vus: apresEg, garde: P(gardeEg, apresEg), favori: favEg, favoriPct: P(signeEg[favEg], apresEg) } : null;
-  const ouverture = totDeb >= 4 ? { vus: totDeb, sets: avecFormat, repartition: debuts.map(x => P(x, totDeb)), favori: favDeb, favoriPct: P(debuts[favDeb], totDeb),
-    resultats: resultatsDeb.map(x => P(x, totDeb)) } : null;
+  const ouverture = totDeb >= 4 ? { vus: totDeb, sets: avecFormat, repartition: centPourCent(debuts), favori: favDeb, favoriPct: P(debuts[favDeb], totDeb),
+    resultats: centPourCent(resultatsDeb) } : null;
   const totSmash = smashs[0] + smashs[1] + smashs[2];
   const smash = totSmash ? { total: totSmash, gagnes: smashsGagnes.reduce((a, b) => a + b, 0), parSigne: smashs, favori: smashs.indexOf(Math.max(...smashs)),
-    repartition: smashs.map(x => P(x, totSmash)), resultats: resultatsSmash.map(x => P(x, totSmash)) } : null;   // (26 novembre : comme les ouvertures)
+    repartition: centPourCent(smashs), resultats: centPourCent(resultatsSmash) } : null;   // (26 novembre : comme les ouvertures)
   // Sa forme récente : ses 10 derniers matchs comparés aux précédents.
   let forme = null;
   if (liste.length >= 15) {
@@ -206,7 +217,7 @@ export function dossierDetaille(matchs, { elle = false, toi = false } = {}) {
   }
   // Pour le battre : les failles les plus nettes, de la plus forte à la plus faible (3 au plus).
   const conseils = [];
-  const rep = k.signes.map(x => P(x, n)), fav = rep.indexOf(Math.max(...rep));
+  const rep = centPourCent(k.signes), fav = rep.indexOf(Math.max(...rep));
   // (pour moi, la faille vue par mes adversaires : « tu » …, et ce qu'ils peuvent en faire)
   const ajouter = (force, texte, tu) => conseils.push({ force, texte: toi ? tu : ILS(texte, elle) });
   if (rep[fav] >= 40) ajouter(rep[fav] - 33, `Il joue beaucoup ${NOMS_LE[fav]} (${rep[fav]} %) : ${NOMS_LE[quiBat(fav)]} ${fav === 1 ? "les" : "la"} bat.`,
@@ -247,6 +258,22 @@ export function dossierDetaille(matchs, { elle = false, toi = false } = {}) {
       perdus = c.g === 0 ? perdus + 1 : 0;
     }
   }
+  // (4 décembre, demande du porteur du projet) Ses points décisifs (14 partout en sets de 11, 9 partout en sets de 7 : le point qui
+  // donne le set), quand on connaît le format : on rejoue le score. → [[gagnés, joués] pour le set, [gagnés, joués] pour le match].
+  const decisifs = [[0, 0], [0, 0]];
+  for (const m of liste) {
+    if (m[0]?.p !== 11 && m[0]?.p !== 7) continue;
+    try {
+      const jeu = nouveauMatch({ pointsParSet: m[0].p, setsGagnants: m[0].n || 2 });
+      for (const c of m) {
+        if (jeu.termine) break;
+        const e = jouerCoup(jeu, c.b, c.a);   // (vu de son côté : gagnant 0 = lui)
+        if (e.finSet && finiAuPointDecisif(m[0].p, e.scoreSet)) {
+          const x = decisifs[e.finMatch ? 1 : 0]; x[1]++; if (e.gagnant === 0) x[0]++;
+        }
+      }
+    } catch { /* un match qu'on ne sait pas rejouer */ }
+  }
   // (27 novembre, demande du porteur du projet) Son entêtement : combien de coups d'affilée il reste sur le même signe, en moyenne
   // (au hasard : 1,5), en tout et pour chaque signe, et sa plus longue série. → { moyenne, parSigne: [3], record: { n, signe } }.
   const series = [[0, 0], [0, 0], [0, 0]];   // [coups, séries] par signe
@@ -264,7 +291,7 @@ export function dossierDetaille(matchs, { elle = false, toi = false } = {}) {
   const nbSeries = series.reduce((a, x) => a + x[1], 0);
   const entetement = nbSeries ? { moyenne: series.reduce((a, x) => a + x[0], 0) / nbSeries, parSigne: series.map(([c, s]) => (s ? c / s : null)), record } : null;
   return {
-    matchs: liste.length, coups: n, repartition: rep, reflexes, egalite, ouverture, smash, forme, sangFroid, entetement,
+    matchs: liste.length, coups: n, repartition: rep, reflexes, egalite, ouverture, smash, forme, sangFroid, decisifs, entetement,
     // (l'endurance : ne pas perdre le point quand on ne le gagne pas, égalités ÷ (égalités + points perdus))
     flair: { occasions: fe.occasions, points: fe.points },   // (26 novembre : le nouveau Flair, flair.js)
     endurance: (() => { let e = 0, p = 0; for (const m of liste) for (const c of m) { if (c.g === null || c.g === undefined) e++; else if (c.g === 0) p++; } return { egalites: e, nonGagnes: e + p }; })(),
