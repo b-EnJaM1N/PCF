@@ -189,3 +189,29 @@ test("le détail d'une note retombe sur la note ; la table des bonus donne le bo
     else assert.ok(Math.abs(l.points) > 3);
   }
 });
+
+test("Sang-froid (4 décembre) : le point après un smash subi, le bonus, les points décisifs", async () => {
+  const { bonusApresSmash, notesDe } = await import("../app/js/carte-logique.js");
+  const { suivreSmashs, nouvellesStats, suivreCoup, POIDS_DECISIF } = await import("../app/js/stats-match.js");
+  const { nouveauMatch, jouerCoup } = await import("../app/js/regles.js");
+  assert.equal(bonusApresSmash(0, 0), 0);
+  assert.equal(bonusApresSmash(50, 100), 0, "1 sur 2 : le hasard");
+  assert.equal(bonusApresSmash(60, 100), 3, "60 % : au plus +3");
+  assert.equal(bonusApresSmash(40, 100), -3);
+  assert.equal(bonusApresSmash(27, 50), 1, "54 % sur 50 : +2 réduit de moitié");
+  // smash gagnant de l'adversaire, égalité (ignorée), point gagné ; puis smash repoussé (pas d'occasion après)
+  const st = nouvellesStats();
+  suivreSmashs(st, [false, true], 1); suivreSmashs(st, null, null); suivreSmashs(st, null, 0);
+  suivreSmashs(st, [false, true], 0); suivreSmashs(st, null, 1);
+  assert.deepEqual([st.smashsSubis, st.smashsRepousses, st.apresSmashOcc, st.apresSmashPoints], [2, 1, 1, 1]);
+  // sets de 3, 2 sets gagnants : 1er set 3-2 (point décisif de set gagné), 2e set 0-3, 3e set 2-3 (point décisif de match perdu)
+  const m = nouveauMatch({ pointsParSet: 3, setsGagnants: 2 }), s2 = nouvellesStats();
+  const G = [0, 1], P = [1, 0];   // Pierre contre Ciseaux, Ciseaux contre Pierre
+  for (const p of [G, P, G, P, G, P, P, P, G, P, G, P, P]) suivreCoup(s2, m, jouerCoup(m, ...p));
+  assert.equal(m.termine, true);
+  assert.deepEqual([s2.pointsDecisifsOcc, s2.pointsDecisifsGagnes], [POIDS_DECISIF.set + POIDS_DECISIF.match, POIDS_DECISIF.set]);
+  // dans la note : 40 occasions + 6 (poids), et le bonus
+  const P2 = { parAdv: { humains: { matchs: 30, victoires: 15, signes: [10, 10, 10], calmeOccasions: 40, calmePoints: 20, pointsDecisifsOcc: 6, pointsDecisifsGagnes: 6, apresSmashOcc: 100, apresSmashPoints: 60 } } };
+  const sgf = notesDe(P2).find(n => n.code === "SGF");
+  assert.match(sgf.detail, /^56,5 %.*après un smash \+3/);
+});

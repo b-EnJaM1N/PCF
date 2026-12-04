@@ -4,7 +4,7 @@
 import { Suivi } from "./analyse.js";
 import { jeuVide, calmeApres2, seriesDe } from "./profil.js";
 import { nouveauMatch, jouerCoup } from "./regles.js";
-import { nouvellesStats, suivreCoup, ARRACHES_CLES } from "./stats-match.js";
+import { nouvellesStats, suivreCoup, suivreSmashs, ARRACHES_CLES, SGF_CLES } from "./stats-match.js";
 import { flairEtEndurance } from "./flair.js";
 import { ouverturesDuel, ajouterOuvertures, RENCONTRES_OUVERTURES } from "./ouvertures.js";
 
@@ -20,6 +20,7 @@ export function jeuDepuisDuels(duels, uid, bots = new Set()) {
     j.matchs++; if (d.vainqueur === moi) j.victoires++;
     const suivi = new Suivi();
     let prec = null;
+    j.apresSmash = false;
     for (const c of coups) {
       const mien = moi === 0 ? c.a : c.b, g = c.g === null || c.g === undefined ? null : c.g === moi ? 0 : 1;
       if (mien === null || mien === undefined) continue;
@@ -29,10 +30,11 @@ export function jeuDepuisDuels(duels, uid, bots = new Set()) {
         else if (prec.g === 1) { j.apresDefaite++; if (mien === prec.mien) j.memeApresDefaite++; }
       }
       if (c.smash?.[moi]) { j.smashsTentes++; if (g === 0) j.smashsReussis++; }
-      if (c.smash?.[1 - moi]) { j.smashsSubis = (j.smashsSubis || 0) + 1; if (g !== 1) j.smashsRepousses = (j.smashsRepousses || 0) + 1; }   // (3 décembre)
+      suivreSmashs(j, c.smash ? [c.smash[moi], c.smash[1 - moi]] : null, g);   // (3 décembre : les smashs repoussés ; 4 décembre : le point qui suit un smash gagnant)
       suivi.figer(); suivi.enregistrer(mien, g === null ? "e" : g === 0 ? "g" : "p");
       prec = { mien, g };
     }
+    delete j.apresSmash;
     j.devines += suivi.devines; j.lisibles += suivi.lisibles;
     // (20 novembre) le Flair et l'Endurance, vus de mon côté
     const fe = flairEtEndurance(coups.map(c => ({ a: moi === 0 ? c.a : c.b, b: moi === 0 ? c.b : c.a, gagnant: c.g === null || c.g === undefined ? null : c.g === moi ? 0 : 1 })));
@@ -54,7 +56,7 @@ export function jeuDepuisDuels(duels, uid, bots = new Set()) {
           if (mien === null || mien === undefined || sien === null || sien === undefined) continue;
           suivreCoup(st, m, jouerCoup(m, mien, sien));
         }
-        for (const k of ["ballesObtenues", "ballesConverties", "ballesSubies", "ballesSauvees", "lecturesReussies", "lecturesRatees", ...ARRACHES_CLES]) j[k] = (j[k] || 0) + (st[k] || 0);
+        for (const k of ["ballesObtenues", "ballesConverties", "ballesSubies", "ballesSauvees", "lecturesReussies", "lecturesRatees", ...ARRACHES_CLES, "pointsDecisifsOcc", "pointsDecisifsGagnes"]) j[k] = (j[k] || 0) + (st[k] || 0);
         const sg = d.sets_gagnants || 2;
         if (sg > 1 && m.scoresSets.length === 2 * sg - 1) { j.decisifsJoues++; if (d.vainqueur === moi) j.decisifsGagnes++; }
       } catch { /* un match qu'on ne sait pas rejouer : sans ces compteurs */ }
@@ -70,7 +72,7 @@ export function jeuMoins(P, h) {
   if (Array.isArray(P.parAdv?.bots?.ouvertures)) b.ouvertures = [...P.parAdv.bots.ouvertures];
   // (26 novembre) le nouveau Flair non plus : compté contre les bots à partir de ce jour-là
   // (1er décembre) ni les sets et matchs arrachés ou envolés
-  for (const k of ["flairOccasions", "flairPoints", "calmeOccasions", "calmePoints", "seriesSignes", "coupsSeries", ...ARRACHES_CLES]) b[k] = P.parAdv?.bots?.[k] || 0;
+  for (const k of ["flairOccasions", "flairPoints", "calmeOccasions", "calmePoints", "seriesSignes", "coupsSeries", ...ARRACHES_CLES, ...SGF_CLES]) b[k] = P.parAdv?.bots?.[k] || 0;   // (4 décembre : et le Sang-froid)
   b.matchs = pos(P.matchs - h.matchs); b.victoires = pos((P.victoires || 0) - (h.victoires || 0));
   b.signes = P.signes.map((x, i) => pos(x - h.signes[i]));
   for (const k of ["smashsTentes", "smashsReussis", "apresVictoire", "memeApresVictoire", "apresDefaite", "memeApresDefaite", "devines", "lisibles",

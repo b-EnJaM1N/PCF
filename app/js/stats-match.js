@@ -12,6 +12,20 @@ export const ARRACHES_CLES = ["setsArraches", "setsArrachesOcc", "setsEnvoles", 
   "matchsArraches", "matchsArrachesOcc", "matchsEnvoles", "matchsEnvolesOcc", "mentalBonus", "mentalMalus"];
 export const POIDS = { set: [3, 4, 5], match: [5, 6, 7] };
 export const poidsArrache = (type, balles) => POIDS[type][Math.min(3, Math.max(1, balles)) - 1];
+// (4 décembre, choix du porteur du projet) Le Sang-froid : le point qui suit un smash gagnant de l'adversaire (un bonus, carte-logique.js)
+// et les points décisifs (à égalité en fin de set, le point qui donne le set : ils comptent dans le pourcentage du Sang-froid,
+// POIDS_DECISIF fois, plus pour le match ; pas en sets d'1 point, où chaque point est décisif).
+export const SGF_CLES = ["apresSmashOcc", "apresSmashPoints", "pointsDecisifsOcc", "pointsDecisifsGagnes"];
+export const POIDS_DECISIF = { set: 2, match: 4 };
+// Les smashs de l'adversaire (smash : [moi, l'adversaire] ; gagnant : 0, 1 ou null) : repoussés (égalité ou point pour moi),
+// et le point qui suit un smash gagnant (les égalités ne comptent pas).
+export function suivreSmashs(st, smash, gagnant) {
+  if (smash?.[1]) { st.smashsSubis = (st.smashsSubis || 0) + 1; if (gagnant !== 1) st.smashsRepousses = (st.smashsRepousses || 0) + 1; }
+  if (gagnant !== 0 && gagnant !== 1) return st;
+  if (st.apresSmash) { st.apresSmashOcc = (st.apresSmashOcc || 0) + 1; if (gagnant === 0) st.apresSmashPoints = (st.apresSmashPoints || 0) + 1; }
+  st.apresSmash = !!smash?.[1] && gagnant === 1;
+  return st;
+}
 const setVide = () => ({ subies: 0, sauvees: 0, obtenues: 0, ratees: 0, balleDeMatch: [false, false] });
 
 export function nouvellesStats() {
@@ -26,6 +40,7 @@ export function nouvellesStats() {
     smashsTentes: 0, smashsReussis: 0,        // mes smashs, et ceux qui ont gagné le point
     smashsSubis: 0, smashsRepousses: 0,       // (3 décembre) les smashs de l'adversaire, et ceux qui ne lui ont pas donné le point
     ...Object.fromEntries(ARRACHES_CLES.map(k => [k, 0])),
+    ...Object.fromEntries(SGF_CLES.map(k => [k, 0])), apresSmash: false,
     set: setVide(), matchSubies: 0, matchSauvees: 0, matchObtenues: 0, matchRatees: 0,   // (le set en cours, et les balles de match)
   };
 }
@@ -46,6 +61,11 @@ export function suivreCoup(st, match, evt) {
     else { se.subies++; if (g === 0) se.sauvees++; if (ba.type === "match") { st.matchSubies = (st.matchSubies || 0) + 1; if (g === 0) st.matchSauvees = (st.matchSauvees || 0) + 1; } }
   }
   if (evt.finSet) finDuSetArraches(st, g);
+  // (4 décembre) le point décisif : le set gagné d'un seul point, à égalité juste avant (15-14 en sets de 11, 3-2 en sets de 3)
+  if (evt.finSet && match.format.pointsParSet > 1 && Math.abs(evt.scoreSet[0] - evt.scoreSet[1]) === 1 && Math.min(...evt.scoreSet) >= match.format.pointsParSet - 1) {
+    const w = POIDS_DECISIF[evt.finMatch ? "match" : "set"];
+    st.pointsDecisifsOcc = (st.pointsDecisifsOcc || 0) + w; if (g === 0) st.pointsDecisifsGagnes = (st.pointsDecisifsGagnes || 0) + w;
+  }
   if (evt.finMatch) finDuMatchArraches(st, match.vainqueur);
   if (g === 0) st.meilleureSerie = Math.max(st.meilleureSerie, st.serie.n);
   const pts = evt.finSet ? evt.scoreSet : match.points;

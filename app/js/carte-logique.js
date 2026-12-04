@@ -2,6 +2,7 @@
 // Ici, seulement les calculs (testés automatiquement). Le dessin est dans carte.js.
 import { titresObtenus, signeFavori, jeuVide } from "./profil.js";
 import { jeuMoins } from "./stats-passees.js";
+import { POIDS_DECISIF } from "./stats-match.js";
 
 // (20 novembre, choix du porteur du projet) Six stats en vrais pourcentages, seulement contre de vrais joueurs (« Mon jeu » contre
 // les joueurs, P.parAdv.humains) : avant, six notes sur 99 (victoires, finition, mental, sets décisifs, imprévisibilité, expérience).
@@ -81,6 +82,14 @@ export function bonusOuvertures(o) {
   const brut = Math.max(-3, Math.min(3, ((100 * o[0]) / n - 100 / 3) / 2));
   return Math.round(brut * Math.min(1, n / OUVERTURES_FLAIR));
 }
+// (4 décembre, choix du porteur du projet) Le Sang-froid : un petit bonus (ou malus) selon le point qui suit un smash gagnant de
+// l'adversaire (gagné ? les égalités ne comptent pas ; au hasard : 1 sur 2), au plus ±3, pleinement à partir de APRES_SMASH_SGF points.
+export const APRES_SMASH_SGF = 100;
+export function bonusApresSmash(gagnes, joues) {
+  if (!joues) return 0;
+  const brut = Math.max(-3, Math.min(3, ((100 * gagnes) / joues - 50) / 2));
+  return Math.round(brut * Math.min(1, joues / APRES_SMASH_SGF));
+}
 export const avecPreuves = (note, n, besoin) => (note === null ? null : Math.round(70 + (note - 70) * Math.min(1, n / besoin)));
 const notePc = (a, b, bareme, besoin) => (b ? `${avecPreuves(noteBareme((100 * a) / b, bareme), b, besoin)}` : "–");
 // (3 décembre, demande du porteur du projet) La table des notes, comme une table hongroise : pour chaque note de 50 à 99, le % qu'il
@@ -97,7 +106,7 @@ export function pourcentagePour(bareme, note) {
 // qui le donne (bonus complet ; le bonus est arrondi, d'où les fourchettes de 2 %). → [{ points, pc: { cle: [de, à] ou null } }],
 // de : null = « moins de », à : null = « et plus ».
 export const BONUS_TABLE = [["smash", "Smashs gagnants (Flair)", 100 / 3, 5, SMASHS_FLAIR, "smashs"], ["ouv", "Ouvertures contre les habitués (Flair)", 100 / 3, 3, OUVERTURES_FLAIR, "ouvertures"],
-  ["rep", "Smashs repoussés (Imprévisibilité)", 200 / 3, 3, SMASHS_IMP, "smashs encaissés"]];
+  ["rep", "Smashs repoussés (Imprévisibilité)", 200 / 3, 3, SMASHS_IMP, "smashs encaissés"], ["sgf", "Le point après un smash subi (Sang-froid)", 50, 3, APRES_SMASH_SGF, "points après un smash"]];
 export const tableDesBonus = () => [5, 4, 3, 2, 1, 0, -1, -2, -3, -4, -5].map(points => ({ points, pc: Object.fromEntries(BONUS_TABLE.map(([cle, , centre, max]) =>
   [cle, Math.abs(points) > max ? null : [points === -max ? null : centre + 2 * points - 1, points === max ? null : centre + 2 * points + 1]])) }));
 export const tableDesNotes = () => Array.from({ length: 50 }, (_, i) => 99 - i).map(note => ({ note, pc: Object.fromEntries(COLONNES_TABLE.map(([c]) => [c, pourcentagePour(BAREMES[c], note)])) }));
@@ -154,7 +163,10 @@ export function notesDe(P) {
   // (26 novembre) les Victoires (matchs gagnés ÷ matchs)
   const vic = ok ? [h.victoires || 0, h.matchs] : [0, 0];
   // (26 novembre) le Sang-froid : après deux points perdus d'affilée
-  const calme = ok && (h.calmeOccasions || 0) >= MINIMUM.SGF ? [h.calmePoints || 0, h.calmeOccasions] : [0, 0];
+  // (4 décembre) plus les points décisifs, de poids 2 (set) ou 4 (match) ; stats-match.js, POIDS_DECISIF
+  const occCalme = ok ? (h.calmeOccasions || 0) + (h.pointsDecisifsOcc || 0) : 0;
+  const calme = ok && occCalme >= MINIMUM.SGF ? [(h.calmePoints || 0) + (h.pointsDecisifsGagnes || 0), occCalme] : [0, 0];
+  const bSgf = ok ? bonusApresSmash(h.apresSmashPoints || 0, h.apresSmashOcc || 0) : 0, sgfBase = notePc(...calme, BAREMES.SGF, PREUVES.SGF);
   // (3 décembre) le Flair, avec le bonus de smash (seulement quand le Flair a sa note)
   const flairBase = notePc(...lectures, BAREMES.FLA, PREUVES.FLA);
   const flair = flairBase === rien ? rien : `${Math.max(NOTE_MIN, Math.min(99, Number(flairBase) + bonusSmash(h.smashsReussis || 0, h.smashsTentes || 0) + bonusOuvertures(h.ouverturesConnues)))}`;
@@ -184,8 +196,8 @@ export function notesDe(P) {
       calcul: `quand ton adversaire a une habitude bien installée dans le match (par exemple, il rejoue le signe qui vient de gagner), combien de ces coups-là te donnent le point. 31 sur 100 ou moins → 50 · 1 sur 3 (le hasard) → 70 · 36 sur 100 → 90 · 38,5 sur 100 → 99 · à partir de ${MINIMUM.FLA} occasions. Bonus des smashs (on smashe quand on croit avoir lu l'adversaire) : 1 point de plus tous les 2 % de smashs gagnants au-dessus d'un tiers (1 point de moins en dessous), au plus ±5, pleinement à partir de ${SMASHS_FLAIR} smashs. Bonus des ouvertures (le 1er coup de chaque set, contre un joueur déjà affronté au moins 3 fois : tu connais ses habitudes) : 1 point de plus tous les 2 % d'ouvertures gagnées au-dessus d'un tiers (1 point de moins en dessous), au plus ±3, pleinement à partir de ${OUVERTURES_FLAIR} ouvertures` },
     { detail: dPc(resistance, BAREMES.RES, PREUVES.RES), code: "RÉS", nom: "Résistance", valeur: notePc(...resistance, BAREMES.RES, PREUVES.RES), aide: "éviter de perdre le point quand tu ne le marques pas",
       calcul: `quand tu ne marques pas le point, combien de fois tu évites de le perdre (une égalité plutôt qu'un point perdu). 45 sur 100 ou moins → 50 · la moitié (le hasard) → 70 · 55 sur 100 → 90 · 6 sur 10 → 99 · à partir de ${MINIMUM.RES} coups` },
-    { detail: dPc(calme, BAREMES.SGF, PREUVES.SGF), code: "SGF", nom: "Sang-froid", valeur: notePc(...calme, BAREMES.SGF, PREUVES.SGF), aide: "garder ton calme après deux points perdus d'affilée",
-      calcul: `après deux points perdus d'affilée (les égalités ne comptent pas), combien de fois tu gagnes le point suivant (beaucoup paniquent et deviennent prévisibles). 44 sur 100 ou moins → 50 · la moitié (le hasard) → 70 · 56 sur 100 → 90 · 62 sur 100 → 99 · à partir de ${MINIMUM.SGF} occasions` },
+    { detail: dPc(calme, BAREMES.SGF, PREUVES.SGF, [["après un smash", bSgf]]), code: "SGF", nom: "Sang-froid", valeur: sgfBase === rien ? rien : `${Math.max(NOTE_MIN, Math.min(99, Number(sgfBase) + bSgf))}`, aide: "garder ton calme dans les moments durs",
+      calcul: `après deux points perdus d'affilée (les égalités ne comptent pas), combien de fois tu gagnes le point suivant (beaucoup paniquent et deviennent prévisibles). Les points décisifs comptent aussi (à égalité en fin de set, le point qui donne le set) : chacun pour ${POIDS_DECISIF.set}, pour ${POIDS_DECISIF.match} s'il donne le match. 44 sur 100 ou moins → 50 · la moitié (le hasard) → 70 · 56 sur 100 → 90 · 62 sur 100 → 99 · à partir de ${MINIMUM.SGF} occasions. Plus un petit bonus (jusqu'à +3) si tu gagnes le point qui suit un smash gagnant de ton adversaire plus souvent que le hasard (1 sur 2), ou un malus (jusqu'à −3) sinon, complet à partir de ${APRES_SMASH_SGF} points après un smash` },
     { detail: dPc(vic, BAREMES.VIC, PREUVES.VIC), code: "VIC", nom: "Victoires", valeur: notePc(...vic, BAREMES.VIC, PREUVES.VIC), aide: "les matchs que tu gagnes",
       calcul: "sur tous tes matchs, combien tu en gagnes. Aucun → 50 · la moitié → 70 · 6 sur 10 → 90 · 7 sur 10 → 99" },
   ];
