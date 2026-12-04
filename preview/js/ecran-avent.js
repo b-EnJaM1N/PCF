@@ -129,7 +129,8 @@ export function texteLigne(etat) {
   return j <= NB_CASES ? l(`✓ Case du jour ouverte${r}`) : l(r ? r.slice(3) : "Rattrapages jusqu'au 31 décembre");
 }
 
-// ctx : { compte, lireP, sauverP, apresChangement, jouerGardien(num), jouerContre(botId), aller(vue), titres(P), musiqueCadeau() }
+// ctx : { compte, lireP, sauverP, apresChangement, jouerGardien(num), jouerContre(botId), aller(vue), titres(P), musiqueCadeau(),
+//   ligneChallenge() : la ligne du Challenge de Noël, sous celle du calendrier }
 export function installerAvent(ctx) {
   let uid = null, etat = null, choisie = null, charge = false;
   const essai = () => versionDeTest() && !jourAvent(jourParis());
@@ -272,7 +273,7 @@ export function installerAvent(ctx) {
     el.hidden = !noelActif();
     if (el.hidden) return;
     if (!ligneChargee && !etat) { ligneChargee = true; charger().then(ligne); }
-    el.textContent = texteLigne(etat);
+    el.textContent = [texteLigne(etat), ctx.ligneChallenge?.()].filter(Boolean).join("\n");
   }
   return { rafraichir: () => charger().then(ligne), apresMatch: async i => { await apresMatch(i); ligne(); }, ligne: () => { montrerEnAttente(); ligne(); }, montrerEnAttente };
 }

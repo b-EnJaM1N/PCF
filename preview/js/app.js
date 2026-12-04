@@ -3950,9 +3950,11 @@ aventUI = installerAvent({ compte: compteUI, lireP: () => P, sauverP, aller,
   jouerContre: botId => { amicalId = botId; ecrire("adversaire", amicalId); OPP = botParId(amicalId); renderAdversaires(); rafraichirAvatars(); aller("viewMatch"); etapeEntrainement(true); },
   jouerDefi,
   titres: ids => { const t = accorderTitres(P, ids); if (t.length) { sauverP(); renderFiche(); } },
+  ligneChallenge: () => challengeUI?.texteLigne(),
 });
 aventUI.ligne();
-challengeUI = installerChallenge({ compte: compteUI, monAvatar: () => P.av, titres: ids => { const t = accorderTitres(P, ids); if (t.length) { sauverP(); renderFiche(); } } });
+challengeUI = installerChallenge({ compte: compteUI, monAvatar: () => P.av, apresChargement: () => aventUI?.ligne(), titres: ids => { const t = accorderTitres(P, ids); if (t.length) { sauverP(); renderFiche(); } } });
+aventUI.ligne();   // (avec la ligne du Challenge)
 // Au départ d'un Sit & Go, du freeroll ou d'un tournoi programmé, la page du tournoi s'ouvre… sauf si mon premier match
 // est déjà lancé : elle passait sous la présentation du match, et « Passer » faisait alors quitter le match.
 const ouvrirTournoiSiLibre = id => { if (!duelOccupe()) cerclesUI.ouvrirTournoi(id); };
