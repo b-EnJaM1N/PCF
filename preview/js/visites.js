@@ -81,8 +81,9 @@ export function compterVisite(envoyer, premiereFois, envoyerParcours = null) {
 
 // Une étape du premier match d'un nouveau, signalée une seule fois, rangée à son jour d'arrivée : « entre » (il touche l'écran du
 // logo, « Touche l'écran pour entrer », étape 94 : décidé le 30 novembre, savoir si cet écran fait partir les nouveaux), « premier_lance » (il touche
-// « Jouer mon premier match », étape 59), « premier_coup » (il y joue un coup, étape 59), « premier_match » (il finit un match, étape 58).
-const CLES_PREMIER = { entre: "visiteEntre", premier_lance: "visitePremierLance", premier_coup: "visitePremierCoup", premier_match: "visitePremierMatch" };
+// « Jouer mon premier match », étape 59), « commence » (il touche « Commencer » sur la présentation du match, étape 95 : 4 décembre,
+// savoir si cet écran fait partir les nouveaux), « premier_coup » (il y joue un coup, étape 59), « premier_match » (il finit un match, étape 58).
+const CLES_PREMIER = { entre: "visiteEntre", premier_lance: "visitePremierLance", commence: "visitePremierCommence", premier_coup: "visitePremierCoup", premier_match: "visitePremierMatch" };
 export function compterEtapePremier(envoyerParcours, etape) {
   try {
     const a = lire("visiteArrivee", null), cle = CLES_PREMIER[etape];
