@@ -16,7 +16,7 @@ const nom = j => `${esc(j.pseudo)}${j.numero ? `<small>#${j.numero}</small>` : "
 export const bagueGrande = () => `<svg viewBox="0 0 100 110" aria-hidden="true"><defs><linearGradient id="chOr" x1="0" y1="0" x2="1" y2="1">${METAUX.or.map((c, i) => `<stop offset="${i / 2}" stop-color="${c}"/>`).join("")}</linearGradient></defs>`
   + `<ellipse cx="50" cy="75" rx="31" ry="19" fill="none" stroke="url(#chOr)" stroke-width="7"/>${chatonPereNoel(50, 46, 20)}</svg>`;
 
-// ctx : { compte, titres(ids), monAvatar() }
+// ctx : { compte, titres(ids), monAvatar(), apresChargement() }
 export function installerChallenge(ctx) {
   let uid = ctx.compte.session()?.user?.id || null, donnees = null, charge = false;
   // (en janvier, une fois le challenge fini : le classement est relu à l'ouverture de l'appli, pour que le 1er reçoive son trophée
@@ -28,7 +28,7 @@ export function installerChallenge(ctx) {
   async function charger() {
     if (!uid) { donnees = null; charge = true; render(); return; }
     try { donnees = await social.classementChallenge(); } catch { donnees = null; }
-    charge = true; render();
+    charge = true; render(); ctx.apresChargement?.();
     // (à la fin : le 1er reçoit son trophée, qui débloque la bague et le décor de camp)
     // (à égalité en tête, seulement une fois départagés en duel : supabase/etape-96-challenge-noel.sql)
     if (donnees?.etat === "fini" && uid && donnees.champion?.id === uid) ctx.titres?.(["champion_noel"]);
@@ -62,5 +62,15 @@ export function installerChallenge(ctx) {
       + corps
       + `<details class="challenge-bareme"><summary>Comment gagner des points ?</summary><ul>${BAREME.map(([t, x]) => `<li><b>${t}</b> : ${esc(x)}</li>`).join("")}</ul></details>`;
   }
-  return { rafraichir: charger, render };
+  // (4 décembre, demande du porteur du projet) la ligne du Challenge, dans la guirlande du calendrier (écran Jouer)
+  let ligneChargee = false;
+  function texteLigne() {
+    const etat = donnees?.etat || etatChallenge(jourParis()), t = "🏆 Challenge de Noël";
+    if (etat === "avant") return `${t} : dès le 15 décembre`;
+    if (etat === "fini") return donnees?.champion ? `${t} : 🎅 ${donnees.champion.pseudo} champion !` : t;
+    if (uid && !donnees && !ligneChargee) { ligneChargee = true; charger(); }
+    const m = donnees?.moi;
+    return m ? `${t} : tu es ${rangTexte(m.rang)} (${m.points} pts)` : `${t} : jusqu'au 6 janvier`;
+  }
+  return { rafraichir: charger, render, texteLigne };
 }
