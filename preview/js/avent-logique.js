@@ -123,9 +123,13 @@ function decouperSets(m) {
 
 // Les cases que ce match ouvre : [{ num, via }] (via : « jour » ou « rattrapage »). jour : { matchs } (les matchs d'aujourd'hui).
 export function casesGagnees(etat, r, jour = {}) {
-  if (!etat.jour || r.abandon) return [];
+  if (!etat.jour) return [];
   const res = [], j = etat.jour;
+  // (4 décembre, remarque d'un testeur) « Joue 3 matchs dans la journée » : peu importe comment le match finit (abandon, forfait)
+  const sansFin = DEFI_DU_JOUR[j] === "trois_matchs";
+  if (r.abandon && !sansFin) return [];
   if (j <= NB_CASES && statutCase(etat, j) === "aujourdhui" && defiDe(j)?.test(r, jour)) res.push({ num: j, via: "jour" });
+  if (r.abandon) return res;   // (un rattrapage, lui, se gagne au bout du match)
   const n = r.rattrapage;
   if (n && n !== j && statutCase(etat, n) === "rattrapage" && rattrapagesRestants(etat) > 0 && r.adv === gardienDe(n)
     && (n === NB_CASES || r.gagne) && r.format?.pointsParSet === FORMAT_GARDIEN.pointsParSet && r.format?.setsGagnants === FORMAT_GARDIEN.setsGagnants) {
