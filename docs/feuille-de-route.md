@@ -7,6 +7,14 @@ l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie
 le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (4 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Sang-froid enrichi (4 décembre, choix du porteur du projet, textes validés)** : les points décisifs (14 partout en sets de 11,
+  9 partout en sets de 7 ; pas en sets de 3 ni d'1 point, trop fréquents) comptent dans son pourcentage, pour 2 (set) ou 4 (match),
+  moitié moins à 9 partout ; bonus ±3 selon le point
+  qui suit un smash gagnant de l'adversaire (au hasard 50 %, complet à 100). Ligne « Le point après un smash subi » dans Mon jeu ;
+  `parAdvVersion` 15 (recalcul depuis les duels passés). Le Mental reste tel quel (choix du porteur du projet).
+  Le même jour : « Mon jeu » par parties (le jeu, 🎭 imprévisibilité, 🔍 flair, 🧊 sang-froid avec les points décisifs de set et
+  de match, 🧠 mental : la carte « Mon mental » à part disparaît) ; dans le dossier, le flair et la résistance séparés, les points
+  décisifs avec le sang-froid ; des pourcentages qui font toujours 100 (`centPourCent`, lecture-adversaire.js).
 - **Aide de la carte (4 décembre, demande du porteur du projet)** : dans « Comment sont calculées les notes ? », « 📊 Table des notes »
   et « 🧮 Le détail du calcul » deviennent deux gros boutons (`.carte-gros`, le détail du calcul en premier), placés au-dessus du détail des notes (`#carteNotes`) ; l'explication du haut raccourcie (texte validé).
   Le même jour : le rang sous la carte en deux lignes (« Carte Or · rang 4 sur 10 » / « Prochain : Platine, niveau 1300 ou 1 tournoi

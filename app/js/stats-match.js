@@ -12,6 +12,26 @@ export const ARRACHES_CLES = ["setsArraches", "setsArrachesOcc", "setsEnvoles", 
   "matchsArraches", "matchsArrachesOcc", "matchsEnvoles", "matchsEnvolesOcc", "mentalBonus", "mentalMalus"];
 export const POIDS = { set: [3, 4, 5], match: [5, 6, 7] };
 export const poidsArrache = (type, balles) => POIDS[type][Math.min(3, Math.max(1, balles)) - 1];
+// (4 décembre, choix du porteur du projet) Le Sang-froid : le point qui suit un smash gagnant de l'adversaire (un bonus, carte-logique.js)
+// et les points décisifs (14 partout en sets de 11, 9 partout en sets de 7 : le point qui donne le set ; pas en sets de 3 ou d'1 point,
+// trop fréquents, choix du porteur du projet) : ils comptent dans le pourcentage du Sang-froid, POIDS_DECISIF fois (plus pour le match),
+// moitié moins à 9 partout. Les « …Poids » : la somme des poids, pour la note ; les autres : le nombre de points, pour Mon jeu.
+export const SGF_CLES = ["apresSmashOcc", "apresSmashPoints", "pointsDecisifsSet", "pointsDecisifsSetGagnes", "pointsDecisifsMatch", "pointsDecisifsMatchGagnes",
+  "pointsDecisifsPoids", "pointsDecisifsPoidsGagnes"];
+export const POIDS_DECISIF = { set: 2, match: 4 };
+export const poidsDecisif = (pointsParSet, match) => POIDS_DECISIF[match ? "match" : "set"] * (pointsParSet === 7 ? 0.5 : 1);
+// Le point décisif d'un set fini (scoreSet) : à égalité au plafond (14-14 en sets de 11, 9-9 en sets de 7), seulement dans ces formats.
+export const finiAuPointDecisif = (pointsParSet, scoreSet) => (pointsParSet === 11 || pointsParSet === 7)
+  && Math.abs(scoreSet[0] - scoreSet[1]) === 1 && Math.min(...scoreSet) === ({ 11: 14, 7: 9 })[pointsParSet];
+// Les smashs de l'adversaire (smash : [moi, l'adversaire] ; gagnant : 0, 1 ou null) : repoussés (égalité ou point pour moi),
+// et le point qui suit un smash gagnant (les égalités ne comptent pas).
+export function suivreSmashs(st, smash, gagnant) {
+  if (smash?.[1]) { st.smashsSubis = (st.smashsSubis || 0) + 1; if (gagnant !== 1) st.smashsRepousses = (st.smashsRepousses || 0) + 1; }
+  if (gagnant !== 0 && gagnant !== 1) return st;
+  if (st.apresSmash) { st.apresSmashOcc = (st.apresSmashOcc || 0) + 1; if (gagnant === 0) st.apresSmashPoints = (st.apresSmashPoints || 0) + 1; }
+  st.apresSmash = !!smash?.[1] && gagnant === 1;
+  return st;
+}
 const setVide = () => ({ subies: 0, sauvees: 0, obtenues: 0, ratees: 0, balleDeMatch: [false, false] });
 
 export function nouvellesStats() {
@@ -26,6 +46,7 @@ export function nouvellesStats() {
     smashsTentes: 0, smashsReussis: 0,        // mes smashs, et ceux qui ont gagné le point
     smashsSubis: 0, smashsRepousses: 0,       // (3 décembre) les smashs de l'adversaire, et ceux qui ne lui ont pas donné le point
     ...Object.fromEntries(ARRACHES_CLES.map(k => [k, 0])),
+    ...Object.fromEntries(SGF_CLES.map(k => [k, 0])), apresSmash: false,
     set: setVide(), matchSubies: 0, matchSauvees: 0, matchObtenues: 0, matchRatees: 0,   // (le set en cours, et les balles de match)
   };
 }
@@ -46,6 +67,12 @@ export function suivreCoup(st, match, evt) {
     else { se.subies++; if (g === 0) se.sauvees++; if (ba.type === "match") { st.matchSubies = (st.matchSubies || 0) + 1; if (g === 0) st.matchSauvees = (st.matchSauvees || 0) + 1; } }
   }
   if (evt.finSet) finDuSetArraches(st, g);
+  // (4 décembre) le point décisif : 15-14 en sets de 11, 10-9 en sets de 7
+  if (evt.finSet && finiAuPointDecisif(match.format.pointsParSet, evt.scoreSet)) {
+    const k = evt.finMatch ? "pointsDecisifsMatch" : "pointsDecisifsSet", w = poidsDecisif(match.format.pointsParSet, evt.finMatch);
+    st[k] = (st[k] || 0) + 1; if (g === 0) st[k + "Gagnes"] = (st[k + "Gagnes"] || 0) + 1;
+    st.pointsDecisifsPoids = (st.pointsDecisifsPoids || 0) + w; if (g === 0) st.pointsDecisifsPoidsGagnes = (st.pointsDecisifsPoidsGagnes || 0) + w;
+  }
   if (evt.finMatch) finDuMatchArraches(st, match.vainqueur);
   if (g === 0) st.meilleureSerie = Math.max(st.meilleureSerie, st.serie.n);
   const pts = evt.finSet ? evt.scoreSet : match.points;

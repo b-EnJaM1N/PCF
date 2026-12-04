@@ -189,3 +189,48 @@ test("le détail d'une note retombe sur la note ; la table des bonus donne le bo
     else assert.ok(Math.abs(l.points) > 3);
   }
 });
+
+test("Sang-froid (4 décembre) : le point après un smash subi, le bonus, les points décisifs", async () => {
+  const { bonusApresSmash, notesDe } = await import("../app/js/carte-logique.js");
+  const { suivreSmashs, nouvellesStats, suivreCoup, POIDS_DECISIF } = await import("../app/js/stats-match.js");
+  const { nouveauMatch, jouerCoup } = await import("../app/js/regles.js");
+  assert.equal(bonusApresSmash(0, 0), 0);
+  assert.equal(bonusApresSmash(50, 100), 0, "1 sur 2 : le hasard");
+  assert.equal(bonusApresSmash(60, 100), 3, "60 % : au plus +3");
+  assert.equal(bonusApresSmash(40, 100), -3);
+  assert.equal(bonusApresSmash(27, 50), 1, "54 % sur 50 : +2 réduit de moitié");
+  // smash gagnant de l'adversaire, égalité (ignorée), point gagné ; puis smash repoussé (pas d'occasion après)
+  const st = nouvellesStats();
+  suivreSmashs(st, [false, true], 1); suivreSmashs(st, null, null); suivreSmashs(st, null, 0);
+  suivreSmashs(st, [false, true], 0); suivreSmashs(st, null, 1);
+  assert.deepEqual([st.smashsSubis, st.smashsRepousses, st.apresSmashOcc, st.apresSmashPoints], [2, 1, 1, 1]);
+  const G = [0, 1], P = [1, 0];   // Pierre contre Ciseaux, Ciseaux contre Pierre
+  // sets de 3 : 2-2 n'est pas un point décisif (choix du porteur du projet)
+  const m3 = nouveauMatch({ pointsParSet: 3, setsGagnants: 1 }), s3 = nouvellesStats();
+  for (const p of [G, P, G, P, G]) suivreCoup(s3, m3, jouerCoup(m3, ...p));
+  assert.equal(s3.pointsDecisifsSet + s3.pointsDecisifsMatch, 0);
+  // sets de 7, 1 set gagnant : jusqu'à 9-9, puis 10-9 : point décisif de match, moitié du poids
+  const m7 = nouveauMatch({ pointsParSet: 7, setsGagnants: 1 }), s7 = nouvellesStats();
+  for (let i = 0; i < 9; i++) { suivreCoup(s7, m7, jouerCoup(m7, ...G)); suivreCoup(s7, m7, jouerCoup(m7, ...P)); }
+  suivreCoup(s7, m7, jouerCoup(m7, ...G));
+  assert.equal(m7.termine, true);
+  assert.deepEqual([s7.pointsDecisifsMatch, s7.pointsDecisifsMatchGagnes, s7.pointsDecisifsPoids, s7.pointsDecisifsPoidsGagnes], [1, 1, 2, 2]);
+  // sets de 11, 2 sets gagnants : 1er set à 15-14 perdu (poids 2)
+  const m11 = nouveauMatch({ pointsParSet: 11, setsGagnants: 2 }), s11 = nouvellesStats();
+  for (let i = 0; i < 14; i++) { suivreCoup(s11, m11, jouerCoup(m11, ...G)); suivreCoup(s11, m11, jouerCoup(m11, ...P)); }
+  suivreCoup(s11, m11, jouerCoup(m11, ...P));
+  assert.deepEqual([s11.pointsDecisifsSet, s11.pointsDecisifsSetGagnes, s11.pointsDecisifsPoids], [1, 0, POIDS_DECISIF.set]);
+  assert.deepEqual(POIDS_DECISIF, { set: 2, match: 4 });
+  // dans la note : 40 occasions + 6 (poids), et le bonus
+  const P2 = { parAdv: { humains: { matchs: 30, victoires: 15, signes: [10, 10, 10], calmeOccasions: 40, calmePoints: 20, pointsDecisifsPoids: 6, pointsDecisifsPoidsGagnes: 6, apresSmashOcc: 100, apresSmashPoints: 60 } } };
+  const sgf = notesDe(P2).find(n => n.code === "SGF");
+  assert.match(sgf.detail, /^56,5 %.*après un smash \+3/);
+});
+
+test("Des pourcentages qui font toujours 100 (4 décembre)", async () => {
+  const { centPourCent } = await import("../app/js/lecture-adversaire.js");
+  assert.deepEqual(centPourCent([354, 354, 312]), [35, 35, 30]);
+  for (const v of [[354, 354, 312], [1, 1, 1], [2, 1, 0], [7, 13, 29]]) assert.equal(centPourCent(v).reduce((a, b) => a + b, 0), 100);
+  assert.deepEqual(centPourCent([1, 1, 1]), [34, 33, 33]);
+  assert.deepEqual(centPourCent([0, 0, 0]), [null, null, null]);
+});
