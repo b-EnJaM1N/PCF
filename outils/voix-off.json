@@ -62,6 +62,11 @@
     "vo_10b_fin_v3": {
       "texte": "[excited] Mais attention : HandSlam lit aussi ton jeu. À toi de ne rien laisser voir !",
       "modele": "eleven_v3"
+    },
+    "vo_11_copie": "Léa vient de perdre un point… et après un point perdu, elle rejoue presque toujours le signe de son adversaire.",
+    "vo_11_copie_v3": {
+      "texte": "[excited] Léa vient de perdre un point… et après un point perdu, elle rejoue presque toujours le signe de son adversaire.",
+      "modele": "eleven_v3"
     }
   }
 }
