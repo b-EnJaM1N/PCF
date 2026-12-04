@@ -109,12 +109,23 @@ end $$;
 -- la fin : un seul 1er, champion
 select pg_temp.le('2027-01-07');
 select pg_temp.verifier((pg_temp.moi(2)->'champion'->>'pseudo') = 'J3', 'le 7 janvier : J3, seul en tête, Champion de Noël');
+-- à égalité de points en tête, même avec plus de victoires : à départager par un duel (4 décembre, choix du porteur du projet)
+delete from duels; delete from challenge_mdj;
+select pg_temp.duel(3, 2, 3, 1200, 1200, '2026-12-20 10:00');   -- J3 : +10, un jour → 12, 1 victoire
+-- J4, sans duel : match du jour gagné le 20 (+3), perdu le 21 (+1), une case le 21 (+4), deux jours joués (+4) → 12
+insert into challenge_mdj (joueur, jour, gagne) values (pg_temp.j(4), '2026-12-20', true), (pg_temp.j(4), '2026-12-21', false);
+insert into avent (joueur, annee, num, via, jour) values (pg_temp.j(4), 2026, 21, 'jour', '2026-12-21');
+do $$ declare r jsonb := pg_temp.moi(3); begin
+  perform pg_temp.verifier((pg_temp.moi(4)->'moi'->>'points')::int = 12 and (r->'moi'->>'points')::int = 12, 'J3 (1 victoire) et J4 (aucune) : 12 points chacun');
+  perform pg_temp.verifier(r->'champion' = 'null'::jsonb and jsonb_array_length(r->'a_departager') = 2, 'à égalité de points : pas de départage aux victoires, un duel');
+end $$;
+delete from avent;
 -- à égalité en tête : un duel les départage (4 décembre, choix du porteur du projet)
 delete from duels; delete from challenge_mdj;
 select pg_temp.duel(3, 2, 3, 1200, 1200, '2026-12-20 10:00');
 select pg_temp.duel(4, 2, 4, 1200, 1200, '2026-12-20 10:00');
 do $$ declare r jsonb := pg_temp.moi(3); begin
-  perform pg_temp.verifier(r->'champion' = 'null'::jsonb and jsonb_array_length(r->'a_departager') = 2, 'J3 et J4 à égalité (12 points, 1 victoire) : à départager');
+  perform pg_temp.verifier(r->'champion' = 'null'::jsonb and jsonb_array_length(r->'a_departager') = 2, 'J3 et J4 à égalité (12 points) : à départager');
 end $$;
 select pg_temp.duel(3, 4, 4, 1210, 1210, '2027-01-05 10:00');   -- pendant le challenge : il compte au classement, pas pour départager
 do $$ declare r jsonb := pg_temp.moi(3); begin

@@ -12,7 +12,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   jour envoyé au serveur, bague du Champion de Noël (`BAGUES.perenoel`, chaton dans bijoux.js) débloquée avec le trophée et le
   décor Nuit étoilée. Choix du porteur du projet le 4 décembre : « un seul duel contre le même adversaire » = par jour ; **les duels
   contre les bots ne comptent pas** ; jour joué = un duel, le match du jour ou une case ; match du jour abandonné = rien ; égalité
-  parfaite en tête à la fin = **le premier duel entre les ex æquo après le 6 janvier** désigne le Champion. En janvier, l'appli
+  de points en tête à la fin = **un duel organisé entre les deux** (le premier entre eux après le 6 janvier) désigne le
+  Champion ; pas de départage aux victoires, les ex æquo partagent leur rang. En janvier, l'appli
   relit le classement à l'ouverture pour remettre le trophée au Champion.
 - **Calendrier des vidéos proposé (4 décembre, pas encore arrêté)** : annonce du Challenge le dim. 7 décembre, Lecture et hasard le
   mer. 10, « c'est demain » + Noël et les gants le dim. 14, une courte le mer. 17 (classement), Défie tes amis avec un enjeu le

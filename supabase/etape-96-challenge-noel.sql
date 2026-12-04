@@ -9,8 +9,8 @@
 --  * Assiduité : case de l'Avent ouverte (rattrapages compris) +4 ; jour joué (un duel, le match du jour ou une case) +2.
 --  * Diversité : match du jour gagné +3, perdu +1 (envoyé par le téléphone, un par jour) ; journée complète (le match du jour,
 --    une case et un duel le même jour) +5.
---  * À égalité de points : le plus de victoires en duel. Si l'égalité reste pour la 1re place à la fin, le premier duel entre
---    les ex æquo après le 6 janvier désigne le Champion de Noël (choix du porteur du projet, 4 décembre).
+--  * À égalité de points : même rang. À égalité en tête à la fin, un duel organisé entre les ex æquo (le premier entre eux après
+--    le 6 janvier) désigne le Champion de Noël (choix du porteur du projet, 4 décembre).
 -- Le 1er, à la fin : le trophée « Champion de Noël » (accordé par l'appli, comme les autres trophées), qui débloque le décor de
 -- camp Nuit étoilée et la bague du Champion de Noël.
 
@@ -89,7 +89,7 @@ $$;
 -- joué après le 6 janvier (null tant que ce duel n'a pas eu lieu).
 create or replace function public._champion_noel() returns uuid
 language sql stable security definer set search_path = public as $$
-  with cc as (select s.joueur, rank() over (order by s.points desc, s.victoires desc) rang from _challenge_scores() s where s.points > 0),
+  with cc as (select s.joueur, rank() over (order by s.points desc) rang from _challenge_scores() s where s.points > 0),
   tete as (select joueur from cc where rang = 1)
   select case
     when _aujourdhui() <= _challenge_fin() then null
@@ -105,7 +105,7 @@ $$;
 -- de Noël et, à égalité en tête à la fin, les ex æquo qui doivent se départager en duel.
 create or replace function public.classement_challenge() returns jsonb
 language sql stable security definer set search_path = public as $$
-  with cc as (select s.*, rank() over (order by s.points desc, s.victoires desc)::int rang from _challenge_scores() s where s.points > 0),
+  with cc as (select s.*, rank() over (order by s.points desc)::int rang from _challenge_scores() s where s.points > 0),
   ch as (select _champion_noel() id)
   select jsonb_build_object('debut', _challenge_debut(), 'fin', _challenge_fin(), 'aujourdhui', _aujourdhui(),
     'etat', case when _aujourdhui() < _challenge_debut() then 'avant' when _aujourdhui() <= _challenge_fin() then 'en_cours' else 'fini' end,

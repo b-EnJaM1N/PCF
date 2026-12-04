@@ -19,7 +19,7 @@ export const BAREME = [
   ["🎄 Assiduité", `case de l'Avent ouverte +${POINTS.caseAvent} (rattrapages compris), jour joué +${POINTS.jourJoue}.`],
   ["📅 Match du jour", `gagné +${POINTS.mdjGagne}, perdu +${POINTS.mdjPerdu}.`],
   ["⭐ Journée complète", `le match du jour, une case et un duel le même jour : +${POINTS.journeeComplete}.`],
-  ["⚖️ Égalité", "le plus de victoires en duel passe devant. Si l'égalité reste pour la 1re place à la fin, un duel entre les ex æquo désigne le Champion de Noël."],
+  ["⚖️ Égalité", "à égalité de points en tête le 6 janvier, un duel entre les deux désigne le Champion de Noël."],
 ];
 
 // Le détail de mes points (la ligne « moi » du serveur), une ligne par famille qui rapporte.
