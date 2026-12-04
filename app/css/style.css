@@ -1510,8 +1510,14 @@ body.noel-fete .reserve-temps, body.noel.match-noel .reserve-temps { color: #ffe
 .avent-ouverture.ouvre .avent-cadeau { animation: avent-ouvre .7s cubic-bezier(.2, 1.6, .4, 1); }
 @keyframes avent-ouvre { from { transform: scale(.2) rotate(-25deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .avent-porte.aujourdhui, .avent-porte.aujourdhui svg, .avent-ouverture.ouvre .avent-cadeau { animation: none; } }
-.avent-ligne { display: block; width: 100%; margin-top: 12px; padding: 12px 14px; font: inherit; font-weight: 600; text-align: center; white-space: pre-line;
-  line-height: 1.35; color: #FFE08A; background: rgba(0, 0, 0, .2); border: 1px solid rgba(244, 197, 66, .35); border-radius: 12px; cursor: pointer; position: relative; }
+.avent-ligne { display: block; width: 100%; margin-top: 12px; padding: 4px 6px; font-weight: 600; text-align: center;
+  line-height: 1.35; color: #FFE08A; background: rgba(0, 0, 0, .2); border: 1px solid rgba(244, 197, 66, .35); border-radius: 12px; position: relative; }
+/* (4 décembre) deux boutons dans la guirlande : le calendrier, le Challenge de Noël */
+.avent-bouton { display: block; width: 100%; padding: 10px 8px; font: inherit; font-weight: 600; color: inherit; text-align: center; white-space: pre-line;
+  line-height: 1.35; background: none; border: 0; border-radius: 8px; cursor: pointer; position: relative; z-index: 1; }
+.avent-bouton + .avent-bouton { border-top: 1px dashed rgba(244, 197, 66, .35); border-radius: 0 0 8px 8px; }
+.avent-bouton[hidden] { display: none; }
+.avent-bouton:active { background: rgba(255, 255, 255, .06); }
 /* (1er décembre, demande du porteur du projet) Une guirlande multicolore qui clignote autour du cadre : deux séries d'ampoules
    décalées (rouge, or, vert, bleu / blanc, rose, orange, turquoise) qui s'allument tour à tour. */
 .avent-ligne::before, .avent-ligne::after { content: ""; position: absolute; inset: -5px; border-radius: 15px; pointer-events: none;

@@ -2933,8 +2933,8 @@ $("resetProfile").addEventListener("click", () => {
 // ---------------------------------------------------------------- navigation
 // Trois onglets (Jouer, Cercles, Ma fiche) et la roue des Options. L'onglet « Jouer » est un menu
 // qui mène aux pages Partie rapide, Défier un ami, Tournois (Programmés, Sit & Go, Mes tournois) et Entraînement.
-const VUES = ["viewJouer", "viewCompet", "viewCarriere", "viewRapide", "viewMatch", "viewDuel", "viewSng", "viewFreeroll", "viewBoutique", "viewAvent", "viewTournois", "socTournoi", "socTournoiNouveau", "viewCercles", "viewProfile", "viewOptions"];
-const ONGLET_DE = { viewJouer: "jouer", viewCompet: "jouer", viewCarriere: "jouer", viewRapide: "jouer", viewMatch: "jouer", viewDuel: "jouer", viewSng: "jouer", viewFreeroll: "jouer", viewBoutique: "profile", viewAvent: "jouer", viewTournois: "jouer", viewCercles: "cercles", viewProfile: "profile" };
+const VUES = ["viewJouer", "viewCompet", "viewCarriere", "viewRapide", "viewMatch", "viewDuel", "viewSng", "viewFreeroll", "viewBoutique", "viewAvent", "viewChallenge", "viewTournois", "socTournoi", "socTournoiNouveau", "viewCercles", "viewProfile", "viewOptions"];
+const ONGLET_DE = { viewJouer: "jouer", viewCompet: "jouer", viewCarriere: "jouer", viewRapide: "jouer", viewMatch: "jouer", viewDuel: "jouer", viewSng: "jouer", viewFreeroll: "jouer", viewBoutique: "profile", viewAvent: "jouer", viewChallenge: "jouer", viewTournois: "jouer", viewCercles: "cercles", viewProfile: "profile" };
 let vueCourante = "viewJouer", avantOptions = "viewJouer", parHistorique = false;
 function aller(vue) {
   if (!VUES.includes(vue)) return;
@@ -2957,7 +2957,8 @@ function aller(vue) {
   if (vue === "viewSng") sngUI?.rafraichir();
   if (vue !== "viewMatch") jetonsUI?.rafraichir();   // le solde, en haut de l'écran, reste à jour (achats, gains)
   if (vue === "viewJouer") { defisUI?.rafraichir(); renderMatchDuJour(); aventUI?.ligne(); }
-  if (vue === "viewAvent") { aventUI?.rafraichir(); challengeUI?.rafraichir(); }   // (le calendrier de l'Avent, 24 novembre ; le Challenge de Noël)
+  if (vue === "viewAvent") aventUI?.rafraichir();   // (le calendrier de l'Avent, 24 novembre)
+  if (vue === "viewChallenge") challengeUI?.rafraichir();   // (le Challenge de Noël, sa page : 4 décembre)
   if (vue === "viewFreeroll") { freerollUI?.rafraichir(); programmesUI?.rafraichir(); }
   if (vue === "viewBoutique") boutiqueUI?.rafraichir();
   window.scrollTo(0, 0);

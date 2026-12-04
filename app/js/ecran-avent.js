@@ -130,7 +130,7 @@ export function texteLigne(etat) {
 }
 
 // ctx : { compte, lireP, sauverP, apresChangement, jouerGardien(num), jouerContre(botId), aller(vue), titres(P), musiqueCadeau(),
-//   ligneChallenge() : la ligne du Challenge de Noël, sous celle du calendrier }
+//   ligneChallenge() : le texte du bouton du Challenge de Noël, sous celui du calendrier }
 export function installerAvent(ctx) {
   let uid = null, etat = null, choisie = null, charge = false;
   const essai = () => versionDeTest() && !jourAvent(jourParis());
@@ -273,7 +273,9 @@ export function installerAvent(ctx) {
     el.hidden = !noelActif();
     if (el.hidden) return;
     if (!ligneChargee && !etat) { ligneChargee = true; charger().then(ligne); }
-    el.textContent = [texteLigne(etat), ctx.ligneChallenge?.()].filter(Boolean).join("\n");
+    $("aventBouton").textContent = texteLigne(etat);
+    const ch = ctx.ligneChallenge?.(), b = $("challengeBouton");
+    if (b) { b.hidden = !ch; b.textContent = ch ? `${ch}\u00a0›` : ""; }
   }
   return { rafraichir: () => charger().then(ligne), apresMatch: async i => { await apresMatch(i); ligne(); }, ligne: () => { montrerEnAttente(); ligne(); }, montrerEnAttente };
 }
