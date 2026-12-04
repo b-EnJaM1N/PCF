@@ -1064,9 +1064,9 @@ function apresPoint(evt, a, cel, rp) {
   if (m.termine) {
     const seance = S;
     S.pauseFin = true; render();
-    // (4 décembre, remarque d'un testeur : 3 duels en ligne joués, case du jour pas ouverte) le calendrier de l'Avent compte le match
-    // dès le dernier point, sans attendre la poignée de main et les statistiques : si on enchaîne un autre match avant, il comptait pas.
-    noterAvent(false);
+    // (4 décembre) le match s'enregistre dès le dernier point (fiche, calendrier, défis, jetons…), sans attendre la poignée de main
+    // et les statistiques : un match enchaîné avant la fin de l'écran des statistiques n'était pas compté.
+    enregistrerFin();
     // (la poignée de main attend que le commentaire de fin de match soit fini : demande du porteur du projet, 25 octobre)
     // (19 novembre, choix du porteur du projet) Le cri, puis la poignée de main tout de suite, puis les statistiques du match pendant
     // le commentaire d'après-match ; enfin, l'écran de fin.
@@ -1262,6 +1262,69 @@ function noterAvent(abandon) {
   aventUI?.apresMatch({ match: m, adv: OPP.id, botNoel: !!OPP.noel, duel: !!S.duel, smashsReussis: S.stats.smashsReussis || 0,
     meilleureSerie: S.stats.meilleureSerie || 0, matchDuJour: !!S.matchJour, rattrapage: S.aventRattrapage || null, abandon, differer: () => !seance.finFaite });
 }
+// (4 décembre, demande du porteur du projet) Le match s'enregistre dès le dernier point, avant le cri, la poignée de main et les
+// statistiques : un match enchaîné avant la fin de l'écran des statistiques n'était pas compté (fiche, trophées, carrière, défis,
+// calendrier, jetons, compteurs). Une seule fois par match ; finir() montre ensuite l'écran de fin. Renvoie ce qu'il faut y montrer.
+function enregistrerFin() {
+  if (S.fin) return S.fin;
+  const m = S.match, gagne = m.vainqueur === 0, c = m.coups, n = c.length;
+  const special = S.duel && D ? D.finSpeciale : null;   // duel gagné ou perdu par forfait ou abandon
+  const fin = S.fin = { affiche: false, jetons: "" };
+  const enTournoi = !!(S.tour !== null && T && !S.duel);
+  if (enTournoi) { enregistrerMonMatch(T, gagne, m.sets); sauverT(); }
+  const enCarriere = !!(S.carriere && C && n && !special);   // un match de carrière quitté avant la fin ne compte pas
+  const phaseAvant = C?.phase;
+  if (enCarriere) { enregistrerCarriere(C, gagne, m.scoresSets); sauverC(); }
+  // Un duel compte dans la fiche (statistiques, historique, titres) mais pas dans le niveau.
+  const matchsAvant = P.matchs;
+  matchsDepuisOuverture++;
+  const nouveaux = n ? enregistrerMatch(P, {
+    match: m, stats: S.stats, devines: S.suivi.devines, lisibles: S.suivi.lisibles,
+    adversaire: { id: OPP.id, elo: OPP.elo, nom: S.duel ? `${OPP.nom}#${OPP.numero}` : OPP.nom },
+    finaleTournoi: enTournoi && tourDe(T, S.tour).finale, compteNiveau: !S.duel && !S.contreFantome,   // (le fantôme : ni niveau ni duel)
+    abandon: !!special && !gagne, officiel: !!(S.duel && D?.duel?.classe), niveauMoi: monClassement ?? 1200, niveauAdv: OPP.classement ?? 1200,
+    finaleEnLigne: !!(S.duel && D?.tourVoix === "finale"), sitAndGo: !!(S.duel && D?.direct), grandChelem: !!(S.duel && D?.grandChelem),
+  }) : [];
+  // L'historique des mains contre cet adversaire (bot ou joueur en ligne), gardé sur le téléphone : la fiche de l'adversaire
+  // et la mémoire des commentateurs (balles de match sauvées comprises).
+  if (n) ecrire("mains", noterMain(lire("mains"), OPP.id, { gagne, detail: m.scoresSets.map(([a, b]) => `${a}–${b}`).join(", "), coups: c, debutsSet: m.debutsSet, penalites: m.penalites, balles: S.stats.ballesDeMatchSauvees || 0 }));
+  // Le premier gant est dû (il est offert sur l'écran de fin, même s'il vient au match suivant).
+  if (matchsAvant === 0 && P.matchs > 0 && (P.av.gant === "nu" || P.av.gant === "debutant") && !P.premierGant) P.premierGantDu = true;
+  // Les trophées de la carrière (montées, coupe, bouclier, Élite) : ils débloquent des objets et des surnoms.
+  if (enCarriere) nouveaux.push(...accorderTitres(P, titresCarriere(C)));
+  sauverP();
+  if (S.matchJour && n) noterMatchDuJour({ gagne, score: m.scoresSets[0] || [0, 0], grille: grille(c) });
+  // (24 novembre) les matchs joués pendant les fêtes : « Esprit de Noël » au 12e
+  if (n && noelActif()) { const t = accorderTitres(P, compterMatchNoel(P)); nouveaux.push(...t); sauverP(); }
+  // (28 novembre) battre le Bonhomme de neige débloque son décor de camp
+  if (n && noelActif() && gagne && OPP.id === "neige") { nouveaux.push(...accorderTitres(P, ["bonhomme_vaincu"])); sauverP(); }
+  // Le calendrier de l'Avent (ecran-avent.js) : ce match ouvre-t-il une case ?
+  noterAvent(!!special);
+  // La série de jours (match-du-jour.js) : ses paliers donnent un trophée et un objet (nouveautes.js : « serie »).
+  const serieFin = S.matchJour && n && ouvert("serie") ? serie(resultatsDuJour(), jourParis()) : 0;
+  if (serieFin) { nouveaux.push(...accorderTitres(P, titresSerie(serieFin))); sauverP(); }
+  // « Fondé en 2026 » : 50 matchs joués avant la fin de 2026 (nouveautes.js : « club »).
+  if (n && ouvert("club")) { const t = accorderTitres(P, titresAnnee(P)); if (t.length) { nouveaux.push(...t); sauverP(); } }
+  // La première visite : ce qui vient de s'ouvrir dans le menu.
+  const menusOuverts = menuComplet() ? [] : nouveautes(matchsAvant, P.matchs);
+  if (matchsAvant < 3 && P.matchs >= 3) compterTroisMatchs(envoyerTroisMatchs);   // pour savoir si les nouveaux joueurs accrochent (anonyme)
+  if (n) compterMatchJoue(envoyerMatch);   // le nombre de matchs joués chaque jour (anonyme)
+  if (n && !special) compterPremierMatch(envoyerParcours);   // le parcours des nouveaux : premier match fini, sans abandon (anonyme, une seule fois)
+  // Les défis du jour avancent.
+  defisUI?.match({ gagne, coups: n, ballesSauvees: S.stats.ballesSauvees, meilleureSerie: S.stats.meilleureSerie, scoresSets: m.scoresSets,
+    pointsParSet: m.format.pointsParSet, duel: !!S.duel, termineAuScore: !!S.duel && !special, eloBot: S.duel ? 0 : OPP.elo });
+  // Chaque match terminé rapporte des jetons (avec un compte) : selon le résultat et les exploits (étape 57 ; pas pour un
+  // forfait ou un abandon). Affichés sur l'écran de fin.
+  if (n && !special) {
+    const exploits = exploitsDuMatch({ stats: S.stats, m, matchJour: !!S.matchJour });
+    jetonsUI?.gagnerMatch(gagne, exploits).then(g => {
+      if (!g) return;
+      fin.jetons = `🪙 +${g} jetons${exploits.length ? ` (${exploits.map(x => EXPLOITS[x].nom).join(", ")})` : ""}.`;
+      if (fin.affiche) $("news").textContent = `${fin.jetons} ${$("news").textContent}`.trim();
+    });
+  }
+  return Object.assign(fin, { enTournoi, enCarriere, phaseAvant, nouveaux, serieFin, menusOuverts });
+}
 function finir() {
   S.pauseFin = false; render();   // fin de la pause : le score des sets et le menu reviennent
   // Duel : le match suivant (tournoi) ne s'ouvre qu'après la célébration, la poignée de main et un coup d'œil à l'écran de fin.
@@ -1293,49 +1356,14 @@ function finir() {
   if (S.duel && D) { afficherMessages(D.duel); guetterMessageFin(); }   // le mot de la fin (messages rapides)
   $("bar").style.transform = "scaleX(0)";
 
-  const enTournoi = !!(S.tour !== null && T && !S.duel);
-  if (enTournoi) { enregistrerMonMatch(T, gagne, m.sets); sauverT(); }
-  const enCarriere = !!(S.carriere && C && n && !special);   // un match de carrière quitté avant la fin ne compte pas
-  const phaseAvant = C?.phase;
-  if (enCarriere) { enregistrerCarriere(C, gagne, m.scoresSets); sauverC(); }
-  // Un duel compte dans la fiche (statistiques, historique, titres) mais pas dans le niveau.
-  const matchsAvant = P.matchs;
-  matchsDepuisOuverture++;
-  const nouveaux = n ? enregistrerMatch(P, {
-    match: m, stats: S.stats, devines: S.suivi.devines, lisibles: S.suivi.lisibles,
-    adversaire: { id: OPP.id, elo: OPP.elo, nom: S.duel ? `${OPP.nom}#${OPP.numero}` : OPP.nom },
-    finaleTournoi: enTournoi && tourDe(T, S.tour).finale, compteNiveau: !S.duel && !S.contreFantome,   // (le fantôme : ni niveau ni duel)
-    abandon: !!special && !gagne, officiel: !!(S.duel && D?.duel?.classe), niveauMoi: monClassement ?? 1200, niveauAdv: OPP.classement ?? 1200,
-    finaleEnLigne: !!(S.duel && D?.tourVoix === "finale"), sitAndGo: !!(S.duel && D?.direct), grandChelem: !!(S.duel && D?.grandChelem),
-  }) : [];
-  // L'historique des mains contre cet adversaire (bot ou joueur en ligne), gardé sur le téléphone : la fiche de l'adversaire
-  // et la mémoire des commentateurs (balles de match sauvées comprises).
-  if (n) ecrire("mains", noterMain(lire("mains"), OPP.id, { gagne, detail: m.scoresSets.map(([a, b]) => `${a}–${b}`).join(", "), coups: c, debutsSet: m.debutsSet, penalites: m.penalites, balles: S.stats.ballesDeMatchSauvees || 0 }));
-  // Le premier gant : offert après le premier match (avant, la main nue).
-  const premierGant = matchsAvant === 0 && P.matchs > 0 && (P.av.gant === "nu" || P.av.gant === "debutant") && !P.premierGant;
+  // (4 décembre) le match est déjà enregistré au dernier point (enregistrerFin) ; ici, ce qu'on en montre
+  const { enTournoi, enCarriere, phaseAvant, nouveaux, serieFin, menusOuverts } = enregistrerFin();
+  // Le premier gant : offert après le premier match (avant, la main nue), montré ici, sur l'écran de fin.
+  const premierGant = !!P.premierGantDu && !P.premierGant && (P.av.gant === "nu" || P.av.gant === "debutant");
   if (premierGant) { P.av.gant = "blanc"; P.premierGant = true; }
-  // Les trophées de la carrière (montées, coupe, bouclier, Élite) : ils débloquent des objets et des surnoms.
-  if (enCarriere) nouveaux.push(...accorderTitres(P, titresCarriere(C)));
   sauverP(); rafraichirAvatars(); afficherBilan();
   $("coach").hidden = true;
-  if (S.matchJour && n) noterMatchDuJour({ gagne, score: m.scoresSets[0] || [0, 0], grille: grille(c) });
-  // (24 novembre) les matchs joués pendant les fêtes : « Esprit de Noël » au 12e
-  if (n && noelActif()) { const t = accorderTitres(P, compterMatchNoel(P)); nouveaux.push(...t); sauverP(); }
-  // (28 novembre) battre le Bonhomme de neige débloque son décor de camp
-  if (n && noelActif() && gagne && OPP.id === "neige") { nouveaux.push(...accorderTitres(P, ["bonhomme_vaincu"])); sauverP(); }
-  // Le calendrier de l'Avent (ecran-avent.js) : ce match ouvre-t-il une case ?
-  noterAvent(!!special);   // (déjà fait au dernier point, sauf pour un duel fini par forfait ou abandon)
   S.finFaite = true; aventUI?.montrerEnAttente();   // (le cadeau d'une case ouverte au dernier point)
-  // La série de jours (match-du-jour.js) : ses paliers donnent un trophée et un objet (nouveautes.js : « serie »).
-  const serieFin = S.matchJour && n && ouvert("serie") ? serie(resultatsDuJour(), jourParis()) : 0;
-  if (serieFin) { nouveaux.push(...accorderTitres(P, titresSerie(serieFin))); sauverP(); }
-  // « Fondé en 2026 » : 50 matchs joués avant la fin de 2026 (nouveautes.js : « club »).
-  if (n && ouvert("club")) { const t = accorderTitres(P, titresAnnee(P)); if (t.length) { nouveaux.push(...t); sauverP(); } }
-  // La première visite : ce qui vient de s'ouvrir dans le menu.
-  const menusOuverts = menuComplet() ? [] : nouveautes(matchsAvant, P.matchs);
-  if (matchsAvant < 3 && P.matchs >= 3) compterTroisMatchs(envoyerTroisMatchs);   // pour savoir si les nouveaux joueurs accrochent (anonyme)
-  if (n) compterMatchJoue(envoyerMatch);   // le nombre de matchs joués chaque jour (anonyme)
-  if (n && !special) compterPremierMatch(envoyerParcours);   // le parcours des nouveaux : premier match fini, sans abandon (anonyme, une seule fois)
   // « La Une » : on garde de quoi raconter ce match.
   S.pourUne = n && !special ? {
     etape: S.carriere ? S.carriere.coupe ? S.carriere.etape.replace(" · ", ", ") : `${CIRCUITS[S.carriere.circuit]}, ${S.carriere.etape.charAt(0).toLowerCase()}${S.carriere.etape.slice(1)}` : S.contreBotRapide ? "Partie rapide contre un bot" : S.contreFantome ? "Contre un fantôme" : S.duel && D?.duel?.rapide ? `Partie rapide ${D.duel.points_par_set === 11 ? "classique" : "éclair"}` : S.duel ? (D?.duel?.tournoi_id ? (D.direct ? (D.tourVoix === "finale" && D.nbTours > 1 ? "Finale de Sit & Go" : "Sit & Go") : D.championnat ? "Championnat du cercle" : D.tourVoix === "finale" ? "Finale du tournoi" : "Tournoi en ligne") : D?.duel?.classe === false ? "Duel amical" : "Duel officiel")
@@ -1401,15 +1429,9 @@ function finir() {
     $("news").textContent = `${gagne ? `🪙 +${gainDuel(D.duel.mise)} jetons` : `🪙 −${D.duel.mise} jetons`}. ${$("news").textContent}`.trim();
     setTimeout(() => jetonsUI?.rafraichir(), 1500);
   }
-  // Les défis du jour avancent.
-  defisUI?.match({ gagne, coups: n, ballesSauvees: S.stats.ballesSauvees, meilleureSerie: S.stats.meilleureSerie, scoresSets: m.scoresSets,
-    pointsParSet: m.format.pointsParSet, duel: !!S.duel, termineAuScore: !!S.duel && !special, eloBot: S.duel ? 0 : OPP.elo });
-  // Chaque match terminé rapporte des jetons (avec un compte) : selon le résultat et les exploits (étape 57 ; pas pour un
-  // forfait ou un abandon).
-  if (n && !special) {
-    const exploits = exploitsDuMatch({ stats: S.stats, m, matchJour: !!S.matchJour });
-    jetonsUI?.gagnerMatch(gagne, exploits).then(g => { if (g) $("news").textContent = `🪙 +${g} jetons${exploits.length ? ` (${exploits.map(x => EXPLOITS[x].nom).join(", ")})` : ""}. ${$("news").textContent}`.trim(); });
-  }
+  // Les jetons gagnés (enregistrerFin) : déjà versés, ou à afficher dès qu'ils le sont.
+  const fin = S.fin; fin.affiche = true;
+  if (fin.jetons) $("news").textContent = `${fin.jetons} ${$("news").textContent}`.trim();
   $("end").scrollIntoView({ behavior: reduitMouvement() ? "auto" : "smooth", block: "start" });
   // L'interview d'après-finale : seulement pour les tournois programmés (pas les Sit & Go, ni les tournois d'entraînement ou entre amis).
   if (n && !special && S.annonces.finale && S.duel && D?.programme) setTimeout(() => ouvrirInterview(gagne), 2500);
