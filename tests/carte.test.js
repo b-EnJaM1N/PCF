@@ -54,8 +54,9 @@ test("les 10 rangs : on monte en jouant, puis avec le niveau officiel", () => {
   P.tournoisGagnes = 50; assert.equal(rang(), "platine", "les tournois contre les bots ne mènent pas plus haut");
   assert.equal(rang(1450), "diamant"); assert.equal(rang(1500), "rubis"); assert.equal(rang(1600), "maitre");
   assert.equal(rang(1750), "grand_maitre"); assert.equal(rang(1900), "legende");
-  assert.equal(texteRang(rangDe(profilParDefaut())), "Carte Bois (rang 1 sur 10). Prochain rang, Bronze : 5 matchs.");
-  assert.match(texteRang(rangDe(P, 2000)), /Légende \(rang 10 sur 10\)\. Tu es au sommet/);
+  assert.equal(texteRang(rangDe(profilParDefaut())), "Carte Bois · rang 1 sur 10\nProchain : Bronze, 5 matchs");
+  assert.equal(texteRang({ rang: RANGS[3], numero: 4, suivant: RANGS[4] }), "Carte Or · rang 4 sur 10\nProchain : Platine, niveau 1300 ou 1 tournoi + 30 matchs");
+  assert.match(texteRang(rangDe(P, 2000)), /Légende · rang 10 sur 10\nTu es au sommet/);
 });
 
 test("le niveau officiel remplace le niveau d'entraînement quand il est connu", () => {
