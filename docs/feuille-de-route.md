@@ -7,6 +7,17 @@ l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie
 le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (4 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Le Challenge de Noël construit (4 décembre, barème du 28 novembre)** : étape SQL 96 (`etape-96-challenge-noel.sql`, **à coller
+  avant le 15 décembre**), carte sous le sapin de l'écran du calendrier (`ecran-challenge.js`, `challenge-logique.js`), match du
+  jour envoyé au serveur, bague du Champion de Noël (`BAGUES.perenoel`, chaton dans bijoux.js) débloquée avec le trophée et le
+  décor Nuit étoilée. Choix du porteur du projet le 4 décembre : « un seul duel contre le même adversaire » = par jour ; **les duels
+  contre les bots ne comptent pas** ; jour joué = un duel, le match du jour ou une case ; match du jour abandonné = rien ; égalité
+  parfaite en tête à la fin = **le premier duel entre les ex æquo après le 6 janvier** désigne le Champion. En janvier, l'appli
+  relit le classement à l'ouverture pour remettre le trophée au Champion.
+- **Calendrier des vidéos proposé (4 décembre, pas encore arrêté)** : annonce du Challenge le dim. 7 décembre, Lecture et hasard le
+  mer. 10, « c'est demain » + Noël et les gants le dim. 14, une courte le mer. 17 (classement), Défie tes amis avec un enjeu le
+  dim. 21, rien le 24, le classement à mi-parcours le dim. 28, la dernière ligne droite le dim. 4 janvier, le Champion vers le 8,
+  puis Cercles et clubs. Rythme envisagé : dimanche soir une vidéo complète, mercredi soir une courte.
 - **Vidéo « Lecture et hasard » refaite (4 décembre, validée par le porteur du projet)** : match Alex–Léa en 2 sets (11-9 11-8),
   face-à-face 4-3, statistiques réalistes (aucun 100 %), nouveau reflexe lu : « Après un point perdu, elle rejoue le signe de son
   adversaire (8 fois sur 10) », bandeau à 10-8 + réplique `vo_11_copie_v3` (outils/voix-off.json) en vitesse 1,30, voix
@@ -669,7 +680,7 @@ Les réflexions chiffrées (coûts, prix, revenus, statut) sont gardées par le 
 - **Lancement** : signalement des joueurs et réveil quotidien de Supabase (étape 10) ; notifications (étape 11).
 
 ## Idées notées en chemin
-- **Le Challenge de Noël** (28 novembre, idée et choix du porteur du projet ; *validé*, à construire avant le 15 décembre) :
+- **Le Challenge de Noël** (28 novembre, idée et choix du porteur du projet ; *construit le 4 décembre*, voir « Où on en est ») :
   un classement **du 15 décembre au 6 janvier** (décision du 28 novembre : pour les nouveaux venus du Play Store ; date fixe,
   même si la sortie tarde), avec un compte ; annoncé dès le 1er décembre sur l'écran du calendrier ; cases de l'Avent comptées
   à partir du 15 (rattrapages compris). Qualité (duels en ligne) : victoire +10, défaite −5, bonus +5

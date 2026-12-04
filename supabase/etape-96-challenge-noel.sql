@@ -3,13 +3,14 @@
 -- Peut être relancé sans risque. À coller avant le 15 décembre.
 --
 -- Un classement du 15 décembre au 6 janvier (dates de Paris), pour les joueurs qui ont un compte (pas les bots).
---  * Duels en ligne (ceux qui comptent pour le niveau officiel) : victoire +10, +5 de plus contre un meilleur niveau officiel,
+--  * Duels en ligne contre d'autres joueurs (pas contre les bots ; ceux qui comptent pour le niveau officiel) : victoire +10, +5 de plus contre un meilleur niveau officiel,
 --    défaite −5 ; par jour, les 3 premiers duels seulement, et un seul contre le même adversaire ; le total des duels ne descend
 --    jamais sous 0.
 --  * Assiduité : case de l'Avent ouverte (rattrapages compris) +4 ; jour joué (un duel, le match du jour ou une case) +2.
 --  * Diversité : match du jour gagné +3, perdu +1 (envoyé par le téléphone, un par jour) ; journée complète (le match du jour,
 --    une case et un duel le même jour) +5.
---  * À égalité de points : le plus de victoires en duel.
+--  * À égalité de points : le plus de victoires en duel. Si l'égalité reste pour la 1re place à la fin, le premier duel entre
+--    les ex æquo après le 6 janvier désigne le Champion de Noël (choix du porteur du projet, 4 décembre).
 -- Le 1er, à la fin : le trophée « Champion de Noël » (accordé par l'appli, comme les autres trophées), qui débloque le décor de
 -- camp Nuit étoilée et la bague du Champion de Noël.
 
@@ -54,6 +55,7 @@ language sql stable security definer set search_path = public as $$
                     (du.j1, du.j0, du.vainqueur = 1, du.classement_avant[1] > du.classement_avant[2])) as x (joueur, adv, gagne, bonus)
     where du.phase = 'termine' and du.j1 is not null and du.classement_apres is not null
       and (du.maj_le at time zone 'Europe/Paris')::date between b.d and b.f
+      and not _est_bot(du.j0) and not _est_bot(du.j1)   -- (4 décembre, choix du porteur du projet) pas les duels contre les bots
   ),
   -- un seul duel par jour contre le même adversaire (le premier)
   uniques as (select *, row_number() over (partition by joueur, jour, adv order by maj_le, id) n from vus),
@@ -83,9 +85,28 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- Le classement : les dates, l'état (avant, en cours, fini), les 20 premiers et ma ligne (avec le détail de mes points).
+-- Le Champion de Noël, une fois le challenge fini : le seul 1er, ou, à égalité, le vainqueur du premier duel entre les ex æquo
+-- joué après le 6 janvier (null tant que ce duel n'a pas eu lieu).
+create or replace function public._champion_noel() returns uuid
+language sql stable security definer set search_path = public as $$
+  with cc as (select s.joueur, rank() over (order by s.points desc, s.victoires desc) rang from _challenge_scores() s where s.points > 0),
+  tete as (select joueur from cc where rang = 1)
+  select case
+    when _aujourdhui() <= _challenge_fin() then null
+    when (select count(*) from tete) = 1 then (select joueur from tete)
+    else (select case when du.vainqueur = 0 then du.j0 else du.j1 end from duels du
+          where du.phase = 'termine' and du.vainqueur is not null and du.j0 in (select joueur from tete) and du.j1 in (select joueur from tete)
+            and (du.maj_le at time zone 'Europe/Paris')::date > _challenge_fin()
+          order by du.maj_le limit 1)
+  end
+$$;
+
+-- Le classement : les dates, l'état (avant, en cours, fini), les 20 premiers, ma ligne (avec le détail de mes points), le Champion
+-- de Noël et, à égalité en tête à la fin, les ex æquo qui doivent se départager en duel.
 create or replace function public.classement_challenge() returns jsonb
 language sql stable security definer set search_path = public as $$
-  with cc as (select s.*, rank() over (order by s.points desc, s.victoires desc)::int rang from _challenge_scores() s where s.points > 0)
+  with cc as (select s.*, rank() over (order by s.points desc, s.victoires desc)::int rang from _challenge_scores() s where s.points > 0),
+  ch as (select _champion_noel() id)
   select jsonb_build_object('debut', _challenge_debut(), 'fin', _challenge_fin(), 'aujourdhui', _aujourdhui(),
     'etat', case when _aujourdhui() < _challenge_debut() then 'avant' when _aujourdhui() <= _challenge_fin() then 'en_cours' else 'fini' end,
     'joueurs', (select count(*) from cc),
@@ -94,9 +115,12 @@ language sql stable security definer set search_path = public as $$
                      from (select * from cc order by rang limit 20) x join profils p on p.id = x.joueur), '[]'::jsonb),
     'moi', (select jsonb_build_object('rang', rang, 'points', points, 'victoires', victoires, 'pts_duels', pts_duels, 'duels', duels,
               'cases', cases, 'jours', jours, 'mdj_gagnes', mdj_gagnes, 'mdj_perdus', mdj_perdus, 'completes', completes)
-            from cc where joueur = auth.uid()))
+            from cc where joueur = auth.uid()),
+    'champion', (select case when id is null then null else _carte(id) end from ch),
+    'a_departager', case when _aujourdhui() > _challenge_fin() and (select id from ch) is null and (select count(*) from cc where rang = 1) > 1
+      then (select jsonb_agg(_carte(joueur)) from cc where rang = 1) end)
 $$;
 
-revoke all on function public._challenge_debut(), public._challenge_fin(), public._challenge_scores() from public, anon, authenticated;
+revoke all on function public._challenge_debut(), public._challenge_fin(), public._challenge_scores(), public._champion_noel() from public, anon, authenticated;
 revoke all on function public.noter_mdj_challenge(boolean), public.classement_challenge() from public, anon;
 grant execute on function public.noter_mdj_challenge(boolean), public.classement_challenge() to authenticated;

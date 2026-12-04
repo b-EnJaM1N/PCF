@@ -15,11 +15,11 @@ export const challengeOuvert = jour => etatChallenge(jour) === "en_cours";
 // Le barème (les mêmes nombres que le serveur : un test le vérifie).
 export const POINTS = { victoire: 10, meilleur: 5, defaite: -5, duelsParJour: 3, caseAvent: 4, jourJoue: 2, mdjGagne: 3, mdjPerdu: 1, journeeComplete: 5 };
 export const BAREME = [
-  ["⚔️ Duels en ligne", `victoire +${POINTS.victoire} (+${POINTS.meilleur} contre un meilleur niveau officiel), défaite ${POINTS.defaite}. Les ${POINTS.duelsParJour} premiers duels du jour comptent, un seul contre le même adversaire. Tes points de duels ne descendent jamais sous 0.`],
+  ["⚔️ Duels en ligne", `contre d'autres joueurs (pas les bots) : victoire +${POINTS.victoire} (+${POINTS.meilleur} contre un meilleur niveau officiel), défaite ${POINTS.defaite}. Les ${POINTS.duelsParJour} premiers duels du jour comptent, un seul contre le même adversaire. Tes points de duels ne descendent jamais sous 0.`],
   ["🎄 Assiduité", `case de l'Avent ouverte +${POINTS.caseAvent} (rattrapages compris), jour joué +${POINTS.jourJoue}.`],
   ["📅 Match du jour", `gagné +${POINTS.mdjGagne}, perdu +${POINTS.mdjPerdu}.`],
   ["⭐ Journée complète", `le match du jour, une case et un duel le même jour : +${POINTS.journeeComplete}.`],
-  ["⚖️ Égalité", "le plus de victoires en duel passe devant."],
+  ["⚖️ Égalité", "le plus de victoires en duel passe devant. Si l'égalité reste pour la 1re place à la fin, un duel entre les ex æquo désigne le Champion de Noël."],
 ];
 
 // Le détail de mes points (la ligne « moi » du serveur), une ligne par famille qui rapporte.

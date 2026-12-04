@@ -30,7 +30,8 @@ export function installerChallenge(ctx) {
     try { donnees = await social.classementChallenge(); } catch { donnees = null; }
     charge = true; render();
     // (à la fin : le 1er reçoit son trophée, qui débloque la bague et le décor de camp)
-    if (donnees?.etat === "fini" && donnees.moi?.rang === 1) ctx.titres?.(["champion_noel"]);
+    // (à égalité en tête, seulement une fois départagés en duel : supabase/etape-96-challenge-noel.sql)
+    if (donnees?.etat === "fini" && uid && donnees.champion?.id === uid) ctx.titres?.(["champion_noel"]);
   }
 
   // (l'exemple : les avatars des bots, le mien pour « Toi »)
@@ -47,7 +48,8 @@ export function installerChallenge(ctx) {
     else {
       const m = d.moi;
       const fini = d.etat === "fini";
-      const tete = fini ? (d.top[0] ? `<p class="challenge-etat">🎅 Champion de Noël : <b>${nom(d.top[0].joueur)}</b> !</p>` : "")
+      const tete = fini ? (d.champion ? `<p class="challenge-etat">🎅 Champion de Noël : <b>${nom(d.champion)}</b> !</p>`
+        : d.a_departager ? `<p class="challenge-etat">⚔️ Égalité en tête entre ${d.a_departager.map(j => `<b>${nom(j)}</b>`).join(" et ")} : le premier duel entre eux désignera le Champion de Noël !</p>` : "")
         : `<p class="challenge-etat">${m ? `Tu es <b>${rangTexte(m.rang)}</b> sur ${d.joueurs} avec <b>${m.points} points</b>.` : "Pas encore de points : joue un duel, ouvre ta case ou fais le match du jour !"}</p>`;
       const detail = m ? `<ul class="challenge-detail">${detailPoints(m).map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : "";
       const lignes = d.top.map(x => `<li class="${x.joueur.moi || x.joueur.id === uid ? "moi" : ""}${x.rang <= 3 ? ` podium${x.rang}` : ""}"><span class="r">${x.rang <= 3 ? ["🥇", "🥈", "🥉"][x.rang - 1] : rangTexte(x.rang)}</span>`

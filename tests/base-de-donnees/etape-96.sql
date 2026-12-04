@@ -2,10 +2,10 @@
 \set QUIET on
 \echo Tests de la base de données (étape 96 : le Challenge de Noël)
 
-insert into auth.users select ('00000000-0000-0000-0000-0000000000' || lpad(i::text, 2, '0'))::uuid, 'j' || i || '@x.fr' from generate_series(1, 5) i;
-insert into profils (id, pseudo, numero) select ('00000000-0000-0000-0000-0000000000' || lpad(i::text, 2, '0'))::uuid, 'J' || i, 0 from generate_series(1, 5) i;
--- le joueur 5 est un bot
-insert into bots_en_ligne (joueur, modele, favori, elo) values ('00000000-0000-0000-0000-000000000005', 'test', 0, 1200);
+insert into auth.users select ('00000000-0000-0000-0000-0000000000' || lpad(i::text, 2, '0'))::uuid, 'j' || i || '@x.fr' from generate_series(1, 6) i;
+insert into profils (id, pseudo, numero) select ('00000000-0000-0000-0000-0000000000' || lpad(i::text, 2, '0'))::uuid, 'J' || i, 0 from generate_series(1, 6) i;
+-- le joueur 6 est un bot
+insert into bots_en_ligne (joueur, modele, favori, elo) values ('00000000-0000-0000-0000-000000000006', 'test', 0, 1200);
 
 create or replace function pg_temp.j(i int) returns uuid language sql as $$ select ('00000000-0000-0000-0000-0000000000' || lpad(i::text, 2, '0'))::uuid $$;
 create or replace function pg_temp.en_tant_que(uid text) returns void language plpgsql as $$
@@ -62,19 +62,20 @@ select pg_temp.duel(1, 2, 1, 1200, 1300, '2026-12-15 10:00');   -- J1 bat un mei
 select pg_temp.duel(1, 2, 1, 1215, 1285, '2026-12-15 10:30');   -- même adversaire le même jour : ne compte pas
 select pg_temp.duel(1, 3, 3, 1215, 1100, '2026-12-15 11:00');   -- J1 perd : −5 ; J3 bat un meilleur : +15
 select pg_temp.duel(1, 4, 1, 1215, 1250, '2026-12-15 12:00');   -- +15
-select pg_temp.duel(1, 5, 1, 1230, 1200, '2026-12-15 13:00');   -- 4e duel du jour : ne compte pas
+select pg_temp.duel(1, 5, 1, 1230, 1200, '2026-12-15 13:00');   -- 4e duel du jour : ne compte pas (J5 : −5, jour joué)
 select pg_temp.duel(1, 5, 1, 1230, 1200, '2026-12-14 13:00');   -- avant le challenge : ne compte pas
 select pg_temp.duel(1, 3, 1, 1230, 1200, '2026-12-16 09:00', false);   -- pas officiel : ne compte pas
--- le 16 : contre le bot (il compte pour J1 : +10), pas de case ni de match du jour
-select pg_temp.duel(5, 1, 1, 1200, 1230, '2026-12-16 10:00');
+-- le 16 : contre le bot : ne compte pas (4 décembre, choix du porteur du projet), ni pour le jour joué
+select pg_temp.duel(6, 1, 1, 1200, 1230, '2026-12-16 10:00');
+select pg_temp.duel(6, 1, 1, 1200, 1230, '2026-12-15 09:00');   -- (ni dans les 3 premiers du jour)
 
 select pg_temp.le('2026-12-16');
 do $$ declare m jsonb := pg_temp.moi(1)->'moi'; begin
-  perform pg_temp.verifier((m->>'duels')::int = 4 and (m->>'victoires')::int = 3, 'J1 : 4 duels comptés (3 le 15, 1 le 16), 3 victoires');
-  perform pg_temp.verifier((m->>'pts_duels')::int = 15 - 5 + 15 + 10, 'J1 : duels 15 − 5 + 15 + 10');
-  perform pg_temp.verifier((m->>'cases')::int = 1 and (m->>'jours')::int = 2 and (m->>'completes')::int = 1 and (m->>'mdj_gagnes')::int = 1,
-    'J1 : une case, deux jours joués, une journée complète, un match du jour gagné');
-  perform pg_temp.verifier((m->>'points')::int = 35 + 4 + 2 * 2 + 3 + 5, 'J1 : 35 + 4 + 4 + 3 + 5 = 51 points');
+  perform pg_temp.verifier((m->>'duels')::int = 3 and (m->>'victoires')::int = 2, 'J1 : 3 duels comptés, 2 victoires (ni le 4e du jour, ni le bot)');
+  perform pg_temp.verifier((m->>'pts_duels')::int = 15 - 5 + 15, 'J1 : duels 15 − 5 + 15');
+  perform pg_temp.verifier((m->>'cases')::int = 1 and (m->>'jours')::int = 1 and (m->>'completes')::int = 1 and (m->>'mdj_gagnes')::int = 1,
+    'J1 : une case, un jour joué, une journée complète, un match du jour gagné');
+  perform pg_temp.verifier((m->>'points')::int = 25 + 4 + 2 + 3 + 5, 'J1 : 25 + 4 + 2 + 3 + 5 = 39 points');
   perform pg_temp.verifier((m->>'rang')::int = 1, 'J1 : 1er');
 end $$;
 do $$ declare m jsonb := pg_temp.moi(2)->'moi'; begin
@@ -82,9 +83,10 @@ do $$ declare m jsonb := pg_temp.moi(2)->'moi'; begin
 end $$;
 do $$ declare r jsonb := pg_temp.moi(3); begin
   perform pg_temp.verifier((r->'moi'->>'points')::int = 15 + 2, 'J3 : une victoire contre un meilleur, un jour joué : 17');
-  perform pg_temp.verifier((r->>'joueurs')::int = 4, 'quatre joueurs classés (le bot n''y est pas)');
-  perform pg_temp.verifier(not exists (select 1 from jsonb_array_elements(r->'top') e where (e->'joueur'->>'id')::uuid = pg_temp.j(5)), 'le bot n''est pas dans le classement');
-  perform pg_temp.verifier((r->'top'->0->'joueur'->>'pseudo') = 'J1' and (r->'top'->1->'joueur'->>'pseudo') = 'J3', 'J1 (51) puis J3 (17)');
+  perform pg_temp.verifier((r->>'joueurs')::int = 5, 'cinq joueurs classés (pour J5, ce duel est son 1er du jour : il compte ; le bot n''y est pas)');
+  perform pg_temp.verifier(not exists (select 1 from jsonb_array_elements(r->'top') e where (e->'joueur'->>'id')::uuid = pg_temp.j(6)), 'le bot n''est pas dans le classement');
+  perform pg_temp.verifier((r->'top'->0->'joueur'->>'pseudo') = 'J1' and (r->'top'->1->'joueur'->>'pseudo') = 'J3', 'J1 (39) puis J3 (17)');
+  perform pg_temp.verifier(r->'champion' = 'null'::jsonb and r->'a_departager' = 'null'::jsonb, 'pas de champion pendant le challenge');
 end $$;
 do $$ declare r jsonb := pg_temp.moi(4); begin
   perform pg_temp.verifier((r->'moi'->>'rang')::int = 3 and (pg_temp.moi(2)->'moi'->>'rang')::int = 3, 'J2 et J4 : 3es ex æquo (2 points, aucune victoire)');
@@ -103,6 +105,30 @@ insert into challenge_mdj (joueur, jour, gagne) values (pg_temp.j(3), '2026-12-2
 select pg_temp.duel(4, 3, 3, 1210, 1210, '2026-12-21 10:00');   -- J3 : duels 20, 2 jours, match du jour perdu ; J4 : 10 − 5 + 2 jours = 9
 do $$ declare r jsonb := pg_temp.moi(3); begin
   perform pg_temp.verifier((r->'moi'->>'points')::int = 25 and (r->'moi'->>'rang')::int = 1, 'J3 : 20 + 4 + 1 = 25, 1er');
+end $$;
+-- la fin : un seul 1er, champion
+select pg_temp.le('2027-01-07');
+select pg_temp.verifier((pg_temp.moi(2)->'champion'->>'pseudo') = 'J3', 'le 7 janvier : J3, seul en tête, Champion de Noël');
+-- à égalité en tête : un duel les départage (4 décembre, choix du porteur du projet)
+delete from duels; delete from challenge_mdj;
+select pg_temp.duel(3, 2, 3, 1200, 1200, '2026-12-20 10:00');
+select pg_temp.duel(4, 2, 4, 1200, 1200, '2026-12-20 10:00');
+do $$ declare r jsonb := pg_temp.moi(3); begin
+  perform pg_temp.verifier(r->'champion' = 'null'::jsonb and jsonb_array_length(r->'a_departager') = 2, 'J3 et J4 à égalité (12 points, 1 victoire) : à départager');
+end $$;
+select pg_temp.duel(3, 4, 4, 1210, 1210, '2027-01-05 10:00');   -- pendant le challenge : il compte au classement, pas pour départager
+do $$ declare r jsonb := pg_temp.moi(3); begin
+  perform pg_temp.verifier((r->'champion'->>'pseudo') = 'J4', 'le duel du 5 janvier a fait la différence : J4 seul en tête');
+end $$;
+delete from duels;
+select pg_temp.duel(3, 2, 3, 1200, 1200, '2026-12-20 10:00');
+select pg_temp.duel(4, 2, 4, 1200, 1200, '2026-12-20 10:00');
+select pg_temp.duel(3, 5, 3, 1200, 1200, '2027-01-07 09:00');   -- un autre duel après la fin : ne départage rien
+select pg_temp.verifier(pg_temp.moi(3)->'champion' = 'null'::jsonb, 'pas encore de duel entre les ex æquo');
+select pg_temp.duel(4, 3, 3, 1200, 1200, '2027-01-07 15:00');
+select pg_temp.duel(4, 3, 4, 1200, 1200, '2027-01-08 15:00');
+do $$ declare r jsonb := pg_temp.moi(4); begin
+  perform pg_temp.verifier((r->'champion'->>'pseudo') = 'J3' and r->'a_departager' = 'null'::jsonb, 'le premier duel entre eux après le 6 janvier : J3 Champion de Noël');
 end $$;
 select pg_temp.verifier(true, 'fin');
 delete from duels; delete from challenge_mdj; delete from avent; delete from bots_en_ligne;
