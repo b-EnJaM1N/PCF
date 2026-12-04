@@ -211,6 +211,9 @@ export function installerAvent(ctx) {
     $("aventGardien")?.addEventListener("click", () => ctx.jouerGardien(n, g));
   }
 
+  // Les cadeaux à montrer après le match (une case ouverte au dernier point).
+  const enAttente = [];
+  const montrerEnAttente = () => { while (enAttente.length) enAttente.shift()(); };
   // Après chaque match : les cases que ce match ouvre. info : { match, adv, botNoel, duel, smashsReussis, meilleureSerie, matchDuJour,
   // rattrapage, abandon }.
   async function apresMatch(info) {
@@ -234,7 +237,9 @@ export function installerAvent(ctx) {
           etat = { jour: res.jour, cases: res.cases || {}, rattrapagesDuJour: res.rattrapages_du_jour || 0 };
           recopierAchats(res.achats);
         }
-        montrerCadeau(num, via, nouveauxPaliers(avant));
+        // (4 décembre) la case s'ouvre au dernier point ; le cadeau se montre après la poignée de main et les statistiques
+        const paliers = nouveauxPaliers(avant);
+        if (typeof info.differer === "function" ? info.differer() : info.differer) enAttente.push(() => montrerCadeau(num, via, paliers)); else montrerCadeau(num, via, paliers);
       } catch { /* déjà ouverte, ou hors ligne : on réessaiera au prochain match */ }
     }
     if (gagnees.length && calendrierComplet(etat)) ctx.titres?.(["avent_complet"]);
@@ -268,5 +273,5 @@ export function installerAvent(ctx) {
     if (!ligneChargee && !etat) { ligneChargee = true; charger().then(ligne); }
     el.textContent = texteLigne(etat);
   }
-  return { rafraichir: () => charger().then(ligne), apresMatch: async i => { await apresMatch(i); ligne(); }, ligne };
+  return { rafraichir: () => charger().then(ligne), apresMatch: async i => { await apresMatch(i); ligne(); }, ligne: () => { montrerEnAttente(); ligne(); }, montrerEnAttente };
 }
