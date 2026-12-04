@@ -56,7 +56,7 @@ export function jeuDepuisDuels(duels, uid, bots = new Set()) {
           if (mien === null || mien === undefined || sien === null || sien === undefined) continue;
           suivreCoup(st, m, jouerCoup(m, mien, sien));
         }
-        for (const k of ["ballesObtenues", "ballesConverties", "ballesSubies", "ballesSauvees", "lecturesReussies", "lecturesRatees", ...ARRACHES_CLES, "pointsDecisifsOcc", "pointsDecisifsGagnes"]) j[k] = (j[k] || 0) + (st[k] || 0);
+        for (const k of ["ballesObtenues", "ballesConverties", "ballesSubies", "ballesSauvees", "lecturesReussies", "lecturesRatees", ...ARRACHES_CLES, "pointsDecisifsSet", "pointsDecisifsSetGagnes", "pointsDecisifsMatch", "pointsDecisifsMatchGagnes", "pointsDecisifsPoids", "pointsDecisifsPoidsGagnes"]) j[k] = (j[k] || 0) + (st[k] || 0);
         const sg = d.sets_gagnants || 2;
         if (sg > 1 && m.scoresSets.length === 2 * sg - 1) { j.decisifsJoues++; if (d.vainqueur === moi) j.decisifsGagnes++; }
       } catch { /* un match qu'on ne sait pas rejouer : sans ces compteurs */ }

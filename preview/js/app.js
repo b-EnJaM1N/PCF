@@ -62,7 +62,7 @@ import { installerTutos } from "./tutos.js";
 import { chantsPerso, courtsPerso, soutenu, clePseudo, hashTexte, chantsPersoCommuns, persoCommente } from "./chants-perso.js";
 import { LANCEMENT } from "./lancement.js";
 import { annonceEnjeu } from "./enjeux.js";
-import { repartition, habitudes, piste, lecturesReussies, EMOJIS, NOMS as NOMS_SIGNES, compteVide, compterMatch, additionner, dossier, dossierDetaille } from "./lecture-adversaire.js";
+import { repartition, habitudes, piste, lecturesReussies, EMOJIS, NOMS as NOMS_SIGNES, compteVide, compterMatch, additionner, dossier, dossierDetaille, centPourCent } from "./lecture-adversaire.js";
 import { modeleFantome } from "./fantome.js";
 import { ouvert, proposerAvis } from "./nouveautes.js";   // (les nouveautés : sur la version de test, puis ouvertes à tous une par une)
 import { replayVisible, momentDuCoup, tempsFortsMatch, momentDuSet, marquerSet, signesOK, TITRES as TITRES_REPLAY, VERDICTS, texteHabitude } from "./replay.js";
@@ -1746,26 +1746,42 @@ function htmlJeu(Q, vue, { enCours = false, connecte = true, autre = null, duels
   const mv = V.apresVictoire ? Math.round(100 * V.memeApresVictoire / V.apresVictoire) : null;
   const md = V.apresDefaite ? Math.round(100 * V.memeApresDefaite / V.apresDefaite) : null;
   const nbMatchs = vue === "total" ? "" : `<p class="hint">${V.matchs} match${V.matchs > 1 ? "s" : ""} ${vue === "humains" ? "contre des joueurs" : "contre des bots"}${autre || Q.parAdvRecupere ? "" : ", depuis le 19 novembre"}.</p>`;
+  // (4 décembre, demande du porteur du projet) par parties, comme les notes de la carte : le jeu, l'imprévisibilité, le flair,
+  // le sang-froid et le mental (avant, une carte à part).
+  const ton = autre ? "Son" : "Ton", H = vue === "total" ? Q.parAdv?.humains || {} : V;
+  const dec = k => (vue === "total" ? (Q.parAdv?.humains?.[k] || 0) + (Q.parAdv?.bots?.[k] || 0) : V[k] || 0);
   return `${entete}${nbMatchs}${vue === "humains" ? lignesDuels(duels) : ""}<div class="bars">${barres(V.signes, tot)}</div>
       <div class="lines">
         <div class="ln"><span>Signe favori</span><span>${fav === null ? "–" : `${EMOJI[fav]} ${NOM[fav]}`}</span></div>
         ${lnInfo("Taux de réussite", (() => { const [g, t] = pointsDe(V); return pcRatio(g, t, "–"); })(), "Le ratio points gagnés sur points joués (points gagnés ÷ (points gagnés + points perdus)). Les égalités ne comptent pas. Exemple : 60 points gagnés et 40 perdus → 60 ÷ 100 = 60 %. Au hasard : 50 %.")}
         ${lnInfo("Punch", (() => { const [g, t] = pointsDe(V); return V.egalites === undefined ? "–" : pcRatio(g, t + V.egalites, "–"); })(), "Les points marqués sur tous les coups joués : ni égalité, ni point perdu. Au hasard : 33 %.")}
-        ${lnInfo("Sang-froid", (() => { const c = calmeDe(Q, vue, V); return pcRatio(c[0], c[1], "–"); })(), "Après deux points perdus d'affilée, le point suivant gagné quand même (beaucoup paniquent et deviennent prévisibles). Les égalités ne comptent pas. Au hasard : 50 %. Contre les bots, compté depuis le 27 novembre 2026.")}
         <div class="ln"><span>Ouvertures gagnées</span><span>${(() => { const o = ouverturesDe(Q, vue, V) || []; return pcRatio(o[0] || 0, (o[0] || 0) + (o[1] || 0) + (o[2] || 0)); })()}</span></div>
-        <div class="ln"><span>Smashs gagnants</span><span>${pcRatio(V.smashsReussis, V.smashsTentes, "Aucun pour l'instant")}</span></div>
-        ${vue === "bots" ? "" : (() => { const o = (vue === "total" ? Q.parAdv?.humains : V)?.ouverturesConnues || []; return lnInfo("Ouvertures contre les habitués", pcRatio(o[0] || 0, (o[0] || 0) + (o[1] || 0) + (o[2] || 0), "Aucune pour l'instant"), "Le 1er coup de chaque set, gagné, contre un joueur que tu avais déjà affronté au moins 3 fois : tu connais ses habitudes. Compte un peu dans ton Flair. Au hasard : 33 %."); })()}
-        ${vue === "bots" ? "" : (() => { const H = vue === "total" ? Q.parAdv?.humains || {} : V; return lnInfo("Smashs repoussés", pcRatio(H.smashsRepousses || 0, H.smashsSubis || 0, "Aucun pour l'instant"), "Contre les joueurs : les smashs de ton adversaire qui ne lui ont pas donné le point (égalité, ou point pour toi). Un joueur smashe quand il croit te lire : les repousser, c'est rester imprévisible au bon moment. Au hasard : 67 %."); })()}
-        ${vue === "bots" ? "" : (() => { const H = vue === "total" ? Q.parAdv?.humains || {} : V; return lnInfo("Le point après un smash subi", pcRatio(H.apresSmashPoints || 0, H.apresSmashOcc || 0, "Aucun pour l'instant"), "Contre les joueurs : après un smash gagnant de ton adversaire, combien de fois tu gagnes le point suivant (les égalités ne comptent pas). Ne pas se laisser abattre : c'est du sang-froid. Au hasard : 50 %."); })()}
         <div class="ln"><span>Même signe après une victoire</span><span>${mv === null ? "–" : mv + " %"}</span></div>
         <div class="ln"><span>Même signe après une défaite</span><span>${md === null ? "–" : md + " %"}</span></div>
         ${lnInfo("Ténacité", (() => { const [c, n] = vue === "total" ? ["coupsSeries", "seriesSignes"].map(k => (Q.parAdv?.humains?.[k] || 0) + (Q.parAdv?.bots?.[k] || 0)) : [V.coupsSeries || 0, V.seriesSignes || 0]; return n ? `<b>${(c / n).toFixed(1).replace(".", ",")} coup${c / n >= 2 ? "s" : ""}</b>` : "–"; })(), "Combien de coups d'affilée tu restes sur le même signe, en moyenne. Au hasard : 1,5. Le détail par signe et ta plus longue série sont dans ton dossier. Contre les bots, compté depuis le 27 novembre 2026.")}
       </div>
       <p class="hint">Un joueur parfaitement imprévisible rejoue le même signe environ 33 % du temps. Touche ⓘ pour l'explication d'une stat.</p>
-      <h2 style="margin-top:16px">Indice d'imprévisibilité</h2>
+      <h3 class="ff-titre">🎭 ${autre ? "Son" : "Ton"} imprévisibilité</h3>
       <div class="big">${ind}<span style="font-size:1rem;color:var(--muted)"> / 100</span></div>
       <div class="gauge"><div style="width:${ind}%"></div></div>
-      <p class="hint">L'analyse a deviné <b>${V.devines} coups sur ${V.lisibles}</b>, soit ${(taux * 100).toFixed(1).replace(".", ",")} %. Le hasard pur donnerait 33 % : 100 sur 100, 40 % : 80, 50 % : 50, 60 % : 20.</p>`;
+      <p class="hint">L'analyse a deviné <b>${V.devines} coups sur ${V.lisibles}</b>, soit ${(taux * 100).toFixed(1).replace(".", ",")} %. Le hasard pur donnerait 33 % : 100 sur 100, 40 % : 80, 50 % : 50, 60 % : 20.</p>
+      ${vue === "bots" ? "" : `<div class="lines" style="margin-top:8px">
+        ${(() => { return lnInfo("Smashs repoussés", pcRatio(H.smashsRepousses || 0, H.smashsSubis || 0, "Aucun pour l'instant"), "Contre les joueurs : les smashs de ton adversaire qui ne lui ont pas donné le point (égalité, ou point pour toi). Un joueur smashe quand il croit te lire : les repousser, c'est rester imprévisible au bon moment. Au hasard : 67 %."); })()}
+      </div>`}
+      <h3 class="ff-titre">🔍 ${ton} flair</h3>
+      <div class="lines">
+        <div class="ln"><span>Smashs gagnants</span><span>${pcRatio(V.smashsReussis, V.smashsTentes, "Aucun pour l'instant")}</span></div>
+        ${vue === "bots" ? "" : (() => { const o = (vue === "total" ? Q.parAdv?.humains : V)?.ouverturesConnues || []; return lnInfo("Ouvertures contre les habitués", pcRatio(o[0] || 0, (o[0] || 0) + (o[1] || 0) + (o[2] || 0), "Aucune pour l'instant"), "Le 1er coup de chaque set, gagné, contre un joueur que tu avais déjà affronté au moins 3 fois : tu connais ses habitudes. Compte un peu dans ton Flair. Au hasard : 33 %."); })()}
+      </div>
+      <h3 class="ff-titre">🧊 ${ton} sang-froid</h3>
+      <div class="lines">
+        ${lnInfo("Après 2 points perdus d'affilée", (() => { const c = calmeDe(Q, vue, V); return pcRatio(c[0], c[1], "–"); })(), "Après deux points perdus d'affilée, le point suivant gagné quand même (beaucoup paniquent et deviennent prévisibles). Les égalités ne comptent pas. Au hasard : 50 %. Contre les bots, compté depuis le 27 novembre 2026.")}
+        ${vue === "bots" ? "" : (() => { const H = vue === "total" ? Q.parAdv?.humains || {} : V; return lnInfo("Le point après un smash subi", pcRatio(H.apresSmashPoints || 0, H.apresSmashOcc || 0, "Aucun pour l'instant"), "Contre les joueurs : après un smash gagnant de ton adversaire, combien de fois tu gagnes le point suivant (les égalités ne comptent pas). Ne pas se laisser abattre : c'est du sang-froid. Au hasard : 50 %."); })()}
+        ${lnInfo("Points décisifs pour le set", pcRatio(dec("pointsDecisifsSetGagnes"), dec("pointsDecisifsSet"), "Aucun pour l'instant"), "À 14 partout en sets de 11, ou 9 partout en sets de 7, le point qui donne le set : gagné. Il compte double dans la note de Sang-froid (simple à 9 partout). Au hasard : 50 %.")}
+        ${lnInfo("Points décisifs pour le match", pcRatio(dec("pointsDecisifsMatchGagnes"), dec("pointsDecisifsMatch"), "Aucun pour l'instant"), "Le point décisif du dernier set : celui qui donne le match. Il compte quatre fois dans la note de Sang-froid (deux fois à 9 partout). Au hasard : 50 %.")}
+      </div>
+      <h3 class="ff-titre">🧠 ${ton} mental</h3>
+      <div class="lines">${htmlMental(Q, vue === "total" ? null : V)}</div>`;
 }
 // Les ouvertures (25 novembre, exception validée par le porteur du projet) : le 1er coup de chaque set ; « Mon jeu » montre la part
 // gagnée. Contre les joueurs, retrouvées dans tous les duels passés ; contre les bots, comptées depuis le 25 novembre (ouvertures.js).
@@ -1785,19 +1801,20 @@ const pointsDe = V => [(V.apresVictoire || 0) + (V.victoires || 0), (V.apresVict
 // (20 novembre, demande du porteur du projet) Le pourcentage en avant, en gras, et le rapport entre parenthèses : « 67 % (2/3) ».
 const pcRatio = (a, b, vide = "–") => (b ? `<b>${Math.round((100 * a) / b)} %</b> <span class="ratio">(${a}/${b})</span>` : vide);
 // Le mental et les records d'une fiche (les miens dans Ma fiche, ceux d'un autre joueur sur sa fiche).
-function htmlMental(Q) {
-  const pc = (a, b) => pcRatio(a, b, "Aucune pour l'instant");
+// (4 décembre) V : les compteurs contre les joueurs ou contre les bots (Mon jeu) ; sans V, tous les matchs.
+function htmlMental(Q, V = null) {
+  const pc = (a, b) => pcRatio(a, b, "Aucune pour l'instant"), M = V || Q;
   return `
-      ${lnInfo("Finition", pc(Q.ballesConverties, Q.ballesObtenues), "Les balles de set et de match converties : quand on peut conclure le set ou le match, combien de fois on le fait.")}
-      <div class="ln"><span>Balles adverses sauvées</span><span>${pc(Q.ballesSauvees, Q.ballesSubies)}</span></div>
-      <div class="ln"><span>Sets décisifs gagnés</span><span>${pcRatio(Q.decisifsGagnes, Q.decisifsJoues, "Aucun joué")}</span></div>
-      <div class="ln"><span>Matchs gagnés après avoir perdu le 1er set</span><span>${Q.remontadas}</span></div>
-      ${htmlArraches(Q)}`;
+      ${lnInfo("Finition", pc(M.ballesConverties || 0, M.ballesObtenues || 0), "Les balles de set et de match converties : quand on peut conclure le set ou le match, combien de fois on le fait.")}
+      <div class="ln"><span>Balles adverses sauvées</span><span>${pc(M.ballesSauvees || 0, M.ballesSubies || 0)}</span></div>
+      <div class="ln"><span>Sets décisifs gagnés</span><span>${pcRatio(M.decisifsGagnes || 0, M.decisifsJoues || 0, "Aucun joué")}</span></div>
+      ${V ? "" : `<div class="ln"><span>Matchs gagnés après avoir perdu le 1er set</span><span>${Q.remontadas}</span></div>`}
+      ${htmlArraches(Q, V)}`;
 }
 // Les sets et matchs arrachés et envolés (1er décembre, idée du porteur du projet ; stats-match.js) : contre les joueurs et les
 // bots réunis ; le pourcentage à partir de 3 occasions (avant : « 1 sur 2 »).
-function htmlArraches(Q) {
-  const t = k => (Q.parAdv?.humains?.[k] || 0) + (Q.parAdv?.bots?.[k] || 0);
+function htmlArraches(Q, V = null) {
+  const t = k => (V ? V[k] || 0 : (Q.parAdv?.humains?.[k] || 0) + (Q.parAdv?.bots?.[k] || 0));
   const v = (a, b, vide) => (!b ? vide : b < 3 ? `${a} sur ${b}` : pcRatio(a, b));
   return `
       ${lnInfo("Sets arrachés", v(t("setsArraches"), t("setsArrachesOcc"), "Aucune occasion"), "Les sets gagnés après avoir eu au moins une balle de set contre soi : sur tous ces sets, combien il a fini par gagner.")}
@@ -1959,7 +1976,6 @@ async function ongletsJoueur(el, uid, nom, { encore = () => true, bot = false } 
     const pctV = Math.round((100 * Q.victoires) / Q.matchs);
     zone(1).innerHTML = `<div class="fa-chiffres"><div><b>${Q.matchs}</b><span>matchs</span></div><div><b>${pctV} %</b><span>victoires</span></div><div><b>${Q.serieEnCours}</b><span>série en cours</span></div></div>`
       + `<h3 class="ff-titre">📊 Son jeu</h3><div class="fa-jeu"></div>`
-      + `<h3 class="ff-titre">🧠 Son mental</h3><div class="lines">${htmlMental(Q)}</div>`
       + `<h3 class="ff-titre">🏅 Ses records</h3><div class="lines">${htmlRecords(Q)}</div>`;
     const jeu = zone(1).querySelector(".fa-jeu");
     const dessiner = () => {
@@ -2021,14 +2037,19 @@ function htmlDossierDetaille(d, elle, { toi = false } = {}) {
   // (20 novembre) Le flair et l'endurance, comme sur la carte (assez de preuves, sinon on le dit).
   const pcR = (x, n) => `<b>${Math.round((100 * x) / n)} %</b> <span class="ratio">(${x}/${n})</span>`;
   const fl = d.flair, en = d.endurance;
-  const flairEnd = `<h3 class="ff-titre">🔍 ${toi ? "Ton" : "Son"} flair et ${toi ? "ta" : "sa"} résistance</h3><div class="lines">
-      <div class="ln"><span>Points marqués quand l'adversaire a une habitude installée</span><span>${fl && fl.occasions >= 50 ? pcR(fl.points, fl.occasions) : `pas encore assez (${fl?.occasions || 0} sur 50)`}</span></div>
+  // (4 décembre, demande du porteur du projet) le flair et la résistance, chacun sa partie
+  const flairEnd = `<h3 class="ff-titre">🔍 ${toi ? "Ton" : "Son"} flair</h3><div class="lines">
+      <div class="ln"><span>Points marqués quand l'adversaire a une habitude installée</span><span>${fl && fl.occasions >= 50 ? pcR(fl.points, fl.occasions) : `pas encore assez (${fl?.occasions || 0} sur 50)`}</span></div></div>
+      <h3 class="ff-titre">🛡️ ${toi ? "Ta" : "Sa"} résistance</h3><div class="lines">
       <div class="ln"><span>Quand ${toi ? "tu ne gagnes" : elle ? "elle ne gagne" : "il ne gagne"} pas le point : égalité plutôt que point perdu</span><span>${en && en.nonGagnes >= 50 ? pcR(en.egalites, en.nonGagnes) : `pas encore assez (${en?.nonGagnes || 0} coups sur 50)`}</span></div></div>`;
   // (26 novembre, demande du porteur du projet) le sang-froid en détail : le point qui suit une série de points perdus
   const sf = d.sangFroid, sfTot = sf ? sf.reduce((a, x) => a + x[1], 0) : 0;
   const sangFroid = sf && sfTot ? `<h3 class="ff-titre">🧊 ${toi ? "Ton" : "Son"} sang-froid</h3><div class="lines">${["2 points perdus d'affilée", "3 points perdus d'affilée", "4 points perdus d'affilée ou plus"]
     .map((t, k) => `<div class="ln"><span>Après ${t}</span><span>${sf[k][1] ? pcR(sf[k][0], sf[k][1]) : "–"}</span></div>`).join("")}</div>`
-    + `<p class="hint">Le point suivant gagné quand même. Les égalités ne comptent pas. Au hasard : 50 %.</p>` : "";
+    + `<p class="hint">Le point suivant gagné quand même. Les égalités ne comptent pas. Au hasard : 50 %.</p>`
+    // (4 décembre, demande du porteur du projet) les points décisifs gagnés
+    + (d.decisifs && (d.decisifs[0][1] || d.decisifs[1][1]) ? `<div class="lines">${["Points décisifs pour le set", "Points décisifs pour le match"].map((t, k) => `<div class="ln"><span>${t}</span><span>${d.decisifs[k][1] ? pcR(d.decisifs[k][0], d.decisifs[k][1]) : "–"}</span></div>`).join("")}</div>`
+      + `<p class="hint">À 14 partout (sets de 11) ou 9 partout (sets de 7), le point qui donne le set (ou le match) : gagné. Au hasard : 50 %.</p>` : "") : "";
   // (27 novembre, demande du porteur du projet) la ténacité (d'abord appelée entêtement) : combien de coups d'affilée sur le même signe, en moyenne
   const en2 = d.entetement, virgule = x => x.toFixed(1).replace(".", ",");
   const entete = en2 ? `<h3 class="ff-titre">🪨 ${toi ? "Ta" : "Sa"} ténacité</h3><div class="lines">`
@@ -2162,7 +2183,7 @@ function ouvrirInterview(gagne) {
 $("ivGo").addEventListener("click", () => $("interview").classList.remove("show"));
 
 const barres = (cpt, total) => [0, 2, 1].map(s => {
-  const p = total ? Math.round(100 * cpt[s] / total) : 0;
+  const p = total ? centPourCent(cpt)[s] : 0;   // (4 décembre : des pourcentages qui font toujours 100)
   return `<div class="bar"><span>${EMOJI[s]} ${NOM[s]}</span><div class="t"><div style="width:${p}%"></div></div><span>${p} %</span></div>`;
 }).join("");
 
@@ -2741,13 +2762,12 @@ function renderFiche() {
   $("kW").textContent = P.matchs ? Math.round(100 * P.victoires / P.matchs) + " %" : "–";
   $("kS").textContent = P.serieEnCours;
   $("pEmpty").textContent = P.matchs ? "" : "Joue ton premier match pour remplir ta fiche.";
-  ["cGame", "cMental", "cRecords", "cElo", "cLast"].forEach(id => { $(id).hidden = !P.matchs; });
+  ["cGame", "cRecords", "cElo", "cLast"].forEach(id => { $(id).hidden = !P.matchs; });
   $("ficheStatsVide").hidden = !!P.matchs;
 
   if (P.matchs) {
     renderMonJeu();
     renderMonDossier();
-    $("mentalBody").innerHTML = htmlMental(P);
     $("recBody").innerHTML = htmlRecords(P);
     const h = P.historiqueElo, lo = Math.min(...h) - 20, hi = Math.max(...h) + 20, W = 300, H = 80;
     const y = v => H - 5 - ((v - lo) / (hi - lo)) * (H - 10);
