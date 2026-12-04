@@ -576,6 +576,9 @@ a.btn { display: block; box-sizing: border-box; text-decoration: none; text-alig
 .carte-pli:not([open]) .carte-img { width: 96px; margin: 0; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .45)); }
 .carte-pli[open] > summary { display: block; }
 .carte-pli[open] .carte-toucher { display: none; }
+/* (4 décembre) le rang en deux lignes ; « Comment sont calculées les notes ? » plus gros et plus gras, plus facile à toucher */
+#carteRarete { white-space: pre-line; }
+#cartePli > .carte-aide > summary { font-size: 1.05rem; font-weight: 700; color: var(--line); padding: 8px 0; }
 .carte-toucher { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 1.25rem; line-height: 1.1; }
 .carte-toucher small { display: block; font-family: "Barlow", system-ui, sans-serif; font-weight: 400; font-size: .85rem; color: var(--muted); margin-top: 4px; }
 /* Le règlement des tournois, replié sous « Comment ça marche ? ». */
