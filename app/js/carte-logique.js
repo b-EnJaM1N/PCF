@@ -242,8 +242,9 @@ export function rangDe(P, niveauOfficiel = null) {
   RANGS.forEach((r, k) => { if (r.ok(P, n, t)) i = k; });
   return { rang: RANGS[i], numero: i + 1, suivant: RANGS[i + 1] || null };
 }
+// (4 décembre, demande du porteur du projet) en deux lignes (#carteRarete : white-space: pre-line), « officiel » en moins.
 export function texteRang({ rang, numero, suivant }) {
-  return `Carte ${rang.nom} (rang ${numero} sur ${RANGS.length}). ` + (suivant ? `Prochain rang, ${suivant.nom} : ${suivant.condition}.` : "Tu es au sommet. Reste-y.");
+  return `Carte ${rang.nom} · rang ${numero} sur ${RANGS.length}\n` + (suivant ? `Prochain : ${suivant.nom}, ${suivant.condition.replace("niveau officiel", "niveau").replace(", ou un tournoi gagné et 30 matchs", " ou 1 tournoi + 30 matchs")}` : "Tu es au sommet. Reste-y.");
 }
 
 // Tout ce que la carte affiche. niveauOfficiel : le niveau des duels entre humains, s'il est connu.
