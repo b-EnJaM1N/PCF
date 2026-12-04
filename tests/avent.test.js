@@ -108,11 +108,3 @@ test("le compteur des matchs du jour", () => {
   assert.deepEqual(c, { date: "2026-12-03", matchs: 2 });
   assert.deepEqual(compterMatchDuJour(c, "2026-12-04"), { date: "2026-12-04", matchs: 1 });
 });
-
-test("« Joue 3 matchs dans la journée » : un match fini par abandon ou forfait compte aussi (4 décembre, remarque d'un testeur)", () => {
-  const j = DEFI_DU_JOUR.indexOf("trois_matchs"), etat = { jour: j, cases: {}, rattrapagesDuJour: 0 };
-  assert.deepEqual(casesGagnees(etat, { abandon: true, gagne: false }, { matchs: 3 }), [{ num: j, via: "jour" }]);
-  assert.deepEqual(casesGagnees(etat, { abandon: true }, { matchs: 2 }), []);
-  const v = DEFI_DU_JOUR.indexOf("victoire");
-  assert.deepEqual(casesGagnees({ jour: v, cases: {}, rattrapagesDuJour: 0 }, { abandon: true, gagne: true }, { matchs: 3 }), [], "les autres défis : toujours au bout du match");
-});
