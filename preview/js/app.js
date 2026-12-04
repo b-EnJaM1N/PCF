@@ -1064,6 +1064,9 @@ function apresPoint(evt, a, cel, rp) {
   if (m.termine) {
     const seance = S;
     S.pauseFin = true; render();
+    // (4 décembre, remarque d'un testeur : 3 duels en ligne joués, case du jour pas ouverte) le calendrier de l'Avent compte le match
+    // dès le dernier point, sans attendre la poignée de main et les statistiques : si on enchaîne un autre match avant, il comptait pas.
+    noterAvent(false);
     // (la poignée de main attend que le commentaire de fin de match soit fini : demande du porteur du projet, 25 octobre)
     // (19 novembre, choix du porteur du projet) Le cri, puis la poignée de main tout de suite, puis les statistiques du match pendant
     // le commentaire d'après-match ; enfin, l'écran de fin.
@@ -1250,6 +1253,15 @@ function renderLecture() {
   $("read").innerHTML = `Ton coup était prévisible <b>${s.devines} fois sur ${s.lisibles}</b> (${pct} %, le hasard donnerait 33 %). ${ton}`;
 }
 
+// Le calendrier de l'Avent (ecran-avent.js) : ce match ouvre-t-il une case ? Une seule fois par match.
+function noterAvent(abandon) {
+  const m = S?.match;
+  if (!m || S.aventNote || !m.coups.length || !noelActif()) return;
+  S.aventNote = true;
+  const seance = S;
+  aventUI?.apresMatch({ match: m, adv: OPP.id, botNoel: !!OPP.noel, duel: !!S.duel, smashsReussis: S.stats.smashsReussis || 0,
+    meilleureSerie: S.stats.meilleureSerie || 0, matchDuJour: !!S.matchJour, rattrapage: S.aventRattrapage || null, abandon, differer: () => !seance.finFaite });
+}
 function finir() {
   S.pauseFin = false; render();   // fin de la pause : le score des sets et le menu reviennent
   // Duel : le match suivant (tournoi) ne s'ouvre qu'après la célébration, la poignée de main et un coup d'œil à l'écran de fin.
@@ -1312,8 +1324,8 @@ function finir() {
   // (28 novembre) battre le Bonhomme de neige débloque son décor de camp
   if (n && noelActif() && gagne && OPP.id === "neige") { nouveaux.push(...accorderTitres(P, ["bonhomme_vaincu"])); sauverP(); }
   // Le calendrier de l'Avent (ecran-avent.js) : ce match ouvre-t-il une case ?
-  if (n && noelActif()) aventUI?.apresMatch({ match: m, adv: OPP.id, botNoel: !!OPP.noel, duel: !!S.duel, smashsReussis: S.stats.smashsReussis || 0,
-    meilleureSerie: S.stats.meilleureSerie || 0, matchDuJour: !!S.matchJour, rattrapage: S.aventRattrapage || null, abandon: !!special });
+  noterAvent(!!special);   // (déjà fait au dernier point, sauf pour un duel fini par forfait ou abandon)
+  S.finFaite = true; aventUI?.montrerEnAttente();   // (le cadeau d'une case ouverte au dernier point)
   // La série de jours (match-du-jour.js) : ses paliers donnent un trophée et un objet (nouveautes.js : « serie »).
   const serieFin = S.matchJour && n && ouvert("serie") ? serie(resultatsDuJour(), jourParis()) : 0;
   if (serieFin) { nouveaux.push(...accorderTitres(P, titresSerie(serieFin))); sauverP(); }
