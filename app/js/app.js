@@ -461,7 +461,7 @@ function jouer(signe, auto = false, smash = false) {
   S.occupe = true; arreterMinuteur(); boutons(false); remettreBoutons();   // (la farce du Lutin ne dure qu'un coup)
   const m = S.match;
   // (le parcours des nouveaux, anonyme : un premier coup joué ; « lancé » aussi, s'il est venu par un autre chemin)
-  if (!m.coups.length && !P.matchs) { compterEtapePremier(envoyerParcours, "premier_lance"); compterEtapePremier(envoyerParcours, "premier_coup"); }
+  if (!m.coups.length && !P.matchs) { compterEtapePremier(envoyerParcours, "premier_lance"); compterEtapePremier(envoyerParcours, "commence"); compterEtapePremier(envoyerParcours, "premier_coup"); }
   smash = !!smash && peutSmasher(m, 0);
   // Le bot smashe lui aussi, une fois par set au plus, de temps en temps.
   // (24 novembre au soir, choix du porteur du projet : les bots de Noël smashent deux fois plus souvent, pour qu'on voie leur pouvoir)
@@ -2248,6 +2248,9 @@ function ouvrirFaceAFace() {
   try { ambiance.initialiser(); } catch { /* le match se joue aussi sans son */ } // geste de l'utilisateur : le son peut démarrer
   const pr = presentation(P, OPP, { tour: S.tour !== null && T ? tourDe(T, S.tour).singulier : null, pointsParSet: S.match.format.pointsParSet, setsGagnants: WIN, classementMoi: monClassement, classe: D?.duel?.classe !== false, tournoi: !!D?.duel?.tournoi_id });
   $("foGo").disabled = false; $("foGo").textContent = "Commencer";
+  // (4 décembre, choix du porteur du projet) le tout premier match : une présentation allégée, sans les statistiques, le dossier
+  // vide ni « Retour » (13 nouveaux sur 19 partaient avant leur premier coup, sur cet écran) ; style.css, #faceoff.premier
+  $("faceoff").classList.toggle("premier", !P.matchs && !S.duel);
   $("foPasser").disabled = false; $("foPasser").textContent = "Passer ⏭"; $("foPasser").classList.remove("appel"); $("foAttente").hidden = true;
   $("foBack").textContent = S.duel ? "Abandonner le duel" : "Retour";
   $("foStage").textContent = pr.bandeau; $("foFmt").textContent = pr.format;
@@ -2466,6 +2469,7 @@ function montrerSignes() { window.scrollTo(0, 0); $("moves").scrollIntoView({ bl
 function commencerSolo() {
   if (!faceAFaceOuvert || S.depart) return;   // (un seul départ, même en touchant deux fois)
   S.depart = true; volet(commencerSoloMaintenant);
+  if (!P.matchs) compterEtapePremier(envoyerParcours, "commence");   // (4 décembre, étape 95 : le parcours des nouveaux)
 }
 function commencerSoloMaintenant() {
   $("faceoff").classList.remove("show"); faceAFaceOuvert = false; arreterRoutines(); montrerSignes();

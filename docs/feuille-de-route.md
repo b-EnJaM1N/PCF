@@ -6,7 +6,12 @@ Appli : https://handslam.fr/ · version de test : https://handslam.fr/preview/ �
 l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie inconnue restante : des groupes qui ne connaissent pas
 le porteur du projet jouent-ils entre eux dans la durée ?
 
-**Où on en est (3 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+**Où on en est (4 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Parcours des nouveaux (4 décembre)** : depuis le 25 novembre, Android 31 nouveaux → 19 lancent le 1er match → 6 jouent un
+  coup → 4 le finissent (site : 11 → 4 → 6, le compteur du 1er coup perd parfois un envoi). La perte est sur la **présentation
+  du match** (écran sans limite, statistiques vides, dossier vide, « Retour »). Choix du porteur du projet : pour le tout premier
+  match, présentation allégée (les deux joueurs et « Commencer » ; `#faceoff.premier`), et une mesure de plus, « commence »
+  (**étape SQL 95**, à coller avant la fusion) ; lire vers le 11 décembre. Corrigé aussi : « HandSlam » coupé sous le bonnet.
 - **Vestiaire refait (3 décembre, demande du porteur du projet)** : une tuile par partie (la main, les bijoux, le fond, Noël) ;
   la toucher ouvre des cartes comme à la boutique (la main dessinée avec chaque choix, « Porté ✓ », 🔒 et comment l'obtenir).
   Le décor de Noël est en deux : celui du tableau de score (`av.campScore`) et celui de la case de jeu (`av.campJeu`) ; l'ancien
