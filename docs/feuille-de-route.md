@@ -7,6 +7,8 @@ l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie
 le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (4 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Aide de la carte (4 décembre, demande du porteur du projet)** : dans « Comment sont calculées les notes ? », « 📊 Table des notes »
+  et « 🧮 Le détail du calcul » deviennent deux gros boutons (`.carte-gros`, le détail du calcul en premier), placés au-dessus du détail des notes (`#carteNotes`) ; l'explication du haut raccourcie (texte validé).
 - **Parcours des nouveaux (4 décembre)** : depuis le 25 novembre, Android 31 nouveaux → 19 lancent le 1er match → 6 jouent un
   coup → 4 le finissent (site : 11 → 4 → 6, le compteur du 1er coup perd parfois un envoi). La perte est sur la **présentation
   du match** (écran sans limite, statistiques vides, dossier vide, « Retour »). Choix du porteur du projet : pour le tout premier
