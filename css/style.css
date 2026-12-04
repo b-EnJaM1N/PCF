@@ -1584,3 +1584,4 @@ body.noel-fete .reserve-temps, body.noel.match-noel .reserve-temps { color: #ffe
 .table-notes thead th:first-child { z-index: 4; }   /* (le coin « Note » : au-dessus des deux) */
 /* (4 décembre, choix du porteur du projet) la présentation du tout premier match : les deux joueurs et « Commencer », rien d'autre */
 #faceoff.premier #foRows, #faceoff.premier #foDossier, #faceoff.premier #foBack, #faceoff.premier #foPasser { display: none !important; }
+#carteCalcul li { margin-bottom: 10px; }   /* (4 décembre) une note bien séparée de la suivante */
