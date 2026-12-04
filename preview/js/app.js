@@ -1822,7 +1822,7 @@ async function preparerPartage(canvas, { img, partager, enregistrer, msg, fichie
   img.dataset.url = url; img.src = url; img.alt = alt; enregistrer.href = url; enregistrer.download = fichier;
   const ok = !!navigator.canShare?.({ files: [f] });
   partager.hidden = !ok;
-  msg.textContent = ok ? "" : "Enregistre l'image, puis partage-la depuis ta galerie.";
+  msg.textContent = "";   // (4 décembre, demande du porteur du projet : plus de « Enregistre l'image, puis partage-la… », les boutons suffisent)
   partager.onclick = async () => {
     try { await navigator.share({ files: [f], title: titre }); }
     catch (e) { if (e?.name !== "AbortError") msg.textContent = "Le partage n'a pas marché : enregistre l'image, puis partage-la depuis ta galerie."; }
