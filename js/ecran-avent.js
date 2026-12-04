@@ -129,7 +129,8 @@ export function texteLigne(etat) {
   return j <= NB_CASES ? l(`✓ Case du jour ouverte${r}`) : l(r ? r.slice(3) : "Rattrapages jusqu'au 31 décembre");
 }
 
-// ctx : { compte, lireP, sauverP, apresChangement, jouerGardien(num), jouerContre(botId), aller(vue), titres(P), musiqueCadeau() }
+// ctx : { compte, lireP, sauverP, apresChangement, jouerGardien(num), jouerContre(botId), aller(vue), titres(P), musiqueCadeau(),
+//   ligneChallenge() : le texte du bouton du Challenge de Noël, sous celui du calendrier }
 export function installerAvent(ctx) {
   let uid = null, etat = null, choisie = null, charge = false;
   const essai = () => versionDeTest() && !jourAvent(jourParis());
@@ -211,11 +212,15 @@ export function installerAvent(ctx) {
     $("aventGardien")?.addEventListener("click", () => ctx.jouerGardien(n, g));
   }
 
+  // Les cadeaux à montrer après le match (une case ouverte au dernier point).
+  const enAttente = [];
+  const montrerEnAttente = () => { while (enAttente.length) enAttente.shift()(); };
   // Après chaque match : les cases que ce match ouvre. info : { match, adv, botNoel, duel, smashsReussis, meilleureSerie, matchDuJour,
   // rattrapage, abandon }.
   async function apresMatch(info) {
-    const date = jourParis(), compteur = compterMatchDuJour(lireCompteur(), date);
-    try { localStorage.setItem("pcf:aventMatchs", JSON.stringify(compteur)); } catch { /* sans stockage */ }
+    // (4 décembre, choix du porteur du projet) un match fini par abandon ou forfait ne compte pas comme un match joué
+    const date = jourParis(), compteur = info.abandon ? (lireCompteur()?.date === date ? lireCompteur() : { date, matchs: 0 }) : compterMatchDuJour(lireCompteur(), date);
+    if (!info.abandon) try { localStorage.setItem("pcf:aventMatchs", JSON.stringify(compteur)); } catch { /* sans stockage */ }
     if (!etat || etat.essai !== essai()) { if (essai() || uid) await charger(); }
     if (!etat || !etat.jour) return;
     const r = resultatAvent(info.match, info.adv, info);
@@ -234,7 +239,9 @@ export function installerAvent(ctx) {
           etat = { jour: res.jour, cases: res.cases || {}, rattrapagesDuJour: res.rattrapages_du_jour || 0 };
           recopierAchats(res.achats);
         }
-        montrerCadeau(num, via, nouveauxPaliers(avant));
+        // (4 décembre) la case s'ouvre au dernier point ; le cadeau se montre après la poignée de main et les statistiques
+        const paliers = nouveauxPaliers(avant);
+        if (typeof info.differer === "function" ? info.differer() : info.differer) enAttente.push(() => montrerCadeau(num, via, paliers)); else montrerCadeau(num, via, paliers);
       } catch { /* déjà ouverte, ou hors ligne : on réessaiera au prochain match */ }
     }
     if (gagnees.length && calendrierComplet(etat)) ctx.titres?.(["avent_complet"]);
@@ -266,7 +273,9 @@ export function installerAvent(ctx) {
     el.hidden = !noelActif();
     if (el.hidden) return;
     if (!ligneChargee && !etat) { ligneChargee = true; charger().then(ligne); }
-    el.textContent = texteLigne(etat);
+    $("aventBouton").textContent = texteLigne(etat);
+    const ch = ctx.ligneChallenge?.(), b = $("challengeBouton");
+    if (b) { b.hidden = !ch; b.textContent = ch ? `${ch}\u00a0›` : ""; }
   }
-  return { rafraichir: () => charger().then(ligne), apresMatch: async i => { await apresMatch(i); ligne(); }, ligne };
+  return { rafraichir: () => charger().then(ligne), apresMatch: async i => { await apresMatch(i); ligne(); }, ligne: () => { montrerEnAttente(); ligne(); }, montrerEnAttente };
 }
