@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="2f1e800 du 04/12/2026 (test)">
+<meta name="version" content="95ad5f3 du 04/12/2026 (test)">
 <!-- (15 novembre, choix du porteur du projet : le titre et la description montrés par Google et dans les aperçus de partage ;
      2 décembre : avec « chifoumi » et « shifumi », les mots que les gens cherchent) -->
 <title>HandSlam – Le chifoumi devient un sport</title>
@@ -94,7 +94,11 @@
         <ul class="defis-liste" id="defisListe"></ul>
         <p class="hint" id="defisMsg" role="status"></p>
       </details>
-      <button class="avent-ligne" id="aventLigne" data-aller="viewAvent" hidden>🎄 Calendrier de l'Avent ›</button>
+      <!-- (4 décembre, demande du porteur du projet) dans la guirlande, deux boutons : le calendrier et le Challenge de Noël -->
+      <div class="avent-ligne" id="aventLigne" hidden>
+        <button class="avent-bouton" id="aventBouton" data-aller="viewAvent">🎄 Calendrier de l'Avent ›</button>
+        <button class="avent-bouton" id="challengeBouton" data-aller="viewChallenge" hidden></button>
+      </div>
     </section>
     <div class="jetons-barre" id="jetonsCarte" data-palier="3" hidden>
       <span id="jetonsDedans"><button class="jetons-puce" id="jetonsBonus" hidden></button><button class="jetons-puce" id="jetonsRenfl" hidden title="Renflouement : moins de 100 jetons, une fois par jour">🛟 +200 jetons</button></span>
@@ -542,6 +546,10 @@
       <div class="avent-sapin" id="aventSapin"></div>
       <div class="avent-case" id="aventCase" hidden></div>
     </section>
+  </div>
+
+  <div class="view" id="viewChallenge" hidden>
+    <p class="retour-hub"><button class="linkbtn" data-aller="viewJouer">← Retour</button></p>
     <section class="card challenge-carte" id="challengeNoel"></section>
   </div>
 

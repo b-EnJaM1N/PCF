@@ -1,5 +1,5 @@
-// La carte du Challenge de Noël, sur l'écran du calendrier de l'Avent (28 novembre, choix du porteur du projet : le classement en
-// direct sur l'écran du calendrier ; challenge-logique.js, supabase/etape-96-challenge-noel.sql).
+// La page du Challenge de Noël (28 novembre, choix du porteur du projet : le classement en direct ; 4 décembre : sa page à elle,
+// ouverte par son bouton dans la guirlande de l'écran Jouer ; challenge-logique.js, supabase/etape-96-challenge-noel.sql).
 import * as social from "./social-serveur.js";
 import { avatarSVG } from "./avatar.js";
 import { chatonPereNoel, METAUX } from "./bijoux.js";
@@ -22,7 +22,7 @@ export function installerChallenge(ctx) {
   // (en janvier, une fois le challenge fini : le classement est relu à l'ouverture de l'appli, pour que le 1er reçoive son trophée
   // même s'il ne repasse pas par le calendrier, caché après le 6 janvier)
   const remise = () => etatChallenge(jourParis()) === "fini" && jourParis().slice(5, 7) === "01";
-  ctx.compte.surConnexion(s => { uid = s?.user?.id || null; if (!$("viewAvent").hidden || (uid && remise())) charger(); });
+  ctx.compte.surConnexion(s => { uid = s?.user?.id || null; if (!$("viewChallenge").hidden || (uid && remise())) charger(); });
   if (uid && remise()) charger();
 
   async function charger() {
@@ -66,11 +66,11 @@ export function installerChallenge(ctx) {
   let ligneChargee = false;
   function texteLigne() {
     const etat = donnees?.etat || etatChallenge(jourParis()), t = "🏆 Challenge de Noël";
-    if (etat === "avant") return `${t} : dès le 15 décembre`;
-    if (etat === "fini") return donnees?.champion ? `${t} : 🎅 ${donnees.champion.pseudo} champion !` : t;
+    if (etat === "avant") return `${t}\nDès le 15 décembre`;
+    if (etat === "fini") return donnees?.champion ? `${t}\n🎅 ${donnees.champion.pseudo} champion !` : t;
     if (uid && !donnees && !ligneChargee) { ligneChargee = true; charger(); }
     const m = donnees?.moi;
-    return m ? `${t} : tu es ${rangTexte(m.rang)} (${m.points} pts)` : `${t} : jusqu'au 6 janvier`;
+    return m ? `${t}\nTu es ${rangTexte(m.rang)} (${m.points} pts)` : `${t}\nJusqu'au 6 janvier`;
   }
   return { rafraichir: charger, render, texteLigne };
 }
