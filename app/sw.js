@@ -66,6 +66,8 @@ const FICHIERS = [
   "js/revue-reactions.js",
   "js/avent-logique.js",
   "js/ecran-avent.js",
+  "js/ecran-challenge.js",
+  "js/challenge-logique.js",
   "js/config.js",
   "js/compte.js",
   "js/synchro.js",
