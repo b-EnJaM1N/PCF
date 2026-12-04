@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="0e4f88f du 04/12/2026 (test)">
+<meta name="version" content="ba12b2d du 04/12/2026 (test)">
 <!-- (15 novembre, choix du porteur du projet : le titre et la description montrés par Google et dans les aperçus de partage ;
      2 décembre : avec « chifoumi » et « shifumi », les mots que les gens cherchent) -->
 <title>HandSlam – Le chifoumi devient un sport</title>
@@ -792,18 +792,18 @@
       <summary><img id="carteImg" class="carte-img" alt="Ma carte de joueur"><span class="carte-toucher">🃏 Ma carte de joueur<small>Touche pour l'agrandir et la partager</small></span></summary>
       <p class="hint" id="carteRarete"></p>
       <details class="carte-aide"><summary>Comment sont calculées les notes ?</summary>
-        <p class="hint">Chaque note va de 50 à 99. 50, c'est le plus bas ; 70, c'est la moyenne : le niveau d'un joueur qui jouerait au hasard ; 90, c'est excellent ; au-delà, c'est hors norme. Ce sont tes matchs contre de vrais joueurs qui comptent. Tant que tu en as joué moins de 20, tes matchs contre les bots comptent aussi, de moins en moins à chaque match contre un joueur. Au début, les notes restent proches de 70 : elles s'en éloignent au fil des matchs, quand il y a assez de preuves.</p>
+        <p class="hint">Notes de 50 à 99 : 70, c'est jouer au hasard ; 90, c'est excellent. Seuls tes matchs contre de vrais joueurs comptent (les bots aussi, un peu, avant 20 matchs). Au début, tes notes restent proches de 70 : il faut des preuves.</p>
+        <details class="carte-aide carte-gros"><summary>🧮 Le détail du calcul</summary><ul class="hint" id="carteCalcul"></ul></details>
         <!-- (4 décembre : deux gros boutons au-dessus du détail des notes) (3 décembre, demande du porteur du projet) la table des notes : tableDesNotes (carte-logique.js) -->
         <details class="carte-aide carte-gros" id="tableNotesPli"><summary>📊 Table des notes</summary>
           <p class="hint">Le pourcentage qu'il faut pour chaque note. Pour l'Imprévisibilité, c'est la part de tes coups que l'appli devine : moins, c'est mieux. Entre deux lignes, la note se calcule au prorata.</p>
           <div class="table-notes" id="tableNotes"></div>
-          <p class="hint">Tant que tu n'as pas assez joué, ta note reste plus proche de 70 : il faut des preuves (par exemple, 1 000 coups pour que le Punch compte entièrement). Le détail de chacune de tes notes est juste en dessous, sous ces deux boutons.</p>
+          <p class="hint">Tant que tu n'as pas assez joué, ta note reste plus proche de 70 : il faut des preuves (par exemple, 1 000 coups pour que le Punch compte entièrement). Le détail de chacune de tes notes est juste en dessous de ce bouton.</p>
           <p class="hint"><b>Les bonus</b> : des points ajoutés à la note (ou retirés). Au hasard : 0.</p>
           <div class="table-notes" id="tableBonus"></div>
           <p class="hint">Le bonus est complet à partir de 150 smashs, 150 ouvertures, 100 smashs encaissés ; avant, il est réduit d'autant (sur 75 smashs, la moitié).</p>
           <p class="hint">La Polyvalence n'est pas un pourcentage, mais la répartition de tes signes : 40 / 30 / 30 → 70 ; 35 / 33 / 32 → 90 ; un tiers chacun → 99.</p>
         </details>
-        <details class="carte-aide carte-gros"><summary>🧮 Le détail du calcul</summary><ul class="hint" id="carteCalcul"></ul></details>
         <ul id="carteNotes"></ul>
       </details>
       <p class="hint" id="carteMsg" role="status"></p>
