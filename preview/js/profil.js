@@ -29,7 +29,7 @@ export const TITRES = [
   { id: "esprit_noel", famille: "noel", noel: true, nom: "Esprit de Noël", desc: "Jouer 12 matchs pendant les fêtes (du 1er décembre au 6 janvier)." },
   // (28 novembre) les décors de camp à gagner (decors-camp.js) ; le Champion de Noël : le 1er du Challenge de Noël
   { id: "bonhomme_vaincu", famille: "noel", noel: true, nom: "Bonhomme fondu", desc: "Battre le Bonhomme de neige pendant les fêtes.", debloque: "le décor de camp « Bonhomme de neige »", objet: ["camp", "bonhomme"] },
-  { id: "champion_noel", famille: "noel", noel: true, nom: "Champion de Noël", desc: "Finir 1er du Challenge de Noël.", debloque: "le décor de camp « Nuit étoilée » (toute l'année)", objet: ["camp", "nuit"] },
+  { id: "champion_noel", famille: "noel", noel: true, nom: "Champion de Noël", desc: "Finir 1er du Challenge de Noël.", debloque: "la bague du Champion de Noël et le décor de camp « Nuit étoilée » (toute l'année)", objet: ["camp", "nuit"], objet2: ["bague", "perenoel"] },
   { id: "gentleman", famille: "fairplay", nom: "Gentleman", desc: "Serrer la main franchement ou normalement 10 fois.", debloque: "le geste du check à l'adversaire", objet: ["geste", "check"] },
   { id: "main_tendue", famille: "fairplay", nom: "Main tendue", desc: "Serrer chaleureusement la main après 10 défaites." },
   { id: "glacon", famille: "fairplay", nom: "Glaçon", desc: "Serrer la main froidement 10 fois. Monique approuve." },
