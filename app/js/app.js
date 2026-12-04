@@ -1770,6 +1770,7 @@ function htmlJeu(Q, vue, { enCours = false, connecte = true, autre = null, duels
       </div>`}
       <h3 class="ff-titre">🔍 ${ton} flair</h3>
       <div class="lines">
+        ${lnInfo("Points marqués quand l'adversaire a une habitude installée", (() => { const [p, n] = vue === "total" ? ["flairPoints", "flairOccasions"].map(k => (Q.parAdv?.humains?.[k] || 0) + (Q.parAdv?.bots?.[k] || 0)) : [V.flairPoints || 0, V.flairOccasions || 0]; return pcRatio(p, n, "Aucun pour l'instant"); })(), "Quand ton adversaire a une habitude bien installée dans le match (par exemple, il rejoue le signe qui vient de gagner), combien de ces coups-là te donnent le point : tu as lu son habitude. C'est le cœur de la note de Flair. Au hasard : 33 %. Contre les bots, compté depuis le 26 novembre 2026.")}
         <div class="ln"><span>Smashs gagnants</span><span>${pcRatio(V.smashsReussis, V.smashsTentes, "Aucun pour l'instant")}</span></div>
         ${vue === "bots" ? "" : (() => { const o = (vue === "total" ? Q.parAdv?.humains : V)?.ouverturesConnues || []; return lnInfo("Ouvertures contre les habitués", pcRatio(o[0] || 0, (o[0] || 0) + (o[1] || 0) + (o[2] || 0), "Aucune pour l'instant"), "Le 1er coup de chaque set, gagné, contre un joueur que tu avais déjà affronté au moins 3 fois : tu connais ses habitudes. Compte un peu dans ton Flair. Au hasard : 33 %."); })()}
       </div>
