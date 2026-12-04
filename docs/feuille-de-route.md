@@ -7,6 +7,12 @@ l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie
 le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (4 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Vidéo « Lecture et hasard » refaite (4 décembre, validée par le porteur du projet)** : match Alex–Léa en 2 sets (11-9 11-8),
+  face-à-face 4-3, statistiques réalistes (aucun 100 %), nouveau reflexe lu : « Après un point perdu, elle rejoue le signe de son
+  adversaire (8 fois sur 10) », bandeau à 10-8 + réplique `vo_11_copie_v3` (outils/voix-off.json) en vitesse 1,30, voix
+  harmonisées (loudnorm), 27 s. Fichier final hors dépôt (session du 4 décembre). Il la fait voir à quelques personnes avant
+  de décider de la publier ; conseil donné : la publier en décembre (décor de Noël visible), après la mise à jour Android 1.1.4,
+  un soir de semaine ou un dimanche vers 18 h-20 h, en restant disponible pour répondre aux commentaires.
 - **Sang-froid enrichi (4 décembre, choix du porteur du projet, textes validés)** : les points décisifs (14 partout en sets de 11,
   9 partout en sets de 7 ; pas en sets de 3 ni d'1 point, trop fréquents) comptent dans son pourcentage, pour 2 (set) ou 4 (match),
   moitié moins à 9 partout ; bonus ±3 selon le point
