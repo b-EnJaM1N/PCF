@@ -217,8 +217,9 @@ export function installerAvent(ctx) {
   // Après chaque match : les cases que ce match ouvre. info : { match, adv, botNoel, duel, smashsReussis, meilleureSerie, matchDuJour,
   // rattrapage, abandon }.
   async function apresMatch(info) {
-    const date = jourParis(), compteur = compterMatchDuJour(lireCompteur(), date);
-    try { localStorage.setItem("pcf:aventMatchs", JSON.stringify(compteur)); } catch { /* sans stockage */ }
+    // (4 décembre, choix du porteur du projet) un match fini par abandon ou forfait ne compte pas comme un match joué
+    const date = jourParis(), compteur = info.abandon ? (lireCompteur()?.date === date ? lireCompteur() : { date, matchs: 0 }) : compterMatchDuJour(lireCompteur(), date);
+    if (!info.abandon) try { localStorage.setItem("pcf:aventMatchs", JSON.stringify(compteur)); } catch { /* sans stockage */ }
     if (!etat || etat.essai !== essai()) { if (essai() || uid) await charger(); }
     if (!etat || !etat.jour) return;
     const r = resultatAvent(info.match, info.adv, info);
