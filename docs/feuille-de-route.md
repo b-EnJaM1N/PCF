@@ -7,6 +7,10 @@ l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie
 le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (4 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Matchs non comptés corrigés (4 décembre)** : un match ne s'enregistrait qu'à la fin de la séquence d'après-match (cri,
+  poignée de main, statistiques) ; en enchaînant un autre match avant, il était perdu (case de l'Avent non ouverte chez un testeur,
+  compteurs, trophées, défis, jetons). Désormais tout s'enregistre dès le dernier point (`enregistrerFin` dans app.js). Les chiffres
+  de matchs par jour d'avant le 5 décembre sont donc sous-estimés ; les relire vers le 11 décembre.
 - **Le Challenge de Noël construit (4 décembre, barème du 28 novembre)** : étape SQL 96 (`etape-96-challenge-noel.sql`, **à coller
   avant le 15 décembre**), carte sous le sapin de l'écran du calendrier (`ecran-challenge.js`, `challenge-logique.js`), match du
   jour envoyé au serveur, bague du Champion de Noël (`BAGUES.perenoel`, chaton dans bijoux.js) débloquée avec le trophée et le
