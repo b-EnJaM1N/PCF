@@ -2115,7 +2115,7 @@ function renderCarte() {
     $("carteNotes").innerHTML = (kb > 0 && c.generale !== null ? `<li>🤖 Tes matchs contre les bots comptent encore pour ${Math.round(100 * kb)} % (${nh} match${nh > 1 ? "s" : ""} contre des joueurs sur ${HUMAINS_POUR_CARTE}).</li>` : "")
       + `<li><b>GÉNÉRAL ${c.generale ?? "–"}</b> · la moyenne de tes huit notes (${esc(texteCoefs())} ; une note pas encore calculée compte 70)</li>`
       + notes.map(n => `<li><b>${n.code} ${n.valeur}</b> · ${esc(n.nom)} : ${esc(n.aide)}${n.detail ? `<br><small class="note-detail">${esc(n.detail)}</small>` : ""}</li>`).join("");   // (3 décembre : le détail de ma note)
-    $("carteCalcul").innerHTML = notes.map(n => `<li><b>${esc(n.nom)}</b> : ${esc(n.calcul)}</li>`).join("");   // (« Le détail du calcul »)
+    $("carteCalcul").innerHTML = notes.map(n => `<li><b>${esc(n.nom)}</b> : ${[].concat(n.calcul).map(esc).join("<br>")}</li>`).join("");   // (« Le détail du calcul »)
     // (3 décembre) la table des notes (tirée des barèmes) ; les notes de ce joueur, surlignées
     const pcBonus = x => (Math.round(x * 10) / 10).toLocaleString("fr-FR");
     const mb = mesBonus(P);   // (4 décembre : où je me situe, surligné comme dans la table des notes)

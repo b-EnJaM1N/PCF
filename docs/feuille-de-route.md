@@ -15,6 +15,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   Le même jour : « Mon jeu » par parties (le jeu, 🎭 imprévisibilité, 🔍 flair, 🧊 sang-froid avec les points décisifs de set et
   de match, 🧠 mental : la carte « Mon mental » à part disparaît) ; dans le dossier, le flair et la résistance séparés, les points
   décisifs avec le sang-froid ; des pourcentages qui font toujours 100 (`centPourCent`, lecture-adversaire.js).
+  Encore le même jour : « Le détail du calcul » en lignes (l'explication, puis un repère par ligne, « 1 sur 2 : 67 », puis les
+  bonus ; `calcul` devient un tableau de lignes) et la case de mon % surlignée dans la table des bonus (`mesBonus`).
 - **Aide de la carte (4 décembre, demande du porteur du projet)** : dans « Comment sont calculées les notes ? », « 📊 Table des notes »
   et « 🧮 Le détail du calcul » deviennent deux gros boutons (`.carte-gros`, le détail du calcul en premier), placés au-dessus du détail des notes (`#carteNotes`) ; l'explication du haut raccourcie (texte validé).
   Le même jour : le rang sous la carte en deux lignes (« Carte Or · rang 4 sur 10 » / « Prochain : Platine, niveau 1300 ou 1 tournoi
