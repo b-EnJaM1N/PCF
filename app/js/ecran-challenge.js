@@ -1,0 +1,64 @@
+// La carte du Challenge de Noël, sur l'écran du calendrier de l'Avent (28 novembre, choix du porteur du projet : le classement en
+// direct sur l'écran du calendrier ; challenge-logique.js, supabase/etape-96-challenge-noel.sql).
+import * as social from "./social-serveur.js";
+import { avatarSVG } from "./avatar.js";
+import { chatonPereNoel, METAUX } from "./bijoux.js";
+import { versionDeTest } from "./nouveautes.js";
+import { jourParis } from "./match-du-jour.js";
+import { TOUS_LES_BOTS } from "./bots.js";
+import { BAREME, EXEMPLE, detailPoints, rangTexte, etatChallenge } from "./challenge-logique.js";
+
+const $ = id => document.getElementById(id);
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const nom = j => `${esc(j.pseudo)}${j.numero ? `<small>#${j.numero}</small>` : ""}`;
+
+// La bague du Champion de Noël, en grand (l'anneau vu de face et son médaillon).
+export const bagueGrande = () => `<svg viewBox="0 0 100 110" aria-hidden="true"><defs><linearGradient id="chOr" x1="0" y1="0" x2="1" y2="1">${METAUX.or.map((c, i) => `<stop offset="${i / 2}" stop-color="${c}"/>`).join("")}</linearGradient></defs>`
+  + `<ellipse cx="50" cy="75" rx="31" ry="19" fill="none" stroke="url(#chOr)" stroke-width="7"/>${chatonPereNoel(50, 46, 20)}</svg>`;
+
+// ctx : { compte, titres(ids), monAvatar() }
+export function installerChallenge(ctx) {
+  let uid = ctx.compte.session()?.user?.id || null, donnees = null, charge = false;
+  // (en janvier, une fois le challenge fini : le classement est relu à l'ouverture de l'appli, pour que le 1er reçoive son trophée
+  // même s'il ne repasse pas par le calendrier, caché après le 6 janvier)
+  const remise = () => etatChallenge(jourParis()) === "fini" && jourParis().slice(5, 7) === "01";
+  ctx.compte.surConnexion(s => { uid = s?.user?.id || null; if (!$("viewAvent").hidden || (uid && remise())) charger(); });
+  if (uid && remise()) charger();
+
+  async function charger() {
+    if (!uid) { donnees = null; charge = true; render(); return; }
+    try { donnees = await social.classementChallenge(); } catch { donnees = null; }
+    charge = true; render();
+    // (à la fin : le 1er reçoit son trophée, qui débloque la bague et le décor de camp)
+    if (donnees?.etat === "fini" && donnees.moi?.rang === 1) ctx.titres?.(["champion_noel"]);
+  }
+
+  // (l'exemple : les avatars des bots, le mien pour « Toi »)
+  const avatarExemple = j => j.moi ? ctx.monAvatar?.() : TOUS_LES_BOTS.find(b => b.nom === j.pseudo)?.av;
+  function render() {
+    const el = $("challengeNoel"); if (!el) return;
+    const etat = donnees?.etat || etatChallenge(jourParis());
+    const exemple = versionDeTest() && etat !== "en_cours" && etat !== "fini";
+    const d = exemple ? EXEMPLE : donnees;
+    let corps = "";
+    if (etat === "avant" && !exemple) corps = `<p class="challenge-etat">Il commence le <b>15 décembre</b> : prépare-toi !</p>`;
+    else if (!uid && !exemple) corps = `<p class="hint">${charge ? "Crée ton compte (gratuit, sans mot de passe) pour participer au Challenge." : "Chargement du classement…"}</p>`;
+    else if (!d) corps = `<p class="hint">${charge ? "Le classement n'est pas joignable pour l'instant. Réessaie dans un moment." : "Chargement du classement…"}</p>`;
+    else {
+      const m = d.moi;
+      const fini = d.etat === "fini";
+      const tete = fini ? (d.top[0] ? `<p class="challenge-etat">🎅 Champion de Noël : <b>${nom(d.top[0].joueur)}</b> !</p>` : "")
+        : `<p class="challenge-etat">${m ? `Tu es <b>${rangTexte(m.rang)}</b> sur ${d.joueurs} avec <b>${m.points} points</b>.` : "Pas encore de points : joue un duel, ouvre ta case ou fais le match du jour !"}</p>`;
+      const detail = m ? `<ul class="challenge-detail">${detailPoints(m).map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : "";
+      const lignes = d.top.map(x => `<li class="${x.joueur.moi || x.joueur.id === uid ? "moi" : ""}${x.rang <= 3 ? ` podium${x.rang}` : ""}"><span class="r">${x.rang <= 3 ? ["🥇", "🥈", "🥉"][x.rang - 1] : rangTexte(x.rang)}</span>`
+        + `<span class="a">${(x.joueur.avatar || (exemple && avatarExemple(x.joueur))) ? avatarSVG(x.joueur.avatar || avatarExemple(x.joueur)) : ""}</span><span class="n">${nom(x.joueur)}</span><span class="p">${x.points} pts</span></li>`).join("");
+      corps = (exemple ? `<p class="hint">🧪 Version de test : un classement d'exemple, rien de vrai.</p>` : "") + tete + detail
+        + (lignes ? `<ol class="challenge-top">${lignes}</ol>` : `<p class="hint">Personne n'a encore de points.</p>`);
+    }
+    el.innerHTML = `<h2>🏆 Challenge de Noël</h2><p class="hint">Du 15 décembre au 6 janvier.</p>`
+      + `<div class="challenge-prix"><span class="challenge-bague">${bagueGrande()}</span><p>Le 1er gagne <b>la bague du Champion de Noël</b>, le décor de camp <b>Nuit étoilée</b> et le trophée <b>Champion de Noël</b>, à garder toute l'année. Le podium aura son article dans les Cahiers.</p></div>`
+      + corps
+      + `<details class="challenge-bareme"><summary>Comment gagner des points ?</summary><ul>${BAREME.map(([t, x]) => `<li><b>${t}</b> : ${esc(x)}</li>`).join("")}</ul></details>`;
+  }
+  return { rafraichir: charger, render };
+}

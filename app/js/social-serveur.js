@@ -129,3 +129,6 @@ export const acheter = id => rpc("acheter", { p_article: id });
 // ouvrir une case → la même chose, avec la case ouverte et son cadeau.
 export const monAvent = () => rpc("mon_avent");
 export const ouvrirCaseAvent = (num, via) => rpc("ouvrir_case_avent", { p_num: num, p_via: via });
+// Le Challenge de Noël (supabase/etape-96-challenge-noel.sql) : le classement, et le résultat de mon match du jour.
+export const classementChallenge = () => rpc("classement_challenge");
+export const noterMdjChallenge = gagne => rpc("noter_mdj_challenge", { p_gagne: gagne });

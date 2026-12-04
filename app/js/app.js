@@ -4,7 +4,7 @@ import { BOTS, BOTS_NOEL, TOUS_LES_BOTS, CATEGORIES_BOTS, categorieDe, botDispon
 import { Suivi, indiceImprevisibilite } from "./analyse.js";
 import { nouvelEtatAnnonces, annoncerCoup, annonceDebutSet, annoncesAvantMatch, interview, etiquetteDe, situationsDuMatch, niveauEnjeu, contexteJeu, baseDe, silenceAvantBalle, choisirSilence, commentaireMemoire, commentaireMemeOuverture, annoncerPenalite, annonceAvertissement, commentaireStats } from "./annonces.js";
 import { surnomDe, NOMS, QUALIFICATIFS, FAMILLES as FAMILLES_SURNOM, debloques, aDebloquer, monterRang, surnomAuHasard, surnomValide, texteDeblocage } from "./surnoms.js";
-import { voirTournoi, mesAmis, classements, dossierJoueur, jeSuisLa, reglerPresence, maPresenceVisible, compterVisite as envoyerVisite, compterTroisMatchs as envoyerTroisMatchs, compterMatch as envoyerMatch, compterParcours as envoyerParcours, donnerAvis, publierUne, ficheJoueur, reglerHistorique, monHistoriqueCache, mesDossards } from "./social-serveur.js";
+import { voirTournoi, mesAmis, classements, dossierJoueur, jeSuisLa, reglerPresence, maPresenceVisible, compterVisite as envoyerVisite, compterTroisMatchs as envoyerTroisMatchs, compterMatch as envoyerMatch, compterParcours as envoyerParcours, donnerAvis, publierUne, ficheJoueur, reglerHistorique, monHistoriqueCache, mesDossards, noterMdjChallenge } from "./social-serveur.js";
 import { ficheVisible, htmlStatsEnLigne, htmlFacesAutres, htmlHistorique } from "./fiche-joueur.js";
 import { nouveauxDegats, noterDegats, degatsDe } from "./degats.js";
 import { nouveauFeu, noterFeu, feuDe, feuSVG, egalitesDeSuite, trembleDe, EGALITES_ETINCELLE, effetDouble, niveauCoeur, coeurDiscret, BPM_COEUR, vibrer } from "./effets.js";
@@ -22,6 +22,8 @@ import { GROUPES, porte, avecChoix, partieVisible } from "./vestiaire-logique.js
 import { STYLES, DELAI_CHOIX_MS, styleValide, styleDuBot, rencontre, compterPoignee, situationPoignee, normaleDe } from "./poignee.js";
 import { installerRapide } from "./ecran-rapide.js";
 import { installerAvent } from "./ecran-avent.js";
+import { installerChallenge } from "./ecran-challenge.js";
+import { challengeOuvert } from "./challenge-logique.js";
 import { FORMAT_GARDIEN } from "./avent-logique.js";
 import { installerSignalement } from "./ecran-signaler.js";
 import { etatNotifications, activerNotifications, desactiverNotifications, rattacherAbonnement, testerNotification, texteTest } from "./notifications.js";
@@ -144,7 +146,7 @@ if (migrerCarriere(C)) { P.carriere = C; sauverLocal(); }   // (une saison d'Ama
 const sauverC = () => { P.carriere = C; sauverP(); };
 let S;              // la séance de match en cours
 let D = null;       // le duel en ligne en cours (null en solo)
-let aventUI = null, duelsUI = null, cerclesUI = null, sngUI = null, rapideUI = null, jetonsUI = null, freerollUI = null, programmesUI = null, defisUI = null, boutiqueUI = null;
+let challengeUI = null, aventUI = null, duelsUI = null, cerclesUI = null, sngUI = null, rapideUI = null, jetonsUI = null, freerollUI = null, programmesUI = null, defisUI = null, boutiqueUI = null;
 let monClassement = null, mesDuelsOfficiels = 0, maDivision = null;
 // « Niveau officiel : 1232 ? · provisoire, encore 9 duels de calibrage »
 const texteNiveauFiche = (points, joues, division = null) => `Niveau officiel : ${texteNiveau(points, joues)}` + (LANCEMENT.actif ? "" : ` · ${texteDivision(division ?? divisionDe(points))}`) +
@@ -2579,6 +2581,8 @@ const resultatsDuJour = () => lire("matchsDuJour") || {};
 function noterMatchDuJour(r) {
   const { jour, numero, bot } = S.matchJour;
   ecrire("matchsDuJour", garder(resultatsDuJour(), jour, { numero, bot, ...r }));
+  // (Challenge de Noël) le résultat part au serveur : gagné +3, perdu +1 (un abandon ne compte pas)
+  if (!r.abandon && challengeOuvert(jour) && compteUI.session()?.user) noterMdjChallenge(!!r.gagne).catch(() => {});
   renderMatchDuJour();
 }
 function renderMatchDuJour() {
@@ -2808,6 +2812,8 @@ let vestOuvert = null;
 function tableVestiaire(type) {
   if (type === "campScore" || type === "campJeu") return Object.fromEntries(Object.entries(DECORS_CAMP).filter(([k]) => noelActif() || k === "aucun" || (TOUTE_L_ANNEE.has(k) && !estVerrouille(P, "camp", k))));
   if (type === "poignet") return GANTS_DESSINES.has(P.av.gant) ? { assorti: POIGNET_ASSORTI, ...POIGNETS } : POIGNETS;
+  // (Challenge de Noël) la bague du Champion de Noël : pendant les fêtes, ou toute l'année une fois gagnée
+  if (type === "bague") return Object.fromEntries(Object.entries(BAGUES).filter(([k]) => k !== "perenoel" || noelActif() || !estVerrouille(P, "bague", k)));
   return { symbole: SYMBOLES, gant: GANTS, gantMotif: MOTIFS_GANT, gantMotifCouleur: MOTIF_COULEURS, peau: PEAUX, ongles: ONGLES, bracelet: BRACELETS, braceletCouleur: MOTIF_COULEURS, bague: BAGUES, fond: FONDS, motif: MOTIFS }[type];
 }
 const nomChoix = (table, k) => { const v = table[k]; return v === undefined ? k : typeof v === "string" ? v : v[0]; };
@@ -2939,7 +2945,7 @@ function aller(vue) {
   if (vue === "viewSng") sngUI?.rafraichir();
   if (vue !== "viewMatch") jetonsUI?.rafraichir();   // le solde, en haut de l'écran, reste à jour (achats, gains)
   if (vue === "viewJouer") { defisUI?.rafraichir(); renderMatchDuJour(); aventUI?.ligne(); }
-  if (vue === "viewAvent") aventUI?.rafraichir();   // (le calendrier de l'Avent, 24 novembre)
+  if (vue === "viewAvent") { aventUI?.rafraichir(); challengeUI?.rafraichir(); }   // (le calendrier de l'Avent, 24 novembre ; le Challenge de Noël)
   if (vue === "viewFreeroll") { freerollUI?.rafraichir(); programmesUI?.rafraichir(); }
   if (vue === "viewBoutique") boutiqueUI?.rafraichir();
   window.scrollTo(0, 0);
@@ -3934,6 +3940,7 @@ aventUI = installerAvent({ compte: compteUI, lireP: () => P, sauverP, aller,
   titres: ids => { const t = accorderTitres(P, ids); if (t.length) { sauverP(); renderFiche(); } },
 });
 aventUI.ligne();
+challengeUI = installerChallenge({ compte: compteUI, monAvatar: () => P.av, titres: ids => { const t = accorderTitres(P, ids); if (t.length) { sauverP(); renderFiche(); } } });
 // Au départ d'un Sit & Go, du freeroll ou d'un tournoi programmé, la page du tournoi s'ouvre… sauf si mon premier match
 // est déjà lancé : elle passait sous la présentation du match, et « Passer » faisait alors quitter le match.
 const ouvrirTournoiSiLibre = id => { if (!duelOccupe()) cerclesUI.ouvrirTournoi(id); };

@@ -66,7 +66,7 @@ test("main nue : toutes les peaux et les petits accessoires simples sont gratuit
   assert.equal(P.av.gant, "debutant", "un nouveau joueur commence avec le gant du débutant (27 novembre)");
   P.av.gant = "nu";
   for (const [type, table] of [["peau", PEAUX], ["ongles", ONGLES], ["bracelet", BRACELETS], ["bague", BAGUES]])
-    for (const k of Object.keys(table).filter(k => !articleDe(type, k) && !["capitaine", "champion"].includes(k))) { assert.ok(!estVerrouille(P, type, k), `${type} ${k} : gratuit`); assert.equal(articleDe(type, k), null, `${type} ${k} : pas à la boutique`); }
+    for (const k of Object.keys(table).filter(k => !articleDe(type, k) && !["capitaine", "champion", "perenoel"].includes(k))) { assert.ok(!estVerrouille(P, type, k), `${type} ${k} : gratuit`); assert.equal(articleDe(type, k), null, `${type} ${k} : pas à la boutique`); }
   for (const symbole of ["pierre", "feuille", "ciseaux", "index", "pouce", "dos", "ciseaux-dos", "feuille-dos"]) {
     const svg = avatarSVG({ ...P.av, symbole, peau: "brune", ongles: "rouge", bracelet: "perles", bague: "rubis" });
     assert.match(svg, /#7A4A2A/, `${symbole} : la peau`); assert.match(svg, /#C2183A/, `${symbole} : la bague`);

@@ -543,6 +543,13 @@ en ligne compte toujours les siens.
    accepte le défi, gardé jusqu'à une heure après l'heure prévue (pas de forfait : ensuite, annulé sans vainqueur).
 2. **Mettre à jour la fonction « Notifier »** (même manipulation) : une notification de défi programmé ouvre « Défis »
 
+## 1 nonagies sex. Le Challenge de Noël (étape 96)
+
+1. Même manipulation que d'habitude avec [`etape-96-challenge-noel.sql`](etape-96-challenge-noel.sql), **après** l'étape 89
+   (version brute : https://raw.githubusercontent.com/b-EnJaM1N/PCF/main/supabase/etape-96-challenge-noel.sql), **avant le 15 décembre**.
+   Le classement du 15 décembre au 6 janvier : les duels en ligne, les cases de l'Avent, les jours joués, le match du jour (envoyé
+   par le téléphone) et les journées complètes, comptés par le serveur. Les bots ne sont pas classés.
+
 ## 1 nonagies quinque. « Commencer » dans le parcours des nouveaux (étape 95)
 
 1. Même manipulation que d'habitude avec [`etape-95-commencer.sql`](etape-95-commencer.sql), **après** l'étape 94

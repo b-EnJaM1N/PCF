@@ -152,7 +152,9 @@ export const BAGUES = { aucune: ["Sans bague", null, AUCUN],
   signe_ciseaux: ["Chevalière Ciseaux", "#E9C046", "radial-gradient(circle,#E9C046 20%,#1D2330 24% 40%,#E9C046 44%)", { type: "signe", metal: "or", signe: "ciseaux" }],
   symbole: ["Chevalière HandSlam", "#E9C046", "radial-gradient(circle,#F5EFE0 22%,#0F3D2B 26% 40%,#E9C046 44%)", { type: "anneau", metal: "or" }],
   // gagnée avec un trophée (profil.js)
-  champion: ["Bague de champion", "#E9C046", "radial-gradient(circle,#fff 12%,#1F4FB8 16% 34%,#E9C046 38%)", { type: "champion", metal: "or" }] };
+  champion: ["Bague de champion", "#E9C046", "radial-gradient(circle,#fff 12%,#1F4FB8 16% 34%,#E9C046 38%)", { type: "champion", metal: "or" }],
+  // (Challenge de Noël) gagnée avec le trophée « Champion de Noël », gardée toute l'année
+  perenoel: ["Bague du Champion de Noël", "#E9C046", "radial-gradient(circle,#F6C9A6 14%,#C4142B 18% 34%,#DDEBFF 38% 44%,#E9C046 48%)", { type: "perenoel", metal: "or" }] };
 // La couleur de la main (gant ou peau), pour les dessins qui en ont besoin (confettis…).
 export const couleurMain = a => a.gant === "nu" ? (PEAUX[a.peau] || PEAUX.neutre)[1] : (GANTS[a.gant] || GANTS.blanc)[1];
 export const SYMBOLES = { pierre: "✊ Pierre", feuille: "✋ Feuille", ciseaux: "✌️ Ciseaux" };
