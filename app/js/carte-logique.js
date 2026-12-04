@@ -109,6 +109,19 @@ export const BONUS_TABLE = [["smash", "Smashs gagnants (Flair)", 100 / 3, 5, SMA
   ["rep", "Smashs repoussés (Imprévisibilité)", 200 / 3, 3, SMASHS_IMP, "smashs encaissés"], ["sgf", "Le point après un smash subi (Sang-froid)", 50, 3, APRES_SMASH_SGF, "points après un smash"]];
 export const tableDesBonus = () => [5, 4, 3, 2, 1, 0, -1, -2, -3, -4, -5].map(points => ({ points, pc: Object.fromEntries(BONUS_TABLE.map(([cle, , centre, max]) =>
   [cle, Math.abs(points) > max ? null : [points === -max ? null : centre + 2 * points - 1, points === max ? null : centre + 2 * points + 1]])) }));
+// (4 décembre, demande du porteur du projet) Où je me situe dans la table des bonus : pour chaque colonne, la ligne de mon pourcentage
+// (le bonus complet ; null si rien de joué). → { cle: points }.
+export function mesBonus(P) {
+  if (!P?.parAdv) return {};
+  const h = jeuPourCarte(P);
+  if (!h?.matchs) return {};
+  const o = h.ouverturesConnues || [], nOuv = (o[0] || 0) + (o[1] || 0) + (o[2] || 0);
+  const pc = { smash: [h.smashsReussis, h.smashsTentes], ouv: [o[0] || 0, nOuv], rep: [h.smashsRepousses, h.smashsSubis], sgf: [h.apresSmashPoints, h.apresSmashOcc] };
+  return Object.fromEntries(BONUS_TABLE.map(([cle, , centre, max]) => {
+    const [a, n] = pc[cle] || [0, 0];
+    return [cle, n ? Math.round(Math.max(-max, Math.min(max, ((100 * (a || 0)) / n - centre) / 2))) : null];
+  }));
+}
 export const tableDesNotes = () => Array.from({ length: 50 }, (_, i) => 99 - i).map(note => ({ note, pc: Object.fromEntries(COLONNES_TABLE.map(([c]) => [c, pourcentagePour(BAREMES[c], note)])) }));
 // Les repères, en clair (« Le détail du calcul », sous la carte).
 const reperes = (b, unite = " %") => b.filter(([, n]) => [50, 90, 99].includes(n)).map(([x, n]) => `${Math.round(x)}${unite} = ${n}`).join(" · ");

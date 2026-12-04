@@ -234,3 +234,10 @@ test("Des pourcentages qui font toujours 100 (4 décembre)", async () => {
   assert.deepEqual(centPourCent([1, 1, 1]), [34, 33, 33]);
   assert.deepEqual(centPourCent([0, 0, 0]), [null, null, null]);
 });
+
+test("Où je me situe dans la table des bonus (4 décembre)", async () => {
+  const { mesBonus } = await import("../app/js/carte-logique.js");
+  const P = { parAdv: { humains: { matchs: 30, victoires: 15, signes: [10, 10, 10], smashsTentes: 100, smashsReussis: 40, ouverturesConnues: [10, 10, 10], smashsSubis: 10, smashsRepousses: 5, apresSmashOcc: 0 } } };
+  assert.deepEqual(mesBonus(P), { smash: 3, ouv: 0, rep: -3, sgf: null });
+  assert.deepEqual(mesBonus({}), {});
+});
