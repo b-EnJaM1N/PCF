@@ -6,15 +6,19 @@ import { chatonPereNoel, METAUX } from "./bijoux.js";
 import { versionDeTest } from "./nouveautes.js";
 import { jourParis } from "./match-du-jour.js";
 import { TOUS_LES_BOTS } from "./bots.js";
-import { BAREME, EXEMPLE, detailPoints, rangTexte, etatChallenge } from "./challenge-logique.js";
+import { BAREME, EXEMPLE, detailPoints, rangTexte, etatChallenge, datesChallenge } from "./challenge-logique.js";
 
 const $ = id => document.getElementById(id);
 const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const nom = j => `${esc(j.pseudo)}${j.numero ? `<small>#${j.numero}</small>` : ""}`;
 
-// La bague du Champion de Noël, en grand (l'anneau vu de face et son médaillon).
-export const bagueGrande = () => `<svg viewBox="0 0 100 110" aria-hidden="true"><defs><linearGradient id="chOr" x1="0" y1="0" x2="1" y2="1">${METAUX.or.map((c, i) => `<stop offset="${i / 2}" stop-color="${c}"/>`).join("")}</linearGradient></defs>`
-  + `<ellipse cx="50" cy="75" rx="31" ry="19" fill="none" stroke="url(#chOr)" stroke-width="7"/>${chatonPereNoel(50, 46, 20)}</svg>`;
+// La bague du Champion de Noël, en grand (l'anneau vu de face et son médaillon), l'année gravée sous l'anneau (comme sur la
+// maquette validée, docs/prototypes/bague-pere-noel.mjs ; rappel du porteur du projet, 5 décembre).
+export const bagueGrande = (annee = "2026") => `<svg viewBox="0 0 100 110" aria-hidden="true"><defs><linearGradient id="chOr" x1="0" y1="0" x2="1" y2="1">${METAUX.or.map((c, i) => `<stop offset="${i / 2}" stop-color="${c}"/>`).join("")}</linearGradient>`
+  + `<path id="chGravure" d="M34.5 91.45 A31 19 0 0 0 65.5 91.45" fill="none"/></defs>`
+  + `<ellipse cx="50" cy="75" rx="31" ry="19" fill="none" stroke="url(#chOr)" stroke-width="9"/>`
+  + `<text font-family="Georgia, serif" font-size="6.6" font-weight="700" letter-spacing="1.2" fill="#6B4E06" dominant-baseline="central"><textPath href="#chGravure" startOffset="50%" text-anchor="middle">${annee}</textPath></text>`
+  + `${chatonPereNoel(50, 46, 20)}</svg>`;
 
 // ctx : { compte, titres(ids), monAvatar(), apresChargement() }
 export function installerChallenge(ctx) {
@@ -57,10 +61,10 @@ export function installerChallenge(ctx) {
       corps = (exemple ? `<p class="hint">🧪 Version de test : un classement d'exemple, rien de vrai.</p>` : "") + tete + detail
         + (lignes ? `<ol class="challenge-top">${lignes}</ol>` : `<p class="hint">Personne n'a encore de points.</p>`);
     }
-    el.innerHTML = `<h2>🏆 Challenge de Noël</h2><p class="hint">Du 15 décembre au 6 janvier.</p>`
+    el.innerHTML = `<h2 class="challenge-titre">🏆 Challenge de Noël</h2><p class="hint">Du 15 décembre au 6 janvier.</p>`
       // (5 décembre, demande du porteur du projet : moins d'explications ; la bague en grand, une accroche, le reste à déplier)
-      + `<div class="challenge-prix"><span class="challenge-bague">${bagueGrande()}</span><p class="challenge-accroche">Une seule bague. Un seul Champion de Noël. Ce sera toi ?</p></div>`
-      + `<details class="challenge-recompenses"><summary>🎁 Les autres récompenses</summary><ul><li>Le décor de camp <b>Nuit étoilée</b></li><li>Le trophée <b>Champion de Noël</b></li><li>Le podium aura son article dans les Cahiers</li></ul><p class="hint">Bague, décor et trophée pour le 1er, à garder toute l'année.</p></details>`
+      + `<div class="challenge-prix"><span class="challenge-bague">${bagueGrande(datesChallenge(jourParis()).debut.slice(0, 4))}</span><p class="challenge-accroche">Une seule bague. Un seul Champion de Noël. Ce sera toi ?</p></div>`
+      + `<details class="challenge-recompenses"><summary>🎁 Les autres récompenses</summary><p class="hint">Pour le 1er, à garder toute l'année :</p><ul><li>Le décor de camp <b>Nuit étoilée</b></li><li>Le trophée <b>Champion de Noël</b></li><li>Le <b>poignet brodé à ton pseudo</b></li><li>Un <b>chant de supporters à ton nom</b></li></ul><p class="hint">Et pour tout le podium : son article dans les Cahiers.</p></details>`
       + corps
       + `<details class="challenge-bareme"><summary>Comment gagner des points ?</summary><ul>${BAREME.map(([t, x]) => `<li><b>${t}</b> : ${esc(x)}</li>`).join("")}</ul></details>`;
   }
