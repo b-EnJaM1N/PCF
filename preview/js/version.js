@@ -1,2 +1,2 @@
 // Remplacé automatiquement à chaque mise en ligne (numéro du commit et date).
-export const VERSION = "89f491f du 05/12/2026 (test)";
+export const VERSION = "c4a545c du 05/12/2026 (test)";
