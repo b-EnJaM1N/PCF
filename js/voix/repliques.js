@@ -47,6 +47,8 @@ export const MOMENTS = {
     { r: "d", t: "Tout était bien… sauf le dernier geste." },
     { r: "d", t: "Le bras a tremblé au moment de conclure." },   // (18 novembre, gros lot 2, choisie par le porteur du projet)
     { r: "c", t: "Oula, il avait le set dans les mains !", f: "Oula, elle avait le set dans les mains !", quand: "set" },
+    { r: "c", t: "Il vendange une deuxième occasion de conclure !", f: "Elle vendange une deuxième occasion de conclure !", quand: "set", si: "deuxieme_balle" },   // (5 décembre, écrite par le porteur du projet)
+    { r: "d", t: "Encore une occasion vendangée.", quand: "set", si: "deuxieme_balle" },   // (5 décembre, écrite par le porteur du projet)
   ],
   // Une balle de match sauvée, ou le point qui donne le titre : la main entre dans la légende.
   main_legendaire: [
@@ -179,7 +181,7 @@ export const MOMENTS = {
     { r: "d", t: "Muscle ton jeu, Robert. Muscle ton jeu.", clin: "sport", rare: 0.08 },   // (très rare : 14 novembre, demande du porteur du projet)
     { r: "d", t: "Jusqu'ici, tout va bien… jusqu'ici.", clin: "cine" },
     { r: "d", t: "Sur un malentendu, ça peut marcher.", clin: "cine" },
-    { r: "d", t: "Sa maison brûle, et il regarde ailleurs.", f: "Sa maison brûle, et elle regarde ailleurs.", clin: "cine" },
+    { r: "d", t: "La main adverse brûle, et il regarde ailleurs.", f: "La main adverse brûle, et elle regarde ailleurs.", si: "adv_flamme" },   // (5 décembre, porteur du projet : au lieu de « Sa maison brûle », quand la main adverse est en flammes)
     { r: "d", t: "Il faudrait peut-être arrêter pour aujourd'hui." },
     { r: "d", t: "Son adversaire connaît maintenant son jeu par cœur." },
     { r: "d", t: "Une série noire. Absolument magnifique." },
@@ -229,6 +231,14 @@ export const MOMENTS = {
     { r: "d", t: "Il va falloir sortir de ce trou. Vite." },
     { r: "c", t: "Aïe, la série noire continue !" },
     { r: "c", t: "Il y a des jours où la main ne répond plus." },   // (19 novembre, bibliothèque du porteur du projet)
+    { r: "c", t: "Il n'y arrive plus ! Il pédale dans la semoule depuis plusieurs coups !", f: "Elle n'y arrive plus ! Elle pédale dans la semoule depuis plusieurs coups !" },   // (5 décembre, écrite par le porteur du projet)
+    { r: "c", t: "Oh là là, il a le capot qui fume !", f: "Oh là là, elle a le capot qui fume !" },   // (5 décembre, écrite par le porteur du projet)
+    { r: "d", t: "Allez, à dégager, voie 12. Bonsoir tout le monde." },   // (5 décembre, écrite par le porteur du projet)
+    { r: "d", t: "Il est en train de manger la feuille de match, là.", f: "Elle est en train de manger la feuille de match, là." },   // (5 décembre, écrite par le porteur du projet)
+    { r: "d", t: "Encore une occasion vendangée." },   // (5 décembre, écrite par le porteur du projet)
+    { r: "c", t: "Il est dans le dur ! Il souffre, il souffre !", f: "Elle est dans le dur ! Elle souffre, elle souffre !" },   // (5 décembre, écrite par le porteur du projet)
+    { r: "d", t: "Il est complètement aux fraises.", f: "Elle est complètement aux fraises." },   // (5 décembre, écrite par le porteur du projet)
+    { r: "d", t: "Encore une sortie très hasardeuse. Il accumule les bourdes.", f: "Encore une sortie très hasardeuse. Elle accumule les bourdes." },   // (5 décembre, écrite par le porteur du projet)
   ],
   obstination: [
     { r: "c", t: ["Troisième Pierre d'affilée ! C'est audacieux !", "Troisièmes Ciseaux d'affilée ! C'est audacieux !", "Troisième Feuille d'affilée ! C'est audacieux !"] },
@@ -308,6 +318,9 @@ export const MOMENTS = {
     { r: "d", t: "Deux esprits qui se lisent. Ou deux esprits qui ne lisent rien." },
     { r: "c", t: "Oula, personne ne passe !" },
     { r: "d", t: "On pourrait jouer comme ça toute la nuit. Je préférerais pas." },
+    { r: "d", t: "Les deux mains jouent la possession." },   // (5 décembre, écrite par le porteur du projet)
+    { r: "c", t: "Les deux mains s'efforcent d'occuper le terrain !" },   // (5 décembre, écrite par le porteur du projet)
+    { r: "d", t: "Aucune des deux mains ne veut se livrer." },   // (5 décembre, écrite par le porteur du projet)
   ],
   // L'adversaire a lu mon réflexe.
   lecture_subie: [
@@ -1272,6 +1285,15 @@ export const MOMENTS = {
     { r: "c", t: "Pas le temps de gamberger, il recolle aussitôt !", f: "Pas le temps de gamberger, elle recolle aussitôt !" },
     { r: "c", t: "Coup pour coup ! Quel duel !" },
   ],
+  // (5 décembre, répliques du porteur du projet) Deux points perdus de suite avec le même signe, puis un point gagné à Pierre.
+  clignotant: [
+    { r: "c", t: "Il a mis le clignotant et s'est sagement rangé à Pierre !", f: "Elle a mis le clignotant et s'est sagement rangée à Pierre !" },
+  ],
+  // (5 décembre, répliques du porteur du projet) Deux points gagnés de suite, avec deux signes différents.
+  deux_signes: [
+    { r: "c", t: "Oh, la virgule ! La virgule qui mystifie la main d'en face !" },
+    { r: "c", t: "Magnifiquement joué ! Il a enrhumé la main adverse !", f: "Magnifiquement joué ! Elle a enrhumé la main adverse !" },
+  ],
   // Feuille gagnante, puis Pierre gagnante.
   cadrage: [
     { r: "c", t: "Cadrage avec la Feuille et débordement avec la Pierre !" },
@@ -1387,6 +1409,8 @@ export const MOMENTS = {
     { r: "c", t: "Il a joué sa carte… enfin, sa main !", f: "Elle a joué sa carte… enfin, sa main !" },
     { r: "c", t: "Le destin vient de choisir son camp !" },
     { r: "d", t: "J'aurais personnellement joué différemment." },
+    { r: "c", t: "Très beau point en transition !", point: "gagne" },   // (5 décembre, écrite par le porteur du projet)
+    { r: "c", t: "Oh, le point casquette !", point: "perdu" },   // (5 décembre, écrite par le porteur du projet)
   ],
   premier_point_perdu: [
     // (13 novembre, demande du porteur du projet : après le 3e coup du match, quand il a ouvert Pierre, Feuille, Ciseaux, qu'il ne mène
@@ -1401,6 +1425,8 @@ export const MOMENTS = {
     { r: "c", t: "Ce n'est qu'un point ! Le match est long !", si: "premier_point" },   // (18 novembre, gros lot 1, choisie par le porteur du projet)
     { r: "d", t: "Un point. Ce n'est rien. Sauf si ça continue.", si: "premier_point" },
     { r: "c", t: "Oula, il démarre au ralenti !", f: "Oula, elle démarre au ralenti !", si: "depart_rate" },
+    { r: "c", t: "Il est parti la fleur au fusil !", f: "Elle est partie la fleur au fusil !", si: "depart_rate" },   // (5 décembre, écrite par le porteur du projet)
+    { r: "d", t: "Il est en mode diesel.", f: "Elle est en mode diesel.", si: "depart_rate" },   // (5 décembre, écrite par le porteur du projet)
   ],
   // Avant le match, parfois une seule phrase au lieu d'un dialogue : tous les matchs, les grands matchs, une revanche, entre amis.
   // Le signe porte-bonheur de Monique (18 novembre, idée du porteur du projet : elle brouille les pistes) : à la question du
