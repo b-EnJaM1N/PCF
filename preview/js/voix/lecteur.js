@@ -19,6 +19,44 @@ export const VITESSES = { arbitre: 1, commentateur: 1.4, commentatrice: 1.65, sp
 // Quelques répliques jouées plus vite que leur rôle (18 novembre, demande du porteur du projet : Roland qui hurle « le Chiromancien
 // est en feu » parlait trop lentement ; « un vrai magicien » aussi).
 export const VITESSES_REPLIQUE = { commentateur_perso_chiromancien_feu_01: 1.8, commentateur_perso_chiromancien_victoire_02: 1.8 };
+// (5 décembre, demande du porteur du projet) Les répliques du 5 décembre, plus lentes que les précédentes : au moins 15 % plus vite
+// que leur rôle, davantage pour les plus lentes (mesuré sur la parole seule).
+const VITESSES_5_DECEMBRE = {
+  commentateur_craquage_15: 1.61,
+  commentateur_craquage_15_f: 1.61,
+  commentateur_serie_contre_28: 1.61,
+  commentateur_serie_contre_28_f: 1.61,
+  commentateur_serie_contre_29: 1.61,
+  commentateur_serie_contre_29_f: 1.61,
+  commentateur_serie_contre_30: 1.61,
+  commentateur_serie_contre_30_f: 1.61,
+  commentateur_duel_esprits_24: 1.61,
+  commentateur_clignotant_01: 1.61,
+  commentateur_clignotant_01_f: 1.61,
+  commentateur_deux_signes_01: 1.96,
+  commentateur_deux_signes_02: 1.71,
+  commentateur_deux_signes_02_f: 1.61,
+  commentateur_divers_18: 1.61,
+  commentateur_divers_19: 1.96,
+  commentateur_premier_point_perdu_05: 1.61,
+  commentateur_premier_point_perdu_05_f: 1.61,
+  commentatrice_craquage_13: 1.9,
+  commentatrice_serie_contre_05: 1.91,
+  commentatrice_serie_contre_05_f: 1.9,
+  commentatrice_serie_contre_30: 1.99,
+  commentatrice_serie_contre_31: 1.9,
+  commentatrice_serie_contre_31_f: 1.9,
+  commentatrice_serie_contre_32: 1.9,
+  commentatrice_serie_contre_33: 1.9,
+  commentatrice_serie_contre_33_f: 1.9,
+  commentatrice_serie_contre_34: 1.9,
+  commentatrice_serie_contre_34_f: 1.9,
+  commentatrice_duel_esprits_17: 1.9,
+  commentatrice_duel_esprits_18: 1.9,
+  commentatrice_premier_point_perdu_06: 1.9,
+  commentatrice_premier_point_perdu_06_f: 1.9,
+};
+Object.assign(VITESSES_REPLIQUE, VITESSES_5_DECEMBRE);
 export const vitesseDe = r => VITESSES_REPLIQUE[r.id] ?? VITESSES[r.role] ?? 1;
 
 const synth = typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null;
