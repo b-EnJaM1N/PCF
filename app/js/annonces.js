@@ -7,7 +7,7 @@
 // Ils parlent toujours du joueur côté jaune (celui qui tient le téléphone) : « il » ou « elle ».
 import { COTE, ecartRequis, pointDecisif, issueSmash, plafondSet, setDecisif, egaliteFinDeSet } from "./regles.js";
 import { lectureReussie, lectureRatee, indiceImprevisibilite } from "./analyse.js";
-import { nouveauFeu, noterFeu } from "./effets.js";
+import { nouveauFeu, noterFeu, feuDe } from "./effets.js";
 import {
   replique, repliqueScore, repliquePartout, ORDINAUX, slug,
   POOLS, ligneMoment, DIALOGUES_IDS, ligneDialogue, ligneSpeaker, nbSpeaker, ligneJournaliste, CATALOGUE,
@@ -56,7 +56,8 @@ const CONDITIONS = {
   premier_point: c => c.premierPoint, depart_rate: c => c.departRate, kolodrov: c => c.kolodrov,
   onze_zero: c => c.onzeZero, serie6: c => c.serie6, serie4: c => c.serie4, pile4: c => c.pile4, trois_zero: c => c.troisZero, cinq_egalites: c => c.cinqEgalites,
   apres_egalites: c => c.apresEgalites, varie: c => c.varie, mene: c => c.mene,   // (5 novembre)
-  flocons: (c, e) => e.flocons,   // (5 décembre : les flocons à l'écran : contre un bot de Noël, les 24 et 25 décembre)
+  flocons: (c, e) => e.flocons,
+  adv_flamme: c => c.advFlamme, deuxieme_balle: c => c.deuxiemeBalle,   // (5 décembre : la main adverse en flammes ; la 2e balle de set ratée du set)   // (5 décembre : les flocons à l'écran : contre un bot de Noël, les 24 et 25 décembre)
   serre: c => c.serre, outsider_moi: (c, e) => e.outsider === 0, egalite: c => c.egalite,   // (19 novembre : un match perdu de peu ; perdu en étant le moins bien classé)
   balle_match: c => c.balleMatch, balle_contre: c => c.balleContre, balle_pour: c => !c.balleContre, quatorze: c => c.quatorze, quinze: c => c.quinze, gagne: c => c.gagne, perdu: c => c.gagne === false, trois_zero_debut: c => c.troisZeroDebut, soir: c => !!c.soir, jour: c => c.soir === false, en_finale: (c, e) => enFinale(e), quatorze_finale: (c, e) => c.quatorze && enFinale(e), sans_set_perdu: c => c.sansSetPerdu, troisieme_set: c => c.troisiemeSet, ciseau_retourne: c => c.ciseauRetourne, un_partout: c => c.unPartout, finale: c => c.finale,
   // L'enjeu du match (voir niveauEnjeu) : les grandes phrases sont réservées aux grands matchs.
@@ -94,7 +95,7 @@ export function feuDuCoup(coups) {
   for (const x of coups) chg = noterFeu(e, x.gagnant);
   // (flamme : la petite flamme apparaît, 6 points de suite, pour le joueur aux répliques personnalisées ; 18 novembre)
   const prend = (j, niv) => chg.some(k => k.joueur === j && k.a >= niv && k.de < niv);
-  return { allume: prend(0, 3), flamme: [prend(0, 2), prend(1, 2)], eteint: chg.some(k => k.de >= 2 && k.a === 0) };
+  return { allume: prend(0, 3), flamme: [prend(0, 2), prend(1, 2)], eteint: chg.some(k => k.de >= 2 && k.a === 0), niveau: [feuDe(e, 0), feuDe(e, 1)] };
 }
 
 // Le signe abîmé (18 novembre) : le perdant du dernier coup a joué un signe abîmé plus tôt dans le set par un smash gagnant
@@ -120,7 +121,8 @@ function choisir(etat, moment, ctx = {}, rng = Math.random) {
     // (une série : les répliques écrites pour sa longueur, 8 voulant dire « 8 ou plus » ; un set gagné de 5 points : seulement « net »)
     && (e.long === undefined || e.long === ctx.longueur || (e.long === 8 && ctx.longueur >= 8)) && (!ctx.net5 || e.net)
     && (!ctx.smashAdv || !e.deMoi)   // (le smash de l'adversaire : pas les phrases qui parlent du smasheur comme de moi)
-    && (!e.huit || ctx.huitPartout));   // (« Huit partout » : seulement à 8-8, pas à 5-5 dans un set de 7 ; 24 novembre)
+    && (!e.huit || ctx.huitPartout)   // (« Huit partout » : seulement à 8-8, pas à 5-5 dans un set de 7 ; 24 novembre)
+    && (!e.point || (e.point === "gagne") === !!ctx.pointGagne));   // (5 décembre : une réplique pour un point gagné, ou perdu)   // (« Huit partout » : seulement à 8-8, pas à 5-5 dans un set de 7 ; 24 novembre)
   // Seulement ce qu'on peut entendre : une réplique enregistrée (etat.audible) et, pendant l'échange (ctx.court), assez courte
   // pour être dite (voir REPLIQUE_COURTE dans app.js) ; sinon, une autre réplique plutôt qu'un silence.
   const ligne = e => ligneMoment(e, { genre: etat.genre, signe: ctx.signe ?? 0, signeAdv: ctx.signeAdv ?? 0 });
@@ -257,6 +259,8 @@ export function annoncerCoup(match, evt, etat, { recents = [], auto = false, sma
       const ggpp = decisifs.length >= 4 && decisifs.slice(-4).map(x => x.gagnant).join() === "0,0,1,1";
       const cadrage = g === 0 && decisifs.length >= 2 && decisifs[decisifs.length - 2].gagnant === 0 && decisifs[decisifs.length - 2].a === 2 && dernier.a === 0;
       const feu = feuDuCoup(c);
+      // (5 décembre) les balles de set ratées dans le set (pour « une deuxième occasion vendangée »)
+      if (evt.balleAvant?.joueur === 0 && evt.balleAvant.type === "set" && g === 1) etat.ballesSetRatees = (etat.ballesSetRatees || 0) + 1;
       etat.persoFeuIci = persoFeu(etat, feu);   // (la main du joueur aux répliques personnalisées s'enflamme : voir plus bas)
       let ab = null;
       const longTente = n >= 60 && !etat.longDit;
@@ -279,7 +283,7 @@ export function annoncerCoup(match, evt, etat, { recents = [], auto = false, sma
       } else if (prolongations) {
         moment = "prolongations"; etat.dejaSet.add("prolongations");
       } else if (evt.balleAvant && evt.balleAvant.joueur !== g && peutCommenter(3, 0.5)) {
-        moment = evt.balleAvant.joueur === 0 ? "craquage" : "balle_sauvee"; ctx.quand = evt.balleAvant.type;
+        moment = evt.balleAvant.joueur === 0 ? "craquage" : "balle_sauvee"; ctx.quand = evt.balleAvant.type; ctx.deuxiemeBalle = etat.ballesSetRatees === 2;
         if (moment === "balle_sauvee" && evt.balleAvant.type === "match" && rng() < 0.5) moment = "main_legendaire";
       } else if (g === 0 && etat.ecartMin <= -4 && (a - b) - etat.ecartMin >= 3 && a - b >= -1 && peutCommenter(3, 0.5)) {
         // La remontée (4 novembre : on ne l'entendait presque jamais, il fallait revenir à égalité après 4 points de retard) :
@@ -309,7 +313,7 @@ export function annoncerCoup(match, evt, etat, { recents = [], auto = false, sma
       } else if (g === 0 && !etat.troisPierres && troisMemeSigne(c) !== null && rng() < 0.7) {
         moment = ["trois_pierres", "trois_ciseaux", "trois_feuilles"][troisMemeSigne(c)]; etat.troisPierres = true;   // (une fois par match)
       } else if (etat.serie.n >= 3 && peutCommenter(3) && rng() < (etat.serie.n === 3 ? 0.4 : 0.75)) {   // une réplique par longueur de série
-        moment = g === 0 ? "serie_pour" : "serie_contre"; ctx.longueur = etat.serie.n; ctx.serie6 = etat.serie.n === 6; ctx.pile4 = etat.serie.n === 4;
+        moment = g === 0 ? "serie_pour" : "serie_contre"; ctx.advFlamme = feu.niveau[1] >= 2; ctx.longueur = etat.serie.n; ctx.serie6 = etat.serie.n === 6; ctx.pile4 = etat.serie.n === 4;
       } else if (auto && peutCommenter(4) && rng() < 0.6) {
         moment = "temps_ecoule"; ctx.balleMatch = evt.balleAvant?.type === "match";
       } else if (etat.obstine && c[n - 1].a !== c[n - 2].a && peutCommenter(2) && rng() < 0.2) {   // (une seule réplique : pas trop souvent)
@@ -348,13 +352,18 @@ export function annoncerCoup(match, evt, etat, { recents = [], auto = false, sma
         moment = "quatre_meme"; etat.dejaSet.add("quatre_meme");
       } else if (cadrage && !etat.cadrageDit && peutCommenter(3) && rng() < 0.35) {
         moment = "cadrage"; etat.cadrageDit = true;
+      } else if (g === 0 && dernier.a === 0 && n >= 3 && c[n - 2].gagnant === 1 && c[n - 3].gagnant === 1 && c[n - 2].a === c[n - 3].a && c[n - 2].a !== 0
+        && !etat.clignotantDit && peutCommenter(3) && rng() < 0.5) {
+        moment = "clignotant"; etat.clignotantDit = true;   // (5 décembre : deux points perdus avec le même signe, puis gagné à Pierre ; une fois par match)
+      } else if (g === 0 && n >= 2 && c[n - 2].gagnant === 0 && c[n - 2].a !== dernier.a && !etat.dejaSet.has("deux_signes") && peutCommenter(4) && rng() < 0.08) {
+        moment = "deux_signes"; etat.dejaSet.add("deux_signes");   // (5 décembre : deux points gagnés de suite avec deux signes différents ; une fois par set au plus)
       } else if (g === 0 && serieAvant.joueur === 1 && serieAvant.n === 1 && peutCommenter(4) && rng() < 0.03) {
         moment = "riposte";   // (un point repris juste après en avoir perdu un)
       } else if (g === 0 && etat.beauSet < 3 && etat.dernierMoment !== "beau_coup" && peutCommenter(3) && rng() < (ctx.ciseauRetourne ? 0.5 : 0.04)) {
         moment = "beau_coup"; etat.beauSet++;   // un beau coup, selon le signe gagnant (quand rien d'autre n'est à dire ; 0,04 au lieu de 0,15 depuis le 5 novembre, pour laisser la place aux nouvelles situations)
       } else if (peutCommenter(6) && rng() < 0.03) {
         // (5 novembre) quand rien d'autre n'est à dire, rarement : une réplique générale
-        moment = "divers"; ctx.varie = n >= 3 && new Set(c.slice(n - 3).map(x => x.a)).size === 3; ctx.mene = a < b;
+        moment = "divers"; ctx.pointGagne = g === 0; ctx.varie = n >= 3 && new Set(c.slice(n - 3).map(x => x.a)).size === 3; ctx.mene = a < b;
       }
       // (19 novembre, bibliothèque du porteur du projet) Quand rien d'autre n'est dit : vers le 15e coup, « On assiste à un
       // véritable combat de titans ! » / « Ils jouent depuis deux minutes, Roland. » (4 fois sur 10, une fois par match) ; sur un
@@ -376,7 +385,7 @@ export function annoncerCoup(match, evt, etat, { recents = [], auto = false, sma
     }
     // Le public applaudit une série de 4 points d'affilée (puis 8, 12…), mais se tait avant une balle de match.
     if (!evt.finSet && etat.serie.n % 4 === 0 && !(evt.balleApres && evt.balleApres.type === "match")) pub = "serie";
-    if (evt.finSet) { etat.ecartMin = 0; etat.serieMaxSet = [0, 0]; etat.dejaSet.clear(); etat.beauSet = 0; etat.egalisations = 0; }
+    if (evt.finSet) { etat.ecartMin = 0; etat.serieMaxSet = [0, 0]; etat.dejaSet.clear(); etat.beauSet = 0; etat.egalisations = 0; etat.ballesSetRatees = 0; }
   }
   // Sur une égalité, il peut aussi avoir changé de signe : on n'attend plus.
   if (evt.egalite && etat.obstine && n >= 2 && c[n - 1].a !== c[n - 2].a) etat.obstine = false;

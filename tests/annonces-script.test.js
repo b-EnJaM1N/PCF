@@ -506,15 +506,19 @@ test("l'ouverture de Kolodrov : après le 3e coup, ouverture Pierre, Feuille, Ci
 test("le feu des mains pour les commentateurs : ma main prend feu à 8 points de suite, une flamme qui s'éteint", async () => {
   const { feuDuCoup } = await import("../app/js/annonces.js");
   const g = s => [...s].map(x => ({ gagnant: x === "=" ? null : +x }));
-  assert.deepEqual(feuDuCoup(g("0000000")), { allume: false, flamme: [false, false], eteint: false });
-  assert.deepEqual(feuDuCoup(g("00000000")), { allume: true, flamme: [false, false], eteint: false });     // 8 points de suite
-  assert.deepEqual(feuDuCoup(g("000000000")), { allume: false, flamme: [false, false], eteint: false });   // (seulement au moment où elle prend)
-  assert.deepEqual(feuDuCoup(g("000000")), { allume: false, flamme: [true, false], eteint: false });     // la petite flamme (pour le Chiromancien)
-  assert.deepEqual(feuDuCoup(g("111111")), { allume: false, flamme: [false, true], eteint: false });
-  assert.deepEqual(feuDuCoup(g("1111111")), { allume: false, flamme: [false, false], eteint: false });     // (l'adversaire : pas « Il est en feu »)
-  assert.deepEqual(feuDuCoup(g("0000001")), { allume: false, flamme: [false, false], eteint: true });      // la flamme (6 points) s'éteint
-  assert.deepEqual(feuDuCoup(g("00001")), { allume: false, flamme: [false, false], eteint: false });       // (la fumée seulement : on ne dit rien)
-  assert.deepEqual(feuDuCoup(g("1111110")), { allume: false, flamme: [false, false], eteint: true });      // chez l'adversaire aussi
+  const feu = coups => { const { niveau, ...r } = feuDuCoup(coups); return r; };   // (le niveau de chaque main : testé à part)
+  // (5 décembre) le niveau du feu de chaque main (la main adverse en flammes : « La main adverse brûle… »)
+  assert.deepEqual(feuDuCoup(g("111111")).niveau, [0, 2]);
+  assert.deepEqual(feuDuCoup(g("00001")).niveau, [0, 0]);
+  assert.deepEqual(feu(g("0000000")), { allume: false, flamme: [false, false], eteint: false });
+  assert.deepEqual(feu(g("00000000")), { allume: true, flamme: [false, false], eteint: false });     // 8 points de suite
+  assert.deepEqual(feu(g("000000000")), { allume: false, flamme: [false, false], eteint: false });   // (seulement au moment où elle prend)
+  assert.deepEqual(feu(g("000000")), { allume: false, flamme: [true, false], eteint: false });     // la petite flamme (pour le Chiromancien)
+  assert.deepEqual(feu(g("111111")), { allume: false, flamme: [false, true], eteint: false });
+  assert.deepEqual(feu(g("1111111")), { allume: false, flamme: [false, false], eteint: false });     // (l'adversaire : pas « Il est en feu »)
+  assert.deepEqual(feu(g("0000001")), { allume: false, flamme: [false, false], eteint: true });      // la flamme (6 points) s'éteint
+  assert.deepEqual(feu(g("00001")), { allume: false, flamme: [false, false], eteint: false });       // (la fumée seulement : on ne dit rien)
+  assert.deepEqual(feu(g("1111110")), { allume: false, flamme: [false, false], eteint: true });      // chez l'adversaire aussi
 });
 
 test("le point décisif : à 14 partout du set décisif, puis après le 15e point (finale : deux répliques de Roland)", () => {

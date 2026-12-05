@@ -118,7 +118,7 @@ restent lus par la voix de synthèse.
 | `arbitre_partout_dix_neuf_01.mp3` | Dix-neuf partout. Deux points d'écart. |
 | `arbitre_partout_vingt_01.mp3` | Vingt partout. Deux points d'écart. |
 
-## Commentateur — vif, enthousiaste, plein de références (1407 répliques)
+## Commentateur — vif, enthousiaste, plein de références (1425 répliques)
 
 | Fichier | Texte |
 |---|---|
@@ -146,6 +146,8 @@ restent lus par la voix de synthèse.
 | `commentateur_craquage_13_f.mp3` | Aïe ! Elle se prend les pieds dans le tapis, là ! |
 | `commentateur_craquage_14.mp3` | Oula, il avait le set dans les mains ! |
 | `commentateur_craquage_14_f.mp3` | Oula, elle avait le set dans les mains ! |
+| `commentateur_craquage_15.mp3` | Il vendange une deuxième occasion de conclure ! |
+| `commentateur_craquage_15_f.mp3` | Elle vendange une deuxième occasion de conclure ! |
 | `commentateur_main_legendaire_01.mp3` | La main du siècle ! |
 | `commentateur_main_legendaire_02.mp3` | Une main pour l'histoire ! |
 | `commentateur_main_legendaire_03.mp3` | La main du destin ! |
@@ -306,6 +308,12 @@ restent lus par la voix de synthèse.
 | `commentateur_serie_contre_25_f.mp3` | L'adversaire déroule, et elle subit ! |
 | `commentateur_serie_contre_26.mp3` | Aïe, la série noire continue ! |
 | `commentateur_serie_contre_27.mp3` | Il y a des jours où la main ne répond plus. |
+| `commentateur_serie_contre_28.mp3` | Il n'y arrive plus ! Il pédale dans la semoule depuis plusieurs coups ! |
+| `commentateur_serie_contre_28_f.mp3` | Elle n'y arrive plus ! Elle pédale dans la semoule depuis plusieurs coups ! |
+| `commentateur_serie_contre_29.mp3` | Oh là là, il a le capot qui fume ! |
+| `commentateur_serie_contre_29_f.mp3` | Oh là là, elle a le capot qui fume ! |
+| `commentateur_serie_contre_30.mp3` | Il est dans le dur ! Il souffre, il souffre ! |
+| `commentateur_serie_contre_30_f.mp3` | Elle est dans le dur ! Elle souffre, elle souffre ! |
 | `commentateur_obstination_01_pierre.mp3` | Troisième Pierre d'affilée ! C'est audacieux ! |
 | `commentateur_obstination_01_ciseaux.mp3` | Troisièmes Ciseaux d'affilée ! C'est audacieux ! |
 | `commentateur_obstination_01_feuille.mp3` | Troisième Feuille d'affilée ! C'est audacieux ! |
@@ -353,6 +361,7 @@ restent lus par la voix de synthèse.
 | `commentateur_duel_esprits_21.mp3` | Les deux adversaires sont sur le fil, ils se regardent droit dans les yeux ! |
 | `commentateur_duel_esprits_22.mp3` | Ils se neutralisent encore ! |
 | `commentateur_duel_esprits_23.mp3` | Oula, personne ne passe ! |
+| `commentateur_duel_esprits_24.mp3` | Les deux mains s'efforcent d'occuper le terrain ! |
 | `commentateur_lecture_subie_01.mp3` | Le bluff du siècle ! L'autre n'a pas cillé ! |
 | `commentateur_lecture_reussie_01.mp3` | Il l'attendait ! Il l'attendait ! |
 | `commentateur_lecture_reussie_01_f.mp3` | Elle l'attendait ! Elle l'attendait ! |
@@ -846,6 +855,11 @@ restent lus par la voix de synthèse.
 | `commentateur_riposte_05.mp3` | Pas le temps de gamberger, il recolle aussitôt ! |
 | `commentateur_riposte_05_f.mp3` | Pas le temps de gamberger, elle recolle aussitôt ! |
 | `commentateur_riposte_06.mp3` | Coup pour coup ! Quel duel ! |
+| `commentateur_clignotant_01.mp3` | Il a mis le clignotant et s'est sagement rangé à Pierre ! |
+| `commentateur_clignotant_01_f.mp3` | Elle a mis le clignotant et s'est sagement rangée à Pierre ! |
+| `commentateur_deux_signes_01.mp3` | Oh, la virgule ! La virgule qui mystifie la main d'en face ! |
+| `commentateur_deux_signes_02.mp3` | Magnifiquement joué ! Il a enrhumé la main adverse ! |
+| `commentateur_deux_signes_02_f.mp3` | Magnifiquement joué ! Elle a enrhumé la main adverse ! |
 | `commentateur_cadrage_01.mp3` | Cadrage avec la Feuille et débordement avec la Pierre ! |
 | `commentateur_cadrage_02.mp3` | La Feuille pour fixer, la Pierre pour conclure ! Du grand classique ! |
 | `commentateur_cadrage_03.mp3` | Oh, le une-deux parfait ! |
@@ -917,12 +931,16 @@ restent lus par la voix de synthèse.
 | `commentateur_divers_16.mp3` | Il a joué sa carte… enfin, sa main ! |
 | `commentateur_divers_16_f.mp3` | Elle a joué sa carte… enfin, sa main ! |
 | `commentateur_divers_17.mp3` | Le destin vient de choisir son camp ! |
+| `commentateur_divers_18.mp3` | Très beau point en transition ! |
+| `commentateur_divers_19.mp3` | Oh, le point casquette ! |
 | `commentateur_premier_point_perdu_01.mp3` | Premier point pour l'adversaire ! Rien n'est joué ! |
 | `commentateur_premier_point_perdu_02.mp3` | Il se fait surprendre ! |
 | `commentateur_premier_point_perdu_02_f.mp3` | Elle se fait surprendre ! |
 | `commentateur_premier_point_perdu_03.mp3` | Ce n'est qu'un point ! Le match est long ! |
 | `commentateur_premier_point_perdu_04.mp3` | Oula, il démarre au ralenti ! |
 | `commentateur_premier_point_perdu_04_f.mp3` | Oula, elle démarre au ralenti ! |
+| `commentateur_premier_point_perdu_05.mp3` | Il est parti la fleur au fusil ! |
+| `commentateur_premier_point_perdu_05_f.mp3` | Elle est partie la fleur au fusil ! |
 | `commentateur_presentation_direct_01.mp3` | Bienvenue ! Nous sommes en direct du court central. Mesdames et messieurs, bonsoir ! |
 | `commentateur_presentation_direct_02.mp3` | Bienvenue ! Nous sommes en direct du court central. Mesdames et messieurs, bonjour ! |
 | `commentateur_presentation_direct_03.mp3` | Nous sommes en direct du court central. Bonsoir ! |
@@ -1530,7 +1548,7 @@ restent lus par la voix de synthèse.
 | `commentateur_dialogue_accueil_troisieme_01_f.mp3` | Troisième match ! Mesdames et messieurs, une habituée est en train de naître ! |
 | `commentateur_dialogue_accueil_fin_troisieme_01.mp3` | Trois matchs ! Les jetons, les défis du jour et la boutique sont ouverts ! |
 
-## Commentatrice — glaciale, cinglante, jamais impressionnée (1205 répliques)
+## Commentatrice — glaciale, cinglante, jamais impressionnée (1218 répliques)
 
 | Fichier | Texte |
 |---|---|
@@ -1549,6 +1567,7 @@ restent lus par la voix de synthèse.
 | `commentatrice_craquage_10_f.mp3` | L'enjeu la paralyse. Ça se voit d'ici. |
 | `commentatrice_craquage_11.mp3` | Tout était bien… sauf le dernier geste. |
 | `commentatrice_craquage_12.mp3` | Le bras a tremblé au moment de conclure. |
+| `commentatrice_craquage_13.mp3` | Encore une occasion vendangée. |
 | `commentatrice_main_legendaire_01.mp3` | Je note l'heure. Pour les archives. |
 | `commentatrice_main_legendaire_02.mp3` | Dinguerie ! Comme disent les jeunes. |
 | `commentatrice_main_legendaire_03.mp3` | C'est un vrai banger. Comme disent les jeunes. |
@@ -1587,8 +1606,8 @@ restent lus par la voix de synthèse.
 | `commentatrice_serie_contre_02.mp3` | Muscle ton jeu, Robert. Muscle ton jeu. |
 | `commentatrice_serie_contre_03.mp3` | Jusqu'ici, tout va bien… jusqu'ici. |
 | `commentatrice_serie_contre_04.mp3` | Sur un malentendu, ça peut marcher. |
-| `commentatrice_serie_contre_05.mp3` | Sa maison brûle, et il regarde ailleurs. |
-| `commentatrice_serie_contre_05_f.mp3` | Sa maison brûle, et elle regarde ailleurs. |
+| `commentatrice_serie_contre_05.mp3` | La main adverse brûle, et il regarde ailleurs. |
+| `commentatrice_serie_contre_05_f.mp3` | La main adverse brûle, et elle regarde ailleurs. |
 | `commentatrice_serie_contre_06.mp3` | Il faudrait peut-être arrêter pour aujourd'hui. |
 | `commentatrice_serie_contre_07.mp3` | Son adversaire connaît maintenant son jeu par cœur. |
 | `commentatrice_serie_contre_08.mp3` | Une série noire. Absolument magnifique. |
@@ -1621,6 +1640,14 @@ restent lus par la voix de synthèse.
 | `commentatrice_serie_contre_28.mp3` | Il cherche des solutions. Il n'en trouve pas. |
 | `commentatrice_serie_contre_28_f.mp3` | Elle cherche des solutions. Elle n'en trouve pas. |
 | `commentatrice_serie_contre_29.mp3` | Il va falloir sortir de ce trou. Vite. |
+| `commentatrice_serie_contre_30.mp3` | Allez, à dégager, voie 12. Bonsoir tout le monde. |
+| `commentatrice_serie_contre_31.mp3` | Il est en train de manger la feuille de match, là. |
+| `commentatrice_serie_contre_31_f.mp3` | Elle est en train de manger la feuille de match, là. |
+| `commentatrice_serie_contre_32.mp3` | Encore une occasion vendangée. |
+| `commentatrice_serie_contre_33.mp3` | Il est complètement aux fraises. |
+| `commentatrice_serie_contre_33_f.mp3` | Elle est complètement aux fraises. |
+| `commentatrice_serie_contre_34.mp3` | Encore une sortie très hasardeuse. Il accumule les bourdes. |
+| `commentatrice_serie_contre_34_f.mp3` | Encore une sortie très hasardeuse. Elle accumule les bourdes. |
 | `commentatrice_obstination_01_pierre.mp3` | Encore Pierre. C'est de la provocation. |
 | `commentatrice_obstination_01_ciseaux.mp3` | Encore Ciseaux. C'est de la provocation. |
 | `commentatrice_obstination_01_feuille.mp3` | Encore Feuille. C'est de la provocation. |
@@ -1672,6 +1699,8 @@ restent lus par la voix de synthèse.
 | `commentatrice_duel_esprits_14.mp3` | Deux murs face à face. |
 | `commentatrice_duel_esprits_15.mp3` | Deux esprits qui se lisent. Ou deux esprits qui ne lisent rien. |
 | `commentatrice_duel_esprits_16.mp3` | On pourrait jouer comme ça toute la nuit. Je préférerais pas. |
+| `commentatrice_duel_esprits_17.mp3` | Les deux mains jouent la possession. |
+| `commentatrice_duel_esprits_18.mp3` | Aucune des deux mains ne veut se livrer. |
 | `commentatrice_lecture_subie_01.mp3` | Lu comme un livre ouvert. |
 | `commentatrice_lecture_subie_02.mp3` | Trop prévisible. |
 | `commentatrice_lecture_subie_03.mp3` | Ses tics sont en train de le trahir. |
@@ -2103,6 +2132,8 @@ restent lus par la voix de synthèse.
 | `commentatrice_premier_point_perdu_03.mp3` | Ça commence mal. On a déjà vu pire. Rarement. |
 | `commentatrice_premier_point_perdu_04.mp3` | Un peu de retard à l'allumage. |
 | `commentatrice_premier_point_perdu_05.mp3` | Un point. Ce n'est rien. Sauf si ça continue. |
+| `commentatrice_premier_point_perdu_06.mp3` | Il est en mode diesel. |
+| `commentatrice_premier_point_perdu_06_f.mp3` | Elle est en mode diesel. |
 | `commentatrice_monique_porte_bonheur_01.mp3` | La Pierre. Elle ne bouge jamais. Comme mes convictions. |
 | `commentatrice_monique_porte_bonheur_02.mp3` | Les Ciseaux. Parce qu'ils découpent les ambitions de l'adversaire. |
 | `commentatrice_avant_seul_01.mp3` | Ce soir, il n'y aura qu'un vainqueur. Et probablement un mauvais perdant. |
