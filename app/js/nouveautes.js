@@ -34,7 +34,8 @@
 // (17 novembre au soir : les records des face-à-face ouverts à tous, accord du porteur du projet.)
 // (18 novembre au soir : le replay, avec la palette et les temps forts, ouvert à tous, accord du porteur du projet.)
 // (19 novembre : le volet ouvert à tous, pour avoir l'avis des testeurs, accord du porteur du projet.)
-export const OUVERTES = new Set(["serie", "fantome", "fil", "poules", "avis", "fiche", "effets", "dossard", "invitations", "classementCercle", "pageCercle", "records", "routines", "recordsFaceAFace", "replay", "volet", "creneaux", "hymne", "coeur", "club"]);
+// (5 décembre : la bulle « 🟢 N en ligne » ouverte à tous, à partir de 2 joueurs en ligne, choix du porteur du projet.)
+export const OUVERTES = new Set(["serie", "fantome", "fil", "poules", "avis", "fiche", "effets", "dossard", "invitations", "classementCercle", "pageCercle", "records", "routines", "recordsFaceAFace", "replay", "volet", "creneaux", "hymne", "coeur", "club", "enLigne"]);
 
 export function versionDeTest(loc = typeof location !== "undefined" ? location : null) {
   if (!loc) return false;

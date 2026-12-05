@@ -6,7 +6,7 @@ Appli : https://handslam.fr/ · version de test : https://handslam.fr/preview/ �
 l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie inconnue restante : des groupes qui ne connaissent pas
 le porteur du projet jouent-ils entre eux dans la durée ?
 
-**Où on en est (4 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+**Où on en est (5 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
 - **Matchs non comptés corrigés (4 décembre)** : un match ne s'enregistrait qu'à la fin de la séquence d'après-match (cri,
   poignée de main, statistiques) ; en enchaînant un autre match avant, il était perdu (case de l'Avent non ouverte chez un testeur,
   compteurs, trophées, défis, jetons). Désormais tout s'enregistre dès le dernier point (`enregistrerFin` dans app.js). Les chiffres
@@ -23,6 +23,10 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   « Une seule bague. Un seul Champion de Noël. Ce sera toi ? », les autres récompenses à déplier). **Récompenses ajoutées pour
   le 1er : le poignet brodé à son pseudo (`gants-brodes.js`) et un chant de supporters à son nom (`chants-perso.js`, ElevenLabs
   Music) : à fabriquer à la main début janvier, une fois le Champion connu.**
+- **5 décembre** : aucun compte créé ces derniers jours (requête sur `profils.cree_le`, sans les bots) ; normal sans promotion,
+  à relancer la semaine après la sortie sur le Play Store pour comparer. Idée du nom de la fiche notée dans « À faire en priorité ».
+- **5 décembre** : la bulle « 🟢 N en ligne » de l'en-tête ouverte à tous (choix du porteur du projet), **seulement à partir de 2
+  joueurs en ligne**, et visible sur téléphone (plus petite, entre le logo et les jetons).
 - **Calendrier des vidéos (pas encore arrêté)** : celui du 4 décembre avait des jours de la semaine faux (le 7 décembre est un
   lundi). **Décision du 5 décembre : pas d'annonce publique du Challenge de Noël tant que l'appli n'est pas sûre d'être sur le
   Play Store** (demande de production vers le 10 décembre, examen de Google jusqu'à 7 jours). Calendrier à refaire en fonction.
@@ -121,6 +125,12 @@ faut beaucoup de joueurs ; en attendant, on garde le barème actuel (plancher à
    - **À la sortie publique** : la vidéo de présentation pour la fiche du Play Store (champ « Vidéo », lien YouTube au format
      watch?v=…), avec un écran de fin « Disponible sur le Play Store et sur handslam.fr » au lieu de « Bientôt sur le Play
      Store » ; voir si une version horizontale s'affiche mieux sur la fiche.
+   - **À la sortie publique, à rediscuter** (5 décembre, idée de Claude, rien de décidé) : mettre « Pierre Feuille Ciseaux » dans le
+     **nom** de la fiche (ex. « HandSlam : Pierre Feuille Ciseaux » au lieu de « HandSlam : temple du chifoumi »). Pourquoi : les
+     petites applis de pierre-feuille-ciseaux aux milliers de téléchargements portent ce mot dans leur nom, c'est ce qui pèse le
+     plus dans la recherche du Play Store (le mot est déjà dans la description depuis le 2 décembre). Changeable à tout moment
+     (revu par Google) ; c'est la marque, décision du porteur du projet. Plus tard : une fiche traduite en anglais, seulement si
+     l'appli l'est aussi.
 1. **Les nouveaux venus du site ne jouent pas** (30 novembre : 16 nouveaux du site en trois jours, 2 seulement touchent « Jouer mon
    premier match »). D'abord mesurer : une étape « a passé l'écran du logo » dans le parcours (anonyme), pour savoir si l'écran
    « Touche l'écran pour entrer » les fait partir ; puis améliorer l'accueil selon le résultat.

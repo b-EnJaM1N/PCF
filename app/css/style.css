@@ -971,7 +971,16 @@ body[data-decouverte="3"] [data-palier="5"] { display: none !important; }
   header .marque h1 { display: block; font-size: 1.05rem; letter-spacing: .02em; position: relative; z-index: 3; }   /* (4 décembre : au-dessus du bonnet et du décor, sinon le haut des lettres était coupé) */
   header .marque .rule { display: none; }
 }
-@media (max-width: 440px) { header .en-ligne { display: none; } }
+/* (5 décembre, demande du porteur du projet) Sur téléphone, la bulle reste, en plus petit, entre le logo et les jetons ; elle ne
+   s'efface que sur les plus petits écrans. */
+@media (max-width: 440px) {
+  header .en-ligne { font-size: .76rem; padding: 3px 6px; }
+  header:has(.en-ligne:not([hidden])) .haut-droite { gap: 4px; }
+  header:has(.en-ligne:not([hidden])) .haut-droite .icone { padding: 5px 5px; font-size: 1.1rem; }
+  header:has(.en-ligne:not([hidden])) .jetons-haut { padding: 4px 7px; font-size: .8rem; }
+  header:has(.en-ligne:not([hidden])) { gap: 6px; }
+}
+@media (max-width: 370px) { header .en-ligne { display: none !important; } }
 
 /* Le pseudo proposé sur l'écran de fin (tant que le joueur n'en a pas) */
 .nom-fin { margin: 12px 0; padding: 12px; border: 1px solid var(--me); border-radius: 10px; }

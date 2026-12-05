@@ -4011,7 +4011,7 @@ compterVisite(envoyerVisite, premiereFois, envoyerParcours);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) compterVisite(envoyerVisite, false, envoyerParcours); });   // (appli restée ouverte jusqu'au lendemain)
 
 // ---------------------------------------------------------------- la bulle « 🟢 N en ligne » (26 novembre ; en-ligne.js)
-// Toutes les versions se signalent ; la bulle ne s'affiche que sur la version de test pour l'instant (nouveautes.js « enLigne »).
+// Toutes les versions se signalent ; la bulle s'affiche pour tous depuis le 5 décembre, à partir de 2 joueurs en ligne.
 // (pas pour un navigateur piloté par un programme, comme les matchs d'essai du robot de mise en ligne)
 let enLigneN = 0;
 if (!navigator.webdriver) {
@@ -4019,7 +4019,7 @@ if (!navigator.webdriver) {
     suivreEnLigne(clientSupabase(), n => {
       enLigneN = n;
       if (!ouvert("enLigne")) return;
-      $("enLigneN").textContent = n; $("enLigne").hidden = !n;
+      $("enLigneN").textContent = n; $("enLigne").hidden = n < 2;   // (5 décembre : seulement à partir de 2, choix du porteur du projet)
       $("enLigne").setAttribute("aria-label", `${n} joueur${n > 1 ? "s" : ""} en ligne`);
     });
   } catch { /* hors ligne : pas de bulle */ }
