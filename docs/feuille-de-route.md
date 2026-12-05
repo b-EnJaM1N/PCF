@@ -27,6 +27,10 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   à relancer la semaine après la sortie sur le Play Store pour comparer. Idée du nom de la fiche notée dans « À faire en priorité ».
 - **5 décembre** : la bulle « 🟢 N en ligne » de l'en-tête ouverte à tous (choix du porteur du projet), **seulement à partir de 2
   joueurs en ligne**, et visible sur téléphone (plus petite, entre le logo et les jetons).
+- **5 décembre, commentaires** : « Les flocons tombent » seulement quand ils tombent ; « monumental » réenregistré (prononciation
+  dans `outils/voix.json`) ; 33 répliques du porteur du projet ajoutées (série perdue, mauvais départ, 2e balle de set ratée,
+  3 égalités, point casquette, nouveaux moments « clignotant » et « deux signes », « La main adverse brûle »), jouées plus vite
+  que les autres (`VITESSES_5_DECEMBRE` dans `voix/lecteur.js`), vitesse validée à l'écoute.
 - **Calendrier des vidéos (pas encore arrêté)** : celui du 4 décembre avait des jours de la semaine faux (le 7 décembre est un
   lundi). **Décision du 5 décembre : pas d'annonce publique du Challenge de Noël tant que l'appli n'est pas sûre d'être sur le
   Play Store** (demande de production vers le 10 décembre, examen de Google jusqu'à 7 jours). Calendrier à refaire en fonction.
