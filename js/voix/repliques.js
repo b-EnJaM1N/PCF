@@ -916,7 +916,7 @@ export const MOMENTS = {
   ],
   // L'ambiance des matchs pendant les fêtes (noel.js), de temps en temps, une fois par match au plus.
   noel_ambiance: [
-    { r: "c", t: "Les flocons tombent sur le court central, quelle ambiance !" },
+    { r: "c", t: "Les flocons tombent sur le court central, quelle ambiance !", si: "flocons" },   // (5 décembre : seulement quand ils tombent vraiment)
     { r: "d", t: "Même en décembre, le chifoumi ne prend pas de vacances." },
   ],
   // Le replay (replay.js ; 6 novembre, répliques validées par le porteur du projet) : pour lancer le replay, puis selon l'action
