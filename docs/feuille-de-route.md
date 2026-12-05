@@ -31,8 +31,7 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   dans `outils/voix.json`) ; 33 répliques du porteur du projet ajoutées (série perdue, mauvais départ, 2e balle de set ratée,
   3 égalités, point casquette, nouveaux moments « clignotant » et « deux signes », « La main adverse brûle »), jouées plus vite
   que les autres (`VITESSES_5_DECEMBRE` dans `voix/lecteur.js`), vitesse validée à l'écoute.
-- **La Une, lot en préparation (5 décembre, choix du porteur du projet ; il écrit des titres, puis Claude envoie la liste complète
-  à valider avant de coder)** : (1) sous le score, entre parenthèses, « (38 points · 7 min 12) » (durée réelle : heure de début
+- **La Une, lot fait le 5 décembre (liste des titres validée par le porteur du projet, avec ceux d'Antho)** : (1) sous le score, entre parenthèses, « (38 points · 7 min 12) » (durée réelle : heure de début
   à noter ; pour une Une du fil, la durée du duel sur le serveur) ; (2) « LA CLÉ DU MATCH » au lieu de « LE CHIFFRE » : la stat
   où le gagnant a fait la plus grosse différence, avec les chiffres des deux (smashs gagnants, réflexes lus, points après une
   égalité, points décisifs, balles converties ou sauvées, plus longue série ; sinon le chiffre marquant actuel) ; (3) titres :
