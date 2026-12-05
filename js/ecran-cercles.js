@@ -22,7 +22,7 @@ import { classementCercle, podiumCercle } from "./classement-cercle.js";
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const nomComplet = p => `${esc(p.pseudo)}<small>#${p.numero}</small>`;
-const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
+const pluriel = (n, mot) => `${n} ${n > 1 ? mot.split(" ").map(m => m + "s").join(" ") : mot}`;   // (« 135 duels officiels », « 7 autres amis »)
 
 // ctx : { compte, ouvrirOnglet(nom), defier(profil) → texte, surClassement(points ou null), lancerDuel(duel, profil),
 //         trophees(donnees) : trophées des cercles et tournois en ligne (voir titresEnLigne dans profil.js) }
