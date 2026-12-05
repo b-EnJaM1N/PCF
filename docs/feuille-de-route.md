@@ -25,6 +25,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   Music) : à fabriquer à la main début janvier, une fois le Champion connu.**
 - **5 décembre** : aucun compte créé ces derniers jours (requête sur `profils.cree_le`, sans les bots) ; normal sans promotion,
   à relancer la semaine après la sortie sur le Play Store pour comparer. Idée du nom de la fiche notée dans « À faire en priorité ».
+- **5 décembre** : la bulle « 🟢 N en ligne » de l'en-tête ouverte à tous (choix du porteur du projet), **seulement à partir de 2
+  joueurs en ligne**, et visible sur téléphone (plus petite, entre le logo et les jetons).
 - **Calendrier des vidéos (pas encore arrêté)** : celui du 4 décembre avait des jours de la semaine faux (le 7 décembre est un
   lundi). **Décision du 5 décembre : pas d'annonce publique du Challenge de Noël tant que l'appli n'est pas sûre d'être sur le
   Play Store** (demande de production vers le 10 décembre, examen de Google jusqu'à 7 jours). Calendrier à refaire en fonction.
