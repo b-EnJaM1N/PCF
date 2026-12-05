@@ -69,7 +69,7 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   Le même jour : la table des bonus en dessous (de +5 à −5 points, la fourchette de % ; `tableDesBonus`) et, sous la carte, le
   détail de chaque note du joueur (« 35,8 % → 89 au barème · ramenée à … faute de preuves · smashs +3 · ouvertures +2 = 94 »).
 - **Appli Android : version WebView depuis le 25 novembre** (dossier `android/`, mode d'emploi dans `android/LISEZMOI.md`) ; plus
-  de PWABuilder. Sans notifications. Versions : 1.1.0 (paquet 6), 1.1.1, 1.1.2, 1.1.3 (2 décembre). Pourquoi : en TWA, Android
+  de PWABuilder. Sans notifications. Versions : 1.1.0 (paquet 6), 1.1.1, 1.1.2, 1.1.3 (2 décembre), 1.1.4 (paquet 10, préparée le 5 décembre). Pourquoi : en TWA, Android
   comptait le temps de jeu pour Chrome, et la Play Console ne voyait que quelques secondes d'utilisation par jour pour tous les
   testeurs (716 matchs dans l'appli en un mois) → deux refus « testeurs pas assez engagés » (10 et 24 novembre).
 - **Play Store : nouveau test fermé en cours** avec l'appli WebView et des testeurs en plus (le porteur du projet garde les
