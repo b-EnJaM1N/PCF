@@ -19,6 +19,10 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   de points en tête à la fin = **un duel organisé entre les deux** (le premier entre eux après le 6 janvier) désigne le
   Champion ; pas de départage aux victoires, les ex æquo partagent leur rang. En janvier, l'appli
   relit le classement à l'ouverture pour remettre le trophée au Champion.
+  5 décembre (choix du porteur du projet, textes validés) : page allégée (la bague en grand avec « 2026 » gravé, l'accroche
+  « Une seule bague. Un seul Champion de Noël. Ce sera toi ? », les autres récompenses à déplier). **Récompenses ajoutées pour
+  le 1er : le poignet brodé à son pseudo (`gants-brodes.js`) et un chant de supporters à son nom (`chants-perso.js`, ElevenLabs
+  Music) : à fabriquer à la main début janvier, une fois le Champion connu.**
 - **Calendrier des vidéos (pas encore arrêté)** : celui du 4 décembre avait des jours de la semaine faux (le 7 décembre est un
   lundi). **Décision du 5 décembre : pas d'annonce publique du Challenge de Noël tant que l'appli n'est pas sûre d'être sur le
   Play Store** (demande de production vers le 10 décembre, examen de Google jusqu'à 7 jours). Calendrier à refaire en fonction.
