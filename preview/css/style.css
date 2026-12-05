@@ -1463,6 +1463,7 @@ body.noel-fete .reserve-temps, body.noel.match-noel .reserve-temps { color: #ffe
 .challenge-carte:empty { display: none; }
 .challenge-prix { display: flex; flex-direction: column; align-items: center; gap: 6px; background: var(--panel); border: 1px solid rgba(244, 197, 66, .45); border-radius: 12px; padding: 14px 10px 12px; }
 .challenge-bague svg { width: 150px; height: auto; display: block; filter: drop-shadow(0 0 10px rgba(244, 197, 66, .45)); }
+.challenge-titre { font-size: 1.45rem; font-weight: 800; margin-bottom: 2px; }
 .challenge-accroche { margin: 0; font-size: 1.1rem; font-weight: 700; text-align: center; }
 .challenge-recompenses { margin-top: 8px; }
 .challenge-recompenses summary, .challenge-bareme summary { cursor: pointer; font-weight: 600; }
