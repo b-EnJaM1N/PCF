@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { histoireDuMatch, chiffreDuMatch, citationDuMatch } from "../app/js/une-logique.js";
+import { histoireDuMatch, chiffreDuMatch, citationDuMatch, cleDuMatch, TITRES } from "../app/js/une-logique.js";
 import { nouveauMatch, jouerCoup, PIERRE, CISEAUX } from "../app/js/regles.js";
 import { nouvellesStats, suivreCoup } from "../app/js/stats-match.js";
 
@@ -17,7 +17,7 @@ const moi = { nom: "Zoé", surnom: "Le Roc du Grand Nord", genre: "f" }, adv = {
 
 test("une victoire écrasante : Fanny", () => {
   const { m, st } = jouer("aaaaaaa" + "aaaaaaa");
-  const h = histoireDuMatch(m, st, moi, adv);
+  const h = histoireDuMatch(m, st, moi, adv, {}, () => 0);
   assert.equal(h.titre, "ROCKY EMBRASSE FANNY");
   assert.equal(h.chapo, "Zoé s'impose 2 sets à 0 face à Rocky (7–0, 7–0).", "sans les surnoms");
   assert.deepEqual(h.chiffre, { valeur: 14, legende: "points d'affilée" });
@@ -26,15 +26,15 @@ test("une victoire écrasante : Fanny", () => {
 test("une remontada, une finale gagnée ou perdue", () => {
   const r = jouer("bbbbbbb" + "aaaaaaa" + "ababababababaa");
   assert.equal(histoireDuMatch(r.m, r.st, moi, adv, {}, () => 0).titre, "LA REMONTADA DE ZOÉ");
-  assert.equal(histoireDuMatch(r.m, r.st, moi, adv, { finale: true }).titre, "ZOÉ SACRÉE !");
+  assert.equal(histoireDuMatch(r.m, r.st, moi, adv, { finale: true }, () => 0).titre, "ZOÉ SACRÉE !");
   const p = jouer("bbbbbba" + "bbbbbba");
-  assert.equal(histoireDuMatch(p.m, p.st, { ...moi, genre: "m" }, adv, { finale: true }).titre, "ZOÉ TOMBÉ EN FINALE");
-  assert.equal(histoireDuMatch(p.m, p.st, moi, adv).titre, "SOIRÉE NOIRE POUR ZOÉ");
+  assert.equal(histoireDuMatch(p.m, p.st, { ...moi, genre: "m" }, adv, { finale: true }, () => 0).titre, "ZOÉ TOMBÉ EN FINALE");
+  assert.equal(histoireDuMatch(p.m, p.st, moi, adv, {}, () => 0).titre, "SOIRÉE NOIRE POUR ZOÉ");
 });
 
 test("revenir d'une balle de match", () => {
   const r = jouer("bbbbbbb" + "bbbbbb" + "aaaaaaaa" + "aaaaaaa");
-  assert.equal(histoireDuMatch(r.m, r.st, moi, adv).titre, "ZOÉ REVIENT D'ENTRE LES MORTS");
+  assert.equal(histoireDuMatch(r.m, r.st, moi, adv, {}, () => 0).titre, "ZOÉ REVIENT D'ENTRE LES MORTS");
   assert.deepEqual(chiffreDuMatch(r.m, r.st), { valeur: 6, legende: "balles de match sauvées" });
 });
 
@@ -87,4 +87,34 @@ test("La Une : « face au Chiromancien », « la remontada du Chiromancien »", 
   assert.equal(devant("à", "Rocky"), "à Rocky");
   assert.equal(devant("à", "La Mante"), "à La Mante");
   assert.equal(devant("de", "Lena"), "de Lena");
+});
+
+// (5 décembre) le lot de la Une : les titres par situation, la clé du match, la phrase la plus marquante
+test("La Une : la bonne situation, et des titres sans pseudo", () => {
+  const titres = (suite, opts = {}, format) => { const r = jouer(suite, format); return new Set(Array.from({ length: 40 }, (_, i) => histoireDuMatch(r.m, r.st, moi, adv, opts, () => (i % 10) / 10).titre)); };
+  const fin7 = "abababababab";   // 6-6, puis…
+  const combat = titres("abaaaaaa" + "babbbbbb" + fin7 + "aa");   // 7-1, 1-7, puis le set décisif gagné 8-6 (aux prolongations)
+  assert.ok([...combat].some(t => ["ABSOLUMENT GÉANTS", "TITANESQUE", "CHIFOUSPHÉRIQUE", "IRRESPIRABLE"].includes(t)), [...combat].join(" / "));
+  const large = titres("abaaaaaa" + "abaaaaaa");   // 7-1, 7-1
+  assert.ok(large.has("LES MAINS DANS LES POCHES") && large.has("ZOÉ ÉCRASE ROCKY"));
+  const lecon = titres("babbbbbb" + "babbbbbb");
+  assert.ok(lecon.has("PÂLE MENOTTE") && lecon.has("SOIRÉE NOIRE POUR ZOÉ"));
+  assert.ok(titres("abaaaaaa" + "abaaaaaa", { outsider: true }).has("DAVID A BATTU GOLIATH"));
+  const f = { X: "ZOÉ", Y: "ROCKY", e: m => `${m}E`, de: n => `DE ${n}`, a: n => `À ${n}` };
+  assert.ok(TITRES.sauvees(f).includes("ZOÉ, LA MIRACULÉE") && TITRES.eteint(f).includes("ZOÉ S'EST ÉTEINTE") && TITRES.defaite(f).includes("ZOÉ BATTUE PAR ROCKY"));
+  for (const [k, fn] of Object.entries(TITRES)) assert.ok(fn(f).length >= 1, k);
+});
+
+test("La Une : la clé du match, la stat qui a fait la différence", () => {
+  const r = jouer("aaaaaaa" + "aaaaaaa");
+  assert.deepEqual(cleDuMatch(r.m), { valeurs: [12, 0], legende: "réflexes adverses lus et punis" }, "toujours Pierre contre Ciseaux : lu et puni");
+  const serre = jouer("abababababab" + "aa" + "babababababa" + "aa");
+  assert.deepEqual(cleDuMatch(serre.m), { valeurs: [4, 0], legende: "points gagnés à 6 partout et plus" }, "le match s'est gagné dans les fins de set");
+  assert.equal(cleDuMatch(jouer("ab").m), null, "match pas fini : rien");
+});
+
+test("La Une : la phrase de Monique dite au moment le plus fort", () => {
+  const c = [{ role: "commentatrice", texte: "Sauvée, et avec le sourire.", poids: 4 }, { role: "commentatrice", texte: "Bon match.", poids: 1 }];
+  assert.equal(citationDuMatch(c).texte, "Sauvée, et avec le sourire.");
+  assert.equal(citationDuMatch([{ role: "commentatrice", texte: "A" }, { role: "commentatrice", texte: "B" }]).texte, "B", "à égalité : la plus récente");
 });
