@@ -19,10 +19,14 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   de points en tête à la fin = **un duel organisé entre les deux** (le premier entre eux après le 6 janvier) désigne le
   Champion ; pas de départage aux victoires, les ex æquo partagent leur rang. En janvier, l'appli
   relit le classement à l'ouverture pour remettre le trophée au Champion.
-- **Calendrier des vidéos proposé (4 décembre, pas encore arrêté)** : annonce du Challenge le dim. 7 décembre, Lecture et hasard le
-  mer. 10, « c'est demain » + Noël et les gants le dim. 14, une courte le mer. 17 (classement), Défie tes amis avec un enjeu le
-  dim. 21, rien le 24, le classement à mi-parcours le dim. 28, la dernière ligne droite le dim. 4 janvier, le Champion vers le 8,
-  puis Cercles et clubs. Rythme envisagé : dimanche soir une vidéo complète, mercredi soir une courte.
+  5 décembre (choix du porteur du projet, textes validés) : page allégée (la bague en grand avec « 2026 » gravé, l'accroche
+  « Une seule bague. Un seul Champion de Noël. Ce sera toi ? », les autres récompenses à déplier). **Récompenses ajoutées pour
+  le 1er : le poignet brodé à son pseudo (`gants-brodes.js`) et un chant de supporters à son nom (`chants-perso.js`, ElevenLabs
+  Music) : à fabriquer à la main début janvier, une fois le Champion connu.**
+- **Calendrier des vidéos (pas encore arrêté)** : celui du 4 décembre avait des jours de la semaine faux (le 7 décembre est un
+  lundi). **Décision du 5 décembre : pas d'annonce publique du Challenge de Noël tant que l'appli n'est pas sûre d'être sur le
+  Play Store** (demande de production vers le 10 décembre, examen de Google jusqu'à 7 jours). Calendrier à refaire en fonction.
+  Rythme envisagé : dimanche soir une vidéo complète, mercredi soir une courte.
 - **Vidéo « Lecture et hasard » refaite (4 décembre, validée par le porteur du projet)** : match Alex–Léa en 2 sets (11-9 11-8),
   face-à-face 4-3, statistiques réalistes (aucun 100 %), nouveau reflexe lu : « Après un point perdu, elle rejoue le signe de son
   adversaire (8 fois sur 10) », bandeau à 10-8 + réplique `vo_11_copie_v3` (outils/voix-off.json) en vitesse 1,30, voix
@@ -69,7 +73,7 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   Le même jour : la table des bonus en dessous (de +5 à −5 points, la fourchette de % ; `tableDesBonus`) et, sous la carte, le
   détail de chaque note du joueur (« 35,8 % → 89 au barème · ramenée à … faute de preuves · smashs +3 · ouvertures +2 = 94 »).
 - **Appli Android : version WebView depuis le 25 novembre** (dossier `android/`, mode d'emploi dans `android/LISEZMOI.md`) ; plus
-  de PWABuilder. Sans notifications. Versions : 1.1.0 (paquet 6), 1.1.1, 1.1.2, 1.1.3 (2 décembre). Pourquoi : en TWA, Android
+  de PWABuilder. Sans notifications. Versions : 1.1.0 (paquet 6), 1.1.1, 1.1.2, 1.1.3 (2 décembre), 1.1.4 (paquet 10, préparée le 5 décembre). Pourquoi : en TWA, Android
   comptait le temps de jeu pour Chrome, et la Play Console ne voyait que quelques secondes d'utilisation par jour pour tous les
   testeurs (716 matchs dans l'appli en un mois) → deux refus « testeurs pas assez engagés » (10 et 24 novembre).
 - **Play Store : nouveau test fermé en cours** avec l'appli WebView et des testeurs en plus (le porteur du projet garde les

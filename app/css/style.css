@@ -1461,10 +1461,13 @@ body.noel-fete .reserve-temps, body.noel.match-noel .reserve-temps { color: #ffe
 .avent-serie:empty { display: none; }
 /* Le Challenge de Noël (écran du calendrier ; ecran-challenge.js) */
 .challenge-carte:empty { display: none; }
-.challenge-prix { display: flex; align-items: center; gap: 12px; background: var(--panel); border: 1px solid rgba(244, 197, 66, .45); border-radius: 12px; padding: 10px; }
-.challenge-prix p { margin: 0; font-size: .92rem; }
-.challenge-bague { flex: 0 0 76px; }
-.challenge-bague svg { width: 76px; height: auto; display: block; }
+.challenge-prix { display: flex; flex-direction: column; align-items: center; gap: 6px; background: var(--panel); border: 1px solid rgba(244, 197, 66, .45); border-radius: 12px; padding: 14px 10px 12px; }
+.challenge-bague svg { width: 150px; height: auto; display: block; filter: drop-shadow(0 0 10px rgba(244, 197, 66, .45)); }
+.challenge-titre { font-size: 1.45rem; font-weight: 800; margin-bottom: 2px; }
+.challenge-accroche { margin: 0; font-size: 1.1rem; font-weight: 700; text-align: center; }
+.challenge-recompenses { margin-top: 8px; }
+.challenge-recompenses summary, .challenge-bareme summary { cursor: pointer; font-weight: 600; }
+.challenge-recompenses ul { padding-left: 18px; margin: 6px 0 4px; font-size: .9rem; }
 .challenge-etat { text-align: center; font-weight: 600; margin: 12px 0 6px; }
 .challenge-detail { list-style: none; padding: 0; margin: 0 0 8px; font-size: .88rem; color: var(--muted); text-align: center; }
 .challenge-top { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-direction: column; gap: 4px; }

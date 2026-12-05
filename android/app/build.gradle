@@ -13,8 +13,8 @@ android {
         applicationId "fr.handslam.app"   // le même nom de paquet que l'appli PWABuilder : une simple mise à jour pour les testeurs
         minSdk 24
         targetSdk 36
-        versionCode 9                      // (le paquet 5 (1.0.0.4) était le dernier de PWABuilder ; 7 : l'icône recentrée ; 8 : la vibration ; 9 : le bouton retour, retours des testeurs)
-        versionName "1.1.3"
+        versionCode 10                     // (le paquet 5 (1.0.0.4) était le dernier de PWABuilder ; 7 : l'icône recentrée ; 8 : la vibration ; 9 : le bouton retour, retours des testeurs ; 10 : 1.1.4, Noël et la carte de joueur)
+        versionName "1.1.4"
         manifestPlaceholders = [nomAppli: "HandSlam"]
     }
 
