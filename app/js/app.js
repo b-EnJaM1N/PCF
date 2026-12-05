@@ -16,7 +16,7 @@ import { dessinerStats } from "./image-stats.js";
 import { carteDe, notesDe, texteRang, rangDe, texteCoefs, partBots, HUMAINS_POUR_CARTE, tableDesNotes, COLONNES_TABLE, tableDesBonus, BONUS_TABLE, mesBonus } from "./carte-logique.js";
 import { dessinerCarte } from "./carte.js";
 import { installerComparaison } from "./comparer-cartes.js";
-import { installerNoel, noelActif, pouvoirNoel, remettreBoutons, jourDeNoel } from "./noel.js";
+import { installerNoel, noelActif, noelGrandJour, pouvoirNoel, remettreBoutons, jourDeNoel } from "./noel.js";
 import { DECORS_CAMP, DECORS_BOTS, TOUTE_L_ANNEE, decorVisible, decorCampSVG, decorsDe, apercuDecor, apercuDecorJeu } from "./decors-camp.js";
 import { GROUPES, porte, avecChoix, partieVisible } from "./vestiaire-logique.js";
 import { STYLES, DELAI_CHOIX_MS, styleValide, styleDuBot, rencontre, compterPoignee, situationPoignee, normaleDe } from "./poignee.js";
@@ -2427,6 +2427,9 @@ function presenterSpeaker() {
   // (24 novembre) un bot de Noël a ses répliques, comme un joueur (noel.js) ; et pendant les fêtes, l'ambiance de Noël
   const persoCom = persoCommente(...joueursDuMatch()) || (!S.duel && OPP?.noel ? { nom: OPP.id, joueur: 1, bot: true } : null);
   if (S.annonces) S.annonces.noel = noelActif();
+  // (5 décembre, remarque du porteur du projet) « Les flocons tombent » seulement quand ils tombent à l'écran (voir noel.js et le style)
+  if (S.annonces) S.annonces.flocons = noelActif() && (noelGrandJour() || (!S.duel && !!OPP?.noel))
+    && !(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
   // (en duel, le tirage commun aux deux téléphones pour ces répliques : le numéro du duel et le moment ; 18 novembre)
   const tirageCommun = S.duel && D?.duel?.id ? cle => tirageDuel(`com:${cle}`) / 4294967296 : null;
   if (S.annonces) { S.annonces.perso = persoCom; S.annonces.tirage = tirageCommun; }

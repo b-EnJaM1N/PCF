@@ -226,8 +226,9 @@
     }
   },
   "prononciation": {
-    "_explication": "Les mots écrits d'une façon et dits d'une autre, remplacés dans le texte envoyé à la voix (18 novembre : « Chiromancien » se dit « Kiromancien »).",
-    "Chiromancien": "Kiromancien"
+    "_explication": "Les mots écrits d'une façon et dits d'une autre, remplacés dans le texte envoyé à la voix (18 novembre : « Chiromancien » se dit « Kiromancien » ; 5 décembre : « monumental » était dit « monumentol », écrit « monumentale », qui se prononce pareil).",
+    "Chiromancien": "Kiromancien",
+    "monumental !": "monumentale !"
   },
   "textes": {
     "commentateur_perso_chiromancien_feu_01": "[frantic] [screaming at the top of his lungs, completely losing control, ecstatic] MESDAMES ET MESDAMES !!! LE KIROMANCIEN EST EN FEU !!!",
