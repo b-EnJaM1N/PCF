@@ -9,7 +9,7 @@ import { ficheVisible, htmlStatsEnLigne, htmlFacesAutres, htmlHistorique } from 
 import { nouveauxDegats, noterDegats, degatsDe } from "./degats.js";
 import { nouveauFeu, noterFeu, feuDe, feuSVG, egalitesDeSuite, trembleDe, EGALITES_ETINCELLE, effetDouble, niveauCoeur, coeurDiscret, BPM_COEUR, vibrer } from "./effets.js";
 import { compterVisite, compterTroisMatchs, compterMatchJoue, compterPremierMatch, compterEtapePremier, origineIci } from "./visites.js";
-import { histoireDuMatch } from "./une-logique.js";
+import { texteDureeUne, histoireDuMatch } from "./une-logique.js";
 import { filVisible, matchDuDuel, hasardFixe, etapeDuDuel } from "./fil-cercle.js";
 import { dessinerUne } from "./une.js";
 import { dessinerStats } from "./image-stats.js";
@@ -546,7 +546,10 @@ function afficherCoup(signe, signeAdv, auto, { silencieux = false, smash = [fals
     const mo = commentaireMemeOuverture(S.memoire, signeAdv, { genreAdv: S.genreAdv, audible: id => !voix.fichiers.size || voix.fichiers.has(id) });
     if (mo && !a.lignes.some(l => l.role !== "arbitre")) a.lignes.push(...mo);
   }
-  (S.citations ||= []).push(...a.lignes.filter(l => l.role !== "arbitre"));   // pour « La Une »
+  // pour « La Une » : la phrase du match, avec le poids du moment (5 décembre : la plus marquante, plus seulement la dernière)
+  const poids = evt.balleAvant && evt.gagnant !== null && evt.gagnant !== evt.balleAvant.joueur ? 4 : evt.balleAvant || evt.finSet ? 3 : (S.stats?.serie?.n || 0) >= 4 ? 2 : 1;
+  (S.citations ||= []).push(...a.lignes.filter(l => l.role !== "arbitre").map(l => ({ ...l, poids })));
+  S.premierCoupLe ??= Date.now();   // (la durée réelle du match, pour La Une)
   // Balle de match sauvée : le cri de fin de set sera plus fort.
   if (evt.balleAvant?.type === "match" && evt.gagnant !== null && evt.gagnant !== evt.balleAvant.joueur) (S.sauvee ||= [false, false])[evt.gagnant] = true;
   const sauvee = evt.finSet && !!S.sauvee?.[evt.gagnant];
@@ -1267,6 +1270,7 @@ function noterAvent(abandon) {
 // calendrier, jetons, compteurs). Une seule fois par match ; finir() montre ensuite l'écran de fin. Renvoie ce qu'il faut y montrer.
 function enregistrerFin() {
   if (S.fin) return S.fin;
+  S.finLe ??= Date.now();   // (la durée réelle du match, pour La Une)
   const m = S.match, gagne = m.vainqueur === 0, c = m.coups, n = c.length;
   const special = S.duel && D ? D.finSpeciale : null;   // duel gagné ou perdu par forfait ou abandon
   const fin = S.fin = { affiche: false, jetons: "" };
@@ -1369,6 +1373,7 @@ function finir() {
     etape: S.carriere ? S.carriere.coupe ? S.carriere.etape.replace(" · ", ", ") : `${CIRCUITS[S.carriere.circuit]}, ${S.carriere.etape.charAt(0).toLowerCase()}${S.carriere.etape.slice(1)}` : S.contreBotRapide ? "Partie rapide contre un bot" : S.contreFantome ? "Contre un fantôme" : S.duel && D?.duel?.rapide ? `Partie rapide ${D.duel.points_par_set === 11 ? "classique" : "éclair"}` : S.duel ? (D?.duel?.tournoi_id ? (D.direct ? (D.tourVoix === "finale" && D.nbTours > 1 ? "Finale de Sit & Go" : "Sit & Go") : D.championnat ? "Championnat du cercle" : D.tourVoix === "finale" ? "Finale du tournoi" : "Tournoi en ligne") : D?.duel?.classe === false ? "Duel amical" : "Duel officiel")
       : enTournoi ? `${tourDe(T, S.tour).singulier} du HandSlam Open` : "Match d'entraînement",
     finale: !!S.annonces.finale, numero: P.matchs, enjeu: S.duel ? D?.duel?.enjeu || null : null,
+    duree: S.premierCoupLe && S.finLe ? S.finLe - S.premierCoupLe : null, outsider: S.annonces?.outsider === 0,
   } : null;
   $("btnUne").hidden = !S.pourUne;
   // « Ton avis ? » : une seule fois, à partir du 5e match (nouveautes.js : « avis »).
@@ -1894,7 +1899,7 @@ $("btnUne").addEventListener("click", async () => {
   const adv = { nom: OPP.nom, surnom: snAdv, legende: OPP.humain ? null : OPP.style, genre: OPP.genre, av: avatarSVG(avAdv()) };
   // (un hasard qui se rejoue : la même Une, titre compris, sur le téléphone de ceux qui la verront dans le fil du cercle)
   u.graine ??= Math.floor(Math.random() * 10000);
-  const h = histoireDuMatch(m, S.stats, moi, adv, { etape: u.etape, finale: u.finale, citations: S.citations || [], enjeu: u.enjeu }, hasardFixe(u.graine));
+  const h = histoireDuMatch(m, S.stats, moi, adv, { etape: u.etape, finale: u.finale, citations: S.citations || [], enjeu: u.enjeu, outsider: u.outsider }, hasardFixe(u.graine));
   // Publier la Une dans le fil du cercle (fil-cercle.js) : après un duel contre un joueur, allé au bout.
   const duelId = S.duel && OPP.humain ? D?.duel?.id : null;
   $("unePublier").hidden = !(filVisible() && duelId); $("unePublier").disabled = false;
@@ -1910,6 +1915,7 @@ $("btnUne").addEventListener("click", async () => {
   await montrerUne(h, { moi, adv }, {
     sets: unSet ? m.scoresSets[0].join(" – ") : `${m.sets[0]} – ${m.sets[1]}`,
     detail: unSet ? "Set unique" : m.scoresSets.map(([a, b]) => `${a}–${b}`).join(" · "),
+    extra: texteDureeUne(m, u.duree),
     numero: u.numero, date: new Date(),
   });
 });
@@ -1935,6 +1941,7 @@ function uneDuFil(d, membres) {
   const score = {
     sets: unSet ? (m.scoresSets[0] || [0, 0]).join(" – ") : `${m.sets[0]} – ${m.sets[1]}`,
     detail: unSet ? "Set unique" : m.scoresSets.map(([x, y]) => `${x}–${y}`).join(" · "),
+    extra: texteDureeUne(m, null),   // (la durée réelle n'est pas connue pour un duel du fil : les points seulement)
     numero: parseInt(String(d.id).slice(0, 4), 16) % 1000 || 1, date: new Date(d.quand),
   };
   return { h, joueurs: { moi, adv }, score };

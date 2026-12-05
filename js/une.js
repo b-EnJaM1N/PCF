@@ -106,7 +106,10 @@ export async function dessinerUne(canvas, h, joueurs, score) {
   ctx.textAlign = "center"; ctx.fillStyle = "#F5F7FA";
   ctx.font = `800 120px ${COND}`; ctx.fillText(score.sets, L / 2, y + 162);
   ctx.font = `500 30px ${COND}`; ctx.fillStyle = "#C9D6E8";
-  lignes(ctx, score.detail, 220).slice(0, 3).forEach((l, i) => ctx.fillText(l, L / 2, y + 212 + i * 34));
+  const det = lignes(ctx, score.detail, 220).slice(0, 3);
+  det.forEach((l, i) => ctx.fillText(l, L / 2, y + 212 + i * 34));
+  // (5 décembre) sous le score, entre parenthèses : les points joués et la durée réelle
+  if (score.extra) { ctx.font = `500 24px ${COND}`; ctx.fillStyle = "#9FB3CC"; ctx.fillText(score.extra, L / 2, y + 212 + det.length * 34); }
 
   // Le chapô
   y = hautChapo;
@@ -119,7 +122,7 @@ export async function dessinerUne(canvas, h, joueurs, score) {
   ctx.fillStyle = "rgba(21,23,28,.25)"; ctx.fillRect(M + col + 19, haut, 2, basColonnes - haut - 10);
   ctx.fillStyle = ROUGE; ctx.font = `700 28px ${COND}`;
   ctx.fillText("LA PHRASE DU MATCH", M, haut + 30);
-  ctx.fillText("LE CHIFFRE", x2, haut + 30);
+  ctx.fillText(h.cle ? "LA CLÉ DU MATCH" : "LE CHIFFRE", x2, haut + 30);
   if (h.citation) {
     ctx.fillStyle = ENCRE; ctx.font = `italic 400 31px ${TEXTE}`;
     let yc = haut + 76;
@@ -128,9 +131,11 @@ export async function dessinerUne(canvas, h, joueurs, score) {
   } else {
     ctx.fillStyle = GRIS; ctx.font = `italic 400 31px ${TEXTE}`; ctx.fillText("Les commentateurs", M, haut + 76); ctx.fillText("sont restés sans voix.", M, haut + 116);
   }
-  ctx.fillStyle = ENCRE; ctx.font = `800 110px ${COND}`; ctx.fillText(String(h.chiffre.valeur), x2, haut + 150);
+  // (5 décembre) la clé du match : les chiffres des deux joueurs (moi – l'adversaire), sinon le chiffre marquant
+  const grand = h.cle ? `${h.cle.valeurs[0]} – ${h.cle.valeurs[1]}` : String(h.chiffre.valeur), legende = h.cle ? h.cle.legende : h.chiffre.legende;
+  ctx.fillStyle = ENCRE; ctx.font = `800 110px ${COND}`; ctx.fillText(grand, x2, haut + 150);
   ctx.font = `500 30px ${COND}`; ctx.fillStyle = GRIS;
-  lignes(ctx, MAJ(h.chiffre.legende), col).slice(0, 2).forEach((l, i) => ctx.fillText(l, x2, haut + 196 + i * 34));
+  lignes(ctx, MAJ(legende), col).slice(0, 2).forEach((l, i) => ctx.fillText(l, x2, haut + 196 + i * 34));
 
   // Le pied de page
   filet(ctx, H - 96, 6);
