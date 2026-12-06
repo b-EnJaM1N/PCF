@@ -87,3 +87,11 @@ test("le dossier d'une joueuse parle d'elle", () => {
   assert.ok(d.habitudes.every(h => !/\bil\b/.test(h)));
   assert.match(d.habitudes.join(" "), /\belle\b/);
 });
+
+test("(6 décembre) les pourcentages des signes font toujours 100", async () => {
+  const { centPourCent } = await import("../app/js/lecture-adversaire.js");
+  assert.deepEqual(centPourCent([354, 344, 302]), [36, 34, 30]);   // arrondis simples : 35 + 34 + 30 = 99
+  assert.deepEqual(centPourCent([1, 1, 1]), [34, 33, 33]);
+  assert.deepEqual(centPourCent([0, 0, 0]), [null, null, null]);
+  for (let i = 0; i < 200; i++) { const v = [i % 7, (i * 3) % 11, (i * 5) % 13 + 1]; assert.equal(centPourCent(v).reduce((a, b) => a + b, 0), 100, v.join()); }
+});
