@@ -1237,7 +1237,8 @@ function renderLectureAdversaire() {
   $("lecture").hidden = cache; $("lectureOff").hidden = true;
   if (cache) return;
   const c = S.match.coups, n = c.length, r = repartition(c);
-  $("lectureRep").innerHTML = [0, 2, 1].map(s => `<div><b>${EMOJIS[s]}</b>${n ? Math.round(100 * r[s] / n) : 0} %<i><span style="width:${n ? Math.round(100 * r[s] / n) : 0}%"></span></i></div>`).join("");
+  const cent = n ? centPourCent(r) : [0, 0, 0];   // (6 décembre) toujours 100 au total
+  $("lectureRep").innerHTML = [0, 2, 1].map(s => `<div><b>${EMOJIS[s]}</b>${cent[s]} %<i><span style="width:${cent[s]}%"></span></i></div>`).join("");
   const h = habitudes(c).slice(0, 3);
   $("lectureHab").innerHTML = n < 4 ? `<li>Observe ses premiers coups : ses réflexes s'afficheront ici.</li>`
     : h.length ? h.map(x => `<li>${esc(x.texte)}</li>`).join("") : `<li>Pas de réflexe net pour l'instant : il varie bien.</li>`;

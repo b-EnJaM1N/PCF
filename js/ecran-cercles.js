@@ -4,6 +4,7 @@ import * as social from "./social-serveur.js";
 import { chercher, duelsAvec, mesDuelsRecents } from "./duel-serveur.js";
 import { statsFaceAFace, texteDefie } from "./duel-logique.js";
 import { EMOJI, NOM } from "./regles.js";
+import { centPourCent } from "./lecture-adversaire.js";
 import { avatarSVG, FONDS } from "./avatar.js";
 import { DIVISIONS, texteDivision, divisionDe, pointPresence, textePresence, amisEnTete, compterEchanges } from "./social-logique.js";
 import { EMBLEMES, blasonSVG, normaliserBlason, blasonParDefaut, erreurNomCercle, lienCercle, codeCercleDepuisAdresse, rang, CLASSEMENT_DEPART, texteNiveau, texteCalibrage, provisoire } from "./social-logique.js";
@@ -59,12 +60,13 @@ function corpsFaceAFace(r, nom, officiels = false) {
   const n = esc(nom), pct = (x, y) => (x + y ? `${Math.round(100 * x / (x + y))} %` : "–");
   const ligne = (moi, label, lui) => `<div class="ff-ligne"><b>${moi}</b><span>${label}</span><b>${lui}</b></div>`;
   // La part de chaque signe joué, de chaque côté.
-  const part = (t, k) => { const tot = t[0] + t[1] + t[2]; return tot ? `${Math.round(100 * t[k] / tot)} %` : "–"; };
+  // (6 décembre) des pourcentages qui font toujours 100, ni 99 ni 101
+  const part = (t, k) => { const c = centPourCent(t); return c[k] === null ? "–" : `${c[k]} %`; };
   const signes = [0, 1, 2].map(k => ligne(part(r.mesSignes, k), `${EMOJI[k]} ${NOM[k]}`, part(r.sesSignes, k))).join("");
   const taux = (x, k) => (x.total ? `${Math.round(100 * x[k] / x.total)} %` : "–");
   // (25 novembre) Les ouvertures, le 1er coup de chaque set : gagnées de chaque côté (mes perdues sont ses gagnées), et à égalité.
-  const ouv = o => { const t = (o?.[0] || 0) + (o?.[1] || 0) + (o?.[2] || 0), p = x => (t ? `${Math.round(100 * x / t)} %` : "–");
-    return ligne(p(o?.[0] || 0), "Ouvertures gagnées (1er coup d'un set)", p(o?.[2] || 0)) + ligne(p(o?.[1] || 0), "Ouvertures à égalité", p(o?.[1] || 0)); };
+  const ouv = o => { const c = centPourCent([o?.[0] || 0, o?.[1] || 0, o?.[2] || 0]), p = k => (c[k] === null ? "–" : `${c[k]} %`);
+    return ligne(p(0), "Ouvertures gagnées (1er coup d'un set)", p(2)) + ligne(p(1), "Ouvertures à égalité", p(1)); };
   const serie = r.serie.n >= 2 ? `<p class="hint">🔥 ${r.serie.n} ${r.serie.gagne ? "victoires" : "défaites"} de suite ${r.serie.gagne ? "pour toi" : `face à ${n}`}.</p>` : "";
   const date = d => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
   const duelLigne = m => `<li>${m.gagne ? "✅ Victoire" : "❌ Défaite"}${m.scores.length ? ` · ${m.scores.map(([x, y]) => `${x}–${y}`).join(", ")}` : ""}${m.fin === "forfait" ? " · forfait" : m.fin === "abandon" ? " · abandon" : ""} · ${m.type} · ${date(m.date)}</li>`;
