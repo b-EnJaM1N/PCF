@@ -146,7 +146,7 @@ export function dossier(k, { max = 4, elle = false } = {}) {
   ajouter("Il joue souvent ce qui battait le dernier signe de son adversaire", k.transitions, k.contre, 0.5);
   return {
     matchs: k.matchs, coups: n,
-    repartition: k.signes.map(s => pct(s, n)),
+    repartition: n ? centPourCent(k.signes) : k.signes.map(() => 0),
     habitudes: liste.sort((x, y) => y.force - x.force).slice(0, max).map(h => (elle ? h.texte.replace(/\bil\b/g, "elle") : h.texte)),
   };
 }
