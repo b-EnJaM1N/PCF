@@ -11,7 +11,13 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   vidéo, choix du porteur du projet), description courte avec handslam.fr et les hashtags. À vérifier dans les visites du 6 et du
   7 décembre (colonnes `n` et, dans le parcours, `entre`). Bilan du soir : 1 240 vues en 5 h (premier Short à passer 1 000), 12 « J'aime », 6 commentaires, 5 partages, +3 abonnés, 46 %
   ont continué de regarder (le début, l'écran calme de présentation, retient peu) ; **aucun nouveau visiteur** dans les visites.
-  Leçons : commencer les prochains Shorts par un moment fort, et compter sur la notoriété plus que sur des visites immédiates. Fusions du jour : #494 (pourcentages qui font toujours 100 %).
+  Leçons : commencer les prochains Shorts par un moment fort, et compter sur la notoriété plus que sur des visites immédiates.
+- **Shorts suivants (6 décembre, choix du porteur du projet)** : (1) remix YouTube « Couper cette vidéo » : 5 s d'une danse d'un autre
+  créateur + texte « POV : tu gagnes 15-14 au set décisif sur HandSlam », puis notre séquence 15-14 + célébration + logo (8,5 s),
+  **programmé mercredi 9 décembre à 14 h** ; (2) « POV : 14-14 au set décisif » (18 s, Alex–Léa 11-7 8-11 15-14, Roland et Monique,
+  la Une « TITANESQUE », le logo), prévu **mercredi 16 décembre vers 18 h**. Rythme visé : une vidéo chaque mercredi. Fichiers
+  vidéo hors dépôt (session du 6 décembre) ; le tournage passe par une copie de l'appli avec un crochet `globalThis.__T`
+  (coups de Léa imposés) et l'adresse de la Une forcée à handslam.fr. Fusions du jour : #494 (pourcentages qui font toujours 100 %).
 - **Matchs non comptés corrigés (4 décembre)** : un match ne s'enregistrait qu'à la fin de la séquence d'après-match (cri,
   poignée de main, statistiques) ; en enchaînant un autre match avant, il était perdu (case de l'Avent non ouverte chez un testeur,
   compteurs, trophées, défis, jetons). Désormais tout s'enregistre dès le dernier point (`enregistrerFin` dans app.js). Les chiffres
