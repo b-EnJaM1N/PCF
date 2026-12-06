@@ -9,7 +9,9 @@ le porteur du projet jouent-ils entre eux dans la durée ?
 **Où on en est (6 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
 - **Short « Lecture et hasard » publié sur YouTube (6 décembre, en fin d'après-midi)** : image d'arrêt = le logo (fin de la
   vidéo, choix du porteur du projet), description courte avec handslam.fr et les hashtags. À vérifier dans les visites du 6 et du
-  7 décembre (colonnes `n` et, dans le parcours, `entre`). Fusions du jour : #494 (pourcentages qui font toujours 100 %).
+  7 décembre (colonnes `n` et, dans le parcours, `entre`). Bilan du soir : environ 400 vues, 5 partages, 4 commentaires, 46 %
+  ont continué de regarder (le début, l'écran calme de présentation, retient peu) ; **aucun nouveau visiteur** dans les visites.
+  Leçons : commencer les prochains Shorts par un moment fort, et compter sur la notoriété plus que sur des visites immédiates. Fusions du jour : #494 (pourcentages qui font toujours 100 %).
 - **Matchs non comptés corrigés (4 décembre)** : un match ne s'enregistrait qu'à la fin de la séquence d'après-match (cri,
   poignée de main, statistiques) ; en enchaînant un autre match avant, il était perdu (case de l'Avent non ouverte chez un testeur,
   compteurs, trophées, défis, jetons). Désormais tout s'enregistre dès le dernier point (`enregistrerFin` dans app.js). Les chiffres
