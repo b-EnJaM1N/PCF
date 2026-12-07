@@ -103,6 +103,14 @@
     "vo_14b_tournee_v3": {
       "texte": "[excited] Chez nous, la tournée… ça se joue sur HandSlam.",
       "modele": "eleven_v3"
+    },
+    "vo_15a_pov_v3": {
+      "texte": "[excited] Pi-o-vi : t'as trop la confiance quand tu défies ton pote sur HandSlam.",
+      "modele": "eleven_v3"
+    },
+    "vo_15b_club_v3": {
+      "texte": "[excited] Rejoins le club ! HandSlam point èf-èr.",
+      "modele": "eleven_v3"
     }
   }
 }
