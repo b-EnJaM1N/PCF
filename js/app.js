@@ -2907,7 +2907,7 @@ function renderEditeur() {
     const fond = Array.isArray(v) ? v[2] || v[1] : null, icone = type === "symbole" ? String(v).split(" ")[0] : type.startsWith("camp") ? "🎄" : !fond ? (Array.isArray(v) ? "✖️" : "🎨") : "";
     const pastille = `<span class="vest-pastille"${fond ? ` style="background:${fond}"` : ""}>${icone}</span>`;
     return `<button class="vest-tuile" data-partie="${type}" aria-expanded="${vestOuvert === type}">${pastille}<span class="vest-titre">${titre}</span><span class="vest-choix">${esc(nomChoix(table, k))}</span></button>`;
-  }).join("")}</div>${g.parties.some(([type]) => type === vestOuvert) ? `<div class="vest-panneau" data-type="${vestOuvert}"><p class="locknote" id="lockNote" role="status"></p><div class="articles">${choixVisibles(vestOuvert).map(k => carteVestiaire(vestOuvert, k)).join("")}</div></div>` : ""}`).join("");
+  }).join("")}</div>${g.id === "main" && GANTS_DESSINES.has(P.av.gant) ? `<p class="vest-note">🎨 Les motifs se mettent sur un gant de couleur : choisis d'abord un gant de couleur, puis ton motif.</p>` : ""}${g.parties.some(([type]) => type === vestOuvert) ? `<div class="vest-panneau" data-type="${vestOuvert}"><p class="locknote" id="lockNote" role="status"></p><div class="articles">${choixVisibles(vestOuvert).map(k => carteVestiaire(vestOuvert, k)).join("")}</div></div>` : ""}`).join("");
 }
 $("vestiaire").addEventListener("click", e => {
   const tuile = e.target.closest(".vest-tuile");
