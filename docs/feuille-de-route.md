@@ -9,8 +9,10 @@ le porteur du projet jouent-ils entre eux dans la durée ?
 **Où on en est (7 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
 - **Boutique, motifs de gant (7 décembre, remarque du porteur du projet)** : avec un gant de Noël (ou la main nue), l'aperçu
   d'un motif (carbone, camouflage…) montrait le gant porté ; il montre maintenant le motif sur un gant blanc, et l'acheter met le
-  gant blanc avec ce motif. Dans le Vestiaire, le « Motif du gant » reste caché sous un gant de Noël (texte d'explication proposé,
-  en attente de son accord).
+  gant blanc avec ce motif. Dans le Vestiaire, sous un gant de Noël, une phrase (validée par lui) explique que les motifs se
+  mettent sur un gant de couleur. **Les bijoux de près** (sa demande) : dans la boutique, bracelets, poignets et bagues
+  s'affichent en gros plan (sur sa main, sans le bracelet porté pour un poignet) ; en touchant l'image (🔍), on voit la main
+  entière habillée (✋). Un poignet acheté se met par-dessus un gant de Noël (avant, il restait invisible). Demande de fusion #496.
 - **Notifications en retard (7 décembre)** : sur le site, le porteur du projet recevait la notification d'un défi 5 à 10 minutes
   après. La fonction « Notifier » demande maintenant un envoi prioritaire (`urgency: "high"`). **À faire par lui après la fusion :
   remettre le code de la fonction Notifier dans Supabase** (voir `supabase/LISEZMOI.md`), puis vérifier que le retard a disparu.

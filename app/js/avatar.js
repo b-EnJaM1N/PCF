@@ -314,7 +314,7 @@ const macaronA = (x, y, r) => { const R = Math.max(r, 7.2), f = v => v.toFixed(2
   return `<circle cx="${x}" cy="${y}" r="${R}" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width=".7"/>`
     + `<path d="M${f(x - R * .42)} ${f(y + R * .5)} L${x} ${f(y - R * .52)} L${f(x + R * .42)} ${f(y + R * .5)} M${f(x - R * .24)} ${f(y + R * .1)} H${f(x + R * .24)}" fill="none" stroke="#D7192E" stroke-width="${f(R * .22)}" stroke-linejoin="miter" stroke-linecap="butt"/>`; };
 const SIGNE_DE_BASE = s => (/^feuille-[pc][0-3]$/.test(s) ? "feuille" : s === "ciseaux-ferme" ? "ciseaux" : s === "index-plie" ? "index" : s);
-function placeBague(symbole) {
+export function placeBague(symbole) {
   const piano = /^feuille-p([0-3])$/.exec(symbole), craque = /^feuille-c([0-3])$/.exec(symbole);
   const [x, y] = PLACE_BAGUE.feuille;
   if (piano) return [x, +piano[1] === 2 ? y + 13 : y];          // (la bague est sur le 3e doigt de la feuille)

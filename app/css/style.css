@@ -808,6 +808,11 @@ a.btn { display: block; box-sizing: border-box; text-decoration: none; text-alig
 .article.rare { border-color: #4DA3FF; } .article.epique { border-color: #B57CF2; } .article.legendaire { border-color: #FFD34D; box-shadow: 0 0 14px rgba(255, 211, 77, .25); }
 .article .ap { width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; }
 .article .ap svg { width: 72px; height: 72px; display: block; border-radius: 50%; }
+/* (7 décembre) les bijoux de près : touche l'image pour voir la main entière */
+.article .ap-bijou { position: relative; cursor: pointer; border-radius: 50%; }
+.article .ap-bijou .bijou-pres svg { background: radial-gradient(circle, #2A3A63, #16203D); }
+.article .ap-bijou .bijou-loupe { position: absolute; right: -4px; bottom: -4px; width: 26px; height: 26px; border-radius: 50%; background: var(--panel); border: 2px solid rgba(255, 255, 255, .3); display: grid; place-items: center; font-size: 13px; }
+.article .ap-bijou:focus-visible { outline: 2px solid var(--me); outline-offset: 3px; }
 .art-nom { font-weight: 600; font-size: .85rem; line-height: 1.2; min-height: 2.4em; display: flex; align-items: center; }
 .art-rarete { font-size: .72rem; color: var(--muted); }
 .article .petit { margin-top: 4px; }
@@ -1136,6 +1141,7 @@ details.perso > summary { cursor: pointer; color: var(--muted); font-size: .88re
 .vest-pastille { grid-row: 1 / 3; width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .25); display: grid; place-items: center; font-size: 1rem; overflow: hidden; }
 .vest-titre { grid-column: 2; font-weight: 700; font-size: .9rem; line-height: 1.15; }
 .vest-choix { grid-column: 2; min-width: 0; font-size: .75rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vest-note { margin: 8px 2px 0; font-size: .8rem; color: var(--muted); }
 .vest-panneau { margin-top: 10px; padding: 10px; border-radius: 14px; background: rgba(0, 0, 0, .18); }
 .vest-panneau .locknote:empty { display: none; }
 .vest-panneau .articles { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 8px; }

@@ -32,3 +32,21 @@ test("un motif de gant s'affiche et se met sur un gant blanc quand on porte un g
     assert.deepEqual([P.av.gant, P.av.gantMotif], ["blanc", "camouflage"]);
   }
 });
+
+// (7 décembre, demande du porteur du projet : les bijoux de près, et sur la main en touchant l'image)
+test("un bijou se montre en gros plan (et la main entière à côté) ; un poignet se voit sur un gant de Noël", async () => {
+  const { estBijou, apercuBijou, grosPlan, zoneBijou } = await import("../app/js/ecran-boutique.js");
+  assert.ok(estBijou({ categorie: "avatar", type: "bracelet", cle: "montre" }));
+  assert.ok(estBijou({ categorie: "avatar", type: "bague", cle: "symbole" }));
+  assert.ok(!estBijou({ categorie: "avatar", type: "gantMotif", cle: "carbone" }));
+  assert.match(grosPlan('<svg viewBox="0 0 100 100">', [50, 79, 38]), /viewBox="31 60 38 38"/);
+  const av = { ...profilParDefaut().av, gant: "pullsapin", poignetSurGant: false, bracelet: "montre" };
+  const h = apercuBijou({ categorie: "avatar", type: "poignet", cle: "tricolore" }, av);
+  assert.match(h, /bijou-pres/); assert.match(h, /bijou-main/);
+  const n = s => s.replace(/av\d+/g, "av");
+  assert.equal(n(apercu({ categorie: "avatar", type: "poignet", cle: "tricolore" }, av)), n(avatarSVG({ ...av, poignet: "tricolore", poignetSurGant: true })));
+  assert.equal(zoneBijou("bague", { symbole: "ciseaux" }).length, 3);
+  const P = { ...profilParDefaut(), av: { ...av } };
+  equiper(P, { categorie: "avatar", type: "poignet", cle: "tricolore" });
+  assert.deepEqual([P.av.poignet, P.av.poignetSurGant], ["tricolore", true]);
+});
