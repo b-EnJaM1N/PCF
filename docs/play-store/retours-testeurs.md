@@ -40,6 +40,8 @@ jour qui suivent leurs avis »). On note chaque avis reçu (par message, dans l'
   des championnats de cercle (disqualifier, annuler), premier match contre Boomerang. (Le jour d'une mise à jour, le compteur
   compte des « nouveaux » côté Android qui sont en fait les testeurs habituels.)
 - 24 nov. (matin) : deuxième demande d'accès en production envoyée (réponses dans `demande-production.md`).
+- 7 déc. (matin) : nouvelle version Android dans le test fermé, 10 (1.1.4), envoyée à l'examen de Google, avec la note : Noël
+  (calendrier de l'Avent, décor, adversaires de Noël), plus de commentaires, la Une du match revue, carte de joueur plus complète.
 - 17 nov. : handslam.fr déclaré dans la Google Search Console (validation par fichier, plan du site envoyé, indexation demandée).
 - 11 nov. : les messages rapides réorganisés (idée de Shishyo, voir le tableau).
 - 12 nov. : sons du smash (déchirure des Ciseaux, claque de la Feuille, smash bloqué et raté), marques du smash sur la main adverse, smash récupéré, pseudo définitif, gants vache, girafe et léopard, bouton « ← Retour » et touche retour du téléphone (suggestion des testeurs, voir le tableau), robots retirés du compteur de visites.

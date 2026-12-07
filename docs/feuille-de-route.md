@@ -6,7 +6,11 @@ Appli : https://handslam.fr/ · version de test : https://handslam.fr/preview/ �
 l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie inconnue restante : des groupes qui ne connaissent pas
 le porteur du projet jouent-ils entre eux dans la durée ?
 
-**Où on en est (6 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+**Où on en est (7 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Appli Android 1.1.4 (paquet 10) envoyée à l'examen de Google le 7 décembre (matin)**, dans le test fermé, sans erreur, avec la
+  note : Noël (calendrier de l'Avent, décor, adversaires de Noël), plus de commentaires, la Une revue, la carte de joueur plus
+  complète. Prochaine étape : la **3e demande d'accès en production** (possible à partir du 8 décembre ; réponses à revoir dans
+  `docs/play-store/demande-production.md`).
 - **Short « Lecture et hasard » publié sur YouTube (6 décembre, en fin d'après-midi)** : image d'arrêt = le logo (fin de la
   vidéo, choix du porteur du projet), description courte avec handslam.fr et les hashtags. À vérifier dans les visites du 6 et du
   7 décembre (colonnes `n` et, dans le parcours, `entre`). Bilan du soir : 1 240 vues en 5 h (premier Short à passer 1 000), 12 « J'aime », 6 commentaires, 5 partages, +3 abonnés, 46 %
