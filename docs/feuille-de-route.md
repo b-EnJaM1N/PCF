@@ -42,6 +42,11 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   vidéo, choix du porteur du projet), description courte avec handslam.fr et les hashtags. À vérifier dans les visites du 6 et du
   7 décembre (colonnes `n` et, dans le parcours, `entre`). Bilan du soir : 1 240 vues en 5 h (premier Short à passer 1 000), 12 « J'aime », 6 commentaires, 5 partages, +3 abonnés, 46 %
   ont continué de regarder (le début, l'écran calme de présentation, retient peu) ; **aucun nouveau visiteur** dans les visites.
+  **Bilan du 7 décembre au soir** : 1 309 vues, la diffusion s'est arrêtée net dans la nuit (48,9 % ont continué de regarder,
+  51,1 % ont balayé : sous le seuil d'environ 60-70 % qui fait élargir la diffusion) ; 650 vues engagées ; 92 % des vues viennent
+  du fil Shorts, quelques-unes de la recherche « chifoumi » ; 24 % du temps vu sur une télé. Le 7 décembre, 4 nouveaux visiteurs
+  sur le site (aucun match). Proposé au porteur du projet : enlever le flash du logo au début de « vaisselle » v4 pour ouvrir
+  directement sur le dialogue ; **pas pour l'instant** (sa réponse du 7 décembre), à lui reproposer avant le 20 décembre.
   Leçons : commencer les prochains Shorts par un moment fort, et compter sur la notoriété plus que sur des visites immédiates.
 - **Shorts suivants (6 décembre, choix du porteur du projet)** : (1) remix YouTube « Couper cette vidéo » : 5 s d'une danse d'un autre
   créateur + texte « POV : tu gagnes 15-14 au set décisif sur HandSlam », puis notre séquence 15-14 + célébration + logo (8,5 s),
