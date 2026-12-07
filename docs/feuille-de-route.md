@@ -6,7 +6,31 @@ Appli : https://handslam.fr/ · version de test : https://handslam.fr/preview/ �
 l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie inconnue restante : des groupes qui ne connaissent pas
 le porteur du projet jouent-ils entre eux dans la durée ?
 
-**Où on en est (5 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+**Où on en est (7 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Notifications en retard (7 décembre)** : sur le site, le porteur du projet recevait la notification d'un défi 5 à 10 minutes
+  après. La fonction « Notifier » demande maintenant un envoi prioritaire (`urgency: "high"`). **À faire par lui après la fusion :
+  remettre le code de la fonction Notifier dans Supabase** (voir `supabase/LISEZMOI.md`), puis vérifier que le retard a disparu.
+- **Short « Défier un pote en 10 secondes » (dimanche 13 décembre)** : version 2 retenue, avec une notification identique à la
+  vraie (« ⚔️ Alex te défie ! / Sets de 11 points · 2 sets gagnants · duel officiel. Touche pour répondre. »).
+- **Appli Android 1.1.4 (paquet 10) envoyée à l'examen de Google le 7 décembre (matin)**, dans le test fermé, sans erreur, avec la
+  note : Noël (calendrier de l'Avent, décor, adversaires de Noël), plus de commentaires, la Une revue, la carte de joueur plus
+  complète. Prochaine étape : la **3e demande d'accès en production, décidée pour le jeudi 10 décembre** (choix du porteur du
+  projet : une seule demande, avec les deux groupes de testeurs, que le tableau de bord ne distingue pas ; ne retirer aucun
+  testeur d'ici là ; préparer les réponses avec le rapport du service de test et `docs/play-store/demande-production.md`).
+- **Short « Lecture et hasard » publié sur YouTube (6 décembre, en fin d'après-midi)** : image d'arrêt = le logo (fin de la
+  vidéo, choix du porteur du projet), description courte avec handslam.fr et les hashtags. À vérifier dans les visites du 6 et du
+  7 décembre (colonnes `n` et, dans le parcours, `entre`). Bilan du soir : 1 240 vues en 5 h (premier Short à passer 1 000), 12 « J'aime », 6 commentaires, 5 partages, +3 abonnés, 46 %
+  ont continué de regarder (le début, l'écran calme de présentation, retient peu) ; **aucun nouveau visiteur** dans les visites.
+  Leçons : commencer les prochains Shorts par un moment fort, et compter sur la notoriété plus que sur des visites immédiates.
+- **Shorts suivants (6 décembre, choix du porteur du projet)** : (1) remix YouTube « Couper cette vidéo » : 5 s d'une danse d'un autre
+  créateur + texte « POV : tu gagnes 15-14 au set décisif sur HandSlam », puis notre séquence 15-14 + célébration + logo (8,5 s),
+  **programmé mercredi 9 décembre à 14 h** ; (2) « POV : 14-14 au set décisif » (version 2 du 7 décembre, 20,6 s : le logo qui claque, voix off vo_12a/vo_12b, Alex–Léa 11-7 8-11 15-14, Monique et Roland,
+  la Une « TITANESQUE », le logo), prévu **mercredi 16 décembre vers 18 h**. (3) « Défier un pote en 10 secondes » (7 décembre, 23,7 s : le chrono s'arrête à
+  8 s, étapes ①②③, voix off vo_13a à e, la notification chez Léa, le duel, le 15-14, le logo), pour le **dimanche 13 décembre** ;
+  idée suivante validée : « À Noël, qui fait la vaisselle ? » (défi avec enjeu, réplique de Monique « Tous les jours. Pour savoir
+  qui fait la vaisselle. »), vers le dimanche 20 décembre. Rythme visé : une vidéo chaque mercredi. Fichiers
+  vidéo hors dépôt (session du 6 décembre) ; le tournage passe par une copie de l'appli avec un crochet `globalThis.__T`
+  (coups de Léa imposés) et l'adresse de la Une forcée à handslam.fr. Fusions du jour : #494 (pourcentages qui font toujours 100 %).
 - **Matchs non comptés corrigés (4 décembre)** : un match ne s'enregistrait qu'à la fin de la séquence d'après-match (cri,
   poignée de main, statistiques) ; en enchaînant un autre match avant, il était perdu (case de l'Avent non ouverte chez un testeur,
   compteurs, trophées, défis, jetons). Désormais tout s'enregistre dès le dernier point (`enregistrerFin` dans app.js). Les chiffres

@@ -204,7 +204,8 @@ async function servir(req: Request) {
   let envoyees = 0; const erreurs: string[] = [];
   for (const a of abonnements || []) {
     try {
-      await webpush.sendNotification({ endpoint: a.endpoint, keys: { p256dh: a.p256dh, auth: a.auth } }, JSON.stringify(m), { TTL: 600 });
+      // urgency « high » : sinon Android met l'envoi en attente quand le téléphone est en veille (5 à 10 min de retard).
+      await webpush.sendNotification({ endpoint: a.endpoint, keys: { p256dh: a.p256dh, auth: a.auth } }, JSON.stringify(m), { TTL: 600, urgency: "high" });
       envoyees++;
     } catch (e: any) {
       // Appareil désabonné (application désinstallée, notifications coupées) : on l'oublie.
