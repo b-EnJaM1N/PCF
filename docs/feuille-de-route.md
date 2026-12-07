@@ -20,7 +20,10 @@ le porteur du projet jouent-ils entre eux dans la durée ?
 - **Shorts suivants (6 décembre, choix du porteur du projet)** : (1) remix YouTube « Couper cette vidéo » : 5 s d'une danse d'un autre
   créateur + texte « POV : tu gagnes 15-14 au set décisif sur HandSlam », puis notre séquence 15-14 + célébration + logo (8,5 s),
   **programmé mercredi 9 décembre à 14 h** ; (2) « POV : 14-14 au set décisif » (version 2 du 7 décembre, 20,6 s : le logo qui claque, voix off vo_12a/vo_12b, Alex–Léa 11-7 8-11 15-14, Monique et Roland,
-  la Une « TITANESQUE », le logo), prévu **mercredi 16 décembre vers 18 h**. Rythme visé : une vidéo chaque mercredi. Fichiers
+  la Une « TITANESQUE », le logo), prévu **mercredi 16 décembre vers 18 h**. (3) « Défier un pote en 10 secondes » (7 décembre, 23,7 s : le chrono s'arrête à
+  8 s, étapes ①②③, voix off vo_13a à e, la notification chez Léa, le duel, le 15-14, le logo), pour le **dimanche 13 décembre** ;
+  idée suivante validée : « À Noël, qui fait la vaisselle ? » (défi avec enjeu, réplique de Monique « Tous les jours. Pour savoir
+  qui fait la vaisselle. »), vers le dimanche 20 décembre. Rythme visé : une vidéo chaque mercredi. Fichiers
   vidéo hors dépôt (session du 6 décembre) ; le tournage passe par une copie de l'appli avec un crochet `globalThis.__T`
   (coups de Léa imposés) et l'adresse de la Une forcée à handslam.fr. Fusions du jour : #494 (pourcentages qui font toujours 100 %).
 - **Matchs non comptés corrigés (4 décembre)** : un match ne s'enregistrait qu'à la fin de la séquence d'après-match (cri,
