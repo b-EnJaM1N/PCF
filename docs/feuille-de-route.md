@@ -10,6 +10,10 @@ le porteur du projet jouent-ils entre eux dans la durée ?
 - **Notifications en retard (7 décembre)** : sur le site, le porteur du projet recevait la notification d'un défi 5 à 10 minutes
   après. La fonction « Notifier » demande maintenant un envoi prioritaire (`urgency: "high"`). **À faire par lui après la fusion :
   remettre le code de la fonction Notifier dans Supabase** (voir `supabase/LISEZMOI.md`), puis vérifier que le retard a disparu.
+- **Short « POV : t'as trop la confiance avant de défier ton pote » (idée du porteur du projet, 7 décembre ; vers le 23 décembre)** :
+  remix YouTube d'un Short moonwalk (5 s au plus, fait par lui dans l'appli YouTube, texte POV ajouté par lui), suivi de notre
+  partie (10,7 s) : avant-match, Léa smashe Alex dès le premier point, Roland (« Oula, le smash lui claque en pleine face ! »,
+  « Il est parti la fleur au fusil ! »), Alex sonné, rires du public, logo. Partie envoyée, en attente de son avis.
 - **Short « La vaisselle se joue au chifoumi » (dimanche 20 décembre, version retenue le 7 décembre)** : tournage neuf (Alex
   avec le Pull moche Sapin, Léa avec le Gant du Père Noël ; Léa gagne 2-0, 12-10 au 2e set ; la Une « ALEX FAIT LA VAISSELLE »
   datée du 20 décembre). Le dialogue Roland/Monique (« … Pour savoir qui fait la vaisselle. ») ouvre la vidéo, la voix off
