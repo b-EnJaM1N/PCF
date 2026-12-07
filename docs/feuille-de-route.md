@@ -11,9 +11,10 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   après. La fonction « Notifier » demande maintenant un envoi prioritaire (`urgency: "high"`). **À faire par lui après la fusion :
   remettre le code de la fonction Notifier dans Supabase** (voir `supabase/LISEZMOI.md`), puis vérifier que le retard a disparu.
 - **Short « POV : t'as trop la confiance avant de défier ton pote » (idée du porteur du projet, 7 décembre ; vers le 23 décembre)** :
-  remix YouTube d'un Short moonwalk (5 s au plus, fait par lui dans l'appli YouTube, texte POV ajouté par lui), suivi de notre
-  partie (10,7 s) : avant-match, Léa smashe Alex dès le premier point, Roland (« Oula, le smash lui claque en pleine face ! »,
-  « Il est parti la fleur au fusil ! »), Alex sonné, rires du public, logo. Partie envoyée, en attente de son avis.
+  vidéo entièrement maison (17 s, plus de remix) : le gant camouflage d'Alex (dessin de l'appli) fait le moonwalk sur deux doigts,
+  puis l'avant-match (Roland « … Il arrive en confiance ! », Monique « Attention à l'excès de confiance. »), Léa smashe Alex dès le
+  premier point (Pierre contre Ciseaux), Roland (« Oula, le smash lui claque en pleine face ! », « Il est parti la fleur au fusil ! »),
+  Alex sonné, rires, logo. Musique du moonwalk : faite par lui avec Suno.
 - **Short « La vaisselle se joue au chifoumi » (dimanche 20 décembre, version retenue le 7 décembre)** : tournage neuf (Alex
   avec le Pull moche Sapin, Léa avec le Gant du Père Noël ; Léa gagne 2-0, 12-10 au 2e set ; la Une « ALEX FAIT LA VAISSELLE »
   datée du 20 décembre). Le dialogue Roland/Monique (« … Pour savoir qui fait la vaisselle. ») ouvre la vidéo, la voix off
@@ -742,6 +743,9 @@ Les réflexions chiffrées (coûts, prix, revenus, statut) sont gardées par le 
 - **Lancement** : signalement des joueurs et réveil quotidien de Supabase (étape 10) ; notifications (étape 11).
 
 ## Idées notées en chemin
+- **Entrée en scène « moonwalk »** (7 décembre, idée du porteur du projet, *pas encore codée : nouvelle fonctionnalité*) : le gant
+  du joueur, retourné, fait le moonwalk sur deux doigts avant le match (animation déjà dessinée pour le Short « trop la
+  confiance », avec le vrai dessin des gants de `avatar.js` ; brouillon dans le dossier de travail de la session, à refaire).
 - **Le Challenge de Noël** (28 novembre, idée et choix du porteur du projet ; *construit le 4 décembre*, voir « Où on en est ») :
   un classement **du 15 décembre au 6 janvier** (décision du 28 novembre : pour les nouveaux venus du Play Store ; date fixe,
   même si la sortie tarde), avec un compte ; annoncé dès le 1er décembre sur l'écran du calendrier ; cases de l'Avent comptées
