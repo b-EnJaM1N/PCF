@@ -1,7 +1,8 @@
 // La voix off des vidéos de présentation (lancé par le robot GitHub « Voix », mode voix-off ; voir outils/voix-off.json).
 // Les fichiers vont dans sortie/voix-off/ (pas dans l'appli) : le robot les met dans un fichier à télécharger.
-// Une phrase est un texte, ou { texte, stability, style, modele } pour régler son ton (2 décembre : une stabilité plus basse et un
-// « style » plus haut donnent une voix plus énergique ; modele « eleven_v3 », plus expressif, accepte des indications de ton entre crochets, ex. [excited]).
+// Une phrase est un texte, ou { texte, stability, style, modele, voice_id } pour régler son ton (2 décembre : une stabilité plus basse et un
+// « style » plus haut donnent une voix plus énergique ; modele « eleven_v3 », plus expressif, accepte des indications de ton entre crochets, ex. [excited] ;
+// voice_id : une autre voix que celle de la voix off, ex. celle de Monique pour une réplique propre à une vidéo, 7 décembre).
 // Usage : ELEVENLABS_API_KEY=… node outils/generer-voix-off.js [--ids vo_01_appli,vo_03_amis]
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
@@ -19,7 +20,7 @@ async function principal() {
   let faits = 0;
   for (const [id, phrase] of liste) {
     const texte = texteDe(phrase), reglage = typeof phrase === "string" ? {} : phrase;
-    const reponse = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${config.voice_id}?output_format=${config.format}`, {
+    const reponse = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${reglage.voice_id ?? config.voice_id}?output_format=${config.format}`, {
       method: "POST",
       headers: { "xi-api-key": cle, "content-type": "application/json", accept: "audio/mpeg" },
       body: JSON.stringify({ text: texte, model_id: reglage.modele ?? config.modele, voice_settings: { stability: reglage.stability ?? config.stability, similarity_boost: 0.75, ...(reglage.style !== undefined ? { style: reglage.style } : {}) } }),
