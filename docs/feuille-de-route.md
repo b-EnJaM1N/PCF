@@ -10,9 +10,9 @@ le porteur du projet jouent-ils entre eux dans la durée ?
 - **Notifications en retard (7 décembre)** : sur le site, le porteur du projet recevait la notification d'un défi 5 à 10 minutes
   après. La fonction « Notifier » demande maintenant un envoi prioritaire (`urgency: "high"`). **À faire par lui après la fusion :
   remettre le code de la fonction Notifier dans Supabase** (voir `supabase/LISEZMOI.md`), puis vérifier que le retard a disparu.
-- **Short « La vaisselle se joue au chifoumi » (vers le dimanche 20 décembre)** : tournage neuf le 7 décembre (Alex et Léa avec
-  des gants de Noël, Léa gagne 2-0 avec 12-10 au 2e set, la Une « ALEX FAIT LA VAISSELLE » datée du 20 décembre), version 2
-  envoyée au porteur du projet, en attente de son avis. Voix off `vo_14a_vaisselle_v3` (environ 60 crédits).
+- **Short « Le perdant paie sa tournée » (vers le dimanche 20 décembre)** : tournage neuf le 7 décembre (Alex et Léa avec des
+  gants de Noël, Léa gagne 2-0 avec 12-10 au 2e set, la Une « ALEX PAIE SA TOURNÉE » datée du 20 décembre). L'enjeu « vaisselle »
+  a été remplacé à sa demande (doublon avec la phrase de Monique à la fin). Voix off `vo_14b_tournee_v3` ; envoyée, en attente de son avis.
 - **Short « Défier un pote en 10 secondes » (dimanche 13 décembre)** : version 2 retenue, avec une notification identique à la
   vraie (« ⚔️ Alex te défie ! / Sets de 11 points · 2 sets gagnants · duel officiel. Touche pour répondre. »).
 - **Appli Android 1.1.4 (paquet 10) envoyée à l'examen de Google le 7 décembre (matin)**, dans le test fermé, sans erreur, avec la
