@@ -45,6 +45,11 @@ export function apercuBijou(x, av) {
   return `<span class="bijou-pres">${pres}</span><span class="bijou-main" hidden>${main}</span><span class="bijou-loupe" aria-hidden="true">🔍</span>`;
 }
 
+// Les sous-catégories de la Main (7 décembre, demande du porteur du projet), dans l'ordre de la main : le gant, son motif, le
+// poignet, les bijoux, puis le fond.
+export const SOUS_CATEGORIES = [["gant", "Gants"], ["gantMotif", "Motifs"], ["poignet", "Poignets"], ["bracelet", "Bracelets"], ["bague", "Bagues"], ["fond", "Fonds"], ["camp", "Décors de Noël"]];
+export const sousCategoriesPresentes = articles => SOUS_CATEGORIES.filter(([t]) => articles.some(x => x.type === t));
+
 export function apercu(x, av) {
   // (16 novembre, remarque du porteur du projet : un gant de couleur s'affichait avec le motif qu'on porte, vache par exemple,
   // qui le recouvre : on le montre uni, pour qu'on voie sa couleur)
@@ -62,7 +67,7 @@ export function apercu(x, av) {
 // ctx : { compte, lireP(), sauverP(), apresChangement(), jetons() }
 // ctx.nouveautes(cle) : vrai si les articles « bientôt » de cette nouveauté sont en vente (version de test, ou nouveauté ouverte).
 export function installerBoutique(ctx) {
-  let uid = null, etat = null, categorie = "avatar";
+  let uid = null, etat = null, categorie = "avatar", sous = "gant";   // (sous : la sous-catégorie de la Main)
   const dire = (t, erreur = false) => { $("boutiqueMsg").textContent = t; $("boutiqueMsg").classList.toggle("erreur", erreur); };
 
   // Les achats enregistrés sur le serveur font foi : on les recopie dans la fiche.
@@ -97,7 +102,12 @@ export function installerBoutique(ctx) {
     $("boutiqueVitrine").innerHTML = uid && etat?.vitrine ? etat.vitrine.filter(v => article(v.id) && !RETIRES.has(v.id) && (!article(v.id).bientot || ctx.nouveautes?.(article(v.id).bientot))).map(v => carte(article(v.id), v.prix_remise)).join("") : "";
     $("boutiqueVitrineCarte").hidden = !(uid && etat?.vitrine);
     $("boutiqueOnglets").innerHTML = CATEGORIES.filter(c => !c.bientot || ctx.nouveautes?.(c.bientot)).map(c => `<button data-cat="${c.id}" aria-pressed="${c.id === categorie}">${c.nom}</button>`).join("");
-    $("boutiqueArticles").innerHTML = ARTICLES.filter(x => x.categorie === categorie && !RETIRES.has(x.id) && (!x.bientot || ctx.nouveautes?.(x.bientot)) && (!x.noel || noelActif())).map(x => carte(x)).join("");
+    const visibles = ARTICLES.filter(x => x.categorie === categorie && !RETIRES.has(x.id) && (!x.bientot || ctx.nouveautes?.(x.bientot)) && (!x.noel || noelActif()));
+    const sousListe = categorie === "avatar" ? sousCategoriesPresentes(visibles) : [];
+    if (sousListe.length && !sousListe.some(([t]) => t === sous)) sous = sousListe[0][0];
+    $("boutiqueSous").hidden = !sousListe.length;
+    $("boutiqueSous").innerHTML = sousListe.map(([t, nom]) => `<button data-sous="${t}" aria-pressed="${t === sous}">${nom}</button>`).join("");
+    $("boutiqueArticles").innerHTML = visibles.filter(x => !sousListe.length || x.type === sous).map(x => carte(x)).join("");
     animerRoutines();
   }
   // Le solde épinglé en haut de l'écran, dès qu'on a fait défiler la boutique (le solde du haut de page n'est plus visible).
@@ -117,6 +127,7 @@ export function installerBoutique(ctx) {
   }
 
   $("boutiqueOnglets").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (b) { categorie = b.dataset.cat; render(); } });
+  $("boutiqueSous").addEventListener("click", e => { const b = e.target.closest("[data-sous]"); if (b) { sous = b.dataset.sous; render(); } });
   // (un bijou : gros plan ou main entière)
   const basculerBijou = el => {
     const main = el.getAttribute("aria-pressed") !== "true";
