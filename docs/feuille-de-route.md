@@ -7,6 +7,11 @@ l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie
 le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (7 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Notifications en retard (7 décembre)** : sur le site, le porteur du projet recevait la notification d'un défi 5 à 10 minutes
+  après. La fonction « Notifier » demande maintenant un envoi prioritaire (`urgency: "high"`). **À faire par lui après la fusion :
+  remettre le code de la fonction Notifier dans Supabase** (voir `supabase/LISEZMOI.md`), puis vérifier que le retard a disparu.
+- **Short « Défier un pote en 10 secondes » (dimanche 13 décembre)** : version 2 retenue, avec une notification identique à la
+  vraie (« ⚔️ Alex te défie ! / Sets de 11 points · 2 sets gagnants · duel officiel. Touche pour répondre. »).
 - **Appli Android 1.1.4 (paquet 10) envoyée à l'examen de Google le 7 décembre (matin)**, dans le test fermé, sans erreur, avec la
   note : Noël (calendrier de l'Avent, décor, adversaires de Noël), plus de commentaires, la Une revue, la carte de joueur plus
   complète. Prochaine étape : la **3e demande d'accès en production, décidée pour le jeudi 10 décembre** (choix du porteur du
