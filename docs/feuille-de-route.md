@@ -13,6 +13,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   mettent sur un gant de couleur. **Les bijoux de près** (sa demande) : dans la boutique, bracelets, poignets et bagues
   s'affichent en gros plan (sur sa main, sans le bracelet porté pour un poignet) ; en touchant l'image (🔍), on voit la main
   entière habillée (✋). Un poignet acheté se met par-dessus un gant de Noël (avant, il restait invisible). Demande de fusion #496.
+  **Sous-catégories de la Main** (sa demande) : Gants, Motifs, Poignets, Bracelets, Bagues, Fonds, Décors de Noël (petits onglets
+  sous les catégories, dans l'ordre de la main ; « Gants » ouvert d'abord).
 - **Notifications en retard (7 décembre)** : sur le site, le porteur du projet recevait la notification d'un défi 5 à 10 minutes
   après. La fonction « Notifier » demande maintenant un envoi prioritaire (`urgency: "high"`). **À faire par lui après la fusion :
   remettre le code de la fonction Notifier dans Supabase** (voir `supabase/LISEZMOI.md`), puis vérifier que le retard a disparu.

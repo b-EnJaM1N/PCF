@@ -50,3 +50,12 @@ test("un bijou se montre en gros plan (et la main entière à côté) ; un poign
   equiper(P, { categorie: "avatar", type: "poignet", cle: "tricolore" });
   assert.deepEqual([P.av.poignet, P.av.poignetSurGant], ["tricolore", true]);
 });
+
+// (7 décembre, demande du porteur du projet : des sous-catégories dans la Main)
+test("la Main de la boutique se range en sous-catégories, dans l'ordre de la main, sans onglet vide", async () => {
+  const { SOUS_CATEGORIES, sousCategoriesPresentes } = await import("../app/js/ecran-boutique.js");
+  const { ARTICLES } = await import("../app/js/catalogue.js");
+  const main = ARTICLES.filter(x => x.categorie === "avatar");
+  assert.ok(main.every(x => SOUS_CATEGORIES.some(([t]) => t === x.type)), "chaque article de la Main a sa sous-catégorie");
+  assert.deepEqual(sousCategoriesPresentes([{ type: "bague" }, { type: "gant" }]).map(([t]) => t), ["gant", "bague"]);
+});
