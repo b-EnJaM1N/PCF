@@ -12,9 +12,11 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   remettre le code de la fonction Notifier dans Supabase** (voir `supabase/LISEZMOI.md`), puis vérifier que le retard a disparu.
 - **Short « POV : t'as trop la confiance avant de défier ton pote » (idée du porteur du projet, 7 décembre ; vers le 23 décembre)** :
   vidéo entièrement maison (17 s, plus de remix) : le gant camouflage d'Alex (dessin de l'appli) fait le moonwalk sur deux doigts,
-  puis l'avant-match (Roland « … Il arrive en confiance ! », Monique « Attention à l'excès de confiance. »), Léa smashe Alex dès le
+  puis l'avant-match , Léa smashe Alex dès le
   premier point (Pierre contre Ciseaux), Roland (« Oula, le smash lui claque en pleine face ! », « Il est parti la fleur au fusil ! »),
-  Alex sonné, rires, logo. Musique du moonwalk : faite par lui avec Suno.
+  Alex sonné, rires, logo. Musique du moonwalk : faite par lui avec Suno. **Version retenue le 7 décembre** : bandeau « POV : t'as trop
+  la confiance quand tu défies ton pote sur HandSlam 😎 », Roland « Il est intouchable ! » puis Monique « Attention à l'excès de
+  confiance. », voix off `vo_15a_confiance_p1` (début) et `vo_15b_tete_froide_p1` (fin), 17,8 s.
 - **Short « La vaisselle se joue au chifoumi » (dimanche 20 décembre, version retenue le 7 décembre)** : tournage neuf (Alex
   avec le Pull moche Sapin, Léa avec le Gant du Père Noël ; Léa gagne 2-0, 12-10 au 2e set ; la Une « ALEX FAIT LA VAISSELLE »
   datée du 20 décembre). Le dialogue Roland/Monique (« … Pour savoir qui fait la vaisselle. ») ouvre la vidéo, la voix off
