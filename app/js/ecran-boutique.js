@@ -2,7 +2,7 @@
 // Un achat est définitif (ni remboursement, ni cadeau) ; la vitrine du jour propose 3 articles à −30 %.
 import * as social from "./social-serveur.js";
 import { ARTICLES, CATEGORIES, RARETES, RETIRES, article, GESTES, CELEBRATIONS, CADRES } from "./catalogue.js";
-import { avatarSVG, GANTS_DESSINES } from "./avatar.js";
+import { avatarSVG, GANTS_DESSINES, placeBague } from "./avatar.js";
 import { texteJetons } from "./jetons-logique.js";
 import { texteCri } from "./celebrations.js";
 import { jouerRoutine } from "./routines.js";
@@ -15,19 +15,46 @@ const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 // L'aperçu d'un article, dessiné avec l'avatar du joueur.
 // Équiper un article. Un gant de couleur retire le motif de gant (16 novembre, choix du porteur du projet : sinon, un motif
 // qui recouvre tout le gant, vache par exemple, cachait la nouvelle couleur) ; on remet le motif dans le Vestiaire.
+// (7 décembre, remarque du porteur du projet : avec un gant de Noël ou la main nue, la boutique montrait le gant porté au lieu du
+// motif annoncé, carbone par exemple, car un motif ne se pose pas sur un gant tout dessiné : on le montre, et on le met, sur un
+// gant blanc)
+const SUPPORT_MOTIF = "blanc";
+const sansSupport = av => av.gant === "nu" || GANTS_DESSINES.has(av.gant);
 export function equiper(P, x) {
   if (x.categorie !== "avatar") { P[x.type] = x.cle; return; }
   if (x.type === "camp") { P.av.campScore = P.av.campJeu = x.cle; return; }   // (3 décembre) un décor de camp : en haut et en bas, on change ensuite dans le Vestiaire
   P.av[x.type] = x.cle;
   if (x.type === "gant") P.av.gantMotif = "uni";
+  if (x.type === "gantMotif" && sansSupport(P.av)) P.av.gant = SUPPORT_MOTIF;
+  if (x.type === "poignet") P.av.poignetSurGant = true;   // (7 décembre : sur un gant de Noël, le poignet acheté par-dessus le sien)
   if (x.type === "gant" && GANTS_DESSINES.has(x.cle)) P.av.poignetSurGant = false;   // (27 novembre : un gant de Noël avec son poignet)
 }
+
+// Les bijoux de près (7 décembre, demande du porteur du projet) : le bracelet, le poignet ou la bague en gros plan, sur sa main ;
+// en touchant l'image, on voit toute la main habillée (et on revient au gros plan en touchant encore).
+const BIJOUX = new Set(["bracelet", "poignet", "bague"]);
+export const estBijou = x => x.categorie === "avatar" && BIJOUX.has(x.type);
+export function zoneBijou(type, av) {
+  if (type === "bague") { const [x, y] = placeBague(av.symbole || "pierre"); return [x, y + 2, 24]; }
+  return [50, av.gant === "nu" ? 84 : 79, 38];
+}
+export const grosPlan = (svg, [x, y, w]) => svg.replace(/viewBox="[^"]*"/, `viewBox="${x - w / 2} ${y - w / 2} ${w} ${w}"`);
+export function apercuBijou(x, av) {
+  // (le gros plan d'un poignet : sans le bracelet qu'on porte, qui le cacherait)
+  const main = apercu(x, av), pres = grosPlan(apercu(x, x.type === "poignet" ? { ...av, bracelet: "aucun" } : av), zoneBijou(x.type, av));
+  return `<span class="bijou-pres">${pres}</span><span class="bijou-main" hidden>${main}</span><span class="bijou-loupe" aria-hidden="true">🔍</span>`;
+}
+
+// Les sous-catégories de la Main (7 décembre, demande du porteur du projet), dans l'ordre de la main : le gant, son motif, le
+// poignet, les bijoux, puis le fond.
+export const SOUS_CATEGORIES = [["gant", "Gants"], ["gantMotif", "Motifs"], ["poignet", "Poignets"], ["bracelet", "Bracelets"], ["bague", "Bagues"], ["fond", "Fonds"], ["camp", "Décors de Noël"]];
+export const sousCategoriesPresentes = articles => SOUS_CATEGORIES.filter(([t]) => articles.some(x => x.type === t));
 
 export function apercu(x, av) {
   // (16 novembre, remarque du porteur du projet : un gant de couleur s'affichait avec le motif qu'on porte, vache par exemple,
   // qui le recouvre : on le montre uni, pour qu'on voie sa couleur)
   if (x.type === "camp") return apercuDecor(x.cle);   // (28 novembre) un décor de camp
-  if (x.categorie === "avatar") return avatarSVG({ ...av, ...(x.type === "gant" ? { gantMotif: "uni" } : {}), [x.type]: x.cle });
+  if (x.categorie === "avatar") return avatarSVG({ ...av, ...(x.type === "gant" ? { gantMotif: "uni" } : {}), ...(x.type === "gantMotif" && sansSupport(av) ? { gant: SUPPORT_MOTIF } : {}), ...(x.type === "poignet" ? { poignetSurGant: true } : {}), [x.type]: x.cle });
   // (une routine d'entrée : sa première image et son mouvement ; elle s'anime une fois la carte affichée, voir animerRoutines)
   if (x.type === "routine") return `<span class="ap-routine" data-routine="${x.cle}"></span>`;
   if (x.type === "geste") return `<span class="geste-${x.cle}">${avatarSVG({ ...av, symbole: GESTES[x.cle].symbole })}</span>`;
@@ -40,7 +67,7 @@ export function apercu(x, av) {
 // ctx : { compte, lireP(), sauverP(), apresChangement(), jetons() }
 // ctx.nouveautes(cle) : vrai si les articles « bientôt » de cette nouveauté sont en vente (version de test, ou nouveauté ouverte).
 export function installerBoutique(ctx) {
-  let uid = null, etat = null, categorie = "avatar";
+  let uid = null, etat = null, categorie = "avatar", sous = "gant";   // (sous : la sous-catégorie de la Main)
   const dire = (t, erreur = false) => { $("boutiqueMsg").textContent = t; $("boutiqueMsg").classList.toggle("erreur", erreur); };
 
   // Les achats enregistrés sur le serveur font foi : on les recopie dans la fiche.
@@ -62,7 +89,7 @@ export function installerBoutique(ctx) {
     const bouton = !uid ? "" : a ? (utilise(P, x) ? `<button class="petit alt" disabled>Utilisé ✓</button>` : `<button class="petit" data-utiliser="${x.id}">Utiliser</button>`)
       : `<button class="petit" data-acheter="${x.id}">🪙 ${prix}</button>`;
     return `<div class="article ${x.rarete}">
-      <div class="ap">${apercu(x, P.av)}</div>
+      ${estBijou(x) ? `<div class="ap ap-bijou" role="button" tabindex="0" aria-pressed="false" aria-label="Voir sur ta main">${apercuBijou(x, P.av)}</div>` : `<div class="ap">${apercu(x, P.av)}</div>`}
       <div class="art-nom">${esc(x.nom)}</div>
       <div class="art-rarete">${RARETES[x.rarete].nom}${prixVitrine ? ` · <s>${x.prix}</s> −30 %` : ""}</div>
       ${bouton}</div>`;
@@ -75,7 +102,12 @@ export function installerBoutique(ctx) {
     $("boutiqueVitrine").innerHTML = uid && etat?.vitrine ? etat.vitrine.filter(v => article(v.id) && !RETIRES.has(v.id) && (!article(v.id).bientot || ctx.nouveautes?.(article(v.id).bientot))).map(v => carte(article(v.id), v.prix_remise)).join("") : "";
     $("boutiqueVitrineCarte").hidden = !(uid && etat?.vitrine);
     $("boutiqueOnglets").innerHTML = CATEGORIES.filter(c => !c.bientot || ctx.nouveautes?.(c.bientot)).map(c => `<button data-cat="${c.id}" aria-pressed="${c.id === categorie}">${c.nom}</button>`).join("");
-    $("boutiqueArticles").innerHTML = ARTICLES.filter(x => x.categorie === categorie && !RETIRES.has(x.id) && (!x.bientot || ctx.nouveautes?.(x.bientot)) && (!x.noel || noelActif())).map(x => carte(x)).join("");
+    const visibles = ARTICLES.filter(x => x.categorie === categorie && !RETIRES.has(x.id) && (!x.bientot || ctx.nouveautes?.(x.bientot)) && (!x.noel || noelActif()));
+    const sousListe = categorie === "avatar" ? sousCategoriesPresentes(visibles) : [];
+    if (sousListe.length && !sousListe.some(([t]) => t === sous)) sous = sousListe[0][0];
+    $("boutiqueSous").hidden = !sousListe.length;
+    $("boutiqueSous").innerHTML = sousListe.map(([t, nom]) => `<button data-sous="${t}" aria-pressed="${t === sous}">${nom}</button>`).join("");
+    $("boutiqueArticles").innerHTML = visibles.filter(x => !sousListe.length || x.type === sous).map(x => carte(x)).join("");
     animerRoutines();
   }
   // Le solde épinglé en haut de l'écran, dès qu'on a fait défiler la boutique (le solde du haut de page n'est plus visible).
@@ -95,7 +127,18 @@ export function installerBoutique(ctx) {
   }
 
   $("boutiqueOnglets").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (b) { categorie = b.dataset.cat; render(); } });
+  $("boutiqueSous").addEventListener("click", e => { const b = e.target.closest("[data-sous]"); if (b) { sous = b.dataset.sous; render(); } });
+  // (un bijou : gros plan ou main entière)
+  const basculerBijou = el => {
+    const main = el.getAttribute("aria-pressed") !== "true";
+    el.setAttribute("aria-pressed", String(main));
+    el.querySelector(".bijou-pres").hidden = main; el.querySelector(".bijou-main").hidden = !main;
+    el.querySelector(".bijou-loupe").textContent = main ? "✋" : "🔍";
+  };
+  $("viewBoutique").addEventListener("keydown", e => { const b = e.target.closest?.(".ap-bijou"); if (b && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); basculerBijou(b); } });
   $("viewBoutique").addEventListener("click", async e => {
+    const bijou = e.target.closest(".ap-bijou");
+    if (bijou) { basculerBijou(bijou); return; }
     const achat = e.target.closest("[data-acheter]"), util = e.target.closest("[data-utiliser]");
     if (util) {
       const x = article(util.dataset.utiliser), P = ctx.lireP();

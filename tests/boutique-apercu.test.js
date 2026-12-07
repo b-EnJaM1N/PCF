@@ -20,3 +20,42 @@ test("équiper un gant de couleur retire le motif de gant ; équiper un motif ga
   equiper(P, { categorie: "cri", type: "cri", cle: "ole" });
   assert.equal(P.cri, "ole");
 });
+
+// (7 décembre, remarque du porteur du projet : avec un gant de Noël, l'aperçu du « Gant carbone » montrait le gant de Noël)
+test("un motif de gant s'affiche et se met sur un gant blanc quand on porte un gant de Noël ou la main nue", () => {
+  const n = s => s.replace(/av\d+/g, "av");
+  for (const gant of ["pullsapin", "perenoel", "nu"]) {
+    const av = { ...profilParDefaut().av, gant, gantMotif: "uni" };
+    assert.equal(n(apercu({ categorie: "avatar", type: "gantMotif", cle: "carbone" }, av)), n(avatarSVG({ ...av, gant: "blanc", gantMotif: "carbone" })));
+    const P = { ...profilParDefaut(), av: { ...av } };
+    equiper(P, { categorie: "avatar", type: "gantMotif", cle: "camouflage" });
+    assert.deepEqual([P.av.gant, P.av.gantMotif], ["blanc", "camouflage"]);
+  }
+});
+
+// (7 décembre, demande du porteur du projet : les bijoux de près, et sur la main en touchant l'image)
+test("un bijou se montre en gros plan (et la main entière à côté) ; un poignet se voit sur un gant de Noël", async () => {
+  const { estBijou, apercuBijou, grosPlan, zoneBijou } = await import("../app/js/ecran-boutique.js");
+  assert.ok(estBijou({ categorie: "avatar", type: "bracelet", cle: "montre" }));
+  assert.ok(estBijou({ categorie: "avatar", type: "bague", cle: "symbole" }));
+  assert.ok(!estBijou({ categorie: "avatar", type: "gantMotif", cle: "carbone" }));
+  assert.match(grosPlan('<svg viewBox="0 0 100 100">', [50, 79, 38]), /viewBox="31 60 38 38"/);
+  const av = { ...profilParDefaut().av, gant: "pullsapin", poignetSurGant: false, bracelet: "montre" };
+  const h = apercuBijou({ categorie: "avatar", type: "poignet", cle: "tricolore" }, av);
+  assert.match(h, /bijou-pres/); assert.match(h, /bijou-main/);
+  const n = s => s.replace(/av\d+/g, "av");
+  assert.equal(n(apercu({ categorie: "avatar", type: "poignet", cle: "tricolore" }, av)), n(avatarSVG({ ...av, poignet: "tricolore", poignetSurGant: true })));
+  assert.equal(zoneBijou("bague", { symbole: "ciseaux" }).length, 3);
+  const P = { ...profilParDefaut(), av: { ...av } };
+  equiper(P, { categorie: "avatar", type: "poignet", cle: "tricolore" });
+  assert.deepEqual([P.av.poignet, P.av.poignetSurGant], ["tricolore", true]);
+});
+
+// (7 décembre, demande du porteur du projet : des sous-catégories dans la Main)
+test("la Main de la boutique se range en sous-catégories, dans l'ordre de la main, sans onglet vide", async () => {
+  const { SOUS_CATEGORIES, sousCategoriesPresentes } = await import("../app/js/ecran-boutique.js");
+  const { ARTICLES } = await import("../app/js/catalogue.js");
+  const main = ARTICLES.filter(x => x.categorie === "avatar");
+  assert.ok(main.every(x => SOUS_CATEGORIES.some(([t]) => t === x.type)), "chaque article de la Main a sa sous-catégorie");
+  assert.deepEqual(sousCategoriesPresentes([{ type: "bague" }, { type: "gant" }]).map(([t]) => t), ["gant", "bague"]);
+});

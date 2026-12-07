@@ -7,9 +7,28 @@ l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie
 le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (7 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Boutique, motifs de gant (7 décembre, remarque du porteur du projet)** : avec un gant de Noël (ou la main nue), l'aperçu
+  d'un motif (carbone, camouflage…) montrait le gant porté ; il montre maintenant le motif sur un gant blanc, et l'acheter met le
+  gant blanc avec ce motif. Dans le Vestiaire, sous un gant de Noël, une phrase (validée par lui) explique que les motifs se
+  mettent sur un gant de couleur. **Les bijoux de près** (sa demande) : dans la boutique, bracelets, poignets et bagues
+  s'affichent en gros plan (sur sa main, sans le bracelet porté pour un poignet) ; en touchant l'image (🔍), on voit la main
+  entière habillée (✋). Un poignet acheté se met par-dessus un gant de Noël (avant, il restait invisible). Demande de fusion #496.
+  **Sous-catégories de la Main** (sa demande) : Gants, Motifs, Poignets, Bracelets, Bagues, Fonds, Décors de Noël (petits onglets
+  sous les catégories, dans l'ordre de la main ; « Gants » ouvert d'abord).
 - **Notifications en retard (7 décembre)** : sur le site, le porteur du projet recevait la notification d'un défi 5 à 10 minutes
   après. La fonction « Notifier » demande maintenant un envoi prioritaire (`urgency: "high"`). **À faire par lui après la fusion :
   remettre le code de la fonction Notifier dans Supabase** (voir `supabase/LISEZMOI.md`), puis vérifier que le retard a disparu.
+- **Short « POV : t'as trop la confiance avant de défier ton pote » (idée du porteur du projet, 7 décembre ; vers le 23 décembre)** :
+  vidéo entièrement maison (17 s, plus de remix) : le gant camouflage d'Alex (dessin de l'appli) fait le moonwalk sur deux doigts,
+  puis l'avant-match , Léa smashe Alex dès le
+  premier point (Pierre contre Ciseaux), Roland (« Oula, le smash lui claque en pleine face ! », « Il est parti la fleur au fusil ! »),
+  Alex sonné, rires, logo. Musique du moonwalk : faite par lui avec Suno. **Version retenue le 7 décembre** : bandeau « POV : t'as trop
+  la confiance quand tu défies ton pote sur HandSlam 😎 », Roland « Il est intouchable ! » puis Monique « Attention à l'excès de
+  confiance. », voix off `vo_15a_confiance_p1` (début) et `vo_15b_tete_froide_p1` (fin), 17,8 s.
+- **Short « La vaisselle se joue au chifoumi » (dimanche 20 décembre, version retenue le 7 décembre)** : tournage neuf (Alex
+  avec le Pull moche Sapin, Léa avec le Gant du Père Noël ; Léa gagne 2-0, 12-10 au 2e set ; la Une « ALEX FAIT LA VAISSELLE »
+  datée du 20 décembre). Le dialogue Roland/Monique (« … Pour savoir qui fait la vaisselle. ») ouvre la vidéo, la voix off
+  `vo_14a_vaisselle_v3` la clôt sur le logo. (Une variante « Le perdant paie sa tournée » a été essayée puis écartée.)
 - **Short « Défier un pote en 10 secondes » (dimanche 13 décembre)** : version 2 retenue, avec une notification identique à la
   vraie (« ⚔️ Alex te défie ! / Sets de 11 points · 2 sets gagnants · duel officiel. Touche pour répondre. »).
 - **Appli Android 1.1.4 (paquet 10) envoyée à l'examen de Google le 7 décembre (matin)**, dans le test fermé, sans erreur, avec la
@@ -734,6 +753,9 @@ Les réflexions chiffrées (coûts, prix, revenus, statut) sont gardées par le 
 - **Lancement** : signalement des joueurs et réveil quotidien de Supabase (étape 10) ; notifications (étape 11).
 
 ## Idées notées en chemin
+- **Entrée en scène « moonwalk »** (7 décembre, idée du porteur du projet, *pas encore codée : nouvelle fonctionnalité*) : le gant
+  du joueur, retourné, fait le moonwalk sur deux doigts avant le match (animation déjà dessinée pour le Short « trop la
+  confiance », avec le vrai dessin des gants de `avatar.js` ; brouillon dans le dossier de travail de la session, à refaire).
 - **Le Challenge de Noël** (28 novembre, idée et choix du porteur du projet ; *construit le 4 décembre*, voir « Où on en est ») :
   un classement **du 15 décembre au 6 janvier** (décision du 28 novembre : pour les nouveaux venus du Play Store ; date fixe,
   même si la sortie tarde), avec un compte ; annoncé dès le 1er décembre sur l'écran du calendrier ; cases de l'Avent comptées
