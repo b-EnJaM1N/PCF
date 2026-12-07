@@ -14,7 +14,7 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   Leçons : commencer les prochains Shorts par un moment fort, et compter sur la notoriété plus que sur des visites immédiates.
 - **Shorts suivants (6 décembre, choix du porteur du projet)** : (1) remix YouTube « Couper cette vidéo » : 5 s d'une danse d'un autre
   créateur + texte « POV : tu gagnes 15-14 au set décisif sur HandSlam », puis notre séquence 15-14 + célébration + logo (8,5 s),
-  **programmé mercredi 9 décembre à 14 h** ; (2) « POV : 14-14 au set décisif » (18 s, Alex–Léa 11-7 8-11 15-14, Roland et Monique,
+  **programmé mercredi 9 décembre à 14 h** ; (2) « POV : 14-14 au set décisif » (version 2 du 7 décembre, 20,6 s : le logo qui claque, voix off vo_12a/vo_12b, Alex–Léa 11-7 8-11 15-14, Monique et Roland,
   la Une « TITANESQUE », le logo), prévu **mercredi 16 décembre vers 18 h**. Rythme visé : une vidéo chaque mercredi. Fichiers
   vidéo hors dépôt (session du 6 décembre) ; le tournage passe par une copie de l'appli avec un crochet `globalThis.__T`
   (coups de Léa imposés) et l'adresse de la Une forcée à handslam.fr. Fusions du jour : #494 (pourcentages qui font toujours 100 %).
