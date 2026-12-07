@@ -20,3 +20,15 @@ test("équiper un gant de couleur retire le motif de gant ; équiper un motif ga
   equiper(P, { categorie: "cri", type: "cri", cle: "ole" });
   assert.equal(P.cri, "ole");
 });
+
+// (7 décembre, remarque du porteur du projet : avec un gant de Noël, l'aperçu du « Gant carbone » montrait le gant de Noël)
+test("un motif de gant s'affiche et se met sur un gant blanc quand on porte un gant de Noël ou la main nue", () => {
+  const n = s => s.replace(/av\d+/g, "av");
+  for (const gant of ["pullsapin", "perenoel", "nu"]) {
+    const av = { ...profilParDefaut().av, gant, gantMotif: "uni" };
+    assert.equal(n(apercu({ categorie: "avatar", type: "gantMotif", cle: "carbone" }, av)), n(avatarSVG({ ...av, gant: "blanc", gantMotif: "carbone" })));
+    const P = { ...profilParDefaut(), av: { ...av } };
+    equiper(P, { categorie: "avatar", type: "gantMotif", cle: "camouflage" });
+    assert.deepEqual([P.av.gant, P.av.gantMotif], ["blanc", "camouflage"]);
+  }
+});
