@@ -15,11 +15,17 @@ const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 // L'aperçu d'un article, dessiné avec l'avatar du joueur.
 // Équiper un article. Un gant de couleur retire le motif de gant (16 novembre, choix du porteur du projet : sinon, un motif
 // qui recouvre tout le gant, vache par exemple, cachait la nouvelle couleur) ; on remet le motif dans le Vestiaire.
+// (7 décembre, remarque du porteur du projet : avec un gant de Noël ou la main nue, la boutique montrait le gant porté au lieu du
+// motif annoncé, carbone par exemple, car un motif ne se pose pas sur un gant tout dessiné : on le montre, et on le met, sur un
+// gant blanc)
+const SUPPORT_MOTIF = "blanc";
+const sansSupport = av => av.gant === "nu" || GANTS_DESSINES.has(av.gant);
 export function equiper(P, x) {
   if (x.categorie !== "avatar") { P[x.type] = x.cle; return; }
   if (x.type === "camp") { P.av.campScore = P.av.campJeu = x.cle; return; }   // (3 décembre) un décor de camp : en haut et en bas, on change ensuite dans le Vestiaire
   P.av[x.type] = x.cle;
   if (x.type === "gant") P.av.gantMotif = "uni";
+  if (x.type === "gantMotif" && sansSupport(P.av)) P.av.gant = SUPPORT_MOTIF;
   if (x.type === "gant" && GANTS_DESSINES.has(x.cle)) P.av.poignetSurGant = false;   // (27 novembre : un gant de Noël avec son poignet)
 }
 
@@ -27,7 +33,7 @@ export function apercu(x, av) {
   // (16 novembre, remarque du porteur du projet : un gant de couleur s'affichait avec le motif qu'on porte, vache par exemple,
   // qui le recouvre : on le montre uni, pour qu'on voie sa couleur)
   if (x.type === "camp") return apercuDecor(x.cle);   // (28 novembre) un décor de camp
-  if (x.categorie === "avatar") return avatarSVG({ ...av, ...(x.type === "gant" ? { gantMotif: "uni" } : {}), [x.type]: x.cle });
+  if (x.categorie === "avatar") return avatarSVG({ ...av, ...(x.type === "gant" ? { gantMotif: "uni" } : {}), ...(x.type === "gantMotif" && sansSupport(av) ? { gant: SUPPORT_MOTIF } : {}), [x.type]: x.cle });
   // (une routine d'entrée : sa première image et son mouvement ; elle s'anime une fois la carte affichée, voir animerRoutines)
   if (x.type === "routine") return `<span class="ap-routine" data-routine="${x.cle}"></span>`;
   if (x.type === "geste") return `<span class="geste-${x.cle}">${avatarSVG({ ...av, symbole: GESTES[x.cle].symbole })}</span>`;
