@@ -15,6 +15,11 @@ export function origineVisite({ referrer = "", standalone = false, androidVu = f
   return standalone ? "installee" : "site";
 }
 
+// (8 décembre, accord du porteur du projet) Le nouveau venu du site (aucun match joué) ne voit pas l'écran titre « Touche l'écran
+// pour entrer » : du 3 au 8 décembre, 1 seul nouveau du site sur 6 l'avait touché (colonne `entre` du parcours, étape 94) ; les
+// autres repartaient sans entrer. Le logo passe vite (1 s) et l'accueil apparaît, avec « Jouer mon premier match ».
+export const sansEcranTitre = ({ origine, matchs }) => origine === "site" && !matchs;
+
 // Les robots connus (12 novembre, accord du porteur du projet) : moteurs de recherche, aperçus de liens, outils de mesure et
 // navigateurs pilotés par un programme. Ils ouvrent le site sans jamais jouer et se comptaient comme de nouveaux visiteurs
 // (14 « nouveaux » du site en une semaine, aucun n'avait lancé son premier match). On les reconnaît à leur « carte

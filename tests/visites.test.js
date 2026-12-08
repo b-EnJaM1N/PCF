@@ -1,7 +1,7 @@
 // Le compteur de visites : l'origine, et une seule fois par jour (jamais sur la version de test).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { origineVisite, aCompter, veille, ecartJours, retoursParcours } from "../app/js/visites.js";
+import { origineVisite, aCompter, veille, ecartJours, retoursParcours, sansEcranTitre } from "../app/js/visites.js";
 
 test("origine : appli Android, appli installée, site", () => {
   assert.equal(origineVisite({ referrer: "android-app://fr.handslam.app/" }), "android");
@@ -91,4 +91,12 @@ test("le parcours des nouveaux : l'écran du logo passé, compté une seule fois
     compterEtapePremier(parcours, "entre");
     assert.deepEqual(envois, ["arrive", "entre"]);
   } finally { delete globalThis.localStorage; delete globalThis.location; }
+});
+
+test("le nouveau venu du site n'a pas d'écran titre ; les autres (appli, joueur qui a déjà joué) le gardent", () => {
+  assert.equal(sansEcranTitre({ origine: "site", matchs: 0 }), true);
+  assert.equal(sansEcranTitre({ origine: "site", matchs: undefined }), true);
+  assert.equal(sansEcranTitre({ origine: "site", matchs: 3 }), false);
+  assert.equal(sansEcranTitre({ origine: "android", matchs: 0 }), false);
+  assert.equal(sansEcranTitre({ origine: "installee", matchs: 0 }), false);
 });

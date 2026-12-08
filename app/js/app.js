@@ -8,7 +8,7 @@ import { voirTournoi, mesAmis, classements, dossierJoueur, jeSuisLa, reglerPrese
 import { ficheVisible, htmlStatsEnLigne, htmlFacesAutres, htmlHistorique } from "./fiche-joueur.js";
 import { nouveauxDegats, noterDegats, degatsDe } from "./degats.js";
 import { nouveauFeu, noterFeu, feuDe, feuSVG, egalitesDeSuite, trembleDe, EGALITES_ETINCELLE, effetDouble, niveauCoeur, coeurDiscret, BPM_COEUR, vibrer } from "./effets.js";
-import { compterVisite, compterTroisMatchs, compterMatchJoue, compterPremierMatch, compterEtapePremier, origineIci } from "./visites.js";
+import { compterVisite, compterTroisMatchs, compterMatchJoue, compterPremierMatch, compterEtapePremier, origineIci, sansEcranTitre } from "./visites.js";
 import { texteDureeUne, histoireDuMatch } from "./une-logique.js";
 import { filVisible, matchDuDuel, hasardFixe, etapeDuDuel } from "./fil-cercle.js";
 import { dessinerUne } from "./une.js";
@@ -201,6 +201,11 @@ document.addEventListener("pointerdown", jouerIntroHymne, { once: true, capture:
   // (« ?titre » dans l'adresse : l'écran titre et l'hymne quand même, pour les essayer ; version de test seulement)
   const force = ouvert("hymne") && new URLSearchParams(location.search).has("titre");
   if (force) ecrire("introHymneJour", null);
+  // (8 décembre) le nouveau venu du site : pas d'écran titre, le logo passe vite (voir sansEcranTitre dans visites.js) ; il compte
+  // comme « entré » (colonne `entre` du parcours : il a passé le logo)
+  if (el && !force && sansEcranTitre({ origine: origineIci(), matchs: P.matchs })) {
+    el.classList.add("court"); compterEtapePremier(envoyerParcours, "entre"); return;
+  }
   if (!el || !ouvert("hymne") || !sonActif || !bruitagesActifs || lire("introHymneJour", null) === jourParis()) return;
   el.classList.add("titre"); el.setAttribute("aria-hidden", "false"); el.setAttribute("role", "button"); el.tabIndex = 0;
   el.querySelector(".demarrage-entrer").hidden = false;
@@ -3438,7 +3443,7 @@ $("version").textContent = `Version ${VERSION}`;
     $("avisEnvoyer").disabled = false;
   });
 }
-setTimeout(() => { const d = $("demarrage"); if (d && !d.classList.contains("titre")) d.remove(); }, 3600);   // l'écran de démarrage a fini de s'effacer (sauf l'écran titre, qui attend le toucher)
+setTimeout(() => { const d = $("demarrage"); if (d && !d.classList.contains("titre")) d.remove(); }, $("demarrage")?.classList.contains("court") ? 1600 : 3600);   // l'écran de démarrage a fini de s'effacer (sauf l'écran titre, qui attend le toucher)
 let invitation = null;
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); invitation = e; $("installBtn").hidden = false; });
 $("installBtn").addEventListener("click", async () => { if (!invitation) return; invitation.prompt(); await invitation.userChoice; invitation = null; $("installBtn").hidden = true; });
