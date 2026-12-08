@@ -1,5 +1,5 @@
 {
-  "_explication": "La voix off des vidéos de présentation (pas dans l'appli) : le robot « Voix », mode voix-off, enregistre ces phrases et les met dans un fichier à télécharger (artefact « voix-off ») au lieu de les ranger dans app/audio. Voice ID : la voix choisie par le porteur du projet le 29 novembre. Texte validé par lui le 29 novembre (1re phrase et prononciation de l'adresse revues le même jour ; vo_06_fin_b : un essai de prononciation). vo_07 : l'intro de la 2e vidéo (les commentaires), validée le 30 novembre ; vo_08a/b/c : la fin de la 2e vidéo, en trois morceaux pour placer les pauses au montage (30 novembre). vo_12a/b : la vidéo « POV : 14-14 au set décisif » (début sur le logo, puis la fin), validées le 7 décembre. vo_13a à e : la vidéo « Défier un pote en 10 secondes », validées le 7 décembre. vo_15a/b : la vidéo « POV : t'as trop la confiance », validées le 7 décembre (deux prises de chaque, p1 et p2, pour choisir). vo_14c_eponge : la réplique de Monique avant le dernier coup de la vidéo « vaisselle » (avec sa voix, voice_id de la commentatrice), validée le 7 décembre (deux prises).",
+  "_explication": "La voix off des vidéos de présentation (pas dans l'appli) : le robot « Voix », mode voix-off, enregistre ces phrases et les met dans un fichier à télécharger (artefact « voix-off ») au lieu de les ranger dans app/audio. Voice ID : la voix choisie par le porteur du projet le 29 novembre. Texte validé par lui le 29 novembre (1re phrase et prononciation de l'adresse revues le même jour ; vo_06_fin_b : un essai de prononciation). vo_07 : l'intro de la 2e vidéo (les commentaires), validée le 30 novembre ; vo_08a/b/c : la fin de la 2e vidéo, en trois morceaux pour placer les pauses au montage (30 novembre). vo_12a/b : la vidéo « POV : 14-14 au set décisif » (début sur le logo, puis la fin), validées le 7 décembre. vo_13a à e : la vidéo « Défier un pote en 10 secondes », validées le 7 décembre. vo_15a/b : la vidéo « POV : t'as trop la confiance », validées le 7 décembre (deux prises de chaque, p1 et p2, pour choisir). vo_14c_eponge : la réplique de Monique avant le dernier coup de la vidéo « vaisselle » (avec sa voix, voice_id de la commentatrice), validée le 7 décembre (deux prises). vo_16 : la fin de la vidéo « Les bots de Noël ne font pas de cadeaux » (texte proposé et accepté le 8 décembre). vo_17a à e : la vidéo « Les Cahiers du HandSlam » (ton sérieux de documentaire), validées le 8 décembre.",
   "voice_id": "ctilxqiD5xHFsAqEwjvS",
   "modele": "eleven_multilingual_v2",
   "format": "mp3_44100_128",
@@ -131,6 +131,30 @@
       "modele": "eleven_v3",
       "voice_id": "hFgOzpmS0CMtL2to8sAl",
       "stability": 0
+    },
+    "vo_16_bots_noel_v3": {
+      "texte": "[excited] Affronte les bots de Noël sur HandSlam point èf-èr !",
+      "modele": "eleven_v3"
+    },
+    "vo_17a_serieux": {
+      "texte": "[serious] [calm, like a documentary narrator] Sur HandSlam, le chifoumi est pris très au sérieux.",
+      "modele": "eleven_v3"
+    },
+    "vo_17b_revue": {
+      "texte": "[serious] [calm, like a documentary narrator] Tellement au sérieux… qu'il a sa propre revue. Philosophie, technique, chroniques.",
+      "modele": "eleven_v3"
+    },
+    "vo_17c_debutant": {
+      "texte": "[serious] [calm, like a documentary narrator] Pourquoi perd-on contre un débutant ? On a la réponse.",
+      "modele": "eleven_v3"
+    },
+    "vo_17d_entretiens": {
+      "texte": "[serious] [calm, like a documentary narrator] Et même des entretiens exclusifs avec les plus grandes mains du circuit.",
+      "modele": "eleven_v3"
+    },
+    "vo_17e_fin": {
+      "texte": "[serious] [calm, like a documentary narrator] Les Cahiers du HandSlam. À lire avant ton prochain match, sur HandSlam point èf-èr.",
+      "modele": "eleven_v3"
     }
   }
 }

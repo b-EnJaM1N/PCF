@@ -6,7 +6,15 @@ Appli : https://handslam.fr/ · version de test : https://handslam.fr/preview/ �
 l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie inconnue restante : des groupes qui ne connaissent pas
 le porteur du projet jouent-ils entre eux dans la durée ?
 
-**Où on en est (7 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+**Où on en est (8 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Heures de publication des Shorts (8 décembre, décision du porteur du projet)** : essai du **samedi 11 h** pour la vidéo du
+  week-end (au lieu du dimanche 17 h : la vidéo du dimanche 6 décembre s'est arrêtée dans la nuit, surtout à cause de 51 % de
+  « balayé »), à comparer avec ses 1 309 vues ; le mercredi, **début d'après-midi** (13 h-14 h, après-midi sans école). Le rythme
+  (3 vidéos par semaine ?) se décidera selon la date d'acceptation sur le Play Store, avec un stock de vidéos préparé à l'avance.
+- **Entrée des joueurs sur le court (8 décembre)** : exception à la règle « pas de nouvelles fonctionnalités », accordée par le
+  porteur du projet, **à coder après le jeudi 10 décembre** : plusieurs entrées (la classique pour tous, les autres dont le moonwalk
+  à gagner ou à acheter en jetons), toutes terminées par un check des deux gants au centre
+  (détails dans « Idées notées en chemin », Entrée en scène « moonwalk »).
 - **Boutique, motifs de gant (7 décembre, remarque du porteur du projet)** : avec un gant de Noël (ou la main nue), l'aperçu
   d'un motif (carbone, camouflage…) montrait le gant porté ; il montre maintenant le motif sur un gant blanc, et l'acheter met le
   gant blanc avec ce motif. Dans le Vestiaire, sous un gant de Noël, une phrase (validée par lui) explique que les motifs se
@@ -16,8 +24,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   **Sous-catégories de la Main** (sa demande) : Gants, Motifs, Poignets, Bracelets, Bagues, Fonds, Décors de Noël (petits onglets
   sous les catégories, dans l'ordre de la main ; « Gants » ouvert d'abord).
 - **Notifications en retard (7 décembre)** : sur le site, le porteur du projet recevait la notification d'un défi 5 à 10 minutes
-  après. La fonction « Notifier » demande maintenant un envoi prioritaire (`urgency: "high"`). **À faire par lui après la fusion :
-  remettre le code de la fonction Notifier dans Supabase** (voir `supabase/LISEZMOI.md`), puis vérifier que le retard a disparu.
+  après. La fonction « Notifier » demande maintenant un envoi prioritaire (`urgency: "high"`). **Fonction Notifier redéployée
+  dans Supabase par lui le 8 décembre** ; reste à vérifier sur un vrai défi, téléphone en veille, que le retard a disparu.
 - **Short « POV : t'as trop la confiance avant de défier ton pote » (idée du porteur du projet, 7 décembre ; vers le 23 décembre)** :
   vidéo entièrement maison (plus de remix) : le gant camouflage d'Alex (dessin de l'appli) fait le moonwalk sur deux doigts
   (musique faite par lui avec Suno, bandeau « POV : t'as trop la confiance quand tu défies ton pote sur HandSlam 😎 », voix off
@@ -31,9 +39,9 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   coup, Monique dit « L'éponge attend son propriétaire. » (réplique propre à la vidéo, `vo_14c_eponge_p1` enregistrée avec sa voix,
   accélérée ×1,5 ; elle remplace « Toute une carrière pour ce point », pas adaptée) ; la voix off `vo_14a_vaisselle_v3` la clôt
   sur le logo. **Version 4 retenue le 7 décembre.** (Une variante « Le perdant paie sa tournée » a été essayée puis écartée.)
-- **Short « Défier un pote en 10 secondes » (dimanche 13 décembre)** : version 2 retenue, avec une notification identique à la
+- **Short « Défier un pote en 10 secondes » (samedi 12 décembre, 11 h)** : version 2 retenue, avec une notification identique à la
   vraie (« ⚔️ Alex te défie ! / Sets de 11 points · 2 sets gagnants · duel officiel. Touche pour répondre. »).
-- **Appli Android 1.1.4 (paquet 10) envoyée à l'examen de Google le 7 décembre (matin)**, dans le test fermé, sans erreur, avec la
+- **Appli Android 1.1.4 (paquet 10) envoyée à l'examen de Google le 7 décembre (matin), acceptée le 7 décembre vers midi** (message « UPDATE 1.1.4 » ajouté à la fin des instructions du service de test le 8 décembre), dans le test fermé, sans erreur, avec la
   note : Noël (calendrier de l'Avent, décor, adversaires de Noël), plus de commentaires, la Une revue, la carte de joueur plus
   complète. Prochaine étape : la **3e demande d'accès en production, décidée pour le jeudi 10 décembre** (choix du porteur du
   projet : une seule demande, avec les deux groupes de testeurs, que le tableau de bord ne distingue pas ; ne retirer aucun
@@ -42,12 +50,17 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   vidéo, choix du porteur du projet), description courte avec handslam.fr et les hashtags. À vérifier dans les visites du 6 et du
   7 décembre (colonnes `n` et, dans le parcours, `entre`). Bilan du soir : 1 240 vues en 5 h (premier Short à passer 1 000), 12 « J'aime », 6 commentaires, 5 partages, +3 abonnés, 46 %
   ont continué de regarder (le début, l'écran calme de présentation, retient peu) ; **aucun nouveau visiteur** dans les visites.
+  **Bilan du 7 décembre au soir** : 1 309 vues, la diffusion s'est arrêtée net dans la nuit (48,9 % ont continué de regarder,
+  51,1 % ont balayé : sous le seuil d'environ 60-70 % qui fait élargir la diffusion) ; 650 vues engagées ; 92 % des vues viennent
+  du fil Shorts, quelques-unes de la recherche « chifoumi » ; 24 % du temps vu sur une télé. Le 7 décembre, 4 nouveaux visiteurs
+  sur le site (aucun match). Proposé au porteur du projet : enlever le flash du logo au début de « vaisselle » v4 pour ouvrir
+  directement sur le dialogue ; **pas pour l'instant** (sa réponse du 7 décembre), à lui reproposer avant le 20 décembre.
   Leçons : commencer les prochains Shorts par un moment fort, et compter sur la notoriété plus que sur des visites immédiates.
 - **Shorts suivants (6 décembre, choix du porteur du projet)** : (1) remix YouTube « Couper cette vidéo » : 5 s d'une danse d'un autre
   créateur + texte « POV : tu gagnes 15-14 au set décisif sur HandSlam », puis notre séquence 15-14 + célébration + logo (8,5 s),
   **programmé mercredi 9 décembre à 14 h** ; (2) « POV : 14-14 au set décisif » (version 2 du 7 décembre, 20,6 s : le logo qui claque, voix off vo_12a/vo_12b, Alex–Léa 11-7 8-11 15-14, Monique et Roland,
   la Une « TITANESQUE », le logo), prévu **mercredi 16 décembre vers 18 h**. (3) « Défier un pote en 10 secondes » (7 décembre, 23,7 s : le chrono s'arrête à
-  8 s, étapes ①②③, voix off vo_13a à e, la notification chez Léa, le duel, le 15-14, le logo), pour le **dimanche 13 décembre** ;
+  8 s, étapes ①②③, voix off vo_13a à e, la notification chez Léa, le duel, le 15-14, le logo), pour le **samedi 12 décembre à 11 h** (avancé, voir ci-dessous) ;
   idée suivante validée : « À Noël, qui fait la vaisselle ? » (défi avec enjeu, réplique de Monique « Tous les jours. Pour savoir
   qui fait la vaisselle. »), vers le dimanche 20 décembre. Rythme visé : une vidéo chaque mercredi. Fichiers
   vidéo hors dépôt (session du 6 décembre) ; le tournage passe par une copie de l'appli avec un crochet `globalThis.__T`
@@ -758,6 +771,13 @@ Les réflexions chiffrées (coûts, prix, revenus, statut) sont gardées par le 
 - **Entrée en scène « moonwalk »** (7 décembre, idée du porteur du projet, *pas encore codée : nouvelle fonctionnalité*) : le gant
   du joueur, retourné, fait le moonwalk sur deux doigts avant le match (animation déjà dessinée pour le Short « trop la
   confiance », avec le vrai dessin des gants de `avatar.js` ; brouillon dans le dossier de travail de la session, à refaire).
+  **Décision du 8 décembre (porteur du projet) : exception accordée, à faire après la demande d'accès en production du jeudi
+  10 décembre.** Après la fiche d'avant-match (« Commencer »), les deux joueurs entrent sur le court (≈ 2 s, passable d'une touche) :
+  une **entrée classique** pour tout le monde, et le **moonwalk à gagner ou à acheter en jetons** (boutique). Restent à choisir
+  avec lui : la forme de l'entrée classique, et comment on gagne le moonwalk. **Précision du 8 décembre** : **plusieurs entrées**
+  (une collection, comme les gants : la classique offerte, les autres à gagner ou en jetons ; idées : glissade, sautillement de
+  boxeur, projecteur avec le speaker, moonwalk) et **le check au centre généralisé** : quelle que soit l'entrée, les deux gants
+  finissent par se faire un check au milieu du court avant le premier coup.
 - **Le Challenge de Noël** (28 novembre, idée et choix du porteur du projet ; *construit le 4 décembre*, voir « Où on en est ») :
   un classement **du 15 décembre au 6 janvier** (décision du 28 novembre : pour les nouveaux venus du Play Store ; date fixe,
   même si la sortie tarde), avec un compte ; annoncé dès le 1er décembre sur l'écran du calendrier ; cases de l'Avent comptées

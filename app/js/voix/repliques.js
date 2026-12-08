@@ -864,6 +864,9 @@ export const MOMENTS = {
     { r: "c", t: "Mesdames et mesdames, le Chiromancien est en feu !" },
     { r: "c", t: "Le Chiromancien est en feu, mesdames et messieurs !", retiree: true },   // (retirée le 18 novembre, demande du porteur du projet)
   ],
+  perso_chiromancien_craque: [   // il menait de 3 points ou plus dans le set et se fait dépasser (8 décembre, écrite par le porteur du projet)
+    { r: "c", t: "Oh ! Le Chiromancien a craqué son slip !" },
+  ],
   perso_chiromancien_defaite: [
     { r: "d", t: "Sa boule de cristal était embuée ce soir." },
   ],

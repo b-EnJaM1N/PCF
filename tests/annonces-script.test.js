@@ -783,6 +783,20 @@ test("le Chiromancien en duel : ses répliques aux mêmes moments sur les deux t
   assert.ok(total >= 20, `${total} répliques personnalisées`);
 });
 
+test("le Chiromancien mène de 3 points puis se fait dépasser : « Oh ! Le Chiromancien a craqué son slip ! », une fois par set", () => {
+  for (const joueur of [0, 1]) {
+    const m = nouveauMatch({ pointsParSet: 11, setsGagnants: 2 });
+    const etat = Object.assign(nouvelEtatAnnonces(), { perso: { nom: "chiromancien", joueur } }), rng = rngFixe(3);
+    const gagne = () => joueur === 0 ? jouerCoup(m, PIERRE, CISEAUX) : jouerCoup(m, CISEAUX, PIERRE);
+    const perd = () => joueur === 0 ? jouerCoup(m, CISEAUX, PIERRE) : jouerCoup(m, PIERRE, CISEAUX);
+    const craque = x => x.lignes.some(l => /_perso_chiromancien_craque_/.test(l.id));
+    for (let k = 0; k < 4; k++) assert.ok(!craque(annoncerCoup(m, gagne(), etat, {}, rng)));   // 4-0
+    const dits = [];
+    for (let k = 0; k < 7; k++) dits.push(craque(annoncerCoup(m, perd(), etat, {}, rng)));   // jusqu'à 4-7
+    assert.deepEqual(dits, [false, false, false, false, true, false, false], `joueur ${joueur}`);   // dit à 4-5, pas après
+  }
+});
+
 test("l'avant-match dure 10 à 15 secondes (estimé d'après le texte), avec l'ouverture de Roland si besoin", () => {
   const duree = l => l.texte.length / (l.role === "commentatrice" ? 21 : 24) + 0.5;
   let ouvertures = 0;
