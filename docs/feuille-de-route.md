@@ -8,7 +8,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (8 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
 - **Entrée des joueurs sur le court (8 décembre)** : exception à la règle « pas de nouvelles fonctionnalités », accordée par le
-  porteur du projet, **à coder après le jeudi 10 décembre** : entrée classique pour tous, moonwalk à gagner ou à acheter en jetons
+  porteur du projet, **à coder après le jeudi 10 décembre** : plusieurs entrées (la classique pour tous, les autres dont le moonwalk
+  à gagner ou à acheter en jetons), toutes terminées par un check des deux gants au centre
   (détails dans « Idées notées en chemin », Entrée en scène « moonwalk »).
 - **Boutique, motifs de gant (7 décembre, remarque du porteur du projet)** : avec un gant de Noël (ou la main nue), l'aperçu
   d'un motif (carbone, camouflage…) montrait le gant porté ; il montre maintenant le motif sur un gant blanc, et l'acheter met le
@@ -769,7 +770,10 @@ Les réflexions chiffrées (coûts, prix, revenus, statut) sont gardées par le 
   **Décision du 8 décembre (porteur du projet) : exception accordée, à faire après la demande d'accès en production du jeudi
   10 décembre.** Après la fiche d'avant-match (« Commencer »), les deux joueurs entrent sur le court (≈ 2 s, passable d'une touche) :
   une **entrée classique** pour tout le monde, et le **moonwalk à gagner ou à acheter en jetons** (boutique). Restent à choisir
-  avec lui : la forme de l'entrée classique, et comment on gagne le moonwalk.
+  avec lui : la forme de l'entrée classique, et comment on gagne le moonwalk. **Précision du 8 décembre** : **plusieurs entrées**
+  (une collection, comme les gants : la classique offerte, les autres à gagner ou en jetons ; idées : glissade, sautillement de
+  boxeur, projecteur avec le speaker, moonwalk) et **le check au centre généralisé** : quelle que soit l'entrée, les deux gants
+  finissent par se faire un check au milieu du court avant le premier coup.
 - **Le Challenge de Noël** (28 novembre, idée et choix du porteur du projet ; *construit le 4 décembre*, voir « Où on en est ») :
   un classement **du 15 décembre au 6 janvier** (décision du 28 novembre : pour les nouveaux venus du Play Store ; date fixe,
   même si la sortie tarde), avec un compte ; annoncé dès le 1er décembre sur l'écran du calendrier ; cases de l'Avent comptées
