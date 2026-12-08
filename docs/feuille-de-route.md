@@ -24,8 +24,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   **Sous-catégories de la Main** (sa demande) : Gants, Motifs, Poignets, Bracelets, Bagues, Fonds, Décors de Noël (petits onglets
   sous les catégories, dans l'ordre de la main ; « Gants » ouvert d'abord).
 - **Notifications en retard (7 décembre)** : sur le site, le porteur du projet recevait la notification d'un défi 5 à 10 minutes
-  après. La fonction « Notifier » demande maintenant un envoi prioritaire (`urgency: "high"`). **À faire par lui après la fusion :
-  remettre le code de la fonction Notifier dans Supabase** (voir `supabase/LISEZMOI.md`), puis vérifier que le retard a disparu.
+  après. La fonction « Notifier » demande maintenant un envoi prioritaire (`urgency: "high"`). **Fonction Notifier redéployée
+  dans Supabase par lui le 8 décembre** ; reste à vérifier sur un vrai défi, téléphone en veille, que le retard a disparu.
 - **Short « POV : t'as trop la confiance avant de défier ton pote » (idée du porteur du projet, 7 décembre ; vers le 23 décembre)** :
   vidéo entièrement maison (plus de remix) : le gant camouflage d'Alex (dessin de l'appli) fait le moonwalk sur deux doigts
   (musique faite par lui avec Suno, bandeau « POV : t'as trop la confiance quand tu défies ton pote sur HandSlam 😎 », voix off
