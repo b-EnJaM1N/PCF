@@ -33,7 +33,7 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   sur le logo. **Version 4 retenue le 7 décembre.** (Une variante « Le perdant paie sa tournée » a été essayée puis écartée.)
 - **Short « Défier un pote en 10 secondes » (dimanche 13 décembre)** : version 2 retenue, avec une notification identique à la
   vraie (« ⚔️ Alex te défie ! / Sets de 11 points · 2 sets gagnants · duel officiel. Touche pour répondre. »).
-- **Appli Android 1.1.4 (paquet 10) envoyée à l'examen de Google le 7 décembre (matin), acceptée le 7 décembre vers midi**, dans le test fermé, sans erreur, avec la
+- **Appli Android 1.1.4 (paquet 10) envoyée à l'examen de Google le 7 décembre (matin), acceptée le 7 décembre vers midi** (message « UPDATE 1.1.4 » ajouté à la fin des instructions du service de test le 8 décembre), dans le test fermé, sans erreur, avec la
   note : Noël (calendrier de l'Avent, décor, adversaires de Noël), plus de commentaires, la Une revue, la carte de joueur plus
   complète. Prochaine étape : la **3e demande d'accès en production, décidée pour le jeudi 10 décembre** (choix du porteur du
   projet : une seule demande, avec les deux groupes de testeurs, que le tableau de bord ne distingue pas ; ne retirer aucun
