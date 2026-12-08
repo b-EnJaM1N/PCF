@@ -7,6 +7,10 @@ l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie
 le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (8 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Heures de publication des Shorts (8 décembre, décision du porteur du projet)** : essai du **samedi 11 h** pour la vidéo du
+  week-end (au lieu du dimanche 17 h : la vidéo du dimanche 6 décembre s'est arrêtée dans la nuit, surtout à cause de 51 % de
+  « balayé »), à comparer avec ses 1 309 vues ; le mercredi, **début d'après-midi** (13 h-14 h, après-midi sans école). Le rythme
+  (3 vidéos par semaine ?) se décidera selon la date d'acceptation sur le Play Store, avec un stock de vidéos préparé à l'avance.
 - **Entrée des joueurs sur le court (8 décembre)** : exception à la règle « pas de nouvelles fonctionnalités », accordée par le
   porteur du projet, **à coder après le jeudi 10 décembre** : plusieurs entrées (la classique pour tous, les autres dont le moonwalk
   à gagner ou à acheter en jetons), toutes terminées par un check des deux gants au centre
@@ -35,7 +39,7 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   coup, Monique dit « L'éponge attend son propriétaire. » (réplique propre à la vidéo, `vo_14c_eponge_p1` enregistrée avec sa voix,
   accélérée ×1,5 ; elle remplace « Toute une carrière pour ce point », pas adaptée) ; la voix off `vo_14a_vaisselle_v3` la clôt
   sur le logo. **Version 4 retenue le 7 décembre.** (Une variante « Le perdant paie sa tournée » a été essayée puis écartée.)
-- **Short « Défier un pote en 10 secondes » (dimanche 13 décembre)** : version 2 retenue, avec une notification identique à la
+- **Short « Défier un pote en 10 secondes » (samedi 12 décembre, 11 h)** : version 2 retenue, avec une notification identique à la
   vraie (« ⚔️ Alex te défie ! / Sets de 11 points · 2 sets gagnants · duel officiel. Touche pour répondre. »).
 - **Appli Android 1.1.4 (paquet 10) envoyée à l'examen de Google le 7 décembre (matin), acceptée le 7 décembre vers midi** (message « UPDATE 1.1.4 » ajouté à la fin des instructions du service de test le 8 décembre), dans le test fermé, sans erreur, avec la
   note : Noël (calendrier de l'Avent, décor, adversaires de Noël), plus de commentaires, la Une revue, la carte de joueur plus
@@ -56,7 +60,7 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   créateur + texte « POV : tu gagnes 15-14 au set décisif sur HandSlam », puis notre séquence 15-14 + célébration + logo (8,5 s),
   **programmé mercredi 9 décembre à 14 h** ; (2) « POV : 14-14 au set décisif » (version 2 du 7 décembre, 20,6 s : le logo qui claque, voix off vo_12a/vo_12b, Alex–Léa 11-7 8-11 15-14, Monique et Roland,
   la Une « TITANESQUE », le logo), prévu **mercredi 16 décembre vers 18 h**. (3) « Défier un pote en 10 secondes » (7 décembre, 23,7 s : le chrono s'arrête à
-  8 s, étapes ①②③, voix off vo_13a à e, la notification chez Léa, le duel, le 15-14, le logo), pour le **dimanche 13 décembre** ;
+  8 s, étapes ①②③, voix off vo_13a à e, la notification chez Léa, le duel, le 15-14, le logo), pour le **samedi 12 décembre à 11 h** (avancé, voir ci-dessous) ;
   idée suivante validée : « À Noël, qui fait la vaisselle ? » (défi avec enjeu, réplique de Monique « Tous les jours. Pour savoir
   qui fait la vaisselle. »), vers le dimanche 20 décembre. Rythme visé : une vidéo chaque mercredi. Fichiers
   vidéo hors dépôt (session du 6 décembre) ; le tournage passe par une copie de l'appli avec un crochet `globalThis.__T`
