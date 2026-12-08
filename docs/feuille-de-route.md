@@ -11,6 +11,16 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   week-end (au lieu du dimanche 17 h : la vidéo du dimanche 6 décembre s'est arrêtée dans la nuit, surtout à cause de 51 % de
   « balayé »), à comparer avec ses 1 309 vues ; le mercredi, **début d'après-midi** (13 h-14 h, après-midi sans école). Le rythme
   (3 vidéos par semaine ?) se décidera selon la date d'acceptation sur le Play Store, avec un stock de vidéos préparé à l'avance.
+- **Écran du logo retiré pour les nouveaux du site (8 décembre, accord du porteur du projet)** : la mesure de l'étape 94 a parlé
+  (du 3 au 8 décembre, 1 seul nouveau du site sur 6 avait touché « Touche l'écran pour entrer », aucun n'avait lancé de match).
+  Pour un nouveau venu du site (aucun match joué), le logo passe en 1 s et l'accueil apparaît directement (« Jouer mon premier
+  match ») ; il compte comme « entré ». À suivre : la colonne `lance` du parcours pour le site. Ensuite (proposé, pas décidé) :
+  alléger le premier match (environ 6 Mo de sons téléchargés avant de jouer).
+- **Commentaires communs en duel (8 décembre, idée du porteur du projet ; « après jeudi, peut-être »)** : aujourd'hui, en duel,
+  chaque téléphone tire ses commentaires de son côté (seules les répliques personnalisées, ex. le Chiromancien, passent par le
+  tirage commun `etat.tirage`). Idée : tout faire passer par ce tirage commun, pour que les deux joueurs entendent les mêmes moments
+  (chacun de son point de vue : « smash réussi » d'un côté, « sonné » de l'autre). Gros chantier (le hasard est utilisé partout
+  dans annonces.js), sans risque de plantage mais à tester de près ; utile surtout quand les deux joueurs sont dans la même pièce.
 - **Entrée des joueurs sur le court (8 décembre)** : exception à la règle « pas de nouvelles fonctionnalités », accordée par le
   porteur du projet, **à coder après le jeudi 10 décembre** : plusieurs entrées (la classique pour tous, les autres dont le moonwalk
   à gagner ou à acheter en jetons), toutes terminées par un check des deux gants au centre
