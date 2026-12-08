@@ -252,6 +252,13 @@ export function annoncerCoup(match, evt, etat, { recents = [], auto = false, sma
       else if (!court && a === b && a >= len - 1) lignes.push(repliquePartout(a));
 
       etat.ecartMin = Math.min(etat.ecartMin, a - b);
+      // (8 décembre, demande du porteur du projet) le joueur aux répliques personnalisées menait de 3 points ou plus dans le set et se
+      // fait dépasser : « Oh ! Le Chiromancien a craqué son slip ! » (une fois par set ; voir persoPool plus bas)
+      if (etat.perso) {
+        const ep = etat.perso.joueur === 0 ? a - b : b - a;
+        etat.persoAvanceMax = Math.max(etat.persoAvanceMax || 0, ep);
+        etat.persoCraqueIci = etat.persoAvanceMax >= 3 && ep < 0 && !etat.dejaSet.has("perso_craque");
+      }
       // (5 novembre) les situations ajoutées : 8-8 (5-5 en sets de 7), mes égalisations dans le set, mes points décisifs
       const seuilMT = len === 11 ? 8 : len === 7 ? 5 : null, decisifs = c.filter(x => x.gagnant !== null);
       if (g === 0 && a === b && a >= 1) etat.egalisations = (etat.egalisations || 0) + 1;
@@ -385,7 +392,7 @@ export function annoncerCoup(match, evt, etat, { recents = [], auto = false, sma
     }
     // Le public applaudit une série de 4 points d'affilée (puis 8, 12…), mais se tait avant une balle de match.
     if (!evt.finSet && etat.serie.n % 4 === 0 && !(evt.balleApres && evt.balleApres.type === "match")) pub = "serie";
-    if (evt.finSet) { etat.ecartMin = 0; etat.serieMaxSet = [0, 0]; etat.dejaSet.clear(); etat.beauSet = 0; etat.egalisations = 0; etat.ballesSetRatees = 0; }
+    if (evt.finSet) { etat.ecartMin = 0; etat.persoAvanceMax = 0; etat.serieMaxSet = [0, 0]; etat.dejaSet.clear(); etat.beauSet = 0; etat.egalisations = 0; etat.ballesSetRatees = 0; }
   }
   // Sur une égalité, il peut aussi avoir changé de signe : on n'attend plus.
   if (evt.egalite && etat.obstine && n >= 2 && c[n - 1].a !== c[n - 2].a) etat.obstine = false;
@@ -422,9 +429,12 @@ export function annoncerCoup(match, evt, etat, { recents = [], auto = false, sma
   // (24 novembre) le smash réussi d'un bot de Noël : son pouvoir, 85 fois sur 100, à la place du commentaire du smash
   const persoSmash = pe?.bot && issue === "gagne" && evt.gagnant === pe.joueur && !evt.finMatch && POOLS[`perso_${pe.nom}_smash`]
     && tire(`perso_smash:${n}`) < 0.85 ? `perso_${pe.nom}_smash` : null;
-  const persoPool = persoSmash || (!calme ? null : etat.persoFeuIci && tire(`perso_feu:${n}`) < 0.8 ? `perso_${pe.nom}_feu`
+  const craque = etat.persoCraqueIci && !evt.finSet && !evt.finMatch && !issue && POOLS[`perso_${pe.nom}_craque`] ? `perso_${pe.nom}_craque` : null;
+  if (craque) etat.dejaSet.add("perso_craque");
+  etat.persoCraqueIci = false;
+  const persoPool = persoSmash || craque || (!calme ? null : etat.persoFeuIci && tire(`perso_feu:${n}`) < 0.8 ? `perso_${pe.nom}_feu`
     : etat.serie.n >= 3 && !etat.dejaSet.has("perso") && tire(`perso:${n}`) < 0.3 ? `perso_${pe.nom}_${etat.serie.joueur === pe.joueur ? "lecture" : "perd"}` : null);
-  if (persoPool && !persoPool.endsWith("_feu") && !persoSmash) etat.dejaSet.add("perso");
+  if (persoPool && !persoPool.endsWith("_feu") && !persoSmash && !craque) etat.dejaSet.add("perso");
   const perso = persoPool && choisirPerso(etat, persoPool, ctx, rng);
   if (perso) { moment = persoPool; dialogueFin = []; }
   // L'accueil du nouveau joueur (19 novembre), pendant son premier match : son premier point gagné, perdu, sa première égalité,
@@ -484,7 +494,7 @@ export function annoncerPenalite(match, evt, etat, rng = Math.random) {
     else if (pointDecisif(match)) lignes.push(replique("arbitre_point_decisif_01"));
     else if (!court && a === b && a >= len - 1) lignes.push(repliquePartout(a));
   }
-  if (evt.finSet) { etat.ecartMin = 0; etat.serieMaxSet = [0, 0]; etat.dejaSet.clear(); }
+  if (evt.finSet) { etat.ecartMin = 0; etat.persoAvanceMax = 0; etat.serieMaxSet = [0, 0]; etat.dejaSet.clear(); }
   if (evt.penalite === 0 && !evt.finMatch && rng() < 0.6) {
     commentaire = choisir(etat, "temps_ecoule", { balleMatch: evt.balleAvant?.type === "match" }, rng);
     if (commentaire) { lignes.push(commentaire); etat.dernierCom = match.coups.length; }
