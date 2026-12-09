@@ -1399,6 +1399,9 @@ function finir() {
   $("aventEncore").hidden = !tentativeAvent || aventReussi || !!special;
   if (!$("aventEncore").hidden) { $("again").hidden = true; $("aventEncore").textContent = `🔄 Réessayer contre ${OPP.nom}`; }
   $("carSuite").hidden = !S.carriere;
+  // (9 décembre) Le premier match : « Encore un match » et « Défie un ami » en haut, à la place de « Rejouer » tout en bas.
+  $("premierSuite").hidden = !S.premier;
+  if (S.premier) { $("again").hidden = true; $("premierEncore").textContent = `▶ Encore un match contre ${botParId(amicalId).nom}`; }
   $("mdjPartagerFin").hidden = !S.matchJour;
   $("voirTournoi").hidden = !tournoiId;
   $("signalerZone").hidden = !(S.duel && OPP.humain);
@@ -2271,7 +2274,7 @@ function preparerEcranMatch() {
   boutons(false); afficherBilan(); window.scrollTo(0, 0);
   $("matchEnjeu").hidden = true;   // (l'enjeu d'un défi : remis par lancerDuel)
   $("revanche").hidden = true; $("retourDuels").hidden = true; $("encoreRapide").hidden = true; $("abandonDuelZone").hidden = true; $("signalerZone").hidden = true;
-  $("coach").hidden = true; $("mdjPartagerFin").hidden = true; $("carSuite").hidden = true;
+  $("coach").hidden = true; $("mdjPartagerFin").hidden = true; $("carSuite").hidden = true; $("premierSuite").hidden = true;
   $("finMsg").hidden = true; $("foMsg").hidden = true; $("foBulleMoi").hidden = true; $("foBulleAdv").hidden = true;
   if (S?.match) renderLectureAdversaire();
 }
@@ -3119,6 +3122,7 @@ document.querySelectorAll("#segMode button").forEach(b => b.addEventListener("cl
 }));
 $("startBtn").addEventListener("click", () => { S.tour = null; OPP = botParId(amicalId); WIN = fmt.win; renderFormat(); ouvrirFaceAFace(); });
 $("again").addEventListener("click", () => nouvelleSeance());
+$("premierEncore").addEventListener("click", () => nouvelleSeance());
 
 // ---------------------------------------------------------------- tournoi
 const infoJoueur = id => (id === "moi" ? { nom: nomAffiche(P), av: P.av, elo: P.elo } : botParId(id));
