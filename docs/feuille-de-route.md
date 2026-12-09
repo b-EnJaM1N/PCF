@@ -7,6 +7,15 @@ l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie
 le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (9 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Stratégie pour faire venir et rester le vrai public (9 décembre, réflexion du porteur du projet)** : les chiffres actuels
+  (15-16 « revenus » Android par jour, peu de matchs) sont surtout ceux des testeurs du service de test, qui ouvrent l'appli par
+  obligation ; ils ne disent rien de l'envie de jouer (s'attendre à une baisse à la fin de leur test, vers le 12-13 décembre).
+  Cible : les 12-25 ans qui jouent entre potes (humour, défi, « POV »). Les portes, dans l'ordre : (1) le Play Store, une fois en
+  production (recherches « chifoumi », « pierre feuille ciseaux » ; soigner la fiche après le 10 décembre : titre, 1re capture,
+  1re phrase) ; (2) les Shorts réguliers (mercredi et samedi), et **après la sortie sur le Play Store, les mêmes vidéos sur
+  Instagram (Reels) et TikTok** (décision du porteur du projet : il attend la sortie pour diffuser ailleurs ; Facebook en
+  question) ; (3) le bouche-à-oreille (« Défie un ami » en haut de l'écran de fin du premier match). Rester : juger l'appli sur
+  les vrais nouveaux (premier match, deuxième match, retour le lendemain : requête du parcours), pas sur les testeurs.
 - **Fin du premier match (9 décembre, accord du porteur du projet)** : en haut de l'écran de fin, un gros « ▶ Encore un match
   contre Tic-Tac » (un peu plus fort que Boomerang) et « 🤝 Défie un ami » ; « Rejouer un match » tout en bas est caché à ce
   match-là. Le reste ne change pas. À juger avec la requête du parcours vers le 12-13 décembre.
