@@ -56,6 +56,11 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   Roland commente, Alex sonné, **zoom sur ses ciseaux abîmés à la fin du flou**, puis la fin avec la voix off
   `vo_15b_tete_froide_p1`. **Version 12 retenue le 7 décembre** (18,5 s). **Publiée le 9 décembre** (avancée : prévue vers le 23), titre « POV : t'as trop la confiance au chifoumi ✂️😏 », lien handslam.fr
   dans la description et en commentaire épinglé. En réserve : « vaisselle » v4, « bots de Noël », « Cahiers ».
+  Bilan après 5 h (9 décembre) : 518 vues, 70 % de la vidéo vue en moyenne, mais **65,6 % de « balayé »** (51 % pour « Lecture et
+  hasard ») : l'entrée (gant de dos, texte POV de 3 lignes) n'accroche pas. **Règle retenue pour les Shorts : la première image
+  montre l'action ou le résultat, avec 5-6 mots au plus ; pas de logo au début.** « chifoumi » dans le titre : 44 % des recherches.
+- **« Défier un pote » v3 (9 décembre, retenue pour le samedi 12 décembre à 11 h)** : le logo du début remplacé par 1,6 s de la
+  balle de match (14-14 → 15-14, frappe et ovation) avec « Ton pote ? Démoli 15-14 😎 », puis la suite de la v2 inchangée (24,5 s).
 - **Short « La vaisselle se joue au chifoumi » (dimanche 20 décembre, version retenue le 7 décembre)** : tournage neuf (Alex
   avec le Pull moche Sapin, Léa avec le Gant du Père Noël ; Léa gagne 2-0, 12-10 au 2e set ; la Une « ALEX FAIT LA VAISSELLE »
   datée du 20 décembre). Le dialogue Roland/Monique (« … Pour savoir qui fait la vaisselle. ») ouvre la vidéo ; avant le dernier
