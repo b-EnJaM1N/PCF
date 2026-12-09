@@ -61,6 +61,9 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   montre l'action ou le résultat, avec 5-6 mots au plus ; pas de logo au début.** « chifoumi » dans le titre : 44 % des recherches.
 - **« Défier un pote » v3 (9 décembre, retenue pour le samedi 12 décembre à 11 h)** : le logo du début remplacé par 1,6 s de la
   balle de match (14-14 → 15-14, frappe et ovation) avec « Ton pote ? Démoli 15-14 😎 », puis la suite de la v2 inchangée (24,5 s).
+- **« Vaisselle » v5 (9 décembre, retenue pour le samedi 19 décembre à 11 h)** : le logo du début remplacé par 1,7 s de la balle de
+  match (10-11, battement de cœur, public nerveux) avec « Balle de match… Le perdant fait la vaisselle 🍽️ », puis la suite de la
+  v4 inchangée (20,3 s). Reste à retravailler de la même façon : « bots de Noël » et « Cahiers ».
 - **Short « La vaisselle se joue au chifoumi » (dimanche 20 décembre, version retenue le 7 décembre)** : tournage neuf (Alex
   avec le Pull moche Sapin, Léa avec le Gant du Père Noël ; Léa gagne 2-0, 12-10 au 2e set ; la Une « ALEX FAIT LA VAISSELLE »
   datée du 20 décembre). Le dialogue Roland/Monique (« … Pour savoir qui fait la vaisselle. ») ouvre la vidéo ; avant le dernier
