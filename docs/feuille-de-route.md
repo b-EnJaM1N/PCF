@@ -6,7 +6,10 @@ Appli : https://handslam.fr/ · version de test : https://handslam.fr/preview/ �
 l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie inconnue restante : des groupes qui ne connaissent pas
 le porteur du projet jouent-ils entre eux dans la durée ?
 
-**Où on en est (8 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+**Où on en est (9 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Fin du premier match (9 décembre, accord du porteur du projet)** : en haut de l'écran de fin, un gros « ▶ Encore un match
+  contre Tic-Tac » (un peu plus fort que Boomerang) et « 🤝 Défie un ami » ; « Rejouer un match » tout en bas est caché à ce
+  match-là. Le reste ne change pas. À juger avec la requête du parcours vers le 12-13 décembre.
 - **Heures de publication des Shorts (8 décembre, décision du porteur du projet)** : essai du **samedi 11 h** pour la vidéo du
   week-end (au lieu du dimanche 17 h : la vidéo du dimanche 6 décembre s'est arrêtée dans la nuit, surtout à cause de 51 % de
   « balayé »), à comparer avec ses 1 309 vues ; le mercredi, **début d'après-midi** (13 h-14 h, après-midi sans école). Le rythme

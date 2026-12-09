@@ -60,6 +60,10 @@ try {
   await page.locator("#premierMatch").click({ timeout: 15000 });
   await jouerJusquALaFin("premier match contre Boomerang", 240000);
   sonsPremierMatch = sons;
+  // (9 décembre) après le premier match : « Encore un match » et « Défie un ami » en haut, « Rejouer » tout en bas caché
+  await page.locator("#premierSuite").waitFor({ state: "visible", timeout: 30000 }).catch(() => erreurs.push("premier match : « Encore un match » absent"));
+  if (await page.locator("#again").isVisible()) erreurs.push("premier match : « Rejouer un match » encore affiché");
+  if (process.env.CAPTURE) await page.locator("#end").screenshot({ path: process.env.CAPTURE });
   if (!erreurs.length) {
     // Un match d'entraînement en un set de 11 points (assez long pour passer par toutes les ambiances du match).
     await page.goto(adresse + "#");
