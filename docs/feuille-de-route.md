@@ -45,7 +45,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   `vo_15a_confiance_p1`), puis **enchaînement direct** (sans fiche de match, sa demande) : la vraie bulle d'avant-match de l'appli
   « Je vais te démonter 😎 » sort de l'avatar d'Alex (zoom dessus), Léa smashe Alex au premier coup (Pierre contre Ciseaux),
   Roland commente, Alex sonné, **zoom sur ses ciseaux abîmés à la fin du flou**, puis la fin avec la voix off
-  `vo_15b_tete_froide_p1`. **Version 12 retenue le 7 décembre** (18,5 s).
+  `vo_15b_tete_froide_p1`. **Version 12 retenue le 7 décembre** (18,5 s). **Publiée le 9 décembre** (avancée : prévue vers le 23), titre « POV : t'as trop la confiance au chifoumi ✂️😏 », lien handslam.fr
+  dans la description et en commentaire épinglé. En réserve : « vaisselle » v4, « bots de Noël », « Cahiers ».
 - **Short « La vaisselle se joue au chifoumi » (dimanche 20 décembre, version retenue le 7 décembre)** : tournage neuf (Alex
   avec le Pull moche Sapin, Léa avec le Gant du Père Noël ; Léa gagne 2-0, 12-10 au 2e set ; la Une « ALEX FAIT LA VAISSELLE »
   datée du 20 décembre). Le dialogue Roland/Monique (« … Pour savoir qui fait la vaisselle. ») ouvre la vidéo ; avant le dernier

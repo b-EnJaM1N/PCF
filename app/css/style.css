@@ -1635,3 +1635,7 @@ body.noel-fete .reserve-temps, body.noel.match-noel .reserve-temps { color: #ffe
 /* (4 décembre, choix du porteur du projet) la présentation du tout premier match : les deux joueurs et « Commencer », rien d'autre */
 #faceoff.premier #foRows, #faceoff.premier #foDossier, #faceoff.premier #foBack, #faceoff.premier #foPasser { display: none !important; }
 #carteCalcul li { margin-bottom: 10px; }   /* (4 décembre) une note bien séparée de la suivante */
+
+/* (9 décembre) la mention « Tous droits réservés » en bas des pages des Cahiers */
+.droits { text-align: center; font-size: .8em; opacity: .7; margin: 24px 0 8px; }
+.droits a { color: inherit; }

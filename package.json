@@ -2,6 +2,7 @@
   "name": "pcf",
   "version": "0.1.0",
   "private": true,
+  "license": "UNLICENSED",
   "description": "PCF — Pierre-Ciseaux-Feuille, le sport numérique",
   "type": "module",
   "scripts": {
