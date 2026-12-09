@@ -563,6 +563,9 @@ body.en-match .tabs, body.en-match .retour-hub, body.en-match #btnOptions, body.
 
 /* La Une */
 .une-btn { margin-bottom: 8px; }
+.premier-suite { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.premier-suite[hidden] { display: none; }
+.premier-suite #premierEncore { font-size: 1.15em; padding: 14px; }
 .une-panel { max-width: 440px; padding: 14px; }
 .une-panel img { width: 100%; aspect-ratio: 4 / 5; display: block; border-radius: 4px; background: #F2ECDF; margin-bottom: 10px; }
 .une-panel .hint:empty { display: none; }
