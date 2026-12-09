@@ -100,6 +100,14 @@
       "texte": "[excited] Chez nous, la vaisselle… ça se joue sur HandSlam.",
       "modele": "eleven_v3"
     },
+    "vo_14a_vaisselle_v4a": {
+      "texte": "[excited] Chez nous, la vaisselle… ça se joue sur Hènde-Slam !",
+      "modele": "eleven_v3"
+    },
+    "vo_14a_vaisselle_v4b": {
+      "texte": "[excited] Chez nous, la vaisselle… ça se joue sur Hand Slam !",
+      "modele": "eleven_v3"
+    },
     "vo_14b_tournee_v3": {
       "texte": "[excited] Chez nous, la tournée… ça se joue sur HandSlam.",
       "modele": "eleven_v3"
