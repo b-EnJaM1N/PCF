@@ -11,6 +11,11 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   `docs/play-store/demande-production.md`). Réponse de Google attendue en « sept jours ou moins » (vers le 17 décembre). Ne retirer
   aucun testeur d'ici là. Si c'est accepté : créer la version de production (promouvoir la 1.1.4), puis diffuser les vidéos sur
   TikTok et Instagram (décision du 9 décembre).
+- **Si la 3e demande est refusée : priorité à passer l'appli en anglais** (décision du porteur du projet, 10 décembre ; exception
+  à la règle « pas de nouvelles fonctionnalités »). Gros chantier, à découper et chiffrer avant de commencer : textes de l'appli
+  (menus, écrans), puis les commentaires (environ 1 750 phrases, dont l'humour et les jeux de mots sont à adapter, pas à traduire
+  mot à mot), puis les voix (réenregistrer en anglais : crédits ElevenLabs à prévoir, lui demander avant), la fiche du Play Store
+  et les Cahiers. Langue choisie selon le téléphone, avec un réglage dans les Options.
 - **Stratégie pour faire venir et rester le vrai public (9 décembre, réflexion du porteur du projet)** : les chiffres actuels
   (15-16 « revenus » Android par jour, peu de matchs) sont surtout ceux des testeurs du service de test, qui ouvrent l'appli par
   obligation ; ils ne disent rien de l'envie de jouer (s'attendre à une baisse à la fin de leur test, vers le 12-13 décembre).
