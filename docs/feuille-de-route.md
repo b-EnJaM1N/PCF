@@ -6,7 +6,11 @@ Appli : https://handslam.fr/ · version de test : https://handslam.fr/preview/ �
 l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie inconnue restante : des groupes qui ne connaissent pas
 le porteur du projet jouent-ils entre eux dans la durée ?
 
-**Où on en est (9 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+**Où on en est (10 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **3e demande d'accès en production envoyée le 10 décembre** (15e jour du test sur 16, 15 testeurs ; réponses dans
+  `docs/play-store/demande-production.md`). Réponse de Google attendue en « sept jours ou moins » (vers le 17 décembre). Ne retirer
+  aucun testeur d'ici là. Si c'est accepté : créer la version de production (promouvoir la 1.1.4), puis diffuser les vidéos sur
+  TikTok et Instagram (décision du 9 décembre).
 - **Stratégie pour faire venir et rester le vrai public (9 décembre, réflexion du porteur du projet)** : les chiffres actuels
   (15-16 « revenus » Android par jour, peu de matchs) sont surtout ceux des testeurs du service de test, qui ouvrent l'appli par
   obligation ; ils ne disent rien de l'envie de jouer (s'attendre à une baisse à la fin de leur test, vers le 12-13 décembre).
