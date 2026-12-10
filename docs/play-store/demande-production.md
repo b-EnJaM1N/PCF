@@ -106,6 +106,7 @@ jour). Google demande 14 jours de test fermé de plus avant une nouvelle demande
 | 27 nov. | porteur du projet | Le calendrier de l'Avent : plus envie d'objets que de jetons, et récompenser l'assiduité | Objets de Noël dans chaque case, cadeaux à 3, 5, 7… jours de suite, case 1 ouverte en jouant un match, petite musique à l'ouverture |
 | 27 nov. | un testeur (appli du Play Store, Android) | Aucune vibration (smash gagnant, sonné, cœur qui bat) | La vibration passe directement par Android au lieu du navigateur intégré ; version Android 1.1.2 |
 | 2 déc. | testeurs (rapport du service de test) | Revoir la fiche du Store, pouvoir partager l'appli, la noter facilement, confirmer avant de quitter | Fiche revue ; 📤 « Partager HandSlam » ; ⭐ donner son avis sur le Play Store (appli Android) ; « Appuie encore une fois pour quitter » ; version Android 1.1.3 |
+| 2 déc. | testeurs | « Taux de réussite » (Ma fiche) mal compris | Renommé « Taux de points gagnés », avec le calcul affiché |
 | 7 déc. | porteur du projet | Noël et commentaires | Calendrier de l'Avent, décor et adversaires de Noël, plus de commentaires, la Une revue ; version Android 1.1.4 |
 
 ## Troisième demande (10 décembre 2026) : réponses préparées
