@@ -25,8 +25,12 @@ export const ajouterOuvertures = (a, b) => [0, 1, 2].map(k => (a?.[k] || 0) + (b
 // Un duel du serveur (coups { a, b, g } vus du joueur 0, penalites, points_par_set, sets_gagnants) : on rejoue le score pour
 // savoir où commence chaque set. → l'index du premier coup de chaque set.
 export function debutsSetDuel(d) {
+  return rejouerDuel(d)?.debutsSet || [0];
+}
+// (11 décembre) Le score du duel rejoué (vu du joueur 0) : le début et le score de chaque set ; null sans format.
+function rejouerDuel(d) {
   const coups = d?.coups || [];
-  if (!d?.points_par_set) return [0];
+  if (!d?.points_par_set) return null;
   const m = nouveauMatch({ pointsParSet: d.points_par_set, setsGagnants: d.sets_gagnants || 2 });
   const pens = Array.isArray(d.penalites) ? d.penalites : [];
   let k = 0;
@@ -40,11 +44,26 @@ export function debutsSetDuel(d) {
       jouerCoup(m, a, b);
     }
   } catch { /* un duel qu'on ne sait pas rejouer : les débuts trouvés jusque-là */ }
-  return m.debutsSet;
+  return m;
 }
 
 // Les ouvertures d'un duel, vues du joueur moi (0 ou 1).
 export function ouverturesDuel(d, moi) {
   const coups = (d?.coups || []).map(c => ({ gagnant: c.g === 0 || c.g === 1 ? (c.g === moi ? 0 : 1) : null }));
   return compterOuvertures(coups, debutsSetDuel(d));
+}
+
+// (11 décembre, demande du porteur du projet) Les sets gagnés après une ouverture gagnée, dans un duel du serveur, vus du joueur
+// moi (0 ou 1) : [sets gagnés, sets terminés dont il a gagné le 1er coup]. Au hasard : environ 60 % (un point d'avance).
+// Un set fini sans coup joué (des pénalités) n'a pas d'ouverture.
+export function setsApresOuvertureDuel(d, moi) {
+  const m = rejouerDuel(d), r = [0, 0];
+  if (!m) return r;
+  const coups = d.coups || [];
+  m.debutsSet.forEach((i, k) => {
+    const s = m.scoresSets[k], g = coups[i]?.g;
+    if (!s || m.debutsSet[k + 1] === i || g !== moi) return;
+    r[1]++; if (s[moi] > s[1 - moi]) r[0]++;
+  });
+  return r;
 }

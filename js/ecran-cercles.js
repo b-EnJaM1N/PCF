@@ -67,6 +67,9 @@ function corpsFaceAFace(r, nom, officiels = false) {
   // (25 novembre) Les ouvertures, le 1er coup de chaque set : gagnées de chaque côté (mes perdues sont ses gagnées), et à égalité.
   const ouv = o => { const c = centPourCent([o?.[0] || 0, o?.[1] || 0, o?.[2] || 0]), p = k => (c[k] === null ? "–" : `${c[k]} %`);
     return ligne(p(0), "Ouvertures gagnées (1er coup d'un set)", p(2)) + ligne(p(1), "Ouvertures à égalité", p(1)); };
+  // (11 décembre, demande du porteur du projet) après une ouverture gagnée, le set gagné ? (au hasard : environ 60 %)
+  const apres = ([g, t] = [0, 0]) => (t ? `${Math.round(100 * g / t)} % <span class="ratio">(${g}/${t})</span>` : "–");
+  const apresOuv = r.apresOuv ? ligne(apres(r.apresOuv[0]), "Sets gagnés après une ouverture gagnée", apres(r.apresOuv[1])) : "";
   const serie = r.serie.n >= 2 ? `<p class="hint">🔥 ${r.serie.n} ${r.serie.gagne ? "victoires" : "défaites"} de suite ${r.serie.gagne ? "pour toi" : `face à ${n}`}.</p>` : "";
   const date = d => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
   const duelLigne = m => `<li>${m.gagne ? "✅ Victoire" : "❌ Défaite"}${m.scores.length ? ` · ${m.scores.map(([x, y]) => `${x}–${y}`).join(", ")}` : ""}${m.fin === "forfait" ? " · forfait" : m.fin === "abandon" ? " · abandon" : ""} · ${m.type} · ${date(m.date)}</li>`;
@@ -80,6 +83,7 @@ function corpsFaceAFace(r, nom, officiels = false) {
     ${ligne(r.sets[0], "Sets gagnés", r.sets[1])}
     ${ligne(r.points[0], "Points gagnés", r.points[1])}
     ${ouv(r.ouvertures)}
+    ${apresOuv}
     <h3 class="ff-titre">Signes joués</h3>
     ${signes}
     ${ligne(taux(r.rejoueApresVictoire[0], "meme"), "Rejoue le même signe après un point gagné", taux(r.rejoueApresVictoire[1], "meme"))}

@@ -162,12 +162,16 @@ const bat = x => (x + 1) % 3;                    // le signe que x bat
 
 // Les indices des premiers coups de chaque set d'un match (en rejouant le score ; les points de pénalité ne sont pas dans les coups).
 export function debutsDeSet(coups, format) {
+  return debutsEtScores(coups, format).debuts;
+}
+// (11 décembre) Les mêmes débuts, et le score de chaque set terminé, vu de lui (b).
+function debutsEtScores(coups, format) {
   const m = nouveauMatch(format), r = [];
   for (let i = 0; i < coups.length && !m.termine; i++) {
     if (m.points[0] === 0 && m.points[1] === 0 && (i === 0 || coups[i - 1].gagnant !== null)) r.push(i);
     jouerCoup(m, coups[i].b, coups[i].a);
   }
-  return r;
+  return { debuts: r, scores: m.scoresSets };
 }
 // toi : mon propre dossier (Ma fiche › Stats, 20 novembre) : tout au « tu », et des failles à la place des conseils.
 export function dossierDetaille(matchs, { elle = false, toi = false } = {}) {
@@ -191,19 +195,22 @@ export function dossierDetaille(matchs, { elle = false, toi = false } = {}) {
   // Ses smashs, ses débuts de set (sinon de match).
   const smashs = [0, 0, 0], smashsGagnes = [0, 0, 0], debuts = [0, 0, 0], resultatsDeb = [0, 0, 0], resultatsSmash = [0, 0, 0];   // (25 et 26 novembre) [gagné(e)s, égalités, perdu(e)s]
   let avecFormat = false;
+  const apresOuv = [0, 0];   // (11 décembre, demande du porteur du projet) [sets gagnés, sets terminés dont il a gagné l'ouverture]
   for (const m of liste) {
     const c = coupsDe(m);
     for (let i = 1; i < c.length; i++) if (c[i - 1].gagnant === null) { apresEg++; signeEg[c[i].b]++; if (c[i].b === c[i - 1].b) gardeEg++; }
     for (const x of c) if (x.s) { smashs[x.b]++; if (x.gagnant === 1) smashsGagnes[x.b]++; resultatsSmash[x.gagnant === 1 ? 0 : x.gagnant === 0 ? 2 : 1]++; }
     const f = m[0]?.p ? { pointsParSet: m[0].p, setsGagnants: m[0].n || 2 } : null;
     let idx = [0];
-    if (f) { try { idx = debutsDeSet(c, f); avecFormat = true; } catch { idx = [0]; } }
+    let scores = [];
+    if (f) { try { ({ debuts: idx, scores } = debutsEtScores(c, f)); avecFormat = true; } catch { idx = [0]; scores = []; } }
     for (const i of idx) if (c[i]) { debuts[c[i].b]++; resultatsDeb[c[i].gagnant === 1 ? 0 : c[i].gagnant === 0 ? 2 : 1]++; }
+    idx.forEach((i, j) => { if (c[i]?.gagnant === 1 && scores[j]) { apresOuv[1]++; if (scores[j][0] > scores[j][1]) apresOuv[0]++; } });
   }
   const favEg = signeEg.indexOf(Math.max(...signeEg)), totDeb = debuts[0] + debuts[1] + debuts[2], favDeb = debuts.indexOf(Math.max(...debuts));
   const egalite = apresEg >= 6 ? { vus: apresEg, garde: P(gardeEg, apresEg), favori: favEg, favoriPct: P(signeEg[favEg], apresEg) } : null;
   const ouverture = totDeb >= 4 ? { vus: totDeb, sets: avecFormat, repartition: centPourCent(debuts), favori: favDeb, favoriPct: P(debuts[favDeb], totDeb),
-    resultats: centPourCent(resultatsDeb) } : null;
+    resultats: centPourCent(resultatsDeb), setsApres: apresOuv[1] ? { gagnes: apresOuv[0], vus: apresOuv[1] } : null } : null;
   const totSmash = smashs[0] + smashs[1] + smashs[2];
   const smash = totSmash ? { total: totSmash, gagnes: smashsGagnes.reduce((a, b) => a + b, 0), parSigne: smashs, favori: smashs.indexOf(Math.max(...smashs)),
     repartition: centPourCent(smashs), resultats: centPourCent(resultatsSmash) } : null;   // (26 novembre : comme les ouvertures)

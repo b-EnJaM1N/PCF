@@ -2080,7 +2080,11 @@ function htmlDossierDetaille(d, elle, { toi = false } = {}) {
     + `<p class="dossier-signes dossier-ouv">${d.ouverture.repartition.map((p, k) => `<span>${EMOJIS[k]} ${p} %</span>`).join("")}</p>`
     // (25 novembre, demande du porteur du projet) le résultat de ces ouvertures, sur une ligne, centré
     + (d.ouverture.resultats ? `<p class="dossier-signes dossier-ouv">${["✅", "🟰", "❌"].map((e, k) => `<span>${e} ${d.ouverture.resultats[k]} %</span>`).join("")}</p>` : "")
-    + `<p class="hint">L'ouverture, c'est le premier coup ${d.ouverture.sets ? "de chaque set" : "du match"}${d.ouverture.resultats ? " : ✅ gagnée, 🟰 égalité, ❌ perdue" : ""}. D'après ${d.ouverture.vus} ouvertures.</p>` : "";
+    + `<p class="hint">L'ouverture, c'est le premier coup ${d.ouverture.sets ? "de chaque set" : "du match"}${d.ouverture.resultats ? " : ✅ gagnée, 🟰 égalité, ❌ perdue" : ""}. D'après ${d.ouverture.vus} ouvertures.</p>`
+    // (11 décembre, demande du porteur du projet) après une ouverture gagnée, le set gagné ?
+    + (d.ouverture.setsApres ? `<div class="lines"><div class="ln"><span>Sets gagnés après une ouverture gagnée</span><span><b>${Math.round(100 * d.ouverture.setsApres.gagnes / d.ouverture.setsApres.vus)} %</b> <span class="ratio">(${d.ouverture.setsApres.gagnes}/${d.ouverture.setsApres.vus})</span></span></div></div>`
+      + `<p class="hint">Quand ${il} gagne${toi ? "s" : ""} le 1er coup d'un set, la part de ces sets gagnés ensuite. C'est déjà un point d'avance : au hasard, environ 60 %.</p>` : "")
+    : "";
   // (26 novembre, demande du porteur du projet) les smashs comme les ouvertures : les signes, puis le résultat, centrés
   const smash = d.smash ? `<h3 class="ff-titre">💥 ${ses} smashs</h3>`
     + `<p class="dossier-signes dossier-ouv">${d.smash.repartition.map((p, k) => `<span>${EMOJIS[k]} ${p} %</span>`).join("")}</p>`
