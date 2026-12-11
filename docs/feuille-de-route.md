@@ -38,6 +38,13 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   **v6 (même jour)** : le son de la carte repris plus loin dans la 1re vidéo (de 23,5 à 29,8 s), sans la phrase de Monique « Entre amis,
   il n'y a pas de pitié » qui le précédait (les commentaires de l'appli ne changent pas). Validée sur ce point par le porteur du
   projet ; il reste des défauts à corriger plus tard (à lui demander).
+  **v7-v8 (même soir)** : sans décor de Noël (balle de match et début du match refilmés dans une copie de l'appli, gants tigre
+  et étoiles), la carte animée (zoom lent), la notification du défi sur l'écran clair du duel, fin « Installe HandSlam / et
+  rejoins le club ! ». **v8** : toute la voix off réenregistrée (le son de la 1re vidéo débordait : « des sets et des balles de
+  match… », et le début de la phrase sur la carte manquait) : « Le chifoumi a enfin son appli. Et il devient un vrai sport. » /
+  « Lis le jeu de ton adversaire… et punis ses habitudes. » / « Tu as ta propre carte de joueur, avec tes compétences à faire
+  monter, match après match. » / « Et tu peux défier tes potes en duel ! » / « Installe HandSlam… et rejoins le club ! »
+  (`vo_22` ton calme, `vo_23` plus d'énergie ; versions A et B à choisir). 23,5 s.
 - **Vidéo « hymne » (11 décembre, demande du porteur du projet, v1 à écouter)** : 28 s sur l'hymne de HandSlam (« La Main sacrée »,
   remix, à partir de 1:55), les paroles à l'écran et les images calées sur le chant : « Que vivent nos héros ! » (balle de match
   15-14 de l'appli), « Le poing bien haut » (gants Pierre), « La main sur le cœur » (gants Feuille), « L'index et le majeur »
