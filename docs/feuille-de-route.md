@@ -19,6 +19,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   **v3 (même jour, choix du porteur du projet)** : toutes les phrases réenregistrées avec le ton de la 1re vidéo (modèle par
   défaut, sans `[excited]` ; `vo_19a` à `vo_19e`), et la fin pour la fiche : « Installe HandSlam… et rejoins le club. »
   (sur la fiche, les gens sont déjà sur le Play Store : ni « handslam.fr », ni « Disponible sur le Play Store »). 21 s.
+  v3 jugée trop calme : **v4** avec le ton d'un présentateur de réseaux sociaux (`[upbeat] [energetic, like a social media
+  presenter]`, modèle `eleven_v3`, `vo_20a` à `vo_20e`). À écouter par le porteur du projet.
 - **Stat « Sets gagnés après une ouverture gagnée » (11 décembre, demande du porteur du projet, *fait, à valider*)** : dans le
   dossier (« Tes ouvertures » / « Ses ouvertures », sous le résultat des ouvertures) et dans le face-à-face avec un joueur (de chaque côté, sur tous vos duels),
   pas dans « Mon jeu » : le porteur du projet
