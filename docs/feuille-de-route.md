@@ -35,6 +35,9 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   **v2 (même jour)** : jugée trop « caricaturale » (on montrait ce qu'on entend), le porteur du projet veut des images du jeu.
   Premier plan : trois gants ensemble (pierre, feuille, ciseaux) ; puis un nouveau tournage sans le décor de Noël (copie de
   l'appli, beaux gants) : l'entrée des joueurs, un smash, la main enflammée (série de points), la célébration ; fin inchangée.
+  **v3 (même jour)** : à la place des paroles, des textes (« Le chifoumi a enfin son appli. », « Et elle le prend très au
+  sérieux. », les smashs, la main qui s'enflamme, la célébration) ; fin « Rejoins le club ! » et handslam.fr gardée tant que l'appli
+  n'est pas sur le Play Store. **À faire quand elle y sera : une version qui finit sur « Disponible sur le Play Store ».**
 - **Stat « Sets gagnés après une ouverture gagnée » (11 décembre, demande du porteur du projet, *fait, à valider*)** : dans le
   dossier (« Tes ouvertures » / « Ses ouvertures », sous le résultat des ouvertures) et dans le face-à-face avec un joueur (de chaque côté, sur tous vos duels),
   pas dans « Mon jeu » : le porteur du projet
