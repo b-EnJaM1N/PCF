@@ -53,7 +53,7 @@ import { installerDuels } from "./ecran-duel.js";
 import { installerCercles, renderFaceAFace } from "./ecran-cercles.js";
 import { duelsAvec, profils as profilsEnLigne, mesDuelsTermines, chercher as chercherJoueurs } from "./duel-serveur.js";
 import { jeuDepuisDuels, jeuMoins, estBotEnLigne } from "./stats-passees.js";
-import { ajouterOuvertures } from "./ouvertures.js";
+import { ajouterOuvertures, ajouterPaires } from "./ouvertures.js";
 import { profilDepuisLigne, etatPseudo, pseudoValide } from "./synchro.js";
 import { installerSng } from "./ecran-sng.js";
 import { installerJetons } from "./ecran-jetons.js";
@@ -1739,7 +1739,7 @@ try { vueJeu = localStorage.getItem("hs_vue_jeu") || "humains"; } catch { /* rie
 let recupEnCours = false;
 async function recupererJeuPasse() {
   const uid = compteUI?.session()?.user?.id;
-  if (P.parAdvVersion >= 15 || recupEnCours || !uid) return;
+  if (P.parAdvVersion >= 16 || recupEnCours || !uid) return;
   recupEnCours = true;
   try {
     const duels = [];
@@ -1753,19 +1753,19 @@ async function recupererJeuPasse() {
     const h = jeuDepuisDuels(duels, uid, bots);
     // (27 novembre) le Sang-froid sans les égalités : celui compté contre les bots avec l'ancienne règle repart de zéro
     if (!(P.parAdvVersion >= 10) && P.parAdv?.bots) { P.parAdv.bots.calmeOccasions = 0; P.parAdv.bots.calmePoints = 0; }
-    P.parAdv = { humains: h, bots: jeuMoins(P, h) }; P.parAdvRecupere = Date.now(); P.parAdvVersion = 15;   // (2 : avec les victoires ; 3 : les balles, les sets décisifs, les lectures ; 4 : les lectures ratées ; 5 : le Flair ; 6 : l'Endurance, les égalités ; 7 : les ouvertures ; 8 : le nouveau Flair ; 9 : le Sang-froid ; 10 : le Sang-froid sans les égalités ; 11 : l'entêtement ; 12 : les sets et matchs arrachés ou envolés ; 13 : les smashs adverses repoussés ; 14 : les ouvertures contre les joueurs déjà affrontés ; 15 : le point après un smash subi, les points décisifs)
+    P.parAdv = { humains: h, bots: jeuMoins(P, h) }; P.parAdvRecupere = Date.now(); P.parAdvVersion = 16;   // (2 : avec les victoires ; 3 : les balles, les sets décisifs, les lectures ; 4 : les lectures ratées ; 5 : le Flair ; 6 : l'Endurance, les égalités ; 7 : les ouvertures ; 8 : le nouveau Flair ; 9 : le Sang-froid ; 10 : le Sang-froid sans les égalités ; 11 : l'entêtement ; 12 : les sets et matchs arrachés ou envolés ; 13 : les smashs adverses repoussés ; 14 : les ouvertures contre les joueurs déjà affrontés ; 15 : le point après un smash subi, les points décisifs ; 16 : les sets gagnés après une ouverture gagnée)
     sauverP();
   } catch (e) { console.warn("Mon jeu : matchs passés", e); }
   recupEnCours = false;
   if (!$("viewProfile").hidden) renderMonJeu();
 }
 function renderMonJeu() {
-  if (!(P.parAdvVersion >= 15) && compteUI?.session()?.user) recupererJeuPasse();
+  if (!(P.parAdvVersion >= 16) && compteUI?.session()?.user) recupererJeuPasse();
   // (sans compte et sans duel joué : tous les matchs passés étaient contre des bots)
-  else if (!(P.parAdvVersion >= 15) && !compteUI?.session()?.user && !P.duelsFinis) {
+  else if (!(P.parAdvVersion >= 16) && !compteUI?.session()?.user && !P.duelsFinis) {
     if (!(P.parAdvVersion >= 10) && P.parAdv?.bots) { P.parAdv.bots.calmeOccasions = 0; P.parAdv.bots.calmePoints = 0; }
     const h = P.parAdv?.humains || jeuVide();
-    P.parAdv = { humains: h, bots: jeuMoins(P, h) }; P.parAdvRecupere = Date.now(); P.parAdvVersion = 15; sauverP();
+    P.parAdv = { humains: h, bots: jeuMoins(P, h) }; P.parAdvRecupere = Date.now(); P.parAdvVersion = 16; sauverP();
   }
   $("gameBody").innerHTML = htmlJeu(P, vueJeu, { enCours: recupEnCours, connecte: !!compteUI?.session()?.user });
   $("gameBody").querySelectorAll(".jeu-vue").forEach(b => b.addEventListener("click", () => {
@@ -1806,6 +1806,7 @@ function htmlJeu(Q, vue, { enCours = false, connecte = true, autre = null, duels
         ${lnInfo("Taux de réussite", (() => { const [g, t] = pointsDe(V); return pcRatio(g, t, "–"); })(), "Le ratio points gagnés sur points joués (points gagnés ÷ (points gagnés + points perdus)). Les égalités ne comptent pas. Exemple : 60 points gagnés et 40 perdus → 60 ÷ 100 = 60 %. Au hasard : 50 %.")}
         ${lnInfo("Punch", (() => { const [g, t] = pointsDe(V); return V.egalites === undefined ? "–" : pcRatio(g, t + V.egalites, "–"); })(), "Les points marqués sur tous les coups joués : ni égalité, ni point perdu. Au hasard : 33 %.")}
         <div class="ln"><span>Ouvertures gagnées</span><span>${(() => { const o = ouverturesDe(Q, vue, V) || []; return pcRatio(o[0] || 0, (o[0] || 0) + (o[1] || 0) + (o[2] || 0)); })()}</span></div>
+        ${lnInfo("Sets gagnés après une ouverture gagnée", (() => { const o = vue === "total" ? ajouterPaires(Q.parAdv?.humains?.setsApresOuv, Q.parAdv?.bots?.setsApresOuv) : V.setsApresOuv || [0, 0]; return pcRatio(o[0], o[1], "–"); })(), "Quand tu gagnes le 1er coup d'un set, la part de ces sets que tu gagnes ensuite. Gagner l'ouverture, c'est déjà un point d'avance : au hasard, environ 60 %. Contre les bots, compté depuis le 11 décembre 2026.")}
         <div class="ln"><span>Même signe après une victoire</span><span>${mv === null ? "–" : mv + " %"}</span></div>
         <div class="ln"><span>Même signe après une défaite</span><span>${md === null ? "–" : md + " %"}</span></div>
         ${lnInfo("Ténacité", (() => { const [c, n] = vue === "total" ? ["coupsSeries", "seriesSignes"].map(k => (Q.parAdv?.humains?.[k] || 0) + (Q.parAdv?.bots?.[k] || 0)) : [V.coupsSeries || 0, V.seriesSignes || 0]; return n ? `<b>${(c / n).toFixed(1).replace(".", ",")} coup${c / n >= 2 ? "s" : ""}</b>` : "–"; })(), "Combien de coups d'affilée tu restes sur le même signe, en moyenne. Au hasard : 1,5. Le détail par signe et ta plus longue série sont dans ton dossier. Contre les bots, compté depuis le 27 novembre 2026.")}
