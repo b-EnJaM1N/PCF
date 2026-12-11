@@ -44,7 +44,9 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   (son fabriqué, sans crédits), l'entrée des deux mains en peignoir (projecteurs, feux d'artifice), la tribune (mains géantes en
   mousse, fumigènes), un bras de fer, le smash et la main enflammée du jeu, la coupe aux noms gravés, puis le logo.
   **v2** : textes de bande-annonce épique (version A choisie : « CE SOIR… », « DEUX MAINS. UN SEUL VAINQUEUR. », « LA FOULE A
-  CHOISI SON CAMP. », « PAS DE QUARTIER. », « CHAQUE COUP PEUT TOUT CHANGER. », « L'HISTOIRE RETIENDRA TON NOM. »). À valider.
+  CHOISI SON CAMP. », « PAS DE QUARTIER. », « CHAQUE COUP PEUT TOUT CHANGER. », « L'HISTOIRE RETIENDRA TON NOM. »).
+  **v3** : beaucoup plus de feux d'artifice au début, 23 mains de supporters avec tous les motifs de gants (rayé, girafe, cœurs
+  roses, léopard, zèbre…), bras de fer en gros plan sur les deux poings, sans les barres. À valider.
 - **Stat « Sets gagnés après une ouverture gagnée » (11 décembre, demande du porteur du projet, *fait, à valider*)** : dans le
   dossier (« Tes ouvertures » / « Ses ouvertures », sous le résultat des ouvertures) et dans le face-à-face avec un joueur (de chaque côté, sur tous vos duels),
   pas dans « Mon jeu » : le porteur du projet
