@@ -3,7 +3,7 @@ import { EMOJI, NOM, DUREE_COUP_MS, RESERVE_MS, SONNE_MS, nouveauMatch, jouerCou
 import { BOTS, BOTS_NOEL, TOUS_LES_BOTS, CATEGORIES_BOTS, categorieDe, botDisponible, derniersBots, botParId, choisirCoup, contexteBot } from "./bots.js";
 import { Suivi, indiceImprevisibilite } from "./analyse.js";
 import { nouvelEtatAnnonces, annoncerCoup, annonceDebutSet, annoncesAvantMatch, interview, etiquetteDe, situationsDuMatch, niveauEnjeu, contexteJeu, baseDe, silenceAvantBalle, choisirSilence, commentaireMemoire, commentaireMemeOuverture, annoncerPenalite, annonceAvertissement, commentaireStats } from "./annonces.js";
-import { surnomDe, NOMS, QUALIFICATIFS, FAMILLES as FAMILLES_SURNOM, debloques, aDebloquer, monterRang, surnomAuHasard, surnomValide, texteDeblocage } from "./surnoms.js";
+import { surnomDe, NOMS, QUALIFICATIFS, FAMILLES as FAMILLES_SURNOM, debloques, aDebloquer, monterRang, surnomAuHasard, surnomValide } from "./surnoms.js";
 import { voirTournoi, mesAmis, classements, dossierJoueur, jeSuisLa, reglerPresence, maPresenceVisible, compterVisite as envoyerVisite, compterTroisMatchs as envoyerTroisMatchs, compterMatch as envoyerMatch, compterParcours as envoyerParcours, donnerAvis, publierUne, ficheJoueur, reglerHistorique, monHistoriqueCache, mesDossards, noterMdjChallenge } from "./social-serveur.js";
 import { ficheVisible, htmlStatsEnLigne, htmlFacesAutres, htmlHistorique } from "./fiche-joueur.js";
 import { nouveauxDegats, noterDegats, degatsDe } from "./degats.js";
@@ -132,6 +132,8 @@ let OPP = botParId(amicalId);
 let T = lire("tournoi");
 const sauverLocal = () => ecrire("profil", P);
 // Pas encore de surnom (ou un surnom de l'ancienne liste) : un surnom de départ tiré au hasard, à changer dans « Ma fiche ».
+// Ce qu'un trophée débloque, sans les surnoms (cachés depuis le 11 décembre, décision du porteur du projet).
+const debloqueSansSurnom = t => t.debloque || "";
 function assurerSurnom() { if (surnomValide(P)) return false; P.surnom = surnomAuHasard(P, { depart: true }); return true; }
 if (assurerSurnom()) sauverLocal();
 let compteUI = null;
@@ -585,9 +587,6 @@ function afficherCoup(signe, signeAdv, auto, { silencieux = false, smash = [fals
     if (duree) {
       S.silenceSet.add(m.scoresSets.length);
       try { ecrire("hueesLe", Date.now()); } catch { /* rien */ }
-      // Contre un bot, le coup suivant attend la fin des sifflets et de l'arbitre ; en duel, le serveur tient le temps : le jeu continue.
-      if (!S.duel) S.silenceJusqu = Date.now() + (0.9 + duree * 0.6 + 2) * 1000;
-      if (!S.duel) S.arretAfficheA = Date.now() + (0.9 + duree * 0.6) * 1000;   // « Jeu arrêté » quand l'arbitre intervient
       // La bronca (sifflets et huées de tout le stade) avec les sifflets, qui se tait quand l'arbitre a parlé (4 novembre : plus forte
       // que les anciennes huées, demande du porteur du projet).
       ambiance.bronca({ delai: 0.6, vol: 0.45, coupe: duree * 0.6 + 1.8 });
@@ -1016,8 +1015,6 @@ function apresPoint(evt, a, cel, rp) {
     const seance = S, silence = silenceArbitre();
     // (si Roland ou Monique parlent encore, l'arbitre attend un peu qu'ils aient fini)
     setTimeout(() => voix.finiDeParler(() => { if (S === seance && !S.match.termine) voix.dire([silence]); }, 1500), (0.4 + coupe) * 1000);
-    if (!S.duel) S.silenceJusqu = Date.now() + (0.4 + coupe + 2.2) * 1000;
-    if (!S.duel) S.arretAfficheA = Date.now() + (0.4 + coupe) * 1000;   // « Jeu arrêté » quand l'arbitre intervient
   } else if (evt.balleApres && evt.balleApres.joueur === 1 && !m.termine && !evt.finSet && !(S.defenseSet ||= new Set()).has(nSet)
     && ambiance.buf?.defense && Math.random() < 0.5) {
     // « Défense ! » : je dois sauver une balle de set ou de match, le public me pousse (une fois par set au plus ; 3 novembre).
@@ -1136,17 +1133,12 @@ function apresPoint(evt, a, cel, rp) {
     }, cel ? 2400 : 1200);                                  // on laisse le temps de voir le cri
     return evt;
   }
-  // Après de gros sifflets, le jeu est arrêté le temps que l'arbitre rappelle le public à l'ordre (demande du porteur du projet).
-  const seance = S, attente = S.duel ? 900 : Math.max(900, (S.silenceJusqu || 0) - Date.now());
-  // (le texte n'apparaît qu'au moment où l'arbitre intervient, pour ne pas gâcher la surprise des sifflets ou de la trompette)
-  let repris = false;
-  if (attente > 900) setTimeout(() => { if (S === seance && !repris) $("verdict").textContent = "🤫 Jeu arrêté : l'arbitre rappelle le public à l'ordre…"; },
-    Math.max(0, (S.arretAfficheA || 0) - Date.now()));
+  // (11 décembre, demande du porteur du projet : quand l'arbitre demande le silence, le jeu n'est plus arrêté, ça hachait le jeu ;
+  // l'arbitre parle pendant que le jeu continue, comme en duel)
+  const seance = S, attente = 900;
   setTimeout(() => {
-    repris = true;
     if (S !== seance) return;
     if (S.duel) { duelReprendre(); return; }
-    if ($("verdict").textContent.startsWith("🤫")) $("verdict").textContent = "À toi de jouer !";
     S.occupe = false; boutons(true); lancerMinuteur();
   }, attente);
   return evt;
@@ -1408,10 +1400,9 @@ function finir() {
   if (!S.duel) $("endClassement").hidden = true;
   $("abandonDuelZone").hidden = true;
   if (enTournoi) $("tNext").textContent = gagne ? (tourDe(T, S.tour).finale ? "Voir le palmarès" : "Continuer le tournoi") : "Voir la suite du tournoi";
-  $("news").textContent = nouveaux.length ? "Nouveau titre : " + nouveaux.map(t => t.nom + (texteDeblocage(t) ? ` (débloque ${texteDeblocage(t)})` : "")).join(", ") + " !" : "";
+  $("news").textContent = nouveaux.length ? "Nouveau titre : " + nouveaux.map(t => t.nom + (debloqueSansSurnom(t) ? ` (débloque ${debloqueSansSurnom(t)})` : "")).join(", ") + " !" : "";
   if (serieFin > 1) $("news").textContent = `🔥 Série : ${serieFin} jours d'affilée ! ${$("news").textContent}`.trim();
-  const paliers = retenirRang();
-  if (paliers.length) $("news").textContent = `${$("news").textContent} ${paliers.join(" ")}`.trim();
+  retenirRang();   // (les annonces de nouveaux surnoms ne sont plus montrées : surnoms cachés depuis le 11 décembre)
   if (menusOuverts.length) $("news").textContent = `${S.premier ? "🎉 Ton premier match est joué ! " : ""}${menusOuverts.join(" ")} ${$("news").textContent}`.trim();
   // Un titre : la cérémonie de la coupe, peu après l'écran de fin.
   // La montée sans le titre : finaliste de l'Amateur, ou barrage d'accession gagné.
@@ -2346,9 +2337,9 @@ function ouvrirFaceAFace() {
   const cellule = (texte, n, adv) => `<span class="${adv ? "adv" : ""}${n === undefined && texte.length > 3 ? " txt" : ""}"${n !== null && n !== undefined ? ` data-n="${n}"` : ""}>${esc(texte)}</span>`;
   $("foRows").innerHTML = pr.lignes.map((l, i) => `<div class="fo-row" style="--i:${i}">${cellule(l.g, l.gn, l.avantage === "g")}<span>${l.label}</span>${cellule(l.d, l.dn, l.avantage === "d")}</div>`).join("");
   $("foKey").innerHTML = `${esc(pr.cle)} Tu joues <b>côté jaune</b>.`;
-  $("foSurMe").textContent = surnomDe(P).texte;
+  $("foSurMe").textContent = "";   // (les surnoms cachés depuis le 11 décembre, décision du porteur du projet)
   afficherDossier();
-  $("foSurBot").textContent = OPP.humain && OPP.surnom ? OPP.surnom.texte : "";
+  $("foSurBot").textContent = "";
   if (!S.duel) {
     S.annonces.finale = S.tour !== null && !!T && tourDe(T, S.tour).finale;
     S.annonces.enjeu = niveauEnjeu({ tour: S.tour !== null && T ? tourDe(T, S.tour).cle : null });
@@ -2856,7 +2847,7 @@ function renderFiche() {
     if (!liste.length) return "";   // (une famille sans trophée visible : Noël, hors des fêtes)
     return `<h3 class="famille">${f.icone} ${f.nom} <small>${n} / ${liste.length}</small></h3>` + liste.map(t => {
       const on = !!P.titres[t.id];
-      return `<div class="badge ${on ? "on" : "off"}"><div class="bn">${on ? "🏅" : "🔒"} ${t.nom}</div><div class="bd">${t.desc}</div>${texteDeblocage(t) ? `<div class="bu">Débloque ${esc(texteDeblocage(t))}</div>` : ""}</div>`;
+      return `<div class="badge ${on ? "on" : "off"}"><div class="bn">${on ? "🏅" : "🔒"} ${t.nom}</div><div class="bd">${t.desc}</div>${debloqueSansSurnom(t) ? `<div class="bu">Débloque ${esc(debloqueSansSurnom(t))}</div>` : ""}</div>`;
     }).join("");
   }).join("");
   renderEditeur();
@@ -2944,7 +2935,7 @@ function majPseudo() {
   if (etat === "fixe" || document.activeElement !== $("inPseudo")) $("inPseudo").value = P.pseudo;
   $("okPseudo").hidden = etat !== "une-fois";
   info.hidden = etat === "libre";
-  info.textContent = etat === "fixe" ? "Ton pseudo est définitif : il ne se change plus. (Ton surnom, ton pays et ta main, si.)"
+  info.textContent = etat === "fixe" ? "Ton pseudo est définitif : il ne se change plus. (Ton pays et ta main, si.)"
     : "Ton pseudo a été retiré par la modération : choisis-en un nouveau. Attention, il sera ensuite définitif.";
 }
 $("inPseudo").addEventListener("input", e => {
@@ -3874,7 +3865,7 @@ function gagnerTrophees(nouveaux) {
   if (!nouveaux.length) return;
   sauverP(); if (vueCourante === "viewProfile") renderFiche();
   const t = $("toast");
-  t.textContent = `🏅 Nouveau trophée : ${nouveaux.map(x => x.nom + (texteDeblocage(x) ? ` (débloque ${texteDeblocage(x)})` : "")).join(", ")} !`;
+  t.textContent = `🏅 Nouveau trophée : ${nouveaux.map(x => x.nom + (debloqueSansSurnom(x) ? ` (débloque ${debloqueSansSurnom(x)})` : "")).join(", ")} !`;
   t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 5000);
 }
 $("toast").addEventListener("click", () => { $("toast").hidden = true; });

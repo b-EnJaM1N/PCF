@@ -7,6 +7,84 @@ l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie
 le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (11 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Deux retouches de l'appli (11 décembre, demandes du porteur du projet ; version de test, à fusionner)** : (1) quand l'arbitre
+  demande le silence, **le jeu n'est plus arrêté** (plus de « 🤫 Jeu arrêté », ça hachait le jeu) : il parle pendant que le jeu
+  continue, comme en duel ; (2) **les surnoms sont cachés partout** (section « Mon surnom » de la fiche, présentation du match,
+  annonces de surnoms débloqués par les rangs et les trophées), sans rien effacer des profils (réversible). Le choix « il / elle »
+  des commentateurs passe dans « Mon pseudo et mon pays ».
+- **Google Play : accès à la production accordé (11 décembre au soir, courriel de Google)** pour « HandSlam : temple du chifoumi »
+  (fr.handslam.app). **Version de production créée et envoyée à l'examen de Google le 11 décembre vers 21 h 30** : 10 (1.1.4),
+  la même que le test fermé, déploiement complet, pays : France (et outre-mer), Belgique, Suisse, Luxembourg, Monaco, Canada.
+  Notes de version : « Première version officielle de HandSlam ! » + résumé (sets, commentateurs, duels en ligne, classement,
+  Challenge de Noël du 15 décembre). Pas de publication gérée : l'appli sort dès l'accord de Google.
+  **Décision du 11 décembre (porteur du projet)** : ajouter les pays francophones d'Afrique et Haïti (mêmes fuseaux horaires,
+  plus de joueurs sans traduire), **une fois l'appli en ligne** (pour ne pas retarder l'examen en cours). L'anglais : décision
+  début janvier selon les chiffres des vrais joueurs (une à deux semaines de travail à fond : système de langue dans l'appli,
+  commentaires adaptés, voix réenregistrées, budget à décider avec lui). Ensuite : publier l'hymne
+  épique et la vidéo de présentation (lien YouTube dans la fiche).
+- **Hymne épique v6 (11 décembre)** : mots seuls façon bande-annonce, choisis par le porteur du projet : L'ARÈNE. (stade) /
+  GLADIATEURS. (entrée) / SANG-FROID. (tribune) / COURAGE. (bras de fer) / STRATÉGIE. (smash) / INTUITION. (main en feu) /
+  ÉCRIS TA LÉGENDE. (coupe, en or). Coupe : seulement « 2026 » et « LE CHIROMANCIEN » (plaque « Pour les vainqueurs » enlevée).
+  Voix du speaker accélérée (×1,6). Fin : « Rejoins le club ! / Disponible sur le Play Store / et sur handslam.fr ».
+  À publier une fois l'appli en production. Fichiers hors dépôt.
+- **Vidéo de présentation pour la fiche du Play Store (11 décembre, demande du porteur du projet)** : la 1re vidéo publiée
+  (« Le chifoumi devient un vrai sport », 30 novembre, 57 s) raccourcie à 41 s sans couper la voix off : le logo du début enlevé,
+  la fin du match réduite à la balle de match et à la célébration. Version Play Store : écran de fin « Disponible sur le Play
+  Store et sur handslam.fr ». À publier sur YouTube (lien à mettre dans le champ « Vidéo » de la fiche) si la production est
+  acceptée. Fichiers hors dépôt.
+  **Puis une nouvelle version courte (même jour, 21 s, script validé, voix `vo_18a` à `vo_18e`)** : ouverture sur la balle de
+  match 14-14 → 15-14 avec « Balle de match… au chifoumi 😳 », puis l'appli (« Le chifoumi a enfin son appli. Et c'est un vrai
+  sport. »), le dossier (« Lis le jeu de ton adversaire… et punis ses habitudes. »), la carte, le défi, et « HandSlam point fr.
+  Rejoins le club ! » sur l'écran de fin « Disponible sur le Play Store ». Images reprises des tournages précédents (décor de Noël).
+  **v3 (même jour, choix du porteur du projet)** : toutes les phrases réenregistrées avec le ton de la 1re vidéo (modèle par
+  défaut, sans `[excited]` ; `vo_19a` à `vo_19e`), et la fin pour la fiche : « Installe HandSlam… et rejoins le club. »
+  (sur la fiche, les gens sont déjà sur le Play Store : ni « handslam.fr », ni « Disponible sur le Play Store »). 21 s.
+  v3 jugée trop calme : **v4** avec le ton d'un présentateur de réseaux sociaux (`[upbeat] [energetic, like a social media
+  presenter]`, modèle `eleven_v3`, `vo_20a` à `vo_20e`). Pas pleinement satisfaisante pour le porteur du projet.
+  **v5 (même jour, sa demande)** : la voix off démarre dès 1 s avec le son de la 1re vidéo (« Le chifoumi a enfin son
+  appli… comme un vrai sport ») sur l'ouverture 14-14, et la carte reprend aussi le son de la 1re vidéo (« Tu as ta propre
+  carte de joueur… match après match ») ; dossier, défi et fin gardent `vo_20b`, `vo_20d`, `vo_20e`. 25 s.
+  **v6 (même jour)** : le son de la carte repris plus loin dans la 1re vidéo (de 23,5 à 29,8 s), sans la phrase de Monique « Entre amis,
+  il n'y a pas de pitié » qui le précédait (les commentaires de l'appli ne changent pas). Validée sur ce point par le porteur du
+  projet ; il reste des défauts à corriger plus tard (à lui demander).
+  **v7-v8 (même soir)** : sans décor de Noël (balle de match et début du match refilmés dans une copie de l'appli, gants tigre
+  et étoiles), la carte animée (zoom lent), la notification du défi sur l'écran clair du duel, fin « Installe HandSlam / et
+  rejoins le club ! ». **v8** : toute la voix off réenregistrée (le son de la 1re vidéo débordait : « des sets et des balles de
+  match… », et le début de la phrase sur la carte manquait) : « Le chifoumi a enfin son appli. Et il devient un vrai sport. » /
+  « Lis le jeu de ton adversaire… et punis ses habitudes. » / « Tu as ta propre carte de joueur, avec tes compétences à faire
+  monter, match après match. » / « Et tu peux défier tes potes en duel ! » / « Installe HandSlam… et rejoins le club ! »
+  (`vo_22` ton calme, `vo_23` plus d'énergie). **Aucune des deux ne va** (pas le ton de la 1re vidéo : même voix et mêmes réglages,
+  mais chaque enregistrement est une nouvelle « prise » différente). **v9** : les prises d'origine du 29 novembre, récupérées sans
+  repayer (robot Voix, mode voix-off-recuperer, passages 46244992362 et 46251376398) et découpées proprement : `vo_01_appli`
+  (début du match), fin de `vo_05_stats` « Parce que le chifoumi, ce n'est pas que du hasard… lecture de jeu » (dossier),
+  `vo_04_carte` (carte), début de `vo_06_fin_b` « Tu veux savoir si tu es meilleur que tes potes ? Envoie-leur l'invitation. »
+  (défi), « Rejoins le club. » (fin). 25 s. À valider.
+  **v10 (sa demande)** : la voix démarre dès 1 s sur la balle de match (« Le chifoumi a enfin son appli… vrai sport »), puis
+  l'ordre de la 1re vidéo : la carte (`vo_04_carte`), les stats du match (« Et tes stats. Parce que le chifoumi, ce n'est pas que
+  du hasard »), le dossier (« c'est surtout de la lecture de jeu »), le défi (`vo_03_amis` « Défie tes amis, ou joue en ligne. »),
+  le logo (« Rejoins le club. »). Le début du match est enlevé. 21,6 s.
+  **v11** : seule la fin change, toujours avec la prise d'origine : « Tu veux savoir si tu es meilleur que tes potes ?
+  Envoie-leur l'invitation. Rejoins le club. » (choix du porteur du projet). 23,3 s. **v11 retenue** (11 décembre) pour la fiche.
+- **Vidéo « hymne » (11 décembre, demande du porteur du projet, v1 à écouter)** : 28 s sur l'hymne de HandSlam (« La Main sacrée »,
+  remix, à partir de 1:55), les paroles à l'écran et les images calées sur le chant : « Que vivent nos héros ! » (balle de match
+  15-14 de l'appli), « Le poing bien haut » (gants Pierre), « La main sur le cœur » (gants Feuille), « L'index et le majeur »
+  (gants Ciseaux), puis « Dressés en V… pour les vainqueurs ! » avec un zoom sur la main en V du logo, et « Rejoins le club ! » écrit.
+  Gants dessinés par l'appli (`avatar.js`). Fichiers hors dépôt.
+  **v2 (même jour)** : jugée trop « caricaturale » (on montrait ce qu'on entend), le porteur du projet veut des images du jeu.
+  Premier plan : trois gants ensemble (pierre, feuille, ciseaux) ; puis un nouveau tournage sans le décor de Noël (copie de
+  l'appli, beaux gants) : l'entrée des joueurs, un smash, la main enflammée (série de points), la célébration ; fin inchangée.
+  **v3 (même jour)** : à la place des paroles, des textes (« Le chifoumi a enfin son appli. », « Et elle le prend très au
+  sérieux. », les smashs, la main qui s'enflamme, la célébration) ; fin « Rejoins le club ! » et handslam.fr gardée tant que l'appli
+  n'est pas sur le Play Store. **À faire quand elle y sera : une version qui finit sur « Disponible sur le Play Store ».**
+  v4 : « HANDSLAM » en grand au début, gros plan plus serré sur le V ; **v5** : zoom progressif sur la main enflammée.
+  **Version « épique » (même jour, idées de ses proches)** : même hymne, tout dessiné et animé : le court central la nuit avec
+  l'annonce du speaker (`vo_21a_combat`, accélérée ; « Let's get ready to rumble » écarté, marque déposée) et une cloche de ring
+  (son fabriqué, sans crédits), l'entrée des deux mains en peignoir (projecteurs, feux d'artifice), la tribune (mains géantes en
+  mousse, fumigènes), un bras de fer, le smash et la main enflammée du jeu, la coupe aux noms gravés, puis le logo.
+  **v2** : textes de bande-annonce épique (version A choisie : « CE SOIR… », « DEUX MAINS. UN SEUL VAINQUEUR. », « LA FOULE A
+  CHOISI SON CAMP. », « PAS DE QUARTIER. », « CHAQUE COUP PEUT TOUT CHANGER. », « L'HISTOIRE RETIENDRA TON NOM. »).
+  **v3** : beaucoup plus de feux d'artifice au début, 23 mains de supporters avec tous les motifs de gants (rayé, girafe, cœurs
+  roses, léopard, zèbre…), bras de fer en gros plan sur les deux poings, sans les barres. À valider.
 - **Stat « Sets gagnés après une ouverture gagnée » (11 décembre, demande du porteur du projet, *fait, à valider*)** : dans le
   dossier (« Tes ouvertures » / « Ses ouvertures », sous le résultat des ouvertures) et dans le face-à-face avec un joueur (de chaque côté, sur tous vos duels),
   pas dans « Mon jeu » : le porteur du projet
