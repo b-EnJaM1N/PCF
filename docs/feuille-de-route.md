@@ -11,7 +11,11 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   (fr.handslam.app). **Version de production créée et envoyée à l'examen de Google le 11 décembre vers 21 h 30** : 10 (1.1.4),
   la même que le test fermé, déploiement complet, pays : France (et outre-mer), Belgique, Suisse, Luxembourg, Monaco, Canada.
   Notes de version : « Première version officielle de HandSlam ! » + résumé (sets, commentateurs, duels en ligne, classement,
-  Challenge de Noël du 15 décembre). Pas de publication gérée : l'appli sort dès l'accord de Google. Ensuite : publier l'hymne
+  Challenge de Noël du 15 décembre). Pas de publication gérée : l'appli sort dès l'accord de Google.
+  **Décision du 11 décembre (porteur du projet)** : ajouter les pays francophones d'Afrique et Haïti (mêmes fuseaux horaires,
+  plus de joueurs sans traduire), **une fois l'appli en ligne** (pour ne pas retarder l'examen en cours). L'anglais : décision
+  début janvier selon les chiffres des vrais joueurs (une à deux semaines de travail à fond : système de langue dans l'appli,
+  commentaires adaptés, voix réenregistrées, budget à décider avec lui). Ensuite : publier l'hymne
   épique et la vidéo de présentation (lien YouTube dans la fiche).
 - **Hymne épique v6 (11 décembre)** : mots seuls façon bande-annonce, choisis par le porteur du projet : L'ARÈNE. (stade) /
   GLADIATEURS. (entrée) / SANG-FROID. (tribune) / COURAGE. (bras de fer) / STRATÉGIE. (smash) / INTUITION. (main en feu) /
