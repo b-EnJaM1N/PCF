@@ -32,6 +32,9 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   15-14 de l'appli), « Le poing bien haut » (gants Pierre), « La main sur le cœur » (gants Feuille), « L'index et le majeur »
   (gants Ciseaux), puis « Dressés en V… pour les vainqueurs ! » avec un zoom sur la main en V du logo, et « Rejoins le club ! » écrit.
   Gants dessinés par l'appli (`avatar.js`). Fichiers hors dépôt.
+  **v2 (même jour)** : jugée trop « caricaturale » (on montrait ce qu'on entend), le porteur du projet veut des images du jeu.
+  Premier plan : trois gants ensemble (pierre, feuille, ciseaux) ; puis un nouveau tournage sans le décor de Noël (copie de
+  l'appli, beaux gants) : l'entrée des joueurs, un smash, la main enflammée (série de points), la célébration ; fin inchangée.
 - **Stat « Sets gagnés après une ouverture gagnée » (11 décembre, demande du porteur du projet, *fait, à valider*)** : dans le
   dossier (« Tes ouvertures » / « Ses ouvertures », sous le résultat des ouvertures) et dans le face-à-face avec un joueur (de chaque côté, sur tous vos duels),
   pas dans « Mon jeu » : le porteur du projet
