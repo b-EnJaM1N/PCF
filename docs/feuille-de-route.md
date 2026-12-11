@@ -16,6 +16,9 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   match 14-14 → 15-14 avec « Balle de match… au chifoumi 😳 », puis l'appli (« Le chifoumi a enfin son appli. Et c'est un vrai
   sport. »), le dossier (« Lis le jeu de ton adversaire… et punis ses habitudes. »), la carte, le défi, et « HandSlam point fr.
   Rejoins le club ! » sur l'écran de fin « Disponible sur le Play Store ». Images reprises des tournages précédents (décor de Noël).
+  **v3 (même jour, choix du porteur du projet)** : toutes les phrases réenregistrées avec le ton de la 1re vidéo (modèle par
+  défaut, sans `[excited]` ; `vo_19a` à `vo_19e`), et la fin pour la fiche : « Installe HandSlam… et rejoins le club. »
+  (sur la fiche, les gens sont déjà sur le Play Store : ni « handslam.fr », ni « Disponible sur le Play Store »). 21 s.
 - **Stat « Sets gagnés après une ouverture gagnée » (11 décembre, demande du porteur du projet, *fait, à valider*)** : dans le
   dossier (« Tes ouvertures » / « Ses ouvertures », sous le résultat des ouvertures) et dans le face-à-face avec un joueur (de chaque côté, sur tous vos duels),
   pas dans « Mon jeu » : le porteur du projet
