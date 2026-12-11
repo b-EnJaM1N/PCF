@@ -3,7 +3,7 @@ import { EMOJI, NOM, DUREE_COUP_MS, RESERVE_MS, SONNE_MS, nouveauMatch, jouerCou
 import { BOTS, BOTS_NOEL, TOUS_LES_BOTS, CATEGORIES_BOTS, categorieDe, botDisponible, derniersBots, botParId, choisirCoup, contexteBot } from "./bots.js";
 import { Suivi, indiceImprevisibilite } from "./analyse.js";
 import { nouvelEtatAnnonces, annoncerCoup, annonceDebutSet, annoncesAvantMatch, interview, etiquetteDe, situationsDuMatch, niveauEnjeu, contexteJeu, baseDe, silenceAvantBalle, choisirSilence, commentaireMemoire, commentaireMemeOuverture, annoncerPenalite, annonceAvertissement, commentaireStats } from "./annonces.js";
-import { surnomDe, NOMS, QUALIFICATIFS, FAMILLES as FAMILLES_SURNOM, debloques, aDebloquer, monterRang, surnomAuHasard, surnomValide, texteDeblocage } from "./surnoms.js";
+import { surnomDe, NOMS, QUALIFICATIFS, FAMILLES as FAMILLES_SURNOM, debloques, aDebloquer, monterRang, surnomAuHasard, surnomValide } from "./surnoms.js";
 import { voirTournoi, mesAmis, classements, dossierJoueur, jeSuisLa, reglerPresence, maPresenceVisible, compterVisite as envoyerVisite, compterTroisMatchs as envoyerTroisMatchs, compterMatch as envoyerMatch, compterParcours as envoyerParcours, donnerAvis, publierUne, ficheJoueur, reglerHistorique, monHistoriqueCache, mesDossards, noterMdjChallenge } from "./social-serveur.js";
 import { ficheVisible, htmlStatsEnLigne, htmlFacesAutres, htmlHistorique } from "./fiche-joueur.js";
 import { nouveauxDegats, noterDegats, degatsDe } from "./degats.js";
@@ -132,6 +132,8 @@ let OPP = botParId(amicalId);
 let T = lire("tournoi");
 const sauverLocal = () => ecrire("profil", P);
 // Pas encore de surnom (ou un surnom de l'ancienne liste) : un surnom de départ tiré au hasard, à changer dans « Ma fiche ».
+// Ce qu'un trophée débloque, sans les surnoms (cachés depuis le 11 décembre, décision du porteur du projet).
+const debloqueSansSurnom = t => t.debloque || "";
 function assurerSurnom() { if (surnomValide(P)) return false; P.surnom = surnomAuHasard(P, { depart: true }); return true; }
 if (assurerSurnom()) sauverLocal();
 let compteUI = null;
@@ -1398,10 +1400,9 @@ function finir() {
   if (!S.duel) $("endClassement").hidden = true;
   $("abandonDuelZone").hidden = true;
   if (enTournoi) $("tNext").textContent = gagne ? (tourDe(T, S.tour).finale ? "Voir le palmarès" : "Continuer le tournoi") : "Voir la suite du tournoi";
-  $("news").textContent = nouveaux.length ? "Nouveau titre : " + nouveaux.map(t => t.nom + (texteDeblocage(t) ? ` (débloque ${texteDeblocage(t)})` : "")).join(", ") + " !" : "";
+  $("news").textContent = nouveaux.length ? "Nouveau titre : " + nouveaux.map(t => t.nom + (debloqueSansSurnom(t) ? ` (débloque ${debloqueSansSurnom(t)})` : "")).join(", ") + " !" : "";
   if (serieFin > 1) $("news").textContent = `🔥 Série : ${serieFin} jours d'affilée ! ${$("news").textContent}`.trim();
-  const paliers = retenirRang();
-  if (paliers.length) $("news").textContent = `${$("news").textContent} ${paliers.join(" ")}`.trim();
+  retenirRang();   // (les annonces de nouveaux surnoms ne sont plus montrées : surnoms cachés depuis le 11 décembre)
   if (menusOuverts.length) $("news").textContent = `${S.premier ? "🎉 Ton premier match est joué ! " : ""}${menusOuverts.join(" ")} ${$("news").textContent}`.trim();
   // Un titre : la cérémonie de la coupe, peu après l'écran de fin.
   // La montée sans le titre : finaliste de l'Amateur, ou barrage d'accession gagné.
@@ -2336,9 +2337,9 @@ function ouvrirFaceAFace() {
   const cellule = (texte, n, adv) => `<span class="${adv ? "adv" : ""}${n === undefined && texte.length > 3 ? " txt" : ""}"${n !== null && n !== undefined ? ` data-n="${n}"` : ""}>${esc(texte)}</span>`;
   $("foRows").innerHTML = pr.lignes.map((l, i) => `<div class="fo-row" style="--i:${i}">${cellule(l.g, l.gn, l.avantage === "g")}<span>${l.label}</span>${cellule(l.d, l.dn, l.avantage === "d")}</div>`).join("");
   $("foKey").innerHTML = `${esc(pr.cle)} Tu joues <b>côté jaune</b>.`;
-  $("foSurMe").textContent = surnomDe(P).texte;
+  $("foSurMe").textContent = "";   // (les surnoms cachés depuis le 11 décembre, décision du porteur du projet)
   afficherDossier();
-  $("foSurBot").textContent = OPP.humain && OPP.surnom ? OPP.surnom.texte : "";
+  $("foSurBot").textContent = "";
   if (!S.duel) {
     S.annonces.finale = S.tour !== null && !!T && tourDe(T, S.tour).finale;
     S.annonces.enjeu = niveauEnjeu({ tour: S.tour !== null && T ? tourDe(T, S.tour).cle : null });
@@ -2846,7 +2847,7 @@ function renderFiche() {
     if (!liste.length) return "";   // (une famille sans trophée visible : Noël, hors des fêtes)
     return `<h3 class="famille">${f.icone} ${f.nom} <small>${n} / ${liste.length}</small></h3>` + liste.map(t => {
       const on = !!P.titres[t.id];
-      return `<div class="badge ${on ? "on" : "off"}"><div class="bn">${on ? "🏅" : "🔒"} ${t.nom}</div><div class="bd">${t.desc}</div>${texteDeblocage(t) ? `<div class="bu">Débloque ${esc(texteDeblocage(t))}</div>` : ""}</div>`;
+      return `<div class="badge ${on ? "on" : "off"}"><div class="bn">${on ? "🏅" : "🔒"} ${t.nom}</div><div class="bd">${t.desc}</div>${debloqueSansSurnom(t) ? `<div class="bu">Débloque ${esc(debloqueSansSurnom(t))}</div>` : ""}</div>`;
     }).join("");
   }).join("");
   renderEditeur();
@@ -2934,7 +2935,7 @@ function majPseudo() {
   if (etat === "fixe" || document.activeElement !== $("inPseudo")) $("inPseudo").value = P.pseudo;
   $("okPseudo").hidden = etat !== "une-fois";
   info.hidden = etat === "libre";
-  info.textContent = etat === "fixe" ? "Ton pseudo est définitif : il ne se change plus. (Ton surnom, ton pays et ta main, si.)"
+  info.textContent = etat === "fixe" ? "Ton pseudo est définitif : il ne se change plus. (Ton pays et ta main, si.)"
     : "Ton pseudo a été retiré par la modération : choisis-en un nouveau. Attention, il sera ensuite définitif.";
 }
 $("inPseudo").addEventListener("input", e => {
@@ -3864,7 +3865,7 @@ function gagnerTrophees(nouveaux) {
   if (!nouveaux.length) return;
   sauverP(); if (vueCourante === "viewProfile") renderFiche();
   const t = $("toast");
-  t.textContent = `🏅 Nouveau trophée : ${nouveaux.map(x => x.nom + (texteDeblocage(x) ? ` (débloque ${texteDeblocage(x)})` : "")).join(", ")} !`;
+  t.textContent = `🏅 Nouveau trophée : ${nouveaux.map(x => x.nom + (debloqueSansSurnom(x) ? ` (débloque ${debloqueSansSurnom(x)})` : "")).join(", ")} !`;
   t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 5000);
 }
 $("toast").addEventListener("click", () => { $("toast").hidden = true; });
