@@ -20,7 +20,10 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   défaut, sans `[excited]` ; `vo_19a` à `vo_19e`), et la fin pour la fiche : « Installe HandSlam… et rejoins le club. »
   (sur la fiche, les gens sont déjà sur le Play Store : ni « handslam.fr », ni « Disponible sur le Play Store »). 21 s.
   v3 jugée trop calme : **v4** avec le ton d'un présentateur de réseaux sociaux (`[upbeat] [energetic, like a social media
-  presenter]`, modèle `eleven_v3`, `vo_20a` à `vo_20e`). À écouter par le porteur du projet.
+  presenter]`, modèle `eleven_v3`, `vo_20a` à `vo_20e`). Pas pleinement satisfaisante pour le porteur du projet.
+  **v5 (même jour, sa demande)** : la voix off démarre dès 1 s avec le son de la 1re vidéo (« Le chifoumi a enfin son
+  appli… comme un vrai sport ») sur l'ouverture 14-14, et la carte reprend aussi le son de la 1re vidéo (« Tu as ta propre
+  carte de joueur… match après match ») ; dossier, défi et fin gardent `vo_20b`, `vo_20d`, `vo_20e`. 25 s. À écouter.
 - **Stat « Sets gagnés après une ouverture gagnée » (11 décembre, demande du porteur du projet, *fait, à valider*)** : dans le
   dossier (« Tes ouvertures » / « Ses ouvertures », sous le résultat des ouvertures) et dans le face-à-face avec un joueur (de chaque côté, sur tous vos duels),
   pas dans « Mon jeu » : le porteur du projet
