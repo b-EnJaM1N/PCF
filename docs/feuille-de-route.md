@@ -7,6 +7,11 @@ l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie
 le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (11 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Vidéo de présentation pour la fiche du Play Store (11 décembre, demande du porteur du projet)** : la 1re vidéo publiée
+  (« Le chifoumi devient un vrai sport », 30 novembre, 57 s) raccourcie à 41 s sans couper la voix off : le logo du début enlevé,
+  la fin du match réduite à la balle de match et à la célébration. Version Play Store : écran de fin « Disponible sur le Play
+  Store et sur handslam.fr ». À publier sur YouTube (lien à mettre dans le champ « Vidéo » de la fiche) si la production est
+  acceptée. Fichiers hors dépôt.
 - **Stat « Sets gagnés après une ouverture gagnée » (11 décembre, demande du porteur du projet, *fait, à valider*)** : dans le
   dossier (« Tes ouvertures » / « Ses ouvertures », sous le résultat des ouvertures) et dans le face-à-face avec un joueur (de chaque côté, sur tous vos duels),
   pas dans « Mon jeu » : le porteur du projet
