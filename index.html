@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="e98a6b3 du 11/12/2026">
+<meta name="version" content="46284f4 du 11/12/2026">
 <!-- (15 novembre, choix du porteur du projet : le titre et la description montrés par Google et dans les aperçus de partage ;
      2 décembre : avec « chifoumi » et « shifumi », les mots que les gens cherchent) -->
 <title>HandSlam – Le chifoumi devient un sport</title>
@@ -828,7 +828,8 @@
       <button class="btn alt" id="carteComparer">⚖️ Comparer avec un joueur</button>
       </details>
     </section>
-    <details class="card edit pli" id="cSurnom">
+    <!-- Les surnoms : cachés depuis le 11 décembre (décision du porteur du projet), sans rien effacer des profils. -->
+    <details class="card edit pli" id="cSurnom" hidden>
       <summary><h2>🎙️ Mon surnom</h2><span class="pli-resume surnom-resume" id="surnomApercu"></span></summary>
       <p class="hint">Avant chaque match, le speaker te présente avec ton surnom de combattant : <b>un nom + un qualificatif</b>, à composer toi-même. Tu débloques de nouvelles familles en montant les rangs de ta carte de joueur.</p>
       <label class="lbl" for="inSurnomNom">Nom</label>
@@ -838,8 +839,6 @@
       <button class="btn alt" id="surnomHasard" style="margin-top:12px">🎲 Un surnom au hasard</button>
       <p class="hint" id="surnomCompte"></p>
       <details class="surnoms-verrou"><summary id="surnomVerrouTitre">Surnoms à débloquer</summary><div id="surnomVerrou"></div></details>
-      <p class="lbl" id="genreLbl">Les commentateurs parlent de toi en disant</p>
-      <div class="seg" id="segGenre" role="group" aria-labelledby="genreLbl"><button data-v="m">« il »</button><button data-v="f">« elle »</button></div>
     </details>
     <details class="card edit pli" id="cPseudo">
       <summary><h2>✏️ Mon pseudo et mon pays</h2></summary>
@@ -849,6 +848,8 @@
         <button class="btn" id="okPseudo" hidden style="margin-top:8px">Valider mon nouveau pseudo</button>
         <label class="lbl" for="inFlag">Pays</label>
         <select id="inFlag"></select>
+        <p class="lbl" id="genreLbl">Les commentateurs parlent de toi en disant</p>
+        <div class="seg" id="segGenre" role="group" aria-labelledby="genreLbl"><button data-v="m">« il »</button><button data-v="f">« elle »</button></div>
     </details>
     <details class="card edit pli" id="cCompte">
       <summary><h2>🔑 Mon compte</h2><span class="pli-resume" id="compteResume"></span></summary>
