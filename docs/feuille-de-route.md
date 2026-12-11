@@ -101,6 +101,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   v4 inchangée (20,3 s). **Le 11 décembre, la v6b la remplace** : même vidéo, mais la voix off de fin dit « …ça se joue sur Hand
   Slam ! » (`vo_14a_vaisselle_v4b`, prononciation anglaise, choisie contre « Hènde-Slam ») et l'hymne baisse sous la voix pour
   qu'on l'entende bien. **Puis la v7 (même jour, 21,2 s)** : la fin dit en plus « Rejoins le club ! » (`vo_14a_vaisselle_v5b`).
+  **Puis la v8 (même jour, 19,7 s, décision du porteur du projet : « entre amis, il n'y a pas de pique »)** : la remarque de Monique
+  « L'éponge attend son propriétaire. » est retirée ; le battement de cœur avant le dernier coup est gardé (1,5 s).
   Reste à retravailler de la même façon : « bots de Noël » et « Cahiers ».
 - **Short « La vaisselle se joue au chifoumi » (dimanche 20 décembre, version retenue le 7 décembre)** : tournage neuf (Alex
   avec le Pull moche Sapin, Léa avec le Gant du Père Noël ; Léa gagne 2-0, 12-10 au 2e set ; la Une « ALEX FAIT LA VAISSELLE »
