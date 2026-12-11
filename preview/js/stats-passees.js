@@ -6,7 +6,7 @@ import { jeuVide, calmeApres2, seriesDe } from "./profil.js";
 import { nouveauMatch, jouerCoup } from "./regles.js";
 import { nouvellesStats, suivreCoup, suivreSmashs, ARRACHES_CLES, SGF_CLES } from "./stats-match.js";
 import { flairEtEndurance } from "./flair.js";
-import { ouverturesDuel, ajouterOuvertures, RENCONTRES_OUVERTURES, setsApresOuvertureDuel, ajouterPaires } from "./ouvertures.js";
+import { ouverturesDuel, ajouterOuvertures, RENCONTRES_OUVERTURES } from "./ouvertures.js";
 
 export const estBotEnLigne = pseudo => String(pseudo || "").includes("🤖");
 
@@ -40,7 +40,6 @@ export function jeuDepuisDuels(duels, uid, bots = new Set()) {
     const fe = flairEtEndurance(coups.map(c => ({ a: moi === 0 ? c.a : c.b, b: moi === 0 ? c.b : c.a, gagnant: c.g === null || c.g === undefined ? null : c.g === moi ? 0 : 1 })));
     j.egalites += coups.filter(c => c.g === null || c.g === undefined).length;
     j.ouvertures = ajouterOuvertures(j.ouvertures, ouverturesDuel(d, moi));   // (25 novembre : le 1er coup de chaque set)
-    j.setsApresOuv = ajouterPaires(j.setsApresOuv, setsApresOuvertureDuel(d, moi));   // (11 décembre : les sets gagnés après une ouverture gagnée)
     if ((vus.get(adv) || 0) >= RENCONTRES_OUVERTURES) j.ouverturesConnues = ajouterOuvertures(j.ouverturesConnues, ouverturesDuel(d, moi));   // (3 décembre)
     vus.set(adv, (vus.get(adv) || 0) + 1);
     j.flairTentees += fe.tentees; j.flairReussies += fe.reussies; j.flairOccasions += fe.occasions; j.flairPoints += fe.points;
@@ -71,7 +70,6 @@ export function jeuDepuisDuels(duels, uid, bots = new Set()) {
 export function jeuMoins(P, h) {
   const b = jeuVide(), pos = x => Math.max(0, x);
   if (Array.isArray(P.parAdv?.bots?.ouvertures)) b.ouvertures = [...P.parAdv.bots.ouvertures];
-  if (Array.isArray(P.parAdv?.bots?.setsApresOuv)) b.setsApresOuv = [...P.parAdv.bots.setsApresOuv];   // (11 décembre : comptés depuis ce jour-là)
   // (26 novembre) le nouveau Flair non plus : compté contre les bots à partir de ce jour-là
   // (1er décembre) ni les sets et matchs arrachés ou envolés
   for (const k of ["flairOccasions", "flairPoints", "calmeOccasions", "calmePoints", "seriesSignes", "coupsSeries", ...ARRACHES_CLES, ...SGF_CLES]) b[k] = P.parAdv?.bots?.[k] || 0;   // (4 décembre : et le Sang-froid)
