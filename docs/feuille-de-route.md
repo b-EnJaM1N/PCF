@@ -7,12 +7,13 @@ l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie
 le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (11 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
-- **Stat « Sets gagnés après une ouverture gagnée » (11 décembre, demande du porteur du projet, *fait, à valider*)** : dans
-  « Mon jeu », sous « Ouvertures gagnées ». Quand on gagne le tout premier coup d'un set (une égalité ne compte pas), la part de ces
-  sets gagnés ensuite ; au hasard ≈ 60 % (un point d'avance). Contre les joueurs, retrouvée dans les duels passés (version 16 de
-  « Mon jeu ») ; contre les bots, comptée à partir du 11 décembre. Chiffres du serveur ce jour-là : 65 % sur 520 sets (tous les
-  matchs en ligne) ; dans le duel Benja-Main contre Le Chiromancien, 65 % pour l'un, 60 % pour l'autre. Un article des Cahiers
-  sur ce sujet (« Le premier point ne vaut qu'un point ») a été proposé puis laissé de côté.
+- **Stat « Sets gagnés après une ouverture gagnée » (11 décembre, demande du porteur du projet, *fait, à valider*)** : dans le
+  dossier (« Tes ouvertures » / « Ses ouvertures », sous le résultat des ouvertures), pas dans « Mon jeu » : le porteur du projet
+  y garde les stats les plus marquantes, celle-ci est « poussée ». Quand on gagne le tout premier coup d'un set (une égalité ne
+  compte pas), la part de ces sets gagnés ensuite, sur les 50 derniers matchs en ligne ; au hasard ≈ 60 % (un point d'avance).
+  Chiffres du serveur ce jour-là : 65 % sur 520 sets (tous les matchs en ligne) ; dans le duel Benja-Main contre Le Chiromancien,
+  65 % pour l'un, 60 % pour l'autre. Un article des Cahiers sur ce sujet (« Le premier point ne vaut qu'un point ») a été proposé
+  puis laissé de côté.
 - **3e demande d'accès en production envoyée le 10 décembre** (15e jour du test sur 16, 15 testeurs ; réponses dans
   `docs/play-store/demande-production.md`). Réponse de Google attendue en « sept jours ou moins » (vers le 17 décembre). Ne retirer
   aucun testeur d'ici là. Si c'est accepté : créer la version de production (promouvoir la 1.1.4), puis diffuser les vidéos sur
