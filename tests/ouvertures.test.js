@@ -61,3 +61,25 @@ test("fin de match : les ouvertures contre un habitué (déjà 3 matchs contre l
   enregistrerMatch(P, { match: jouer(), stats: nouvellesStats(), adversaire: { id: "h:ami", nom: "Ami" } });
   assert.deepEqual(P.parAdv.humains.ouverturesConnues, [1, 0, 0], "3 matchs avant : compté");
 });
+
+// (11 décembre, demande du porteur du projet) les sets gagnés après une ouverture gagnée
+test("sets gagnés après une ouverture gagnée : [gagnés, ouvertures gagnées dans un set terminé]", async () => {
+  const { setsApresOuverture, setsApresOuvertureDuel, ajouterPaires } = await import("../app/js/ouvertures.js");
+  // set 1 : ouverture gagnée, set gagné ; set 2 : ouverture gagnée, set perdu ; set 3 : en cours (pas compté)
+  assert.deepEqual(setsApresOuverture([{ gagnant: 0 }, { gagnant: 0 }, { gagnant: 0 }], [0, 1, 2], [[7, 5], [4, 7]]), [1, 2]);
+  assert.deepEqual(setsApresOuverture([{ gagnant: null }, { gagnant: 1 }], [0, 1], [[7, 5], [7, 5]]), [0, 0], "égalité ou ouverture perdue : pas comptés");
+  assert.deepEqual(setsApresOuverture([{ gagnant: 0 }], [0, 0], [[0, 7], [7, 0]]), [1, 1], "un set fini sans coup (pénalités) n'a pas d'ouverture");
+  // Le duel du haut : set 1 ouvert par une égalité, set 2 ouvert par un coup perdu (vu de moi) → rien ; vu de l'autre : 1 ouverture gagnée, set perdu.
+  assert.deepEqual(setsApresOuvertureDuel(duel, 0), [0, 0]);
+  assert.deepEqual(setsApresOuvertureDuel(duel, 1), [0, 1]);
+  assert.deepEqual(setsApresOuvertureDuel({ coups: coupsDuel }, 0), [0, 0], "sans format");
+  assert.deepEqual(ajouterPaires([1, 2], undefined), [1, 2]);
+  assert.deepEqual(jeuDepuisDuels([duel], "ami").setsApresOuv, [0, 1], "Mon jeu, duels passés");
+  // Fin d'un match contre un bot : les deux sets ouverts par une victoire, le 1er gagné, le 2e perdu, le 3e gagné (ouvert par une défaite).
+  const P = profilParDefaut();
+  const m = nouveauMatch({ pointsParSet: 3, setsGagnants: 2 });
+  for (const [a, b] of [[0, 1], [0, 1], [0, 1], [0, 1], [1, 0], [1, 0], [1, 0], [1, 0], [0, 1], [0, 1], [0, 1]]) jouerCoup(m, a, b);
+  enregistrerMatch(P, { match: m, stats: nouvellesStats(), devines: 0, lisibles: 0, adversaire: { id: "rocky", elo: 900, nom: "Rocky" }, date: 1 });
+  assert.deepEqual(P.parAdv.bots.setsApresOuv, [1, 2]);
+  assert.deepEqual(jeuMoins(P, jeuVide()).setsApresOuv, [1, 2], "contre les bots : gardés tels quels");
+});
