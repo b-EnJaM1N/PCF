@@ -44,7 +44,12 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   match… », et le début de la phrase sur la carte manquait) : « Le chifoumi a enfin son appli. Et il devient un vrai sport. » /
   « Lis le jeu de ton adversaire… et punis ses habitudes. » / « Tu as ta propre carte de joueur, avec tes compétences à faire
   monter, match après match. » / « Et tu peux défier tes potes en duel ! » / « Installe HandSlam… et rejoins le club ! »
-  (`vo_22` ton calme, `vo_23` plus d'énergie ; versions A et B à choisir). 23,5 s.
+  (`vo_22` ton calme, `vo_23` plus d'énergie). **Aucune des deux ne va** (pas le ton de la 1re vidéo : même voix et mêmes réglages,
+  mais chaque enregistrement est une nouvelle « prise » différente). **v9** : les prises d'origine du 29 novembre, récupérées sans
+  repayer (robot Voix, mode voix-off-recuperer, passages 46244992362 et 46251376398) et découpées proprement : `vo_01_appli`
+  (début du match), fin de `vo_05_stats` « Parce que le chifoumi, ce n'est pas que du hasard… lecture de jeu » (dossier),
+  `vo_04_carte` (carte), début de `vo_06_fin_b` « Tu veux savoir si tu es meilleur que tes potes ? Envoie-leur l'invitation. »
+  (défi), « Rejoins le club. » (fin). 25 s. À valider.
 - **Vidéo « hymne » (11 décembre, demande du porteur du projet, v1 à écouter)** : 28 s sur l'hymne de HandSlam (« La Main sacrée »,
   remix, à partir de 1:55), les paroles à l'écran et les images calées sur le chant : « Que vivent nos héros ! » (balle de match
   15-14 de l'appli), « Le poing bien haut » (gants Pierre), « La main sur le cœur » (gants Feuille), « L'index et le majeur »
