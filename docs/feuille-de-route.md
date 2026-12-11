@@ -39,6 +39,10 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   sérieux. », les smashs, la main qui s'enflamme, la célébration) ; fin « Rejoins le club ! » et handslam.fr gardée tant que l'appli
   n'est pas sur le Play Store. **À faire quand elle y sera : une version qui finit sur « Disponible sur le Play Store ».**
   v4 : « HANDSLAM » en grand au début, gros plan plus serré sur le V ; **v5** : zoom progressif sur la main enflammée.
+  **Version « épique » (même jour, idées de ses proches)** : même hymne, tout dessiné et animé : le court central la nuit avec
+  l'annonce du speaker (`vo_21a_combat`, accélérée ; « Let's get ready to rumble » écarté, marque déposée) et une cloche de ring
+  (son fabriqué, sans crédits), l'entrée des deux mains en peignoir (projecteurs, feux d'artifice), la tribune (mains géantes en
+  mousse, fumigènes), un bras de fer, le smash et la main enflammée du jeu, la coupe aux noms gravés, puis le logo. v1 à valider.
 - **Stat « Sets gagnés après une ouverture gagnée » (11 décembre, demande du porteur du projet, *fait, à valider*)** : dans le
   dossier (« Tes ouvertures » / « Ses ouvertures », sous le résultat des ouvertures) et dans le face-à-face avec un joueur (de chaque côté, sur tous vos duels),
   pas dans « Mon jeu » : le porteur du projet
