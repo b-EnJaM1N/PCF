@@ -27,6 +27,11 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   **v6 (même jour)** : le son de la carte repris plus loin dans la 1re vidéo (de 23,5 à 29,8 s), sans la phrase de Monique « Entre amis,
   il n'y a pas de pitié » qui le précédait (les commentaires de l'appli ne changent pas). Validée sur ce point par le porteur du
   projet ; il reste des défauts à corriger plus tard (à lui demander).
+- **Vidéo « hymne » (11 décembre, demande du porteur du projet, v1 à écouter)** : 28 s sur l'hymne de HandSlam (« La Main sacrée »,
+  remix, à partir de 1:55), les paroles à l'écran et les images calées sur le chant : « Que vivent nos héros ! » (balle de match
+  15-14 de l'appli), « Le poing bien haut » (gants Pierre), « La main sur le cœur » (gants Feuille), « L'index et le majeur »
+  (gants Ciseaux), puis « Dressés en V… pour les vainqueurs ! » avec un zoom sur la main en V du logo, et « Rejoins le club ! » écrit.
+  Gants dessinés par l'appli (`avatar.js`). Fichiers hors dépôt.
 - **Stat « Sets gagnés après une ouverture gagnée » (11 décembre, demande du porteur du projet, *fait, à valider*)** : dans le
   dossier (« Tes ouvertures » / « Ses ouvertures », sous le résultat des ouvertures) et dans le face-à-face avec un joueur (de chaque côté, sur tous vos duels),
   pas dans « Mon jeu » : le porteur du projet
