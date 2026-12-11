@@ -8,7 +8,11 @@ le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (11 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
 - **Google Play : accès à la production accordé (11 décembre au soir, courriel de Google)** pour « HandSlam : temple du chifoumi »
-  (fr.handslam.app). Il reste à publier la version en production depuis la Play Console (pas encore fait au 11 décembre).
+  (fr.handslam.app). **Version de production créée et envoyée à l'examen de Google le 11 décembre vers 21 h 30** : 10 (1.1.4),
+  la même que le test fermé, déploiement complet, pays : France (et outre-mer), Belgique, Suisse, Luxembourg, Monaco, Canada.
+  Notes de version : « Première version officielle de HandSlam ! » + résumé (sets, commentateurs, duels en ligne, classement,
+  Challenge de Noël du 15 décembre). Pas de publication gérée : l'appli sort dès l'accord de Google. Ensuite : publier l'hymne
+  épique et la vidéo de présentation (lien YouTube dans la fiche).
 - **Hymne épique v6 (11 décembre)** : mots seuls façon bande-annonce, choisis par le porteur du projet : L'ARÈNE. (stade) /
   GLADIATEURS. (entrée) / SANG-FROID. (tribune) / COURAGE. (bras de fer) / STRATÉGIE. (smash) / INTUITION. (main en feu) /
   ÉCRIS TA LÉGENDE. (coupe, en or). Coupe : seulement « 2026 » et « LE CHIROMANCIEN » (plaque « Pour les vainqueurs » enlevée).
