@@ -23,7 +23,10 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   presenter]`, modèle `eleven_v3`, `vo_20a` à `vo_20e`). Pas pleinement satisfaisante pour le porteur du projet.
   **v5 (même jour, sa demande)** : la voix off démarre dès 1 s avec le son de la 1re vidéo (« Le chifoumi a enfin son
   appli… comme un vrai sport ») sur l'ouverture 14-14, et la carte reprend aussi le son de la 1re vidéo (« Tu as ta propre
-  carte de joueur… match après match ») ; dossier, défi et fin gardent `vo_20b`, `vo_20d`, `vo_20e`. 25 s. À écouter.
+  carte de joueur… match après match ») ; dossier, défi et fin gardent `vo_20b`, `vo_20d`, `vo_20e`. 25 s.
+  **v6 (même jour)** : le son de la carte repris plus loin dans la 1re vidéo (de 23,5 à 29,8 s), sans la phrase de Monique « Entre amis,
+  il n'y a pas de pitié » qui le précédait (les commentaires de l'appli ne changent pas). Validée sur ce point par le porteur du
+  projet ; il reste des défauts à corriger plus tard (à lui demander).
 - **Stat « Sets gagnés après une ouverture gagnée » (11 décembre, demande du porteur du projet, *fait, à valider*)** : dans le
   dossier (« Tes ouvertures » / « Ses ouvertures », sous le résultat des ouvertures) et dans le face-à-face avec un joueur (de chaque côté, sur tous vos duels),
   pas dans « Mon jeu » : le porteur du projet
