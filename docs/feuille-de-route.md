@@ -6,7 +6,7 @@ Appli : https://handslam.fr/ · version de test : https://handslam.fr/preview/ �
 l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie inconnue restante : des groupes qui ne connaissent pas
 le porteur du projet jouent-ils entre eux dans la durée ?
 
-**Où on en est (10 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+**Où on en est (11 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
 - **3e demande d'accès en production envoyée le 10 décembre** (15e jour du test sur 16, 15 testeurs ; réponses dans
   `docs/play-store/demande-production.md`). Réponse de Google attendue en « sept jours ou moins » (vers le 17 décembre). Ne retirer
   aucun testeur d'ici là. Si c'est accepté : créer la version de production (promouvoir la 1.1.4), puis diffuser les vidéos sur
@@ -72,7 +72,9 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   balle de match (14-14 → 15-14, frappe et ovation) avec « Ton pote ? Démoli 15-14 😎 », puis la suite de la v2 inchangée (24,5 s).
 - **« Vaisselle » v5 (9 décembre, retenue pour le samedi 19 décembre à 11 h)** : le logo du début remplacé par 1,7 s de la balle de
   match (10-11, battement de cœur, public nerveux) avec « Balle de match… Le perdant fait la vaisselle 🍽️ », puis la suite de la
-  v4 inchangée (20,3 s). Reste à retravailler de la même façon : « bots de Noël » et « Cahiers ».
+  v4 inchangée (20,3 s). **Le 11 décembre, la v6b la remplace** : même vidéo, mais la voix off de fin dit « …ça se joue sur Hand
+  Slam ! » (`vo_14a_vaisselle_v4b`, prononciation anglaise, choisie contre « Hènde-Slam ») et l'hymne baisse sous la voix pour
+  qu'on l'entende bien. Reste à retravailler de la même façon : « bots de Noël » et « Cahiers ».
 - **Short « La vaisselle se joue au chifoumi » (dimanche 20 décembre, version retenue le 7 décembre)** : tournage neuf (Alex
   avec le Pull moche Sapin, Léa avec le Gant du Père Noël ; Léa gagne 2-0, 12-10 au 2e set ; la Une « ALEX FAIT LA VAISSELLE »
   datée du 20 décembre). Le dialogue Roland/Monique (« … Pour savoir qui fait la vaisselle. ») ouvre la vidéo ; avant le dernier
