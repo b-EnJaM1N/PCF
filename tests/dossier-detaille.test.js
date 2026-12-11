@@ -62,3 +62,14 @@ test("l'entêtement du dossier : combien de coups d'affilée sur le même signe 
   assert.deepEqual(d.entetement.parSigne.map(x => x.toFixed(2)), [(6 / 3).toFixed(2), "2.00", "1.50"]);
   assert.deepEqual(d.entetement.record, { n: 3, signe: 0 });
 });
+
+// (11 décembre, demande du porteur du projet) les sets gagnés après une ouverture gagnée, dans son dossier
+test("le dossier : les sets gagnés après une ouverture gagnée", () => {
+  // Sets de 3 points (2 sets gagnants) ; b = lui. Match A : il gagne l'ouverture et le set 3-0, puis l'ouverture du 2e set et le perd 1-3.
+  // Le match A se termine à 1 set partout : le 3e set (en cours) ne compte pas.
+  const g = () => coup(0, 1), p = () => coup(1, 0);   // (coup(a, b) : lui joue b ; Feuille bat Pierre)
+  const A = [g(), g(), g(), g(), p(), p(), p(), g()];
+  A[0] = { ...A[0], p: 3, n: 2 };
+  const d = dossierDetaille([A, A]);
+  assert.deepEqual(d.ouverture.setsApres, { gagnes: 2, vus: 4 });
+});

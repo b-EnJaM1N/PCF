@@ -6,7 +6,33 @@ Appli : https://handslam.fr/ · version de test : https://handslam.fr/preview/ �
 l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie inconnue restante : des groupes qui ne connaissent pas
 le porteur du projet jouent-ils entre eux dans la durée ?
 
-**Où on en est (9 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+**Où on en est (11 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Stat « Sets gagnés après une ouverture gagnée » (11 décembre, demande du porteur du projet, *fait, à valider*)** : dans le
+  dossier (« Tes ouvertures » / « Ses ouvertures », sous le résultat des ouvertures) et dans le face-à-face avec un joueur (de chaque côté, sur tous vos duels),
+  pas dans « Mon jeu » : le porteur du projet
+  y garde les stats les plus marquantes, celle-ci est « poussée ». Quand on gagne le tout premier coup d'un set (une égalité ne
+  compte pas), la part de ces sets gagnés ensuite, sur les 50 derniers matchs en ligne ; au hasard ≈ 60 % (un point d'avance).
+  Chiffres du serveur ce jour-là : 65 % sur 520 sets (tous les matchs en ligne) ; dans le duel Benja-Main contre Le Chiromancien,
+  65 % pour l'un, 60 % pour l'autre. Un article des Cahiers sur ce sujet (« Le premier point ne vaut qu'un point ») a été proposé
+  puis laissé de côté.
+- **3e demande d'accès en production envoyée le 10 décembre** (15e jour du test sur 16, 15 testeurs ; réponses dans
+  `docs/play-store/demande-production.md`). Réponse de Google attendue en « sept jours ou moins » (vers le 17 décembre). Ne retirer
+  aucun testeur d'ici là. Si c'est accepté : créer la version de production (promouvoir la 1.1.4), puis diffuser les vidéos sur
+  TikTok et Instagram (décision du 9 décembre).
+- **Si la 3e demande est refusée : priorité à passer l'appli en anglais** (décision du porteur du projet, 10 décembre ; exception
+  à la règle « pas de nouvelles fonctionnalités »). Gros chantier, à découper et chiffrer avant de commencer : textes de l'appli
+  (menus, écrans), puis les commentaires (environ 1 750 phrases, dont l'humour et les jeux de mots sont à adapter, pas à traduire
+  mot à mot), puis les voix (réenregistrer en anglais : crédits ElevenLabs à prévoir, lui demander avant), la fiche du Play Store
+  et les Cahiers. Langue choisie selon le téléphone, avec un réglage dans les Options.
+- **Stratégie pour faire venir et rester le vrai public (9 décembre, réflexion du porteur du projet)** : les chiffres actuels
+  (15-16 « revenus » Android par jour, peu de matchs) sont surtout ceux des testeurs du service de test, qui ouvrent l'appli par
+  obligation ; ils ne disent rien de l'envie de jouer (s'attendre à une baisse à la fin de leur test, vers le 12-13 décembre).
+  Cible : les 12-25 ans qui jouent entre potes (humour, défi, « POV »). Les portes, dans l'ordre : (1) le Play Store, une fois en
+  production (recherches « chifoumi », « pierre feuille ciseaux » ; soigner la fiche après le 10 décembre : titre, 1re capture,
+  1re phrase) ; (2) les Shorts réguliers (mercredi et samedi), et **après la sortie sur le Play Store, les mêmes vidéos sur
+  Instagram (Reels) et TikTok** (décision du porteur du projet : il attend la sortie pour diffuser ailleurs ; Facebook en
+  question) ; (3) le bouche-à-oreille (« Défie un ami » en haut de l'écran de fin du premier match). Rester : juger l'appli sur
+  les vrais nouveaux (premier match, deuxième match, retour le lendemain : requête du parcours), pas sur les testeurs.
 - **Fin du premier match (9 décembre, accord du porteur du projet)** : en haut de l'écran de fin, un gros « ▶ Encore un match
   contre Tic-Tac » (un peu plus fort que Boomerang) et « 🤝 Défie un ami » ; « Rejouer un match » tout en bas est caché à ce
   match-là. Le reste ne change pas. À juger avec la requête du parcours vers le 12-13 décembre.
@@ -47,6 +73,18 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   Roland commente, Alex sonné, **zoom sur ses ciseaux abîmés à la fin du flou**, puis la fin avec la voix off
   `vo_15b_tete_froide_p1`. **Version 12 retenue le 7 décembre** (18,5 s). **Publiée le 9 décembre** (avancée : prévue vers le 23), titre « POV : t'as trop la confiance au chifoumi ✂️😏 », lien handslam.fr
   dans la description et en commentaire épinglé. En réserve : « vaisselle » v4, « bots de Noël », « Cahiers ».
+  Bilan après 5 h (9 décembre) : 518 vues, 70 % de la vidéo vue en moyenne, mais **65,6 % de « balayé »** (51 % pour « Lecture et
+  hasard ») : l'entrée (gant de dos, texte POV de 3 lignes) n'accroche pas. **Règle retenue pour les Shorts : la première image
+  montre l'action ou le résultat, avec 5-6 mots au plus ; pas de logo au début.** **Et chaque vidéo finit par « Rejoins le club ! » dit par la voix off** (demande du 11 décembre ; « Défier un pote » v4 et « Vaisselle » v7 refaites pour ça, à faire aussi pour « bots de Noël » et « Cahiers »). « chifoumi » dans le titre : 44 % des recherches.
+- **« Défier un pote » v3 (9 décembre, retenue pour le samedi 12 décembre à 11 h)** : le logo du début remplacé par 1,6 s de la
+  balle de match (14-14 → 15-14, frappe et ovation) avec « Ton pote ? Démoli 15-14 😎 », puis la suite de la v2 inchangée (24,5 s). **Le 11 décembre, la v4 la remplace** : la voix off de fin dit aussi « Rejoins le club ! »
+  (`vo_13e_fin_v4`), l'écran de fin dure 0,7 s de plus et l'hymne baisse sous la voix (25,2 s).
+- **« Vaisselle » v5 (9 décembre, retenue pour le samedi 19 décembre à 11 h)** : le logo du début remplacé par 1,7 s de la balle de
+  match (10-11, battement de cœur, public nerveux) avec « Balle de match… Le perdant fait la vaisselle 🍽️ », puis la suite de la
+  v4 inchangée (20,3 s). **Le 11 décembre, la v6b la remplace** : même vidéo, mais la voix off de fin dit « …ça se joue sur Hand
+  Slam ! » (`vo_14a_vaisselle_v4b`, prononciation anglaise, choisie contre « Hènde-Slam ») et l'hymne baisse sous la voix pour
+  qu'on l'entende bien. **Puis la v7 (même jour, 21,2 s)** : la fin dit en plus « Rejoins le club ! » (`vo_14a_vaisselle_v5b`).
+  Reste à retravailler de la même façon : « bots de Noël » et « Cahiers ».
 - **Short « La vaisselle se joue au chifoumi » (dimanche 20 décembre, version retenue le 7 décembre)** : tournage neuf (Alex
   avec le Pull moche Sapin, Léa avec le Gant du Père Noël ; Léa gagne 2-0, 12-10 au 2e set ; la Une « ALEX FAIT LA VAISSELLE »
   datée du 20 décembre). Le dialogue Roland/Monique (« … Pour savoir qui fait la vaisselle. ») ouvre la vidéo ; avant le dernier

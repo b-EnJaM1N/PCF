@@ -105,3 +105,25 @@ jour). Google demande 14 jours de test fermé de plus avant une nouvelle demande
 | 27 nov. | porteur du projet | L'imprévisibilité de fin de match, souvent proche de 100, n'apprenait rien | Remplacée par la Résistance (égalités plutôt que points perdus) |
 | 27 nov. | porteur du projet | Le calendrier de l'Avent : plus envie d'objets que de jetons, et récompenser l'assiduité | Objets de Noël dans chaque case, cadeaux à 3, 5, 7… jours de suite, case 1 ouverte en jouant un match, petite musique à l'ouverture |
 | 27 nov. | un testeur (appli du Play Store, Android) | Aucune vibration (smash gagnant, sonné, cœur qui bat) | La vibration passe directement par Android au lieu du navigateur intégré ; version Android 1.1.2 |
+| 2 déc. | testeurs (rapport du service de test) | Revoir la fiche du Store, pouvoir partager l'appli, la noter facilement, confirmer avant de quitter | Fiche revue ; 📤 « Partager HandSlam » ; ⭐ donner son avis sur le Play Store (appli Android) ; « Appuie encore une fois pour quitter » ; version Android 1.1.3 |
+| 2 déc. | testeurs | « Taux de réussite » (Ma fiche) mal compris | Renommé « Taux de points gagnés », avec le calcul affiché |
+| 7 déc. | porteur du projet | Noël et commentaires | Calendrier de l'Avent, décor et adversaires de Noël, plus de commentaires, la Une revue ; version Android 1.1.4 |
+
+## Troisième demande, envoyée le 10 décembre 2026
+Après le 3e test fermé (appli WebView, 15 testeurs, 15e jour sur 16) ; examen annoncé en « sept jours ou moins ». Réponses en
+français, 300 caractères au plus. Choix du porteur du projet : 1, 3, 4 et 6 traduites du rapport du service de test (1 avec « je ») ;
+2 « Facile » ; 7 « 0 à 10 000 » ; 5, 8, 9 et 10 rédigées à partir du journal ci-dessus.
+- 5 : « Les joueurs de plus de 13 ans qui aiment les parties courtes, l'humour et défier leurs amis : ados, étudiants, groupes
+  d'amis, familles. Aussi les amateurs de jeux de stratégie, qui aiment lire l'adversaire, et de sport, séduits par la mise en
+  scène façon tennis. » (13 ans et plus : le public cible déclaré dans la Play Console ; la classification PEGI, elle, juge le contenu.)
+- 8 : « 1.1.1-1.1.2 : duels en ligne plus réactifs, vibrations rétablies, icône recentrée. 1.1.3 : fiche du Store revue, bouton
+  « Partager HandSlam », bouton ⭐ pour noter l'appli, confirmation avant de quitter, statistique mal comprise renommée. 1.1.4 :
+  calendrier de l'Avent, commentaires enrichis. »
+- 10 : « Passage à une appli Android native (WebView) pour que Google compte bien le temps de jeu, testeurs plus nombreux et suivis
+  chaque jour, 4 mises à jour publiées en 2 semaines pour répondre à leurs retours, et un journal tenu de chaque avis et de chaque
+  correction. »
+- 9 : « Les retours des testeurs ont été corrigés et publiés en 4 mises à jour pendant le test. Près de 500 tests automatiques et un
+  robot qui joue deux vrais matchs vérifient chaque mise en ligne. Aucun bug bloquant signalé pendant ce test, et les testeurs
+  jouent chaque jour. »
+Leçon (10 décembre) : tenir ce journal à jour le jour même de chaque changement demandé par un testeur (les ajouts de la 1.1.3
+avaient été oubliés au premier jet des réponses).

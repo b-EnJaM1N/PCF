@@ -61,3 +61,17 @@ test("fin de match : les ouvertures contre un habitué (déjà 3 matchs contre l
   enregistrerMatch(P, { match: jouer(), stats: nouvellesStats(), adversaire: { id: "h:ami", nom: "Ami" } });
   assert.deepEqual(P.parAdv.humains.ouverturesConnues, [1, 0, 0], "3 matchs avant : compté");
 });
+
+// (11 décembre, demande du porteur du projet) le face-à-face : les sets gagnés après une ouverture gagnée, de chaque côté
+test("face-à-face : les sets gagnés après une ouverture gagnée, pour moi et pour lui", async () => {
+  const { setsApresOuvertureDuel } = await import("../app/js/ouvertures.js");
+  // Le duel du haut : set 1 ouvert par une égalité ; set 2 ouvert par un coup gagné par « ami » (j1), qui perd le set 1-3.
+  assert.deepEqual(setsApresOuvertureDuel(duel, 0), [0, 0]);
+  assert.deepEqual(setsApresOuvertureDuel(duel, 1), [0, 1]);
+  assert.deepEqual(setsApresOuvertureDuel({ coups: coupsDuel }, 0), [0, 0], "sans format");
+  assert.deepEqual(statsFaceAFace([duel], "moi").apresOuv, [[0, 0], [0, 1]]);
+  assert.deepEqual(statsFaceAFace([duel], "ami").apresOuv, [[0, 1], [0, 0]]);
+  // Un set gagné après une ouverture gagnée : j0 gagne le 1er coup et le set 3-0.
+  const d2 = { ...duel, coups: [{ g: 0 }, { g: 0 }, { g: 0 }, { g: 0 }, { g: 0 }, { g: 0 }], scores_sets: [[3, 0], [3, 0]] };
+  assert.deepEqual(setsApresOuvertureDuel(d2, 0), [2, 2]);
+});
