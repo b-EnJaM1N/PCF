@@ -7,6 +7,11 @@ l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie
 le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (11 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Deux retouches de l'appli (11 décembre, demandes du porteur du projet ; version de test, à fusionner)** : (1) quand l'arbitre
+  demande le silence, **le jeu n'est plus arrêté** (plus de « 🤫 Jeu arrêté », ça hachait le jeu) : il parle pendant que le jeu
+  continue, comme en duel ; (2) **les surnoms sont cachés partout** (section « Mon surnom » de la fiche, présentation du match,
+  annonces de surnoms débloqués par les rangs et les trophées), sans rien effacer des profils (réversible). Le choix « il / elle »
+  des commentateurs passe dans « Mon pseudo et mon pays ».
 - **Google Play : accès à la production accordé (11 décembre au soir, courriel de Google)** pour « HandSlam : temple du chifoumi »
   (fr.handslam.app). **Version de production créée et envoyée à l'examen de Google le 11 décembre vers 21 h 30** : 10 (1.1.4),
   la même que le test fermé, déploiement complet, pays : France (et outre-mer), Belgique, Suisse, Luxembourg, Monaco, Canada.
