@@ -69,7 +69,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   hasard ») : l'entrée (gant de dos, texte POV de 3 lignes) n'accroche pas. **Règle retenue pour les Shorts : la première image
   montre l'action ou le résultat, avec 5-6 mots au plus ; pas de logo au début.** « chifoumi » dans le titre : 44 % des recherches.
 - **« Défier un pote » v3 (9 décembre, retenue pour le samedi 12 décembre à 11 h)** : le logo du début remplacé par 1,6 s de la
-  balle de match (14-14 → 15-14, frappe et ovation) avec « Ton pote ? Démoli 15-14 😎 », puis la suite de la v2 inchangée (24,5 s).
+  balle de match (14-14 → 15-14, frappe et ovation) avec « Ton pote ? Démoli 15-14 😎 », puis la suite de la v2 inchangée (24,5 s). **Le 11 décembre, la v4 la remplace** : la voix off de fin dit aussi « Rejoins le club ! »
+  (`vo_13e_fin_v4`), l'écran de fin dure 0,7 s de plus et l'hymne baisse sous la voix (25,2 s).
 - **« Vaisselle » v5 (9 décembre, retenue pour le samedi 19 décembre à 11 h)** : le logo du début remplacé par 1,7 s de la balle de
   match (10-11, battement de cœur, public nerveux) avec « Balle de match… Le perdant fait la vaisselle 🍽️ », puis la suite de la
   v4 inchangée (20,3 s). **Le 11 décembre, la v6b la remplace** : même vidéo, mais la voix off de fin dit « …ça se joue sur Hand
