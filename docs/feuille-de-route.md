@@ -7,6 +7,12 @@ l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie
 le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (11 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Google Play : accès à la production accordé (11 décembre au soir, courriel de Google)** pour « HandSlam : temple du chifoumi »
+  (fr.handslam.app). Il reste à publier la version en production depuis la Play Console (pas encore fait au 11 décembre).
+- **Hymne épique v4 (11 décembre)** : mots seuls façon bande-annonce, choisis par le porteur du projet : CE SOIR… / PANACHE.
+  (entrée) / SANG-FROID. (tribune) / COURAGE. (bras de fer) / STRATÉGIE. (smash) / LECTURE DE JEU. (main en feu) / ÉCRIS TA
+  LÉGENDE. (coupe, en or). Voix du speaker accélérée (×1,6). Fin : « Rejoins le club ! / Disponible sur le Play Store /
+  handslam.fr ». Fichiers hors dépôt.
 - **Vidéo de présentation pour la fiche du Play Store (11 décembre, demande du porteur du projet)** : la 1re vidéo publiée
   (« Le chifoumi devient un vrai sport », 30 novembre, 57 s) raccourcie à 41 s sans couper la voix off : le logo du début enlevé,
   la fin du match réduite à la balle de match et à la célébration. Version Play Store : écran de fin « Disponible sur le Play
