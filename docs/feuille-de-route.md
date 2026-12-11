@@ -50,6 +50,10 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   (début du match), fin de `vo_05_stats` « Parce que le chifoumi, ce n'est pas que du hasard… lecture de jeu » (dossier),
   `vo_04_carte` (carte), début de `vo_06_fin_b` « Tu veux savoir si tu es meilleur que tes potes ? Envoie-leur l'invitation. »
   (défi), « Rejoins le club. » (fin). 25 s. À valider.
+  **v10 (sa demande)** : la voix démarre dès 1 s sur la balle de match (« Le chifoumi a enfin son appli… vrai sport »), puis
+  l'ordre de la 1re vidéo : la carte (`vo_04_carte`), les stats du match (« Et tes stats. Parce que le chifoumi, ce n'est pas que
+  du hasard »), le dossier (« c'est surtout de la lecture de jeu »), le défi (`vo_03_amis` « Défie tes amis, ou joue en ligne. »),
+  le logo (« Rejoins le club. »). Le début du match est enlevé. 21,6 s.
 - **Vidéo « hymne » (11 décembre, demande du porteur du projet, v1 à écouter)** : 28 s sur l'hymne de HandSlam (« La Main sacrée »,
   remix, à partir de 1:55), les paroles à l'écran et les images calées sur le chant : « Que vivent nos héros ! » (balle de match
   15-14 de l'appli), « Le poing bien haut » (gants Pierre), « La main sur le cœur » (gants Feuille), « L'index et le majeur »
