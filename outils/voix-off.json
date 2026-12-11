@@ -1,5 +1,5 @@
 {
-  "_explication": "La voix off des vidéos de présentation (pas dans l'appli) : le robot « Voix », mode voix-off, enregistre ces phrases et les met dans un fichier à télécharger (artefact « voix-off ») au lieu de les ranger dans app/audio. Voice ID : la voix choisie par le porteur du projet le 29 novembre. Texte validé par lui le 29 novembre (1re phrase et prononciation de l'adresse revues le même jour ; vo_06_fin_b : un essai de prononciation). vo_07 : l'intro de la 2e vidéo (les commentaires), validée le 30 novembre ; vo_08a/b/c : la fin de la 2e vidéo, en trois morceaux pour placer les pauses au montage (30 novembre). vo_12a/b : la vidéo « POV : 14-14 au set décisif » (début sur le logo, puis la fin), validées le 7 décembre. vo_13a à e : la vidéo « Défier un pote en 10 secondes », validées le 7 décembre. vo_15a/b : la vidéo « POV : t'as trop la confiance », validées le 7 décembre (deux prises de chaque, p1 et p2, pour choisir). vo_14c_eponge : la réplique de Monique avant le dernier coup de la vidéo « vaisselle » (avec sa voix, voice_id de la commentatrice), validée le 7 décembre (deux prises). vo_16 : la fin de la vidéo « Les bots de Noël ne font pas de cadeaux » (texte proposé et accepté le 8 décembre). vo_17a à e : la vidéo « Les Cahiers du HandSlam » (ton sérieux de documentaire), validées le 8 décembre.",
+  "_explication": "La voix off des vidéos de présentation (pas dans l'appli) : le robot « Voix », mode voix-off, enregistre ces phrases et les met dans un fichier à télécharger (artefact « voix-off ») au lieu de les ranger dans app/audio. Voice ID : la voix choisie par le porteur du projet le 29 novembre. Texte validé par lui le 29 novembre (1re phrase et prononciation de l'adresse revues le même jour ; vo_06_fin_b : un essai de prononciation). vo_07 : l'intro de la 2e vidéo (les commentaires), validée le 30 novembre ; vo_08a/b/c : la fin de la 2e vidéo, en trois morceaux pour placer les pauses au montage (30 novembre). vo_12a/b : la vidéo « POV : 14-14 au set décisif » (début sur le logo, puis la fin), validées le 7 décembre. vo_13a à e : la vidéo « Défier un pote en 10 secondes », validées le 7 décembre (vo_13e_fin_v4 : « Rejoins le club ! » ajouté à la fin, demandé le 11 décembre). vo_15a/b : la vidéo « POV : t'as trop la confiance », validées le 7 décembre (deux prises de chaque, p1 et p2, pour choisir). vo_14c_eponge : la réplique de Monique avant le dernier coup de la vidéo « vaisselle » (avec sa voix, voice_id de la commentatrice), validée le 7 décembre (deux prises). vo_16 : la fin de la vidéo « Les bots de Noël ne font pas de cadeaux » (texte proposé et accepté le 8 décembre). vo_17a à e : la vidéo « Les Cahiers du HandSlam » (ton sérieux de documentaire), validées le 8 décembre.",
   "voice_id": "ctilxqiD5xHFsAqEwjvS",
   "modele": "eleven_multilingual_v2",
   "format": "mp3_44100_128",
@@ -94,6 +94,10 @@
     },
     "vo_13e_fin_v3": {
       "texte": "[excited] Défie tes amis sur HandSlam point èf-èr.",
+      "modele": "eleven_v3"
+    },
+    "vo_13e_fin_v4": {
+      "texte": "[excited] Défie tes amis sur HandSlam point èf-èr. Rejoins le club !",
       "modele": "eleven_v3"
     },
     "vo_14a_vaisselle_v3": {
