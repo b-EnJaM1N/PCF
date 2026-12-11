@@ -24,6 +24,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   **v5 (même jour, sa demande)** : la voix off démarre dès 1 s avec le son de la 1re vidéo (« Le chifoumi a enfin son
   appli… comme un vrai sport ») sur l'ouverture 14-14, et la carte reprend aussi le son de la 1re vidéo (« Tu as ta propre
   carte de joueur… match après match ») ; dossier, défi et fin gardent `vo_20b`, `vo_20d`, `vo_20e`. 25 s. À écouter.
+- **Réplique retirée (11 décembre, demande du porteur du projet)** : Monique ne dit plus « Entre amis, il n'y a pas de pitié. »
+  avant un match entre amis (souvent un simple entraînement).
 - **Stat « Sets gagnés après une ouverture gagnée » (11 décembre, demande du porteur du projet, *fait, à valider*)** : dans le
   dossier (« Tes ouvertures » / « Ses ouvertures », sous le résultat des ouvertures) et dans le face-à-face avec un joueur (de chaque côté, sur tous vos duels),
   pas dans « Mon jeu » : le porteur du projet
@@ -101,8 +103,6 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   v4 inchangée (20,3 s). **Le 11 décembre, la v6b la remplace** : même vidéo, mais la voix off de fin dit « …ça se joue sur Hand
   Slam ! » (`vo_14a_vaisselle_v4b`, prononciation anglaise, choisie contre « Hènde-Slam ») et l'hymne baisse sous la voix pour
   qu'on l'entende bien. **Puis la v7 (même jour, 21,2 s)** : la fin dit en plus « Rejoins le club ! » (`vo_14a_vaisselle_v5b`).
-  **Puis la v8 (même jour, 19,7 s, décision du porteur du projet : « entre amis, il n'y a pas de pique »)** : la remarque de Monique
-  « L'éponge attend son propriétaire. » est retirée ; le battement de cœur avant le dernier coup est gardé (1,5 s).
   Reste à retravailler de la même façon : « bots de Noël » et « Cahiers ».
 - **Short « La vaisselle se joue au chifoumi » (dimanche 20 décembre, version retenue le 7 décembre)** : tournage neuf (Alex
   avec le Pull moche Sapin, Léa avec le Gant du Père Noël ; Léa gagne 2-0, 12-10 au 2e set ; la Une « ALEX FAIT LA VAISSELLE »

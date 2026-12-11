@@ -1549,7 +1549,7 @@ restent lus par la voix de synthèse.
 | `commentateur_dialogue_accueil_troisieme_01_f.mp3` | Troisième match ! Mesdames et messieurs, une habituée est en train de naître ! |
 | `commentateur_dialogue_accueil_fin_troisieme_01.mp3` | Trois matchs ! Les jetons, les défis du jour et la boutique sont ouverts ! |
 
-## Commentatrice — glaciale, cinglante, jamais impressionnée (1218 répliques)
+## Commentatrice — glaciale, cinglante, jamais impressionnée (1217 répliques)
 
 | Fichier | Texte |
 |---|---|
@@ -2225,7 +2225,6 @@ restent lus par la voix de synthèse.
 | `commentatrice_poignee_legere_01.mp3` | Du bout des doigts. Le strict minimum. |
 | `commentatrice_poignee_legere_02.mp3` | Effleurée. À peine. |
 | `commentatrice_humain_01.mp3` | Ils se connaissent. Et ça se voit. |
-| `commentatrice_humain_02.mp3` | Entre amis, il n'y a pas de pitié. |
 | `commentatrice_humain_03.mp3` | Ils se connaissent. Les surprises seront rares. Ou nombreuses. |
 | `commentatrice_humain_04.mp3` | Un duel entre amis. Les plus cruels. |
 | `commentatrice_avant_coeur_01.mp3` | Il faut observer attentivement la posture des doigts. Tout commence là. |

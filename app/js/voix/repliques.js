@@ -1683,7 +1683,7 @@ export const MOMENTS = {
   humain: [
     { r: "c", t: "C'est un duel ! Un vrai ! Les yeux dans les yeux !" },
     { r: "d", t: "Ils se connaissent. Et ça se voit." },
-    { r: "d", t: "Entre amis, il n'y a pas de pitié." },
+    { r: "d", t: "Entre amis, il n'y a pas de pitié.", retiree: true },   // (retirée le 11 décembre, demande du porteur du projet : souvent un simple entraînement)
     { r: "d", t: "Ils se connaissent. Les surprises seront rares. Ou nombreuses." },   // (18 novembre, gros lot 1, choisie par le porteur du projet)
     { r: "d", t: "Un duel entre amis. Les plus cruels." },
   ],
