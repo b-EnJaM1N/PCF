@@ -8,7 +8,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (11 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
 - **Stat « Sets gagnés après une ouverture gagnée » (11 décembre, demande du porteur du projet, *fait, à valider*)** : dans le
-  dossier (« Tes ouvertures » / « Ses ouvertures », sous le résultat des ouvertures), pas dans « Mon jeu » : le porteur du projet
+  dossier (« Tes ouvertures » / « Ses ouvertures », sous le résultat des ouvertures) et dans le face-à-face avec un joueur (de chaque côté, sur tous vos duels),
+  pas dans « Mon jeu » : le porteur du projet
   y garde les stats les plus marquantes, celle-ci est « poussée ». Quand on gagne le tout premier coup d'un set (une égalité ne
   compte pas), la part de ces sets gagnés ensuite, sur les 50 derniers matchs en ligne ; au hasard ≈ 60 % (un point d'avance).
   Chiffres du serveur ce jour-là : 65 % sur 520 sets (tous les matchs en ligne) ; dans le duel Benja-Main contre Le Chiromancien,
