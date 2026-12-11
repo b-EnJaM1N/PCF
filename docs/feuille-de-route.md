@@ -55,7 +55,7 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   du hasard »), le dossier (« c'est surtout de la lecture de jeu »), le défi (`vo_03_amis` « Défie tes amis, ou joue en ligne. »),
   le logo (« Rejoins le club. »). Le début du match est enlevé. 21,6 s.
   **v11** : seule la fin change, toujours avec la prise d'origine : « Tu veux savoir si tu es meilleur que tes potes ?
-  Envoie-leur l'invitation. Rejoins le club. » (choix du porteur du projet). 23,3 s.
+  Envoie-leur l'invitation. Rejoins le club. » (choix du porteur du projet). 23,3 s. **v11 retenue** (11 décembre) pour la fiche.
 - **Vidéo « hymne » (11 décembre, demande du porteur du projet, v1 à écouter)** : 28 s sur l'hymne de HandSlam (« La Main sacrée »,
   remix, à partir de 1:55), les paroles à l'écran et les images calées sur le chant : « Que vivent nos héros ! » (balle de match
   15-14 de l'appli), « Le poing bien haut » (gants Pierre), « La main sur le cœur » (gants Feuille), « L'index et le majeur »
