@@ -9,11 +9,16 @@ le porteur du projet jouent-ils entre eux dans la durée ?
 **Où on en est (12 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
 - **Bande-annonce « L'arène » pour la sortie sur le Play Store (12 décembre, idée du porteur du projet)** : deux personnages,
   Alex et Léa, qui se préparent à un combat (attente sous l'arène, flash-back sur leurs échecs, préparation, entrée dans l'arène,
-  face-à-face, quelques images du jeu, **sans vainqueur**), sur l'hymne. Mots à l'écran : HUMILITÉ, RÉSILIENCE, INSTINCT, COURAGE.
-  Le logo arrive sur « Dressés en V » (zoom sur le V, comme l'hymne épique v7). Phrase de fin choisie : **« Le combat commence
-  avant l'arène. »**, puis « Disponible sur le Play Store et sur handslam.fr ». Pas de voix off. Maquette de 49 s (hymne de 95 s
-  à 144 s). Les plans filmés (humains) seront faits par le porteur du projet avec un outil de vidéo par IA (abonnement d'un mois
-  sans engagement), à partir des phrases en anglais préparées par Claude ; Claude fait ensuite le montage.
+  face-à-face, **sans vainqueur**), sur l'hymne. Ouverture sur la citation de Mike Tyson (« Tout le monde a un plan, jusqu'à ce
+  qu'il se prenne un coup. »), puis PIERRE, FEUILLE, CISEAUX, « PLUS QU'UN SIMPLE JEU ». Mots à l'écran : HUMILITÉ, DOUTE, VOLONTÉ,
+  RÉSILIENCE, INSTINCT, STRATÉGIE, COURAGE. Titre « HANDSLAM » doré encadré en haut à gauche. Fin : zoom sur le V du logo, puis
+  **« Entre dans l'arène »** et « Installe HandSlam sur le Play Store » (handslam.fr ira dans la description et la bio, pour
+  l'iPhone). Pas de voix off. Plans humains faits par le porteur du projet avec un outil de vidéo par IA (abonnement d'un mois
+  sans engagement, **à résilier avant le renouvellement**) ; montage par Claude. **Où on en est (12 décembre)** : version courte
+  de 50 s (v10, d'après la v9 validée) et **version longue** de 1 min 11 (longue v4) qui continue sur la fin de l'hymne avec de
+  vraies images de l'appli (duel officiel, coups, smash, main en feu, puis 14-14 « Point décisif » et coupure avant le dernier
+  coup ; voix de l'arbitre « Point décisif »). À faire : remplacer les plans 1 et 2 par leur version haute qualité (lien Google
+  Drive), puis validation finale des deux versions. Les fichiers de montage sont dans le dossier de travail de la session.
 - **Gants à grand motif (12 décembre, demande du porteur du projet ; version de test)** : onze motifs de gant à la boutique,
   un seul grand dessin sur le dos de la main, sans déborder sur les doigts (grand cœur, grande étoile, pierre ✊, feuille ✋ sans
   pouce, ciseaux ✌️, tête de chat, tête de chien, smiley à lunettes, couronne, flamme, éclair), 800 jetons, blanc par défaut,
