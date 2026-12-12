@@ -205,18 +205,19 @@ const MAIN_GRANDE = {
   pierre: [-7.6, -3.8, 0, 3.8].map((x, i) => `<rect x="${x}" y="${i === 0 || i === 3 ? -7 : -8}" width="3.8" height="8" rx="1.9"/>`).join("")
     + `<rect x="-7.6" y="-4.2" width="15.2" height="13.2" rx="3.8"/><path d="M-3.8 -4 v2.2 M0 -4 v2.6 M3.8 -4 v2.2" stroke-linecap="round"/>`
     + `<rect x="-9.4" y="1" width="12.6" height="4.6" rx="2.3"/>`,
-  // ✋ : la main ouverte, les quatre doigts serrés, le pouce écarté sur le côté.
-  feuille: `<rect x="-1.7" y="-11" width="3.4" height="13" rx="1.7" transform="translate(-4.5 6) rotate(-40)"/>`
-    + [[-6, -7.6, 10], [-2.9, -10, 12], [.2, -9.4, 11.5], [3.3, -7, 9.5]].map(([x, y, h]) => `<rect x="${x}" y="${y}" width="3.1" height="${h}" rx="1.55"/>`).join("")
+  // ✋ : la main ouverte, les quatre doigts serrés (sans le pouce : demande du porteur du projet).
+  feuille: [[-6, -7.6, 10], [-2.9, -10, 12], [.2, -9.4, 11.5], [3.3, -7, 9.5]].map(([x, y, h]) => `<rect x="${x}" y="${y}" width="3.1" height="${h}" rx="1.55"/>`).join("")
     + `<rect x="-6.6" y="-1" width="13.2" height="10" rx="3.8"/>`,
   // ✌️ : l'index et le majeur en V, l'annulaire et l'auriculaire repliés, le pouce posé dessus.
   ciseaux: `<rect x="-1.7" y="-12" width="3.4" height="12.5" rx="1.7" transform="translate(-3.4 1) rotate(-13)"/><rect x="-1.7" y="-12" width="3.4" height="12.5" rx="1.7" transform="translate(.6 1) rotate(10)"/>`
     + `<rect x="1.4" y="-3.6" width="3.2" height="6" rx="1.6"/><rect x="4.4" y="-2.6" width="3" height="5" rx="1.5"/>`
     + `<rect x="-7" y="-.5" width="14.2" height="9.5" rx="3.8"/><rect x="-8.8" y="1.6" width="11.6" height="4.4" rx="2.2"/>`,
 };
-const motifGrand = (forme, gant, x, y, r, c) => forme === "coeur" ? `<path transform="translate(${x} ${y - r * .05}) scale(${(r / 9.5).toFixed(3)})" d="${COEUR_GRAND}" fill="${c || "#E8395E"}"/>`
-  : forme === "etoile" ? `<path transform="translate(${x} ${y + r * .05}) scale(${(r / 10).toFixed(3)})" d="${ETOILE_GRAND}" fill="${c || "#FFD34D"}"/>`
-  : `<g transform="translate(${x} ${y}) scale(${(r / 9.5).toFixed(3)})" fill="${c || OR_SIGNE}" stroke="${gant}" stroke-width=".8" stroke-linejoin="round">${MAIN_GRANDE[forme]}</g>`;
+// Blanc par défaut ; la couleur se choisit ensuite, comme pour les autres motifs (demande du porteur du projet).
+const BLANC_GRAND = "#F5F7FA";
+const motifGrand = (forme, gant, x, y, r, c) => forme === "coeur" ? `<path transform="translate(${x} ${y - r * .05}) scale(${(r / 9.5).toFixed(3)})" d="${COEUR_GRAND}" fill="${c || BLANC_GRAND}"/>`
+  : forme === "etoile" ? `<path transform="translate(${x} ${y + r * .05}) scale(${(r / 10).toFixed(3)})" d="${ETOILE_GRAND}" fill="${c || BLANC_GRAND}"/>`
+  : `<g transform="translate(${x} ${y}) scale(${(r / 9.5).toFixed(3)})" fill="${c || BLANC_GRAND}" stroke="${gant}" stroke-width=".8" stroke-linejoin="round">${MAIN_GRANDE[forme]}</g>`;
 const motifUnSigne = (id, signe, gant, c = OR_SIGNE) => `<pattern id="${id}g" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="${gant}"/>${icone(signe, gant, .5, .5, 1, c)}${icone(signe, gant, 11.5, 11.5, 1, c)}</pattern>`;
 
 let n = 0;
