@@ -58,11 +58,18 @@ export function installerCompte(ctx) {
   // Juste après la connexion : on choisit la fiche à garder, puis on synchronise.
   async function apresConnexion(s) {
     session = s;
+    // (12 décembre, remarque du porteur du projet : un nouveau compte créé sur le même téléphone reprenait les stats de l'ancien)
+    // Le téléphone retient à quel compte appartient sa fiche (« ficheDe ») : si l'on se connecte avec un autre compte, on repart
+    // d'une fiche neuve (celle de ce compte en ligne est chargée juste après, s'il en a une). Une fiche jouée sans compte, elle,
+    // part toujours sur le premier compte créé.
+    const proprio = lire("ficheDe", null), autre = !!proprio && proprio !== s.user.id;
     const ligne = await compte.lireFiche(s.user.id);
+    if (autre && !ligne) ctx.remplacerP(ctx.ficheNeuve());   // (sans pseudo : rien n'est envoyé avant le choix du pseudo)
+    ecrire("ficheDe", s.user.id);
     // Pas encore de fiche en ligne : on choisit (ou on confirme) son pseudo, définitif ensuite (étape 70).
     if (!ligne && !choisi) { $("inPseudoCompte").value = ctx.lireP().pseudo || ""; montrer("pseudo"); $("inPseudoCompte").focus(); return; }
     choisi = false;
-    const choix = choisirFiche(ctx.lireP(), ligne);
+    const choix = choisirFiche(autre ? ctx.ficheNeuve() : ctx.lireP(), ligne);
     ctx.remplacerP(choix.fiche);
     afficherConnecte();
     prevenir();   // les écrans en ligne (partie rapide, duels…) n'attendent pas l'envoi de la fiche
@@ -105,6 +112,7 @@ export function installerCompte(ctx) {
   $("supprimerCompte").addEventListener("click", () => attendre($("supprimerCompte"), async () => {
     if (!confirm("Supprimer définitivement ton compte et ta fiche en ligne ?\n\nTa fiche restera seulement sur ce téléphone.")) return;
     await compte.supprimerCompte();
+    ecrire("ficheDe", null);   // (la fiche reste sur le téléphone, sans compte : elle partira sur le prochain compte créé)
     session = null; delete ctx.lireP().numero; ctx.sauverLocal(); ctx.remplacerP(ctx.lireP());
     montrer("hors"); dire("Ton compte a été supprimé."); prevenir();
   }));
