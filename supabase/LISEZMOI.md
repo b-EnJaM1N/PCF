@@ -543,6 +543,13 @@ en ligne compte toujours les siens.
    accepte le défi, gardé jusqu'à une heure après l'heure prévue (pas de forfait : ensuite, annulé sans vainqueur).
 2. **Mettre à jour la fonction « Notifier »** (même manipulation) : une notification de défi programmé ouvre « Défis »
 
+## 1 nonagies septem. Les gants à grand motif (étape 97)
+
+1. Même manipulation que d'habitude avec [`etape-97-grands-motifs.sql`](etape-97-grands-motifs.sql), **après** l'étape 96
+   (version brute : https://raw.githubusercontent.com/b-EnJaM1N/PCF/main/supabase/etape-97-grands-motifs.sql).
+   Onze motifs de gant de plus à la boutique (grand cœur, grande étoile, grande pierre, grande feuille, grands ciseaux, tête de
+   chat, tête de chien, smiley à lunettes, couronne, flamme, éclair), 800 jetons chacun. Sans cette étape, le serveur refuse de les vendre.
+
 ## 1 nonagies sex. Le Challenge de Noël (étape 96)
 
 1. Même manipulation que d'habitude avec [`etape-96-challenge-noel.sql`](etape-96-challenge-noel.sql), **après** l'étape 89

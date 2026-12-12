@@ -166,9 +166,11 @@ export const MOTIF_COULEURS = { defaut: ["Par défaut (comme le poignet)", null,
   blanc: ["Blanc", "#F5F7FA"], noir: ["Noir", "#23262B"], rouge: ["Rouge", "#D63A2F"], bleu: ["Bleu", "#2C6FD1"], ciel: ["Bleu ciel", "#4DA3FF"],
   vert: ["Vert", "#2E9E5B"], jaune: ["Jaune", "#F4C542"], or: ["Or", "#E9C046"], orange: ["Orange", "#F28C28"], rose: ["Rose", "#F28DB2"], violet: ["Violet", "#9B6BD6"] };
 // Les motifs qui ont une couleur à choisir.
-export const MOTIFS_COLORABLES = new Set(["rayures", "pois", "bicolore", "damier", "coeurs", "etoiles", "signe_pierre", "signe_feuille", "signe_ciseaux"]);
+export const MOTIFS_COLORABLES = new Set(["rayures", "pois", "bicolore", "damier", "coeurs", "etoiles", "signe_pierre", "signe_feuille", "signe_ciseaux", "grand_coeur", "grand_etoile", "grand_pierre", "grand_feuille", "grand_ciseaux", "grand_chat", "grand_chien", "grand_lunettes", "grand_couronne", "grand_flamme", "grand_eclair"]);
 export const MOTIFS_GANT = { uni: "Uni", rayures: "Rayé", pois: "À pois", bicolore: "Bicolore", coutures: "Coutures dorées", bandeau: "Bandeau de champion",
-  damier: "Damier", flammes: "Flammes", tigre: "Tigré", zebre: "Zébré", vache: "Vache", girafe: "Girafe", leopard: "Léopard", dalmatien: "Dalmatien", coeurs: "Cœurs", etoiles: "Étoiles", camouflage: "Camouflage", carbone: "Carbone", lauriers: "Lauriers", signe_pierre: "Pierre", signe_feuille: "Feuille", signe_ciseaux: "Ciseaux", club: "Club HandSlam" };
+  damier: "Damier", flammes: "Flammes", tigre: "Tigré", zebre: "Zébré", vache: "Vache", girafe: "Girafe", leopard: "Léopard", dalmatien: "Dalmatien", coeurs: "Cœurs", etoiles: "Étoiles", camouflage: "Camouflage", carbone: "Carbone", lauriers: "Lauriers", signe_pierre: "Pierre", signe_feuille: "Feuille", signe_ciseaux: "Ciseaux", club: "Club HandSlam",
+  grand_coeur: "Grand cœur", grand_etoile: "Grande étoile", grand_pierre: "Grande pierre", grand_feuille: "Grande feuille", grand_ciseaux: "Grands ciseaux",
+  grand_chat: "Tête de chat", grand_chien: "Tête de chien", grand_lunettes: "Smiley à lunettes", grand_couronne: "Couronne", grand_flamme: "Flamme", grand_eclair: "Éclair" };
 export const PAYS = [["🇫🇷", "France"], ["🇧🇪", "Belgique"], ["🇨🇭", "Suisse"], ["🇨🇦", "Canada"], ["🇱🇺", "Luxembourg"], ["🇲🇦", "Maroc"], ["🇩🇿", "Algérie"], ["🇹🇳", "Tunisie"], ["🇸🇳", "Sénégal"], ["🇨🇮", "Côte d'Ivoire"], ["🇪🇸", "Espagne"], ["🇮🇹", "Italie"], ["🇩🇪", "Allemagne"], ["🇬🇧", "Royaume-Uni"], ["🇺🇸", "États-Unis"], ["🇧🇷", "Brésil"], ["🇯🇵", "Japon"], ["🌍", "Autre"]];
 
 // Le symbole de l'appli (icons/icon.svg : la main en V dans le médaillon), centré en (cx, cy), de rayon r.
@@ -192,6 +194,49 @@ const ICONES_SIGNE = {
 };
 const icone = (signe, fond, x, y, k = 1, c = OR_SIGNE) => `<g transform="translate(${x} ${y}) scale(${k})">${ICONES_SIGNE[signe](fond, c)}</g>`;
 // Un seul signe, en quinconce sur tout le gant.
+// (12 décembre, demande du porteur du projet) Un seul motif, en grand, au milieu du dos de la main : cœur, étoile ou un signe.
+// Posé comme le médaillon du gant Club (PLACE_MEDAILLON) : sur le dos de la main ou la paume, sans déborder sur les doigts
+// ni sur le pouce (remarque du porteur du projet, le même jour).
+const COEUR_GRAND = "M0 9 L-9.5 -0.5 A5.2 5.2 0 0 1 0 -7.5 A5.2 5.2 0 0 1 9.5 -0.5 Z";
+const ETOILE_GRAND = "M0 -10 L2.9 -3.6 L9.8 -3.1 L4.6 1.5 L6.2 8.4 L0 4.8 L-6.2 8.4 L-4.6 1.5 L-9.8 -3.1 L-2.9 -3.6 Z";
+// (12 décembre, demande du porteur du projet : la pierre, la feuille et les ciseaux dessinés comme les emojis ✊ ✋ ✌️)
+// Dessinés dans un carré de -10 à 10 ; les traits de la couleur du gant séparent les doigts.
+const MAIN_GRANDE = {
+  // ✊ : le poing de face, les quatre doigts repliés (leurs phalanges en haut), le pouce posé en travers.
+  pierre: [-7.6, -3.8, 0, 3.8].map((x, i) => `<rect x="${x}" y="${i === 0 || i === 3 ? -7 : -8}" width="3.8" height="8" rx="1.9"/>`).join("")
+    + `<rect x="-7.6" y="-4.2" width="15.2" height="13.2" rx="3.8"/><path d="M-3.8 -4 v2.2 M0 -4 v2.6 M3.8 -4 v2.2" stroke-linecap="round"/>`
+    + `<rect x="-9.4" y="1" width="12.6" height="4.6" rx="2.3"/>`,
+  // ✋ : la main ouverte, les quatre doigts serrés (sans le pouce : demande du porteur du projet).
+  feuille: [[-6, -7.6, 10], [-2.9, -10, 12], [.2, -9.4, 11.5], [3.3, -7, 9.5]].map(([x, y, h]) => `<rect x="${x}" y="${y}" width="3.1" height="${h}" rx="1.55"/>`).join("")
+    + `<rect x="-6.6" y="-1" width="13.2" height="10" rx="3.8"/>`,
+  // ✌️ : l'index et le majeur en V, l'annulaire et l'auriculaire repliés, le pouce posé dessus.
+  ciseaux: `<rect x="-1.7" y="-12" width="3.4" height="12.5" rx="1.7" transform="translate(-3.4 1) rotate(-13)"/><rect x="-1.7" y="-12" width="3.4" height="12.5" rx="1.7" transform="translate(.6 1) rotate(10)"/>`
+    + `<rect x="1.4" y="-3.6" width="3.2" height="6" rx="1.6"/><rect x="4.4" y="-2.6" width="3" height="5" rx="1.5"/>`
+    + `<rect x="-7" y="-.5" width="14.2" height="9.5" rx="3.8"/><rect x="-8.8" y="1.6" width="11.6" height="4.4" rx="2.2"/>`,
+};
+// Blanc par défaut ; la couleur se choisit ensuite, comme pour les autres motifs (demande du porteur du projet).
+const BLANC_GRAND = "#F5F7FA";
+// (12 décembre, demande du porteur du projet) D'autres grands motifs, inspirés des emojis : la tête de chat, la tête de chien,
+// le smiley à lunettes de soleil, la couronne, la flamme et l'éclair. Les détails (yeux, nez, lunettes…) sont de la couleur du gant.
+const FIGURES_GRANDES = {
+  chat: g => `<path d="M-8.6 -.5 L-7.4 -10 L-2.2 -5 Z M8.6 -.5 L7.4 -10 L2.2 -5 Z"/><ellipse cx="0" cy="1.8" rx="9.2" ry="7.6"/>`
+    + `<g fill="${g}"><ellipse cx="-3.4" cy=".6" rx="1.3" ry="1.9"/><ellipse cx="3.4" cy=".6" rx="1.3" ry="1.9"/><path d="M-1.2 3.6 H1.2 L0 5 Z"/></g>`
+    + `<path d="M0 5 v1.2 M0 6.2 q-1.6 1.4 -3 .4 M0 6.2 q1.6 1.4 3 .4 M-3.6 4.6 L-8 3.8 M-3.6 5.8 L-8 6.6 M3.6 4.6 L8 3.8 M3.6 5.8 L8 6.6" fill="none" stroke="${g}" stroke-width=".7" stroke-linecap="round"/>`,
+  chien: g => `<ellipse cx="0" cy="1.5" rx="7.4" ry="8.3"/><g stroke="${g}" stroke-width=".8"><ellipse cx="-7.4" cy="-.5" rx="2.8" ry="6.2" transform="rotate(18 -7.4 -.5)"/><ellipse cx="7.4" cy="-.5" rx="2.8" ry="6.2" transform="rotate(-18 7.4 -.5)"/></g>`
+    + `<g fill="${g}"><circle cx="-2.8" cy="-.4" r="1.3"/><circle cx="2.8" cy="-.4" r="1.3"/><ellipse cx="0" cy="4" rx="2.1" ry="1.5"/></g>`
+    + `<path d="M0 5.4 v1.5 M-2.4 6.8 q2.4 1.6 4.8 0" fill="none" stroke="${g}" stroke-width=".8" stroke-linecap="round"/>`,
+  lunettes: g => `<circle cx="0" cy="0" r="9.6"/><path d="M-8.2 -3.4 H-.9 V-1.6 Q-1.3 2.6 -4.6 2.6 Q-8.2 2.6 -8.2 -1.2 Z M8.2 -3.4 H.9 V-1.6 Q1.3 2.6 4.6 2.6 Q8.2 2.6 8.2 -1.2 Z M-1 -3.4 H1 V-2.2 H-1 Z" fill="${g}"/>`
+    + `<path d="M-4.6 4.6 Q0 8.4 4.6 4.6" fill="none" stroke="${g}" stroke-width="1.3" stroke-linecap="round"/>`,
+  couronne: g => `<path d="M-9.4 7 L-9.4 -4.6 L-4.6 .2 L0 -7.6 L4.6 .2 L9.4 -4.6 L9.4 7 Z"/><circle cx="-9.4" cy="-5.8" r="1.5"/><circle cx="0" cy="-8.8" r="1.5"/><circle cx="9.4" cy="-5.8" r="1.5"/>`
+    + `<path d="M-9.4 3 H9.4" stroke="${g}" stroke-width=".8"/><g fill="${g}"><circle cx="0" cy="5" r="1.2"/><circle cx="-5" cy="5" r=".9"/><circle cx="5" cy="5" r=".9"/></g>`,
+  flamme: g => `<path d="M0 -10 C3 -5 9 -2 8.2 4 C7.6 8 4 10 0 10 C-4 10 -7.6 8 -8.2 4 C-8.6 0 -5.4 -2 -4.2 -6.2 C-2.6 -3.4 -1.2 -2.4 0 -1.4 C1.6 -4.4 .2 -7.2 0 -10 Z"/>`
+    + `<path d="M0 1.6 C2.2 3.8 3.6 5.8 2.6 7.9 C1.9 9.2 -1.9 9.2 -2.6 7.9 C-3.6 5.8 -1.6 3.8 0 1.6 Z" fill="${g}"/>`,
+  eclair: () => `<path d="M3.4 -10 L-6.6 1.4 H-.6 L-3.4 10 L6.6 -2.2 H.6 L4.6 -10 Z" stroke-linejoin="round"/>`,
+};
+const motifGrand = (forme, gant, x, y, r, c) => forme === "coeur" ? `<path transform="translate(${x} ${y - r * .05}) scale(${(r / 9.5).toFixed(3)})" d="${COEUR_GRAND}" fill="${c || BLANC_GRAND}"/>`
+  : forme === "etoile" ? `<path transform="translate(${x} ${y + r * .05}) scale(${(r / 10).toFixed(3)})" d="${ETOILE_GRAND}" fill="${c || BLANC_GRAND}"/>`
+  : FIGURES_GRANDES[forme] ? `<g transform="translate(${x} ${y}) scale(${(r / 10).toFixed(3)})" fill="${c || BLANC_GRAND}">${FIGURES_GRANDES[forme](gant)}</g>`
+  : `<g transform="translate(${x} ${y}) scale(${(r / 9.5).toFixed(3)})" fill="${c || BLANC_GRAND}" stroke="${gant}" stroke-width=".8" stroke-linejoin="round">${MAIN_GRANDE[forme]}</g>`;
 const motifUnSigne = (id, signe, gant, c = OR_SIGNE) => `<pattern id="${id}g" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="${gant}"/>${icone(signe, gant, .5, .5, 1, c)}${icone(signe, gant, 11.5, 11.5, 1, c)}</pattern>`;
 
 let n = 0;
@@ -584,6 +629,8 @@ export function avatarSVG(a) {
   if (a.gant === "neige") { const [x, y, r] = PLACE_MEDAILLON[SIGNE_DE_BASE(a.symbole)] || PLACE_MEDAILLON.pierre; deco = visageNeige(x, y - r * .1, r); }
   if (a.gant === "renne") { const [x, y, r] = PLACE_MEDAILLON[SIGNE_DE_BASE(a.symbole)] || PLACE_MEDAILLON.pierre; deco = comete(x + 1, y - 1, r); }
   if (gm === "club") { const [x, y, r] = PLACE_MEDAILLON[SIGNE_DE_BASE(a.symbole)] || PLACE_MEDAILLON.pierre; deco = symboleHandSlam(x, y, r); }
+  // (les ciseaux vus de dos : le grand motif au milieu de la main, pas décalé à droite comme le médaillon ; remarque du porteur du projet)
+  if (/^grand_/.test(gm || "")) { const [x, y, r] = PLACE_MEDAILLON[SIGNE_DE_BASE(a.symbole)] || PLACE_MEDAILLON.pierre; deco = motifGrand(gm.slice(6), gant, SIGNE_DE_BASE(a.symbole) === "ciseaux-dos" ? 50 : x, y, r, mc); }
   if (gm === "bandeau") deco = `<rect x="28" y="64" width="44" height="7" rx="2" fill="#E0B12A" stroke="${ink}" stroke-width="1.5"/><rect x="28" y="67" width="44" height="1.4" fill="rgba(255,255,255,.7)"/>`;
   let motif = "";
   if (a.motif === "rayures") motif = `<g clip-path="url(#${id})" opacity=".16">${[...Array(9)].map((_, i) => `<rect x="${i * 16 - 40}" y="-10" width="7" height="140" fill="#fff" transform="rotate(30 50 50)"/>`).join("")}</g>`;
