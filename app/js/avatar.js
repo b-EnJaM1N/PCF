@@ -194,17 +194,13 @@ const ICONES_SIGNE = {
 const icone = (signe, fond, x, y, k = 1, c = OR_SIGNE) => `<g transform="translate(${x} ${y}) scale(${k})">${ICONES_SIGNE[signe](fond, c)}</g>`;
 // Un seul signe, en quinconce sur tout le gant.
 // (12 décembre, demande du porteur du projet) Un seul motif, en grand, au milieu du dos de la main : cœur, étoile ou un signe.
-// Le centre dépend de la forme de la main (le poing, la main ouverte, les ciseaux).
-const CENTRE_GRAND = { pierre: [50, 58], feuille: [50, 60], ciseaux: [50, 61] };
+// Posé comme le médaillon du gant Club (PLACE_MEDAILLON) : sur le dos de la main ou la paume, sans déborder sur les doigts
+// ni sur le pouce (remarque du porteur du projet, le même jour).
 const COEUR_GRAND = "M0 9 L-9.5 -0.5 A5.2 5.2 0 0 1 0 -7.5 A5.2 5.2 0 0 1 9.5 -0.5 Z";
 const ETOILE_GRAND = "M0 -10 L2.9 -3.6 L9.8 -3.1 L4.6 1.5 L6.2 8.4 L0 4.8 L-6.2 8.4 L-4.6 1.5 L-9.8 -3.1 L-2.9 -3.6 Z";
-const motifGrand = (id, forme, gant, symbole, c) => {
-  const [x, y] = CENTRE_GRAND[SIGNE_DE_BASE(symbole)] || CENTRE_GRAND.pierre;
-  const dessin = forme === "coeur" ? `<path transform="translate(${x} ${y}) scale(1.55)" d="${COEUR_GRAND}" fill="${c || "#E8395E"}"/>`
-    : forme === "etoile" ? `<path transform="translate(${x} ${y}) scale(1.55)" d="${ETOILE_GRAND}" fill="${c || "#FFD34D"}"/>`
-    : icone(forme, gant, x - 18, y - 18, 3.6, c || OR_SIGNE);
-  return `<pattern id="${id}g" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="${gant}"/>${dessin}</pattern>`;
-};
+const motifGrand = (forme, gant, x, y, r, c) => forme === "coeur" ? `<path transform="translate(${x} ${y - r * .05}) scale(${(r / 9.5).toFixed(3)})" d="${COEUR_GRAND}" fill="${c || "#E8395E"}"/>`
+  : forme === "etoile" ? `<path transform="translate(${x} ${y + r * .05}) scale(${(r / 10).toFixed(3)})" d="${ETOILE_GRAND}" fill="${c || "#FFD34D"}"/>`
+  : icone(forme, gant, x - r, y - r, r / 5, c || OR_SIGNE);
 const motifUnSigne = (id, signe, gant, c = OR_SIGNE) => `<pattern id="${id}g" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="${gant}"/>${icone(signe, gant, .5, .5, 1, c)}${icone(signe, gant, 11.5, 11.5, 1, c)}</pattern>`;
 
 let n = 0;
@@ -517,8 +513,6 @@ export function avatarSVG(a) {
     camouflage: `<pattern id="${id}g" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#6B7B4A"/><circle cx="6" cy="6" r="5" fill="#4A5632"/><circle cx="16" cy="14" r="6" fill="#8E9A63"/><circle cx="4" cy="18" r="3.5" fill="#3B2F22"/></pattern>`,
     lauriers: `<pattern id="${id}g" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><rect width="12" height="12" fill="${gant}"/><path d="M6 1 V11" stroke="#B08A1E" stroke-width=".8"/><ellipse cx="4.3" cy="4" rx="1.3" ry="2.6" fill="#E9C046" transform="rotate(-35 4.3 4)"/><ellipse cx="7.7" cy="4" rx="1.3" ry="2.6" fill="#E9C046" transform="rotate(35 7.7 4)"/><ellipse cx="4.3" cy="8.5" rx="1.3" ry="2.6" fill="#E9C046" transform="rotate(-35 4.3 8.5)"/><ellipse cx="7.7" cy="8.5" rx="1.3" ry="2.6" fill="#E9C046" transform="rotate(35 7.7 8.5)"/></pattern>`,
     carbone: `<pattern id="${id}g" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#26292E"/><rect width="3" height="3" fill="#3A3E45"/><rect x="3" y="3" width="3" height="3" fill="#3A3E45"/></pattern>`,
-    grand_coeur: motifGrand(id, "coeur", gant, a.symbole, mc), grand_etoile: motifGrand(id, "etoile", gant, a.symbole, mc),
-    grand_pierre: motifGrand(id, "pierre", gant, a.symbole, mc), grand_feuille: motifGrand(id, "feuille", gant, a.symbole, mc), grand_ciseaux: motifGrand(id, "ciseaux", gant, a.symbole, mc),
     signe_pierre: motifUnSigne(id, "pierre", gant, mc || OR_SIGNE), signe_feuille: motifUnSigne(id, "feuille", gant, mc || OR_SIGNE), signe_ciseaux: motifUnSigne(id, "ciseaux", gant, mc || OR_SIGNE),
     club: `<pattern id="${id}g" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#14533A"/></pattern>`,
   }[gm] || (a.gant === "elite" ? `<linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A3358"/><stop offset="1" stop-color="#14121F"/></linearGradient>`
@@ -599,6 +593,7 @@ export function avatarSVG(a) {
   if (a.gant === "neige") { const [x, y, r] = PLACE_MEDAILLON[SIGNE_DE_BASE(a.symbole)] || PLACE_MEDAILLON.pierre; deco = visageNeige(x, y - r * .1, r); }
   if (a.gant === "renne") { const [x, y, r] = PLACE_MEDAILLON[SIGNE_DE_BASE(a.symbole)] || PLACE_MEDAILLON.pierre; deco = comete(x + 1, y - 1, r); }
   if (gm === "club") { const [x, y, r] = PLACE_MEDAILLON[SIGNE_DE_BASE(a.symbole)] || PLACE_MEDAILLON.pierre; deco = symboleHandSlam(x, y, r); }
+  if (/^grand_/.test(gm || "")) { const [x, y, r] = PLACE_MEDAILLON[SIGNE_DE_BASE(a.symbole)] || PLACE_MEDAILLON.pierre; deco = motifGrand(gm.slice(6), gant, x, y, r, mc); }
   if (gm === "bandeau") deco = `<rect x="28" y="64" width="44" height="7" rx="2" fill="#E0B12A" stroke="${ink}" stroke-width="1.5"/><rect x="28" y="67" width="44" height="1.4" fill="rgba(255,255,255,.7)"/>`;
   let motif = "";
   if (a.motif === "rayures") motif = `<g clip-path="url(#${id})" opacity=".16">${[...Array(9)].map((_, i) => `<rect x="${i * 16 - 40}" y="-10" width="7" height="140" fill="#fff" transform="rotate(30 50 50)"/>`).join("")}</g>`;
