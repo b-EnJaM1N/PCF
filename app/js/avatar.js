@@ -215,7 +215,9 @@ const MAIN_GRANDE = {
     + `<rect x="-7" y="-.5" width="14.2" height="9.5" rx="3.8"/><rect x="-8.8" y="1.6" width="11.6" height="4.4" rx="2.2"/>`,
 };
 // Blanc par défaut ; la couleur se choisit ensuite, comme pour les autres motifs (demande du porteur du projet).
-const BLANC_GRAND = "#F5F7FA";
+const BLANC_GRAND = "#F5F7FA", NOIR_GRAND = "#23262B";
+// (sur un gant clair, blanc par exemple, le motif blanc ne se verrait pas : il est noir par défaut)
+const gantClair = c => { const m = /^#([0-9a-f]{6})$/i.exec(c || ""); if (!m) return false; const v = parseInt(m[1], 16); return .299 * (v >> 16) + .587 * (v >> 8 & 255) + .114 * (v & 255) > 200; };
 // (12 décembre, demande du porteur du projet) D'autres grands motifs, inspirés des emojis : la tête de chat, la tête de chien,
 // le smiley à lunettes de soleil, la couronne, la flamme et l'éclair. Les détails (yeux, nez, lunettes…) sont de la couleur du gant.
 const FIGURES_GRANDES = {
@@ -630,7 +632,7 @@ export function avatarSVG(a) {
   if (a.gant === "renne") { const [x, y, r] = PLACE_MEDAILLON[SIGNE_DE_BASE(a.symbole)] || PLACE_MEDAILLON.pierre; deco = comete(x + 1, y - 1, r); }
   if (gm === "club") { const [x, y, r] = PLACE_MEDAILLON[SIGNE_DE_BASE(a.symbole)] || PLACE_MEDAILLON.pierre; deco = symboleHandSlam(x, y, r); }
   // (les ciseaux vus de dos : le grand motif au milieu de la main, pas décalé à droite comme le médaillon ; remarque du porteur du projet)
-  if (/^grand_/.test(gm || "")) { const [x, y, r] = PLACE_MEDAILLON[SIGNE_DE_BASE(a.symbole)] || PLACE_MEDAILLON.pierre; deco = motifGrand(gm.slice(6), gant, SIGNE_DE_BASE(a.symbole) === "ciseaux-dos" ? 50 : x, y, r, mc); }
+  if (/^grand_/.test(gm || "")) { const [x, y, r] = PLACE_MEDAILLON[SIGNE_DE_BASE(a.symbole)] || PLACE_MEDAILLON.pierre; deco = motifGrand(gm.slice(6), gant, SIGNE_DE_BASE(a.symbole) === "ciseaux-dos" ? 50 : x, y, r, mc || (gantClair(gant) ? NOIR_GRAND : null)); }
   if (gm === "bandeau") deco = `<rect x="28" y="64" width="44" height="7" rx="2" fill="#E0B12A" stroke="${ink}" stroke-width="1.5"/><rect x="28" y="67" width="44" height="1.4" fill="rgba(255,255,255,.7)"/>`;
   let motif = "";
   if (a.motif === "rayures") motif = `<g clip-path="url(#${id})" opacity=".16">${[...Array(9)].map((_, i) => `<rect x="${i * 16 - 40}" y="-10" width="7" height="140" fill="#fff" transform="rotate(30 50 50)"/>`).join("")}</g>`;
