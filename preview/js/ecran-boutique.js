@@ -1,7 +1,7 @@
 // La boutique (Ma fiche › Boutique, ou la pastille 🛍️ des jetons) : de l'apparence, achetée avec des jetons.
 // Un achat est définitif (ni remboursement, ni cadeau) ; la vitrine du jour propose 3 articles à −30 %.
 import * as social from "./social-serveur.js";
-import { ARTICLES, CATEGORIES, RARETES, RETIRES, article, GESTES, CELEBRATIONS, CADRES } from "./catalogue.js";
+import { ARTICLES, CATEGORIES, RARETES, RETIRES, article, GESTES, CELEBRATIONS, CADRES, estNouveau, sousCategorie } from "./catalogue.js";
 import { avatarSVG, GANTS_DESSINES, placeBague } from "./avatar.js";
 import { texteJetons } from "./jetons-logique.js";
 import { texteCri } from "./celebrations.js";
@@ -47,14 +47,16 @@ export function apercuBijou(x, av) {
 
 // Les sous-catégories de la Main (7 décembre, demande du porteur du projet), dans l'ordre de la main : le gant, son motif, le
 // poignet, les bijoux, puis le fond.
-export const SOUS_CATEGORIES = [["gant", "Gants"], ["gantMotif", "Motifs"], ["poignet", "Poignets"], ["bracelet", "Bracelets"], ["bague", "Bagues"], ["fond", "Fonds"], ["camp", "Décors de Noël"]];
-export const sousCategoriesPresentes = articles => SOUS_CATEGORIES.filter(([t]) => articles.some(x => x.type === t));
+// (12 décembre, demande du porteur du projet : les nouveautés d'abord, les gants unis, puis les motifs en trois familles)
+export const SOUS_CATEGORIES = [["nouveau", "✨ Nouveau"], ["gant", "Unis"], ["gantMotif", "Motifs"], ["pelage", "Pelages"], ["grandMotif", "Grands motifs"], ["poignet", "Poignets"], ["bracelet", "Bracelets"], ["bague", "Bagues"], ["fond", "Fonds"], ["camp", "Décors de Noël"]];
+export const sousCategoriesPresentes = (articles, d = new Date()) => SOUS_CATEGORIES.filter(([t]) => articles.some(x => sousCategorie(x, d) === t));
 
 export function apercu(x, av) {
   // (16 novembre, remarque du porteur du projet : un gant de couleur s'affichait avec le motif qu'on porte, vache par exemple,
   // qui le recouvre : on le montre uni, pour qu'on voie sa couleur)
   if (x.type === "camp") return apercuDecor(x.cle);   // (28 novembre) un décor de camp
-  if (x.categorie === "avatar") return avatarSVG({ ...av, ...(x.type === "gant" ? { gantMotif: "uni" } : {}), ...(x.type === "gantMotif" && sansSupport(av) ? { gant: SUPPORT_MOTIF } : {}), ...(x.type === "poignet" ? { poignetSurGant: true } : {}), [x.type]: x.cle });
+  // (un gant à grand motif : vu de dos, où le motif est en grand, comme en match)
+  if (x.categorie === "avatar") return avatarSVG({ ...av, ...(x.type === "gant" ? { gantMotif: "uni" } : {}), ...(x.type === "gantMotif" && sansSupport(av) ? { gant: SUPPORT_MOTIF } : {}), ...(x.type === "poignet" ? { poignetSurGant: true } : {}), ...(x.cle.startsWith?.("grand_") ? { symbole: "dos" } : {}), [x.type]: x.cle });
   // (une routine d'entrée : sa première image et son mouvement ; elle s'anime une fois la carte affichée, voir animerRoutines)
   if (x.type === "routine") return `<span class="ap-routine" data-routine="${x.cle}"></span>`;
   if (x.type === "geste") return `<span class="geste-${x.cle}">${avatarSVG({ ...av, symbole: GESTES[x.cle].symbole })}</span>`;
@@ -67,7 +69,7 @@ export function apercu(x, av) {
 // ctx : { compte, lireP(), sauverP(), apresChangement(), jetons() }
 // ctx.nouveautes(cle) : vrai si les articles « bientôt » de cette nouveauté sont en vente (version de test, ou nouveauté ouverte).
 export function installerBoutique(ctx) {
-  let uid = null, etat = null, categorie = "avatar", sous = "gant";   // (sous : la sous-catégorie de la Main)
+  let uid = null, etat = null, categorie = "avatar", sous = null;   // (sous : la sous-catégorie de la Main ; d'abord la première, « ✨ Nouveau » s'il y en a)
   const dire = (t, erreur = false) => { $("boutiqueMsg").textContent = t; $("boutiqueMsg").classList.toggle("erreur", erreur); };
 
   // Les achats enregistrés sur le serveur font foi : on les recopie dans la fiche.
@@ -90,7 +92,7 @@ export function installerBoutique(ctx) {
       : `<button class="petit" data-acheter="${x.id}">🪙 ${prix}</button>`;
     return `<div class="article ${x.rarete}">
       ${estBijou(x) ? `<div class="ap ap-bijou" role="button" tabindex="0" aria-pressed="false" aria-label="Voir sur ta main">${apercuBijou(x, P.av)}</div>` : `<div class="ap">${apercu(x, P.av)}</div>`}
-      <div class="art-nom">${esc(x.nom)}</div>
+      ${estNouveau(x) ? `<div class="art-nouveau">Nouveau</div>` : ""}<div class="art-nom">${esc(x.nom)}</div>
       <div class="art-rarete">${RARETES[x.rarete].nom}${prixVitrine ? ` · <s>${x.prix}</s> −30 %` : ""}</div>
       ${bouton}</div>`;
   }
@@ -107,7 +109,7 @@ export function installerBoutique(ctx) {
     if (sousListe.length && !sousListe.some(([t]) => t === sous)) sous = sousListe[0][0];
     $("boutiqueSous").hidden = !sousListe.length;
     $("boutiqueSous").innerHTML = sousListe.map(([t, nom]) => `<button data-sous="${t}" aria-pressed="${t === sous}">${nom}</button>`).join("");
-    $("boutiqueArticles").innerHTML = visibles.filter(x => !sousListe.length || x.type === sous).map(x => carte(x)).join("");
+    $("boutiqueArticles").innerHTML = visibles.filter(x => !sousListe.length || sousCategorie(x) === sous).map(x => carte(x)).join("");
     animerRoutines();
   }
   // Le solde épinglé en haut de l'écran, dès qu'on a fait défiler la boutique (le solde du haut de page n'est plus visible).
