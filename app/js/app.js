@@ -3458,6 +3458,7 @@ compteUI = installerCompte({
   sauverLocal,
   rafraichir: () => { afficherNomFiche(); rafraichirAvatars(); majPseudo(); },
   ouvrirFiche: () => aller("viewProfile"),
+  ficheNeuve: () => normaliserProfil({}),
   remplacerP: fiche => {
     P = normaliserProfil(fiche); sauverLocal(); C = P.carriere || null;
     if (assurerSurnom()) sauverP();
