@@ -31,6 +31,9 @@ export const ARTICLES = [
   a("gantMotif", "camouflage", "Gant camouflage", "rare"), a("gantMotif", "carbone", "Gant carbone", "rare"),
   // (12 novembre, demande du porteur du projet)
   a("gantMotif", "vache", "Gant vache", "rare"), a("gantMotif", "girafe", "Gant girafe", "rare"), a("gantMotif", "leopard", "Gant léopard", "rare"),
+  // (12 décembre, demande du porteur du projet) un seul motif, en grand, au milieu de la main
+  a("gantMotif", "grand_coeur", "Gant grand cœur", "rare"), a("gantMotif", "grand_etoile", "Gant grande étoile", "rare"),
+  a("gantMotif", "grand_pierre", "Gant grande pierre", "rare"), a("gantMotif", "grand_feuille", "Gant grande feuille", "rare"), a("gantMotif", "grand_ciseaux", "Gant grands ciseaux", "rare"),
   a("fond", "roland", "Fond terre de Roland", "rare"), a("fond", "londres", "Fond gazon de Londres", "rare"),
   a("fond", "neon", "Fond néon", "epique"), a("fond", "coucher", "Fond coucher de soleil", "epique"), a("fond", "stade", "Fond stade de nuit", "epique"),
   a("fond", "galaxie", "Fond galaxie", "legendaire"),

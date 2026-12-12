@@ -6,8 +6,12 @@ Appli : https://handslam.fr/ · version de test : https://handslam.fr/preview/ �
 l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie inconnue restante : des groupes qui ne connaissent pas
 le porteur du projet jouent-ils entre eux dans la durée ?
 
-**Où on en est (11 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
-- **Deux retouches de l'appli (11 décembre, demandes du porteur du projet ; version de test, à fusionner)** : (1) quand l'arbitre
+**Où on en est (12 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Gants à grand motif (12 décembre, demande du porteur du projet ; version de test)** : cinq motifs de gant à la boutique,
+  un seul grand dessin au milieu de la main (grand cœur, grande étoile, grande pierre, grande feuille, grands ciseaux), 800 jetons,
+  couleur du motif au choix comme les autres. **Étape SQL 97** (`supabase/etape-97-grands-motifs.sql`) à lancer par lui, sinon le
+  serveur refuse de les vendre.
+- **Deux retouches de l'appli (11 décembre, demandes du porteur du projet ; fusionnées le 11 au soir)** : (1) quand l'arbitre
   demande le silence, **le jeu n'est plus arrêté** (plus de « 🤫 Jeu arrêté », ça hachait le jeu) : il parle pendant que le jeu
   continue, comme en duel ; (2) **les surnoms sont cachés partout** (section « Mon surnom » de la fiche, présentation du match,
   annonces de surnoms débloqués par les rangs et les trophées), sans rien effacer des profils (réversible). Le choix « il / elle »
