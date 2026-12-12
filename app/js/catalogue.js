@@ -74,6 +74,16 @@ export const ARTICLES = [
   ...[["shadow", "rare"], ["pianiste", "rare"], ["claque", "rare"], ["trois", "rare"], ["craquer", "rare"], ["vague", "rare"], ["montre", "rare"],
     ["viens", "epique"], ["chut", "epique"]].map(([k, r]) => a("routine", k, ROUTINES[k].nom, r, "routine", "routines")),
 ];
+// (12 décembre, demande du porteur du projet) Les nouveautés de la boutique : la mention « Nouveau » et l'onglet « ✨ Nouveau »
+// pendant 15 jours (jusqu'au jour indiqué, inclus), puis l'article rejoint sa sous-catégorie habituelle.
+const NOUVEAUX = [[/^gantMotif:grand_/, "2026-12-27"]];
+ARTICLES.forEach(x => { const n = NOUVEAUX.find(([re]) => re.test(x.id)); if (n) x.nouveau = n[1]; });
+const jourLocal = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+export const estNouveau = (x, d = new Date()) => !!x?.nouveau && jourLocal(d) <= x.nouveau;
+// La sous-catégorie d'un article de la Main (les onglets sous « 🧤 Main ») : les nouveautés à part, les motifs en trois familles.
+const PELAGES = new Set(["tigre", "zebre", "vache", "girafe", "leopard", "dalmatien"]);
+export const sousCategorie = (x, d = new Date()) => estNouveau(x, d) ? "nouveau"
+  : x.type !== "gantMotif" ? x.type : x.cle.startsWith("grand_") ? "grandMotif" : PELAGES.has(x.cle) ? "pelage" : "gantMotif";
 // Les cadeaux du calendrier de l'Avent (24 novembre ; avent.js) : pas en vente, gagnés en ouvrant les cases (le serveur les
 // enregistre comme des achats à 0 jeton : supabase/etape-89-calendrier-avent.sql).
 const cadeau = (type, cle, nom) => ({ id: `${type}:${cle}`, type, cle, nom, avent: true });

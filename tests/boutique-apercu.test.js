@@ -56,6 +56,19 @@ test("la Main de la boutique se range en sous-catégories, dans l'ordre de la ma
   const { SOUS_CATEGORIES, sousCategoriesPresentes } = await import("../app/js/ecran-boutique.js");
   const { ARTICLES } = await import("../app/js/catalogue.js");
   const main = ARTICLES.filter(x => x.categorie === "avatar");
-  assert.ok(main.every(x => SOUS_CATEGORIES.some(([t]) => t === x.type)), "chaque article de la Main a sa sous-catégorie");
+  const { sousCategorie } = await import("../app/js/catalogue.js");
+  for (const d of [new Date(2026, 11, 13), new Date(2027, 0, 15)])
+    assert.ok(main.every(x => SOUS_CATEGORIES.some(([t]) => t === sousCategorie(x, d))), "chaque article de la Main a sa sous-catégorie");
   assert.deepEqual(sousCategoriesPresentes([{ type: "bague" }, { type: "gant" }]).map(([t]) => t), ["gant", "bague"]);
+});
+
+// (12 décembre, demande du porteur du projet) Les gants à grand motif : « Nouveau » pendant 15 jours, puis « Grands motifs ».
+test("les nouveautés de la boutique : l'onglet « Nouveau » pendant 15 jours, puis leur sous-catégorie", async () => {
+  const { articleDe, estNouveau, sousCategorie } = await import("../app/js/catalogue.js");
+  const chat = articleDe("gantMotif", "grand_chat"), vache = articleDe("gantMotif", "vache"), damier = articleDe("gantMotif", "damier");
+  assert.equal(estNouveau(chat, new Date(2026, 11, 27, 23)), true);
+  assert.equal(sousCategorie(chat, new Date(2026, 11, 13)), "nouveau");
+  assert.equal(sousCategorie(chat, new Date(2026, 11, 28)), "grandMotif");
+  assert.equal(estNouveau(damier, new Date(2026, 11, 13)), false);
+  assert.deepEqual([sousCategorie(vache), sousCategorie(damier)], ["pelage", "gantMotif"]);
 });
