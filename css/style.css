@@ -820,6 +820,9 @@ a.btn { display: block; box-sizing: border-box; text-decoration: none; text-alig
 .article .ap-bijou:focus-visible { outline: 2px solid var(--me); outline-offset: 3px; }
 .art-nom { font-weight: 600; font-size: .85rem; line-height: 1.2; min-height: 2.4em; display: flex; align-items: center; }
 .art-rarete { font-size: .72rem; color: var(--muted); }
+/* (12 décembre) la mention « Nouveau », 15 jours après l'arrivée d'un article */
+.article { position: relative; }
+.art-nouveau { position: absolute; top: 6px; right: 6px; padding: 2px 7px; border-radius: 999px; background: #FFD34D; color: #1E2024; font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .3px; }
 .article .petit { margin-top: 4px; }
 .ap-cri { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 1rem; line-height: 1.05; color: var(--me); }
 .ap-celeb { font-size: 1.5rem; letter-spacing: 2px; }
