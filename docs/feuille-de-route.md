@@ -7,8 +7,9 @@ l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie
 le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (12 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
-- **Gants à grand motif (12 décembre, demande du porteur du projet ; version de test)** : cinq motifs de gant à la boutique,
-  un seul grand dessin au milieu de la main (grand cœur, grande étoile, grande pierre, grande feuille, grands ciseaux), 800 jetons,
+- **Gants à grand motif (12 décembre, demande du porteur du projet ; version de test)** : onze motifs de gant à la boutique,
+  un seul grand dessin sur le dos de la main, sans déborder sur les doigts (grand cœur, grande étoile, pierre ✊, feuille ✋ sans
+  pouce, ciseaux ✌️, tête de chat, tête de chien, smiley à lunettes, couronne, flamme, éclair), 800 jetons, blanc par défaut,
   couleur du motif au choix comme les autres. **Étape SQL 97** (`supabase/etape-97-grands-motifs.sql`) à lancer par lui, sinon le
   serveur refuse de les vendre.
 - **Deux retouches de l'appli (11 décembre, demandes du porteur du projet ; fusionnées le 11 au soir)** : (1) quand l'arbitre

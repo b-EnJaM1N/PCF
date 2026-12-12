@@ -547,8 +547,8 @@ en ligne compte toujours les siens.
 
 1. Même manipulation que d'habitude avec [`etape-97-grands-motifs.sql`](etape-97-grands-motifs.sql), **après** l'étape 96
    (version brute : https://raw.githubusercontent.com/b-EnJaM1N/PCF/main/supabase/etape-97-grands-motifs.sql).
-   Cinq motifs de gant de plus à la boutique (grand cœur, grande étoile, grande pierre, grande feuille, grands ciseaux),
-   800 jetons chacun. Sans cette étape, le serveur refuse de les vendre.
+   Onze motifs de gant de plus à la boutique (grand cœur, grande étoile, grande pierre, grande feuille, grands ciseaux, tête de
+   chat, tête de chien, smiley à lunettes, couronne, flamme, éclair), 800 jetons chacun. Sans cette étape, le serveur refuse de les vendre.
 
 ## 1 nonagies sex. Le Challenge de Noël (étape 96)
 

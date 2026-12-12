@@ -33,7 +33,9 @@ create or replace function public._catalogue() returns table (id text, prix int)
          ('poignet:dalmatien', 800), ('gantMotif:dalmatien', 800),
          ('camp:guirlande_or', 300), ('camp:cadeaux', 500),
          ('gantMotif:grand_coeur', 800), ('gantMotif:grand_etoile', 800), ('gantMotif:grand_pierre', 800),
-         ('gantMotif:grand_feuille', 800), ('gantMotif:grand_ciseaux', 800)
+         ('gantMotif:grand_feuille', 800), ('gantMotif:grand_ciseaux', 800),
+         ('gantMotif:grand_chat', 800), ('gantMotif:grand_chien', 800), ('gantMotif:grand_lunettes', 800),
+         ('gantMotif:grand_couronne', 800), ('gantMotif:grand_flamme', 800), ('gantMotif:grand_eclair', 800)
 $$;
 
 revoke all on function public._catalogue() from public, anon, authenticated;
