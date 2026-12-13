@@ -6,7 +6,14 @@ Appli : https://handslam.fr/ · version de test : https://handslam.fr/preview/ �
 l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie inconnue restante : des groupes qui ne connaissent pas
 le porteur du projet jouent-ils entre eux dans la durée ?
 
-**Où on en est (12 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+**Où on en est (13 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Anglais préparé à l'avance (13 décembre, décision du porteur du projet ; exception à la règle « pas de nouvelles
+  fonctionnalités »)** : **quelques jours après la sortie sur le Play Store** (appli acceptée et stable), mettre en place un
+  système de langue (chaque texte passe par un dictionnaire français / anglais) puis traduire les menus et les écrans par petits
+  lots (accueil et menu Jouer, écran de match, Ma fiche…), chaque lot vérifié par le robot de matchs. **Dans la version
+  officielle, mais caché** : l'anglais ne s'active que par un lien spécial (par exemple `?langue=en`) ou un réglage caché ;
+  pas seulement sur la version de test (elle repart de `main` à chaque fusion). Les commentaires et les voix (environ 1 750
+  phrases, réenregistrement payant) attendent la décision de début janvier ; en mode anglais, commentateurs coupés en attendant.
 - **Bande-annonce « L'arène » pour la sortie sur le Play Store (12 décembre, idée du porteur du projet)** : deux personnages,
   Alex et Léa, qui se préparent à un combat (attente sous l'arène, flash-back sur leurs échecs, préparation, entrée dans l'arène,
   face-à-face, **sans vainqueur**), sur l'hymne. Ouverture sur la citation de Mike Tyson (« Tout le monde a un plan, jusqu'à ce
@@ -15,7 +22,7 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   **« Entre dans l'arène »** et « Installe HandSlam sur le Play Store » (handslam.fr ira dans la description et la bio, pour
   l'iPhone). Pas de voix off. Plans humains faits par le porteur du projet avec un outil de vidéo par IA (abonnement d'un mois
   sans engagement, **à résilier avant le renouvellement**) ; montage par Claude. **Où on en est (12 décembre)** : version courte
-  de 50 s (v10, d'après la v9 validée) et **version longue** de 1 min 11 (longue v4) qui continue sur la fin de l'hymne avec de
+  de 50 s (v11 : sans cloche, DOUTE puis HUMILITÉ, tableau du vestiaire à 3-11, COURAGE 2 s sur Léa ; passage Alex et Léa validé, on n'y touche plus) et **version longue** de 1 min 11 (longue v5, et un essai « téléphone » : l'appli dans un téléphone sur fond d'arène floue, avec « DÉFIE TES POTES », « LIS TON ADVERSAIRE », « SMASH ! ») qui continue sur la fin de l'hymne avec de
   vraies images de l'appli (duel officiel, coups, smash, main en feu, puis 14-14 « Point décisif » et coupure avant le dernier
   coup ; voix de l'arbitre « Point décisif »). À faire : remplacer les plans 1 et 2 par leur version haute qualité (lien Google
   Drive), puis validation finale des deux versions. Les fichiers de montage sont dans le dossier de travail de la session.
