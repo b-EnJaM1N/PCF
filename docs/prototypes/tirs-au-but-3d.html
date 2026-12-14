@@ -1230,7 +1230,8 @@ async function demarrer() {
     const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
     const SU = await import('three/addons/utils/SkeletonUtils.js');
     const gltf = await new GLTFLoader().loadAsync(new URL('joueur.glb', location.href).href);
-    modele = { gltf, SU, clip: (n) => gltf.animations.find((a) => a.name === n) };
+    let peau = null; gltf.scene.traverse((o) => { if (o.material?.name === 'MI_Superhero_Male') peau = o.material.map; });
+    modele = { gltf, SU, peau, clip: (n) => gltf.animations.find((a) => a.name === n) };
   } catch (e) { console.warn('Modèle de joueur indisponible : figurines gardées', e); }
 
   const MOTIF_N = { uni: 0, rayures: 1, cerceaux: 2, moitie: 3, echarpe: 4, damier: 5, manches: 6, chevron: 7 };
@@ -1239,26 +1240,25 @@ async function demarrer() {
     const [c, g] = toile(512, 512);
     const police = (t) => `800 ${t}px "Barlow Condensed", "Arial Narrow", sans-serif`;
     g.textAlign = 'center'; g.lineJoin = 'round'; g.strokeStyle = 'rgba(0,0,0,.45)'; g.fillStyle = m.c3;
-    g.font = police(nom.length > 9 ? 62 : 78); g.lineWidth = 8; g.strokeText(nom, 256, 92); g.fillText(nom, 256, 92);
+    g.font = police(nom.length > 9 ? 74 : 96); g.lineWidth = 9; g.strokeText(nom, 256, 100); g.fillText(nom, 256, 100);
     g.font = police(300); g.lineWidth = 14; g.strokeText(String(m.num), 256, 400); g.fillText(String(m.num), 256, 400);
     return texture(c);
   }
-  /* La tenue est peinte sur le corps selon la hauteur (pose de référence, bras écartés, 1,83 m) : maillot, short,
-     chaussettes, chaussures, peau, cheveux ; motif du maillot, nom et numéro dans le dos. */
+  /* La tenue est peinte sur le corps selon la position (pose de référence, bras écartés, 1,81 m) : maillot, short,
+     chaussettes, chaussures ; la peau et le visage viennent de la texture du modèle, teintés selon le joueur. */
   const KIT = `
-    vec3 P = vBind; float ax = abs(P.x); vec3 col = uPeau; float rug = .6;
-    if (ax > .19 && P.y > 1.27) {
-      float manche = uGardien > .5 ? .64 : .36;
+    vec3 P = vBind; float ax = abs(P.x); vec3 peau = clamp(diffuseColor.rgb * uPeau / vec3(.80, .58, .45), 0., 1.);
+    vec3 col = peau; float rug = .6;
+    if (ax > .2 && P.y > 1.3) {
+      float manche = uGardien > .5 ? .68 : .36;
       if (ax < manche) { col = uMotif == 6. ? uC2 : uC1; rug = .75; }
-      if (uGardien > .5 && ax > .67) col = vec3(.9, .92, .95);
-      if (uGardien > .5 && ax > .63 && ax < .67) col = uC2;
-    } else if (P.y > 1.56) {
-      if (P.y > 1.72 || (P.z < -.015 && P.y > 1.6) || (P.y > 1.68 && P.z < .06)) col = uCheveux;
-      if (P.z > .07 && abs(ax - .036) < .013 && abs(P.y - 1.685) < .009) col = vec3(.06);
-      if (P.z > .07 && abs(ax - .036) < .02 && abs(P.y - 1.71) < .004) col = uCheveux;
-    } else if (P.y > 1.47 && ax < .072) {
-      col = uPeau;
-    } else if (P.y > .93) {
+      if (uGardien > .5 && ax > .69) col = vec3(.9, .92, .95);
+      if (uGardien > .5 && ax > .65 && ax < .69) col = uC2;
+    } else if (P.y > 1.6) {
+      if (P.y > 1.765 || (P.z < -.035 && P.y > 1.62) || (P.y > 1.71 && P.z < .075 && ax > .02) || (ax > .078 && P.y > 1.66 && P.z < .03)) col = uCheveux;
+    } else if (P.y > 1.5 && length(vec2(P.x, P.z + .035)) < .078) {
+      col = peau;
+    } else if (P.y > .97) {
       col = uC1; rug = .75;
       if (uMotif == 1.) col = mod(floor(P.x * 13. + .5), 2.) > .5 ? uC2 : uC1;
       else if (uMotif == 2.) col = mod(floor(P.y * 8.5), 2.) > .5 ? uC2 : uC1;
@@ -1266,15 +1266,15 @@ async function demarrer() {
       else if (uMotif == 4.) col = abs(P.x + (P.y - 1.2) * .9) < .07 ? uC2 : uC1;
       else if (uMotif == 5.) col = mod(floor(P.x * 11.) + floor(P.y * 11.), 2.) > .5 ? uC2 : uC1;
       else if (uMotif == 7.) col = abs(P.y - (1.32 - ax * .9)) < .045 ? uC2 : uC1;
-      if (P.y > 1.45 && ax < .095) col = uC2;
+      if (P.y > 1.46 && length(vec2(P.x, P.z + .035)) < .1) col = uC2;
       if (P.z < 0. && ax < .2) {
-        vec2 uv = vec2(.5 - P.x / .36, (P.y - .98) / .46);
+        vec2 uv = vec2(.5 - P.x / .34, (P.y - 1.03) / .44);
         if (uv.x > 0. && uv.x < 1. && uv.y > 0. && uv.y < 1.) { vec4 t = texture2D(uDos, uv); col = mix(col, t.rgb, t.a); }
       }
-      if (P.y < .99) col *= .8;
-    } else if (P.y > .63) { col = uShort; rug = .7; if (ax > .17 && ax < .19) col = uC2; }
-    else if (P.y > .5) col = uPeau;
-    else if (P.y > .13) { col = P.y > .45 ? uC1 : uC2; rug = .85; }
+      if (P.y < 1.) col *= .82;
+    } else if (P.y > .64) { col = uShort; rug = .7; if (ax > .175 && ax < .2 && P.y > .7) col = uC2; }
+    else if (P.y > .48) col = peau;
+    else if (P.y > .115) { col = P.y > .43 ? uC1 : uC2; rug = .85; }
     else { col = vec3(.03); rug = .35; if (P.y > .05 && P.y < .07) col = uC3; }
     diffuseColor.rgb = col;`;
   function materiauTenue(j, gardien) {
@@ -1285,7 +1285,7 @@ async function demarrer() {
       uShort: { value: new T.Color(m.c1 === '#111827' ? '#f1f3f6' : '#151b26') },
       uMotif: { value: MOTIF_N[m.motif] ?? 0 }, uGardien: { value: gardien ? 1 : 0 }, uDos: { value: textureDos(j) },
     };
-    const mt = new T.MeshStandardMaterial({ roughness: .68, metalness: 0 });
+    const mt = new T.MeshStandardMaterial({ roughness: .68, metalness: 0, map: modele.peau });
     mt.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, u);
       sh.vertexShader = 'varying vec3 vBind;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvBind = position;');
@@ -1298,7 +1298,13 @@ async function demarrer() {
   function joueurModele(j, gardien) {
     const racine = new T.Group(), corps = modele.SU.clone(modele.gltf.scene);
     const mt = materiauTenue(j, gardien);
-    corps.traverse((o) => { if (o.isMesh) { o.material = mt; o.castShadow = true; o.frustumCulled = false; } });
+    const sourcils = new T.MeshStandardMaterial({ color: TAB.apparence(j).cheveux, roughness: .9 });
+    corps.traverse((o) => {
+      if (!o.isMesh) return;
+      o.frustumCulled = false;
+      if (o.material.name === 'MI_Superhero_Male') { o.material = mt; o.castShadow = true; }
+      else if (o.material.name === 'MI_Hair_1') o.material = sourcils;
+    });
     racine.add(corps);
     const os = {}; corps.traverse((o) => { if (o.isBone) os[o.name] = o; });
     const mixer = new T.AnimationMixer(corps), actions = {};
@@ -1453,11 +1459,11 @@ async function demarrer() {
       tireur.mixer.update(dt); gardien.mixer.update(dt);
       if (tireur.frappe !== undefined) { // jambe droite : armer puis frapper
         const f = tireur.frappe, a = f < 1 ? -.9 + f * 2.2 : 1.3 - (f - 1) * .6;
-        plierOs(tireur.os['DEF-thigh.R'], a); plierOs(tireur.os['DEF-shin.R'], f < 1 ? 1.2 * (1 - f) : 0);
+        plierOs(tireur.os.thigh_r, a); plierOs(tireur.os.calf_r, f < 1 ? 1.2 * (1 - f) : 0);
       }
       if (gardien.plonge && gardien.plonge.cote !== 0) { // bras tendus au-dessus de la tête
         const e = gardien.plonge.e;
-        plierOs(gardien.os['DEF-upper_arm.L'], -2.4 * e); plierOs(gardien.os['DEF-upper_arm.R'], -2.4 * e);
+        plierOs(gardien.os.upperarm_l, -2.4 * e); plierOs(gardien.os.upperarm_r, -2.4 * e);
       }
     } else if (mode === 'attente' && gardien) { poseGardienPret(gardien, temps); poseDebout(tireur); tireur.bassin.position.y = .95 + Math.sin(temps * 2) * .006; }
     if (fete > 0) { fete = Math.max(0, fete - dt * .35); placerFoule(Math.min(1, fete * 2), temps); if (fete === 0) placerFoule(0, 0); }
