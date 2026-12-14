@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tirs au but</title>
+<meta name="claude:search" content="Jeu de séance de tirs au but en duel : on choisit où tirer (gauche, milieu, droite), puis où plonger comme gardien, cinq tirs chacun puis mort subite. On joue contre l'ordinateur ou contre un ami, chacun son tour, en s'envoyant un code. Terrain de football dessiné, maillots à personnaliser (couleurs, motif, numéro, nom).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap">
+<style>
+/* Prototype « Tirs au but » : jeu à part, inspiré de HandSlam (voir docs/tirs-au-but.md). Thème nuit de stade, assumé dans les deux modes. */
+:root {
+  --nuit: #0d1b2a; --nuit2: #13283d; --herbe: #2f8f46; --herbe2: #277c3c; --blanc: #f5f7fa; --or: #ffc83d;
+  --but: #4fd17f; --rate: #ff5d5d; --doux: #9fb3c8; --panneau: rgba(255,255,255,.07);
+  --titre: "Barlow Condensed", "Arial Narrow", sans-serif; --texte: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  background: radial-gradient(120% 70% at 50% 0%, var(--nuit2), var(--nuit) 70%); color: var(--blanc);
+  font: 16px/1.45 var(--texte); -webkit-tap-highlight-color: transparent; overflow-x: clip;
+}
+.ecran {
+  min-height: 100%; max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px;
+  padding: max(12px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+h1, h2 { font-family: var(--titre); font-weight: 800; line-height: 1.05; margin: 0; }
+h1 { font-size: 46px; letter-spacing: .01em; }
+h1 small { display: block; font-size: 17px; font-weight: 700; color: var(--or); letter-spacing: .04em; }
+h2 { font-size: 30px; }
+p { margin: 0; }
+.doux { color: var(--doux); font-size: 15px; }
+button, .bouton {
+  font: 700 19px/1.1 var(--titre); letter-spacing: .02em; color: var(--nuit); background: var(--or); border: 0; border-radius: 14px;
+  min-height: 52px; padding: 12px 18px; cursor: pointer; width: 100%;
+}
+button.second { background: var(--panneau); color: var(--blanc); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.18); }
+button.petit { width: auto; min-height: 44px; font-size: 16px; padding: 8px 14px; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
+button:disabled { opacity: .45; cursor: default; }
+.ligne { display: flex; gap: 10px; align-items: center; }
+.ligne > * { flex: 1; }
+.haut { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.haut button { flex: none; }
+
+/* Accueil */
+.affiche { display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 210px; position: relative; }
+.affiche .pers { width: 120px; }
+.affiche .pers:last-child { transform: scaleX(-1); }
+.affiche::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: 0; height: 14px; border-radius: 50%; background: rgba(0,0,0,.35); z-index: -1; }
+.liste { display: flex; flex-direction: column; gap: 8px; }
+.duel {
+  display: flex; gap: 12px; align-items: center; background: var(--panneau); border-radius: 14px; padding: 10px 12px;
+}
+.duel .mini { width: 42px; flex: none; }
+.duel div.infos { flex: 1; }
+.duel b { display: block; font-family: var(--titre); font-size: 19px; }
+.duel span { font-size: 14px; color: var(--doux); }
+
+/* Maillot */
+.vitrine { display: flex; justify-content: center; gap: 18px; }
+.vitrine figure { margin: 0; width: 42%; max-width: 170px; text-align: center; }
+.vitrine figcaption { font-size: 13px; color: var(--doux); }
+label.champ { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+input[type=text], input[type=number], textarea {
+  font: 16px var(--texte); color: var(--blanc); background: rgba(0,0,0,.25); border: 1.5px solid rgba(255,255,255,.2);
+  border-radius: 12px; padding: 12px; min-height: 48px; width: 100%;
+}
+textarea { min-height: 96px; resize: vertical; }
+.choix { display: flex; flex-wrap: wrap; gap: 8px; }
+.choix button {
+  width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(255,255,255,.25);
+}
+.choix button[aria-pressed=true] { box-shadow: 0 0 0 3px var(--nuit), 0 0 0 6px var(--or); }
+.motifs button { width: 64px; height: 64px; border-radius: 12px; background: var(--panneau); }
+.motifs svg { width: 100%; height: 100%; }
+fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+
+/* Match */
+.tableau {
+  display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 8px; align-items: center;
+  background: rgba(0,0,0,.3); border-radius: 14px; padding: 8px 10px;
+}
+.equipe { display: flex; flex-direction: column; gap: 3px; }
+.equipe:last-child { align-items: flex-end; text-align: right; }
+.equipe b { font-family: var(--titre); font-size: 18px; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.points { display: flex; gap: 3px; flex-wrap: wrap; }
+.points i { width: 13px; height: 13px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); }
+.points i.b { background: var(--but); box-shadow: none; }
+.points i.r { background: var(--rate); box-shadow: none; }
+.score { font: 800 34px/1 var(--titre); font-variant-numeric: tabular-nums; }
+.consigne { text-align: center; font: 700 22px/1.15 var(--titre); min-height: 26px; }
+.consigne small { display: block; font: 15px var(--texte); color: var(--doux); }
+
+.scene {
+  position: relative; width: 100%; aspect-ratio: 3 / 3.7; border-radius: 16px; overflow: hidden; isolation: isolate;
+  background: repeating-linear-gradient(180deg, var(--herbe) 0 8%, var(--herbe2) 8% 16%);
+}
+.tribune {
+  position: absolute; inset: 0 0 auto 0; height: 22%;
+  background:
+    radial-gradient(circle at 25% 40%, #e85a5a 0 2px, transparent 3px) 0 0 / 14px 12px,
+    radial-gradient(circle at 70% 60%, #f2d14b 0 2px, transparent 3px) 0 0 / 17px 11px,
+    radial-gradient(circle at 50% 50%, #6fb7ff 0 2px, transparent 3px) 0 0 / 11px 13px,
+    linear-gradient(#1b2433, #2a3446);
+}
+.tribune::after { content: ""; position: absolute; inset: auto 0 0 0; height: 18%; background: #e9eef4; opacity: .9; }
+.scene .surface { position: absolute; left: 4%; right: 4%; top: 50%; height: 28%; border: 3px solid rgba(255,255,255,.75); border-top: 0; clip-path: none; }
+.scene .ligne-but { position: absolute; left: 0; right: 0; top: 50%; height: 3px; background: rgba(255,255,255,.8); }
+.scene .point-pen { position: absolute; left: 49%; top: 73%; width: 2%; height: 1.2%; border-radius: 50%; background: #fff; }
+.cage {
+  position: absolute; left: 12%; width: 76%; top: 24%; height: 26%;
+  border: 6px solid #fff; border-bottom: 0; border-radius: 3px 3px 0 0;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.22) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.22) 0 1px, transparent 1px 9px), rgba(0,0,0,.18);
+}
+.cage.secoue { animation: filet .5s ease-out; }
+@keyframes filet { 30% { transform: scale(1.02, 1.04); } }
+.zones { position: absolute; inset: 0; display: flex; z-index: 5; }
+.zones button {
+  flex: 1; height: 100%; min-height: 0; border-radius: 0; background: transparent; color: var(--blanc); padding: 4px;
+  display: flex; align-items: flex-end; justify-content: center; font-size: 15px; opacity: 0; transition: opacity .2s, background .2s;
+}
+.zones.actives button { opacity: 1; }
+.zones.actives button + button { box-shadow: inset 2px 0 0 rgba(255,255,255,.35); }
+.zones.actives button:hover, .zones.actives button:focus-visible { background: rgba(255,200,61,.28); outline: none; }
+.zones.actives button span { background: rgba(0,0,0,.55); border-radius: 8px; padding: 3px 8px; }
+.zones:not(.actives) { pointer-events: none; }
+.zones.attention { animation: appel 1.2s ease-in-out infinite; }
+@keyframes appel { 50% { filter: brightness(1.35); } }
+.gardien { position: absolute; left: 39%; width: 22%; bottom: 50%; transform-origin: 50% 85%; transition: transform .45s cubic-bezier(.2,.8,.3,1); z-index: 3; }
+.tireur { position: absolute; left: 9%; width: 28%; top: 60%; transition: transform .5s ease-in; z-index: 4; }
+.ballon {
+  position: absolute; left: 46.5%; top: 69.5%; width: 7%; aspect-ratio: 1; z-index: 6;
+  transition: left .5s cubic-bezier(.25,.7,.4,1), top .5s cubic-bezier(.25,.7,.4,1), width .5s;
+}
+.ballon svg, .gardien svg, .tireur svg, .pers svg, .mini svg { display: block; width: 100%; height: auto; overflow: visible; }
+.annonce {
+  position: absolute; left: 0; right: 0; top: 56%; text-align: center; z-index: 8; pointer-events: none;
+  font: 800 64px/1 var(--titre); letter-spacing: .02em; text-shadow: 0 4px 0 rgba(0,0,0,.45);
+  transform: scale(.4); opacity: 0; transition: transform .25s cubic-bezier(.3,1.6,.5,1), opacity .2s;
+}
+.annonce.vue { transform: scale(1); opacity: 1; }
+.annonce.b { color: var(--but); }
+.annonce.r { color: var(--rate); }
+.annonce.o { color: var(--or); font-size: 44px; }
+.bandeau { background: var(--panneau); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.code { font: 600 13px/1.35 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; background: rgba(0,0,0,.3); border-radius: 10px; padding: 10px; user-select: all; -webkit-user-select: all; }
+.fin { text-align: center; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.fin .score { font-size: 56px; }
+
+.boite { position: fixed; inset: 0; background: rgba(5,12,20,.75); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 20; }
+.boite > div { background: var(--nuit2); border-radius: 18px; padding: 18px; max-width: 460px; width: 100%; display: flex; flex-direction: column; gap: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gardien, .tireur, .ballon, .annonce { transition-duration: .01s !important; }
+  .cage.secoue, .zones.attention { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ACCUEIL -->
+<section class="ecran" id="accueil">
+  <div class="haut">
+    <h1>Tirs au but<small>Duel, nom provisoire</small></h1>
+    <button class="second petit" id="son" aria-pressed="true" aria-label="Son">🔊</button>
+  </div>
+  <div class="affiche" id="affiche" aria-hidden="true"></div>
+  <p class="doux" id="bonjour">Cinq tirs chacun, puis mort subite. Tu tires, puis tu gardes : à chaque tir, trois choix, gauche, milieu ou droite.</p>
+  <button id="b-ordi">Jouer contre l'ordi</button>
+  <div class="ligne">
+    <button class="second" id="b-defier">Défier un ami</button>
+    <button class="second" id="b-recu">J'ai reçu un code</button>
+  </div>
+  <button class="second" id="b-maillot">Mon maillot</button>
+  <div class="liste" id="mes-duels"></div>
+</section>
+
+<!-- MAILLOT -->
+<section class="ecran" id="atelier" hidden>
+  <div class="haut"><h2>Mon maillot</h2><button class="second petit" id="m-retour">‹ Retour</button></div>
+  <div class="vitrine">
+    <figure><div id="m-face"></div><figcaption>Devant</figcaption></figure>
+    <figure><div id="m-dos"></div><figcaption>Dos</figcaption></figure>
+  </div>
+  <label class="champ">Mon nom (au dos)<input type="text" id="m-nom" maxlength="12" autocomplete="nickname" placeholder="Ton nom"></label>
+  <label class="champ">Numéro<input type="number" id="m-num" min="1" max="99" inputmode="numeric"></label>
+  <fieldset><legend>Motif</legend><div class="choix motifs" id="m-motifs"></div></fieldset>
+  <fieldset><legend>Couleur principale</legend><div class="choix" id="m-c1"></div></fieldset>
+  <fieldset><legend>Seconde couleur</legend><div class="choix" id="m-c2"></div></fieldset>
+  <fieldset><legend>Couleur du nom et du numéro</legend><div class="choix" id="m-c3"></div></fieldset>
+  <button id="m-ok">C'est mon maillot</button>
+</section>
+
+<!-- MATCH -->
+<section class="ecran" id="match" hidden>
+  <div class="haut">
+    <button class="second petit" id="j-quitter">‹ Accueil</button>
+    <span class="doux" id="j-mode"></span>
+  </div>
+  <div class="tableau" id="tableau"></div>
+  <p class="consigne" id="consigne" aria-live="polite"></p>
+  <div class="scene" id="scene">
+    <div class="tribune"></div>
+    <div class="surface"></div><div class="ligne-but"></div><div class="point-pen"></div>
+    <div class="cage" id="cage">
+      <div class="zones" id="zones">
+        <button data-z="0"><span>Gauche</span></button>
+        <button data-z="1"><span>Milieu</span></button>
+        <button data-z="2"><span>Droite</span></button>
+      </div>
+    </div>
+    <div class="gardien" id="gardien"></div>
+    <div class="tireur" id="tireur"></div>
+    <div class="ballon" id="ballon"></div>
+    <div class="annonce" id="annonce"></div>
+  </div>
+  <div class="fin" id="fin" hidden></div>
+  <div class="bandeau" id="envoi" hidden></div>
+</section>
+
+<!-- BOÎTES -->
+<div class="boite" id="boite-recu" hidden role="dialog" aria-modal="true" aria-labelledby="r-titre">
+  <div>
+    <h2 id="r-titre">Coller le code reçu</h2>
+    <p class="doux">Colle ici le message ou le code que ton ami t'a envoyé.</p>
+    <textarea id="r-texte" placeholder="TAB1.…"></textarea>
+    <p class="doux" id="r-erreur" hidden style="color: var(--rate)"></p>
+    <div class="ligne"><button class="second" id="r-annuler">Annuler</button><button id="r-ok">Jouer</button></div>
+  </div>
+</div>
+
+<script>
+{
+/* ---------- Données ---------- */
+const COULEURS = ['#ffffff', '#111827', '#d62839', '#f26b21', '#ffc83d', '#2bb673', '#0f6e3a', '#3aa0ff', '#1d3fa6', '#6b2fa8', '#ff7eb6', '#8a5a2b', '#9aa5b1'];
+const MOTIFS = [
+  ['uni', 'Uni'], ['rayures', 'Rayures'], ['cerceaux', 'Cerceaux'], ['moitie', 'Moitié-moitié'],
+  ['echarpe', 'Écharpe'], ['damier', 'Damier'], ['manches', 'Manches'], ['chevron', 'Chevron'],
+];
+const ZONES = ['à gauche', 'au milieu', 'à droite'];
+/* Adversaires de l'ordi : un univers inventé, aucun vrai club ni joueur. */
+const RIVAUX = [
+  { nom: 'MOUSTIK', m: { c1: '#ffc83d', c2: '#111827', c3: '#111827', motif: 'rayures', num: 7 } },
+  { nom: 'GRANITE', m: { c1: '#9aa5b1', c2: '#d62839', c3: '#ffffff', motif: 'echarpe', num: 4 } },
+  { nom: 'PIVOINE', m: { c1: '#ff7eb6', c2: '#ffffff', c3: '#6b2fa8', motif: 'cerceaux', num: 10 } },
+  { nom: 'LE PHARE', m: { c1: '#1d3fa6', c2: '#ffffff', c3: '#ffffff', motif: 'chevron', num: 1 } },
+  { nom: 'CACTUS', m: { c1: '#0f6e3a', c2: '#ffc83d', c3: '#ffc83d', motif: 'damier', num: 9 } },
+  { nom: 'MANDARINE', m: { c1: '#f26b21', c2: '#111827', c3: '#ffffff', motif: 'manches', num: 11 } },
+];
+const PREFIXE = 'TAB1.';
+
+/* ---------- Sauvegarde sur le téléphone ---------- */
+const lire = (cle, defaut) => { try { const v = localStorage.getItem('tab-' + cle); return v ? JSON.parse(v) : defaut; } catch { return defaut; } };
+const ecrire = (cle, v) => { try { localStorage.setItem('tab-' + cle, JSON.stringify(v)); } catch { /* rien */ } };
+let moi = lire('moi', null);
+if (!moi) {
+  moi = { u: Math.random().toString(36).slice(2, 10), nom: '', m: { c1: '#3aa0ff', c2: '#ffffff', c3: '#ffffff', motif: 'rayures', num: 10 } };
+  ecrire('moi', moi);
+}
+let sonActif = lire('son', true);
+
+/* ---------- Petits outils ---------- */
+const $ = (id) => document.getElementById(id);
+const echap = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
+const hasard = (n) => Math.floor(Math.random() * n);
+const nomDe = (j) => (j && j.nom) || 'Joueur';
+const couleurSure = (c) => (/^#[0-9a-f]{6}$/i.test(c) ? c : '#ffffff');
+const maillotSur = (m) => ({
+  c1: couleurSure(m?.c1), c2: couleurSure(m?.c2), c3: couleurSure(m?.c3),
+  motif: MOTIFS.some(([k]) => k === m?.motif) ? m.motif : 'uni',
+  num: Math.min(99, Math.max(1, parseInt(m?.num, 10) || 1)),
+});
+let compteurId = 0;
+
+/* ---------- Dessins (SVG) ---------- */
+const CORPS = 'M30 10 L41 6 Q50 13 59 6 L70 10 L93 27 L83 42 L72 35 L72 95 L28 95 L28 35 L17 42 L7 27 Z';
+function motifSVG(m) {
+  const { c1, c2, motif } = m;
+  switch (motif) {
+    case 'rayures': return `<rect width="100" height="100" fill="${c1}"/>` + [22, 38, 54, 70].map((x) => `<rect x="${x}" width="8" height="100" fill="${c2}"/>`).join('');
+    case 'cerceaux': return `<rect width="100" height="100" fill="${c1}"/>` + [20, 44, 68].map((y) => `<rect y="${y}" width="100" height="12" fill="${c2}"/>`).join('');
+    case 'moitie': return `<rect width="50" height="100" fill="${c1}"/><rect x="50" width="50" height="100" fill="${c2}"/>`;
+    case 'echarpe': return `<rect width="100" height="100" fill="${c1}"/><polygon points="20,0 42,0 90,100 68,100" fill="${c2}"/>`;
+    case 'damier': return `<rect width="100" height="100" fill="${c1}"/>` + [...Array(25)].map((_, i) => ((Math.floor(i / 5) + i) % 2 ? `<rect x="${(i % 5) * 20}" y="${Math.floor(i / 5) * 20}" width="20" height="20" fill="${c2}"/>` : '')).join('');
+    case 'manches': return `<rect width="100" height="100" fill="${c1}"/><polygon points="0,0 33,0 30,36 0,50" fill="${c2}"/><polygon points="100,0 67,0 70,36 100,50" fill="${c2}"/>`;
+    case 'chevron': return `<rect width="100" height="100" fill="${c1}"/><polygon points="20,22 50,44 80,22 80,36 50,58 20,36" fill="${c2}"/>`;
+    default: return `<rect width="100" height="100" fill="${c1}"/>`;
+  }
+}
+/* Le maillot seul, dans un carré 100 × 100. */
+function maillotG(mBrut, { dos = false, nom = '' } = {}) {
+  const m = maillotSur(mBrut);
+  const id = 'mc' + (++compteurId);
+  const col = dos ? `<path d="M41 6 Q50 10 59 6" stroke="${m.c2}" stroke-width="3" fill="none"/>` : `<path d="M41 6 Q50 18 59 6" stroke="${m.c2}" stroke-width="3.5" fill="none"/>`;
+  const texte = dos
+    ? `<text x="50" y="30" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="${nom.length > 8 ? 8 : 10}" fill="${m.c3}" stroke="rgba(0,0,0,.25)" stroke-width=".4">${echap(nom.toUpperCase())}</text>
+       <text x="50" y="72" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="38" fill="${m.c3}" stroke="rgba(0,0,0,.3)" stroke-width=".8">${m.num}</text>`
+    : `<text x="61" y="34" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="11" fill="${m.c3}" stroke="rgba(0,0,0,.25)" stroke-width=".4">${m.num}</text>`;
+  return `<clipPath id="${id}"><path d="${CORPS}"/></clipPath>
+    <g clip-path="url(#${id})">${motifSVG(m)}</g>
+    <path d="${CORPS}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.5" stroke-linejoin="round"/>${col}${texte}`;
+}
+const svgMaillot = (m, opts) => `<svg viewBox="0 0 100 100" role="img" aria-label="Maillot">${maillotG(m, opts)}</svg>`;
+
+/* Un joueur entier (100 × 150) : de dos pour le tireur, de face pour le gardien. */
+function personnage(j, vue) {
+  const m = maillotSur(j?.m);
+  const peau = '#e0a777', cheveux = '#3a2a1e', short = m.c1 === '#111827' ? '#f5f7fa' : '#111827';
+  const tete = vue === 'dos'
+    ? `<circle cx="50" cy="15" r="12" fill="${peau}"/><path d="M38 15 A12 12 0 0 1 62 15 L62 20 Q50 25 38 20 Z" fill="${cheveux}"/>`
+    : `<circle cx="50" cy="15" r="12" fill="${peau}"/><path d="M38 13 A12 12 0 0 1 62 13 Q50 6 38 13 Z" fill="${cheveux}"/><circle cx="45.5" cy="16" r="1.6" fill="#1b1b1b"/><circle cx="54.5" cy="16" r="1.6" fill="#1b1b1b"/><path d="M46 21 Q50 23.5 54 21" stroke="#1b1b1b" stroke-width="1.3" fill="none"/>`;
+  const bras = vue === 'face'
+    ? `<path d="M18 46 L6 18" stroke="${peau}" stroke-width="7" stroke-linecap="round"/><path d="M82 46 L94 18" stroke="${peau}" stroke-width="7" stroke-linecap="round"/><circle cx="6" cy="15" r="7" fill="${m.c2}" stroke="rgba(0,0,0,.3)"/><circle cx="94" cy="15" r="7" fill="${m.c2}" stroke="rgba(0,0,0,.3)"/>`
+    : `<path d="M17 50 L12 70" stroke="${peau}" stroke-width="7" stroke-linecap="round"/><path d="M83 50 L88 70" stroke="${peau}" stroke-width="7" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 100 150" aria-hidden="true">
+    <ellipse cx="50" cy="146" rx="30" ry="4" fill="rgba(0,0,0,.25)"/>
+    <rect x="35" y="104" width="11" height="34" rx="4" fill="${peau}"/><rect x="54" y="104" width="11" height="34" rx="4" fill="${peau}"/>
+    <rect x="34" y="118" width="13" height="20" rx="3" fill="${m.c2}"/><rect x="53" y="118" width="13" height="20" rx="3" fill="${m.c2}"/>
+    <rect x="31" y="136" width="17" height="8" rx="4" fill="#111"/><rect x="52" y="136" width="17" height="8" rx="4" fill="#111"/>
+    <path d="M30 92 L70 92 L72 112 L52 112 L50 104 L48 112 L28 112 Z" fill="${short}"/>
+    ${bras}
+    <g transform="translate(0 24)">${maillotG(m, { dos: vue === 'dos', nom: nomDe(j) })}</g>
+    ${tete}
+  </svg>`;
+}
+const BALLON = `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#fff" stroke="#1b1b1b" stroke-width="1.5"/>
+  <polygon points="20,12 27.6,17.5 24.7,26.5 15.3,26.5 12.4,17.5" fill="#1b1b1b"/>
+  <path d="M20 12 V3 M27.6 17.5 L36 14 M24.7 26.5 L30 34 M15.3 26.5 L10 34 M12.4 17.5 L4 14" stroke="#1b1b1b" stroke-width="1.5"/></svg>`;
+
+/* ---------- Sons (synthétisés, aucun fichier) ---------- */
+let ac = null;
+function audio() { if (!sonActif) return null; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; } catch { return null; } }
+function bruit(duree, frequence, volume, montee = .02) {
+  const a = audio(); if (!a) return;
+  const n = a.sampleRate * duree, tampon = a.createBuffer(1, n, a.sampleRate), d = tampon.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  src.buffer = tampon; f.type = 'bandpass'; f.frequency.value = frequence; f.Q.value = .8;
+  g.gain.setValueAtTime(0, a.currentTime); g.gain.linearRampToValueAtTime(volume, a.currentTime + montee); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + duree);
+  src.connect(f).connect(g).connect(a.destination); src.start();
+}
+function sifflet() {
+  const a = audio(); if (!a) return;
+  const o = a.createOscillator(), v = a.createOscillator(), vg = a.createGain(), g = a.createGain();
+  o.frequency.value = 2600; v.frequency.value = 28; vg.gain.value = 120;
+  v.connect(vg).connect(o.frequency); g.gain.setValueAtTime(.0001, a.currentTime); g.gain.linearRampToValueAtTime(.08, a.currentTime + .03); g.gain.setValueAtTime(.08, a.currentTime + .35); g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + .45);
+  o.connect(g).connect(a.destination); o.start(); v.start(); o.stop(a.currentTime + .5); v.stop(a.currentTime + .5);
+}
+const frappe = () => bruit(.12, 900, .5, .005);
+const clameur = () => bruit(1.6, 700, .35, .25);
+const oh = () => bruit(.9, 350, .25, .15);
+const vibrer = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch { /* rien */ } };
+
+/* ---------- Règles ---------- */
+/* tirs : liste dans l'ordre ; le tir n° k est tiré par le joueur k % 2 (le 0 commence). s = zone du tir, d = zone du plongeon (null tant qu'inconnu). */
+function bilan(tirs) {
+  const buts = [0, 0], pris = [0, 0];
+  for (let k = 0; k < tirs.length; k++) {
+    const t = tirs[k]; if (t.d === null || t.d === undefined) break;
+    const j = k % 2; pris[j]++; if (t.s !== t.d) buts[j]++;
+  }
+  let gagnant = null;
+  if (pris[0] <= 5 && pris[1] <= 5) {
+    const reste = [5 - pris[0], 5 - pris[1]];
+    if (buts[0] > buts[1] + reste[1]) gagnant = 0;
+    else if (buts[1] > buts[0] + reste[0]) gagnant = 1;
+  } else if (pris[0] === pris[1] && buts[0] !== buts[1]) gagnant = buts[0] > buts[1] ? 0 : 1;
+  if (gagnant === null && pris[0] === 5 && pris[1] === 5 && buts[0] !== buts[1]) gagnant = buts[0] > buts[1] ? 0 : 1;
+  return { buts, pris, gagnant, fini: gagnant !== null };
+}
+
+/* ---------- Codes de duel (pour jouer chacun son tour, sans être connectés ensemble) ---------- */
+/* Le code est brouillé pour qu'on ne lise pas le tir de l'autre d'un coup d'œil (ce n'est pas un vrai secret : voir docs/tirs-au-but.md). */
+const CLE = 'tirsaubut-duel';
+function brouiller(octets) { return octets.map((o, i) => o ^ CLE.charCodeAt(i % CLE.length) ^ (i * 7 & 255)); }
+function versCode(duel) {
+  const brut = JSON.stringify({ v: 1, id: duel.id, j: duel.joueurs.map((x) => x && { u: x.u, nom: x.nom, m: x.m }), t: duel.tirs.map((t) => [t.s, t.d ?? -1]) });
+  const octets = brouiller([...new TextEncoder().encode(brut)]);
+  let bin = ''; octets.forEach((o) => { bin += String.fromCharCode(o); });
+  return PREFIXE + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function depuisCode(texte) {
+  const trouve = String(texte).match(/TAB1\.([A-Za-z0-9_-]+)/);
+  if (!trouve) return null;
+  try {
+    const b64 = trouve[1].replace(/-/g, '+').replace(/_/g, '/');
+    const bin = atob(b64 + '==='.slice((b64.length + 3) % 4));
+    const octets = brouiller([...bin].map((c) => c.charCodeAt(0)));
+    const o = JSON.parse(new TextDecoder().decode(new Uint8Array(octets)));
+    if (o.v !== 1 || typeof o.id !== 'string' || !Array.isArray(o.j) || !Array.isArray(o.t)) return null;
+    const zoneOk = (z) => z === 0 || z === 1 || z === 2;
+    const tirs = o.t.map(([s, d]) => ({ s, d: d === -1 ? null : d }));
+    if (!tirs.every((t, i) => zoneOk(t.s) && (zoneOk(t.d) || (t.d === null && i === tirs.length - 1)))) return null;
+    const joueurs = o.j.slice(0, 2).map((x) => x && { u: String(x.u || '').slice(0, 12), nom: String(x.nom || 'Joueur').slice(0, 12), m: maillotSur(x.m) });
+    while (joueurs.length < 2) joueurs.push(null);
+    return { id: o.id.slice(0, 16), joueurs, tirs };
+  } catch { return null; }
+}
+function rangerDuel(duel) {
+  const duels = lire('duels', {});
+  const adv = duel.joueurs[1 - duel.moi];
+  const b = bilan(duel.tirs);
+  duels[duel.id] = { code: versCode(duel), adv: adv ? adv.nom : null, advM: adv ? adv.m : null, aMoi: aQuiLeTour(duel) === duel.moi, fini: b.fini, quand: Date.now() };
+  ecrire('duels', duels);
+}
+function aQuiLeTour(duel) {
+  const k = duel.tirs.length, dernier = duel.tirs[k - 1];
+  if (bilan(duel.tirs).fini) return null;
+  if (dernier && dernier.d === null) return 1 - ((k - 1) % 2); // le gardien du tir en attente
+  return k % 2; // le prochain tireur
+}
+
+/* ---------- Écrans ---------- */
+function montrer(id) {
+  for (const e of ['accueil', 'atelier', 'match']) $(e).hidden = e !== id;
+  window.scrollTo(0, 0);
+}
+
+function accueil() {
+  partie = null;
+  montrer('accueil');
+  const riv = RIVAUX[hasard(RIVAUX.length)];
+  $('affiche').innerHTML = `<div class="pers">${personnage(moi, 'dos')}</div><div class="pers">${personnage(riv, 'face')}</div>`;
+  $('son').textContent = sonActif ? '🔊' : '🔇';
+  $('son').setAttribute('aria-pressed', String(sonActif));
+  const duels = Object.entries(lire('duels', {})).sort((a, b) => b[1].quand - a[1].quand).slice(0, 8);
+  $('mes-duels').innerHTML = duels.length ? '<h2 style="font-size:22px">Mes duels entre amis</h2>' + duels.map(([id, d]) => {
+    const b = depuisCode(d.code); const sc = b ? bilan(b.tirs).buts : [0, 0];
+    const etat = d.fini ? 'Terminé' : d.aMoi ? 'À toi de jouer' : `En attente de ${echap(d.adv || 'ton ami')}`;
+    return `<div class="duel"><div class="mini">${svgMaillot(d.advM || { c1: '#9aa5b1', c2: '#ffffff', c3: '#ffffff', motif: 'uni', num: 0 })}</div>
+      <div class="infos"><b>${echap(d.adv || 'Ami (pas encore venu)')}</b><span>${etat}${b && b.tirs.length ? ` · ${sc[0]} – ${sc[1]}` : ''}</span></div>
+      <button class="second petit" data-duel="${echap(id)}">${d.fini ? 'Revoir' : d.aMoi ? 'Jouer' : 'Code'}</button></div>`;
+  }).join('') : '';
+}
+
+/* --- Atelier du maillot --- */
+let brouillon = null, apresAtelier = null;
+function atelier(suite) {
+  apresAtelier = suite || null;
+  brouillon = { nom: moi.nom, m: { ...moi.m } };
+  $('m-nom').value = brouillon.nom; $('m-num').value = brouillon.m.num;
+  montrer('atelier'); dessinerAtelier();
+}
+function dessinerAtelier() {
+  const m = brouillon.m;
+  $('m-face').innerHTML = svgMaillot(m);
+  $('m-dos').innerHTML = svgMaillot(m, { dos: true, nom: brouillon.nom || 'TON NOM' });
+  $('m-motifs').innerHTML = MOTIFS.map(([k, nom]) => `<button data-motif="${k}" aria-label="${nom}" aria-pressed="${m.motif === k}">${svgMaillot({ ...m, motif: k, num: '' })}</button>`).join('');
+  for (const c of ['c1', 'c2', 'c3']) {
+    $('m-' + c).innerHTML = COULEURS.map((x) => `<button data-c="${c}" data-v="${x}" style="background:${x}" aria-label="Couleur ${x}" aria-pressed="${m[c] === x}"></button>`).join('');
+  }
+}
+$('atelier').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.motif) { brouillon.m.motif = b.dataset.motif; dessinerAtelier(); }
+  if (b.dataset.c) { brouillon.m[b.dataset.c] = b.dataset.v; dessinerAtelier(); }
+});
+$('m-nom').addEventListener('input', () => { brouillon.nom = $('m-nom').value.replace(/[<>]/g, '').slice(0, 12); $('m-dos').innerHTML = svgMaillot(brouillon.m, { dos: true, nom: brouillon.nom || 'TON NOM' }); });
+$('m-num').addEventListener('input', () => { brouillon.m.num = maillotSur({ ...brouillon.m, num: $('m-num').value }).num; dessinerAtelier(); });
+$('m-retour').addEventListener('click', () => accueil());
+$('m-ok').addEventListener('click', () => {
+  const nom = brouillon.nom.trim();
+  if (!nom) { $('m-nom').focus(); $('m-nom').placeholder = 'Écris ton nom'; return; }
+  moi = { ...moi, nom, m: maillotSur(brouillon.m) }; ecrire('moi', moi);
+  const suite = apresAtelier; apresAtelier = null;
+  if (suite) suite(); else accueil();
+});
+const avecMaillot = (suite) => (moi.nom ? suite() : atelier(suite));
+
+/* ---------- La partie ---------- */
+/* partie = { mode: 'ordi' | 'ami', id, joueurs: [j0, j1], moi: 0 | 1, tirs: [] } */
+let partie = null, occupe = false;
+
+function tableau() {
+  const p = partie, b = bilan(p.tirs);
+  const total = Math.max(5, Math.ceil((p.tirs.filter((t) => t.d !== null).length) / 2));
+  const pts = (j) => [...Array(total)].map((_, i) => {
+    const t = p.tirs[i * 2 + j];
+    return `<i class="${!t || t.d === null ? '' : t.s !== t.d ? 'b' : 'r'}"></i>`;
+  }).join('');
+  const nomAff = (j) => (j === p.moi ? 'Toi' : p.joueurs[j] ? nomDe(p.joueurs[j]) : 'Ton ami');
+  $('tableau').innerHTML = `<div class="equipe"><b>${echap(nomAff(0))}</b><div class="points">${pts(0)}</div></div>
+    <div class="score">${b.buts[0]}–${b.buts[1]}</div>
+    <div class="equipe"><b>${echap(nomAff(1))}</b><div class="points">${pts(1)}</div></div>`;
+}
+function consigne(t, petit = '') { $('consigne').innerHTML = echap(t) + (petit ? `<small>${echap(petit)}</small>` : ''); }
+function placer(tireur, gardien) {
+  $('tireur').innerHTML = personnage(tireur, 'dos');
+  $('gardien').innerHTML = personnage(gardien, 'face');
+  $('tireur').style.transform = ''; $('gardien').style.transform = '';
+  const ballon = $('ballon'); ballon.style.transition = 'none'; ballon.style.left = ''; ballon.style.top = ''; ballon.style.width = '';
+  void ballon.offsetWidth; ballon.style.transition = '';
+  $('annonce').className = 'annonce';
+}
+function zonesActives(oui) { $('zones').classList.toggle('actives', oui); $('zones').classList.toggle('attention', oui); }
+let choixEnAttente = null;
+const choisirZone = () => new Promise((r) => { zonesActives(true); choixEnAttente = r; });
+$('zones').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-z]'); if (!b || !choixEnAttente) return;
+  const r = choixEnAttente; choixEnAttente = null; zonesActives(false); audio(); r(Number(b.dataset.z));
+});
+
+async function annonce(texte, classe, ms = 1100) {
+  const a = $('annonce'); a.textContent = texte; a.className = 'annonce ' + classe;
+  void a.offsetWidth; a.classList.add('vue'); await attendre(ms); a.classList.remove('vue'); await attendre(200);
+}
+/* Joue un tir à l'écran : élan, frappe, plongeon, résultat. */
+async function jouerTir(k) {
+  const p = partie, t = p.tirs[k], tireur = p.joueurs[k % 2], gardien = p.joueurs[1 - (k % 2)];
+  placer(tireur, gardien);
+  await attendre(250);
+  $('tireur').style.transform = 'translate(72%, -14%)';
+  await attendre(480);
+  frappe();
+  const centre = [24.7, 50, 75.3][t.s], haut = 27 + hasard(12);
+  const ballon = $('ballon');
+  ballon.style.left = (centre - 2.4) + '%'; ballon.style.top = haut + '%'; ballon.style.width = '4.8%';
+  const dive = ['translate(-95%, 12%) rotate(-72deg)', 'translateY(-18%)', 'translate(95%, 12%) rotate(72deg)'][t.d];
+  setTimeout(() => { $('gardien').style.transform = dive; }, 120);
+  await attendre(520);
+  const but = t.s !== t.d;
+  if (but) {
+    $('cage').classList.remove('secoue'); void $('cage').offsetWidth; $('cage').classList.add('secoue');
+    clameur(); vibrer(60);
+    await annonce('BUT !', 'b');
+  } else {
+    ballon.style.left = (centre - 2.4 + (t.s === 1 ? 8 : t.s === 0 ? 10 : -10)) + '%'; ballon.style.top = '56%';
+    oh(); vibrer([30, 40, 30]);
+    await annonce('ARRÊT !', 'r');
+  }
+  tableau();
+  return but;
+}
+/* L'ordi : il retient un peu les habitudes du joueur. */
+function choixOrdi(historique) {
+  if (historique.length < 2 || Math.random() < .5) return hasard(3);
+  const compte = [0, 0, 0]; historique.slice(-6).forEach((z) => { compte[z]++; });
+  const max = Math.max(...compte); const favoris = [0, 1, 2].filter((z) => compte[z] === max);
+  return favoris[hasard(favoris.length)];
+}
+async function messageMortSubite() {
+  const p = partie;
+  if (p.tirs.length === 10 && !bilan(p.tirs).fini) { consigne('Mort subite !', 'Un tir chacun : le premier qui fait la différence gagne.'); await annonce('MORT SUBITE', 'o', 1400); }
+}
+
+async function partieOrdi() {
+  const riv = RIVAUX[hasard(RIVAUX.length)];
+  partie = { mode: 'ordi', id: '', joueurs: [{ u: moi.u, nom: moi.nom, m: moi.m }, { u: 'ordi', nom: riv.nom, m: riv.m }], moi: 0, tirs: [] };
+  ouvrirMatch(`Contre l'ordi · ${riv.nom}`);
+  sifflet();
+  while (!bilan(partie.tirs).fini && partie) {
+    const k = partie.tirs.length, jeTire = k % 2 === 0;
+    placer(partie.joueurs[k % 2], partie.joueurs[1 - (k % 2)]);
+    const mesTirs = partie.tirs.filter((_, i) => i % 2 === 0).map((t) => t.s);
+    if (jeTire) {
+      consigne('À toi de tirer', 'Touche la cage là où tu veux tirer.');
+      const s = await choisirZone(); if (!partie) return;
+      partie.tirs.push({ s, d: choixOrdi(mesTirs) });
+    } else {
+      consigne(`${partie.joueurs[1].nom} va tirer`, 'Touche la cage là où tu plonges.');
+      const d = await choisirZone(); if (!partie) return;
+      partie.tirs.push({ s: hasard(3), d });
+    }
+    consigne(''); await jouerTir(k); if (!partie) return;
+    await messageMortSubite();
+  }
+  if (partie) finDeMatch();
+}
+
+function ouvrirMatch(titre) {
+  montrer('match'); $('j-mode').textContent = titre;
+  $('envoi').hidden = true; $('fin').hidden = true; $('scene').hidden = false;
+  placer(partie.joueurs[0], partie.joueurs[1] || { nom: '?', m: { c1: '#9aa5b1', c2: '#ffffff', c3: '#ffffff', motif: 'uni', num: 1 } });
+  tableau();
+}
+
+function finDeMatch() {
+  const p = partie, b = bilan(p.tirs), gagne = b.gagnant === p.moi, adv = nomDe(p.joueurs[1 - p.moi]);
+  const mien = b.buts[p.moi], sien = b.buts[1 - p.moi];
+  consigne(''); sifflet(); setTimeout(sifflet, 380);
+  if (gagne) { clameur(); vibrer([60, 60, 120]); }
+  $('fin').hidden = false;
+  $('fin').innerHTML = `<h2>${gagne ? 'Victoire !' : 'Défaite…'}</h2>
+    <div class="score">${mien} – ${sien}</div>
+    <p class="doux">${gagne ? `Tu bats ${echap(adv)}` : `${echap(adv)} gagne cette fois`}${b.pris[0] > 5 ? ', en mort subite' : ''}.</p>
+    <div class="ligne" style="width:100%"><button class="second" id="f-accueil">Accueil</button><button id="f-revanche">Revanche</button></div>`;
+  $('f-accueil').addEventListener('click', () => accueil());
+  $('f-revanche').addEventListener('click', () => (p.mode === 'ordi' ? partieOrdi() : nouveauDuel()));
+  if (p.mode === 'ami') {
+    rangerDuel(p);
+    // Seul celui qui a plongé le dernier doit prévenir l'autre ; l'autre a déjà le résultat.
+    if (1 - ((p.tirs.length - 1) % 2) === p.moi) montrerEnvoi(true);
+  }
+}
+
+/* --- Duel entre amis, chacun son tour --- */
+function nouveauDuel() {
+  avecMaillot(() => {
+    partie = { mode: 'ami', id: Math.random().toString(36).slice(2, 10), joueurs: [{ u: moi.u, nom: moi.nom, m: moi.m }, null], moi: 0, tirs: [] };
+    tourAmi();
+  });
+}
+function ouvrirCode(texte) {
+  const d = depuisCode(texte); if (!d) return false;
+  avecMaillot(() => {
+    let mi = d.joueurs.findIndex((x) => x && x.u === moi.u);
+    if (mi === -1 && !d.joueurs[1]) { mi = 1; d.joueurs[1] = { u: moi.u, nom: moi.nom, m: moi.m }; }
+    if (mi === -1) mi = aQuiLeTour({ ...d }) ?? 1; // autre téléphone : on prend la place de celui qui doit jouer
+    d.joueurs[mi] = { u: moi.u, nom: moi.nom, m: moi.m };
+    partie = { mode: 'ami', ...d, moi: mi };
+    tourAmi();
+  });
+  return true;
+}
+async function tourAmi() {
+  const p = partie, adv = () => nomDe(p.joueurs[1 - p.moi]);
+  ouvrirMatch(`Duel contre ${p.joueurs[1 - p.moi] ? adv() : 'un ami'}`);
+  const k = p.tirs.length, dernier = p.tirs[k - 1];
+  // 1. Revoir mon dernier tir, maintenant que l'ami a plongé.
+  if (dernier && dernier.d !== null && (k - 1) % 2 === p.moi) {
+    consigne('Ton tir précédent…', `${adv()} a choisi où plonger.`);
+    await attendre(700); await jouerTir(k - 1); if (partie !== p) return;
+  } else if (k >= 2 && p.tirs[k - 2].d !== null && (k - 2) % 2 === p.moi && dernier && dernier.d === null) {
+    consigne('Ton tir précédent…', `${adv()} a choisi où plonger.`);
+    await attendre(700); await jouerTir(k - 2); if (partie !== p) return;
+  }
+  if (bilan(p.tirs).fini) { finDeMatch(); return; }
+  const tour = aQuiLeTour(p);
+  if (tour !== p.moi) { rangerDuel(p); consigne(`C'est à ${adv()} de jouer`); montrerEnvoi(false); return; }
+  // 2. Plonger sur le tir de l'ami.
+  const enAttente = p.tirs[p.tirs.length - 1];
+  if (enAttente && enAttente.d === null) {
+    placer(p.joueurs[1 - p.moi], p.joueurs[p.moi]);
+    rangerDuel(p);
+    consigne(`${adv()} a tiré !`, 'Touche la cage là où tu plonges.');
+    enAttente.d = await choisirZone(); if (partie !== p) return;
+    consigne(''); await jouerTir(p.tirs.length - 1); if (partie !== p) return;
+    rangerDuel(p);
+    if (bilan(p.tirs).fini) { finDeMatch(); return; }
+    await messageMortSubite(); if (partie !== p) return;
+  } else if (k === 0) sifflet();
+  // 3. Mon tir, qu'il découvrira de son côté.
+  placer(p.joueurs[p.moi], p.joueurs[1 - p.moi] || { nom: '?', m: { c1: '#9aa5b1', c2: '#ffffff', c3: '#ffffff', motif: 'uni', num: 1 } });
+  consigne('À toi de tirer', p.joueurs[1 - p.moi] ? `${adv()} découvrira ton tir en plongeant.` : 'Ton ami découvrira ton tir en plongeant.');
+  const s = await choisirZone(); if (partie !== p) return;
+  p.tirs.push({ s, d: null });
+  $('tireur').style.transform = 'translate(72%, -14%)';
+  consigne(`Tir préparé ${ZONES[s]}`, 'Le résultat, quand ton ami aura plongé.');
+  tableau(); rangerDuel(p); montrerEnvoi(false);
+}
+function montrerEnvoi(final) {
+  const p = partie, code = versCode(p), adv = p.joueurs[1 - p.moi] ? nomDe(p.joueurs[1 - p.moi]) : 'ton ami';
+  const message = final
+    ? `⚽ Tirs au but : le duel est fini, viens voir le résultat ! Dans le jeu, touche « J'ai reçu un code » et colle ce message.\n${code}`
+    : `⚽ Tirs au but : à toi de plonger contre ${moi.nom} ! Dans le jeu, touche « J'ai reçu un code » et colle ce message.\n${code}`;
+  const e = $('envoi'); e.hidden = false;
+  e.innerHTML = `<b>${final ? `Envoie le résultat à ${echap(adv)}` : `Envoie ce message à ${echap(adv)}`}</b>
+    <p class="doux">Copie-le, puis colle-le dans un SMS ou sur WhatsApp. ${final ? '' : 'Ton ami ne voit pas où tu as tiré.'}</p>
+    <div class="code" id="e-code"></div>
+    <div class="ligne"><button id="e-copier">Copier le message</button>${final ? '' : '<button class="second" id="e-accueil">Accueil</button>'}</div>`;
+  $('e-code').textContent = message;
+  $('e-copier').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(message); $('e-copier').textContent = 'Copié ✓'; }
+    catch { const sel = getSelection(); const r = document.createRange(); r.selectNodeContents($('e-code')); sel.removeAllRanges(); sel.addRange(r); $('e-copier').textContent = 'Sélectionné : copie-le'; }
+  });
+  if (!final) $('e-accueil').addEventListener('click', () => accueil());
+}
+
+/* ---------- Boutons ---------- */
+$('b-ordi').addEventListener('click', () => { audio(); avecMaillot(partieOrdi); });
+$('b-defier').addEventListener('click', () => { audio(); nouveauDuel(); });
+$('b-maillot').addEventListener('click', () => atelier());
+$('son').addEventListener('click', () => { sonActif = !sonActif; ecrire('son', sonActif); accueil(); });
+$('j-quitter').addEventListener('click', () => { const r = choixEnAttente; choixEnAttente = null; partie = null; zonesActives(false); accueil(); if (r) r(0); });
+$('b-recu').addEventListener('click', () => { $('r-texte').value = ''; $('r-erreur').hidden = true; $('boite-recu').hidden = false; $('r-texte').focus(); });
+$('r-annuler').addEventListener('click', () => { $('boite-recu').hidden = true; });
+$('r-ok').addEventListener('click', () => {
+  audio();
+  const ok = depuisCode($('r-texte').value);
+  if (!ok) { $('r-erreur').textContent = 'Code introuvable : colle bien tout le message, avec « TAB1. » au début du code.'; $('r-erreur').hidden = false; return; }
+  $('boite-recu').hidden = true; ouvrirCode($('r-texte').value);
+});
+$('mes-duels').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-duel]'); if (!b) return;
+  const d = lire('duels', {})[b.dataset.duel]; if (!d) return;
+  audio(); ouvrirCode(d.code);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !$('boite-recu').hidden) $('boite-recu').hidden = true;
+  if (choixEnAttente && ['ArrowLeft', 'ArrowUp', 'ArrowRight'].includes(e.key)) {
+    const r = choixEnAttente; choixEnAttente = null; zonesActives(false); r({ ArrowLeft: 0, ArrowUp: 1, ArrowRight: 2 }[e.key]);
+  }
+});
+
+$('ballon').innerHTML = BALLON;
+accueil();
+if (!moi.nom) $('bonjour').textContent = 'Cinq tirs chacun, puis mort subite. Commence par créer ton maillot : il te suit dans tous tes duels.';
+}
+</script>
+</body>
+</html>
