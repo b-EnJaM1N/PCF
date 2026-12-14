@@ -7,6 +7,9 @@ l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie
 le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (14 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Challenge de Noël décalé au 20 décembre (14 décembre, décision du porteur du projet)** : l'appli n'est pas encore sur le
+  Play Store ; il commence le 20 décembre au lieu du 15 et finit toujours le 6 janvier (étape SQL 98, appli, tests). Les notes
+  de version déjà envoyées à Google parlent encore du 15 décembre (impossible à changer pendant l'examen).
 - **Panne du 14 décembre (signalée par le porteur du projet et un testeur)** : l'appli s'ouvrait sans mise en page ni logo.
   Cause : la publication de GitHub Pages du 13 décembre au soir (déclenchée par une mise en ligne de la version de test) a
   servi **une quarantaine de fichiers vides** sur handslam.fr (`js/app.js`, `sw.js`, `audio/index.json`, une trentaine de

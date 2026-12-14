@@ -543,6 +543,13 @@ en ligne compte toujours les siens.
    accepte le défi, gardé jusqu'à une heure après l'heure prévue (pas de forfait : ensuite, annulé sans vainqueur).
 2. **Mettre à jour la fonction « Notifier »** (même manipulation) : une notification de défi programmé ouvre « Défis »
 
+## 1 nonagies octo. Le Challenge de Noël commence le 20 décembre (étape 98)
+
+1. Même manipulation que d'habitude avec [`etape-98-challenge-20-decembre.sql`](etape-98-challenge-20-decembre.sql), **après**
+   l'étape 96 (version brute : https://raw.githubusercontent.com/b-EnJaM1N/PCF/main/supabase/etape-98-challenge-20-decembre.sql),
+   **avant le 20 décembre**. Le classement compte du 20 décembre (au lieu du 15) au 6 janvier, l'appli n'étant pas encore sur
+   le Play Store (décision du 14 décembre).
+
 ## 1 nonagies septem. Les gants à grand motif (étape 97)
 
 1. Même manipulation que d'habitude avec [`etape-97-grands-motifs.sql`](etape-97-grands-motifs.sql), **après** l'étape 96
