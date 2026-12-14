@@ -99,9 +99,12 @@ faites par un graphiste ou un outil d'images, chaque maillot à recolorer (plus 
   - Frappe et plongeon dessinés dans le code par-dessus l'animation : armer, pied d'appui posé à côté du ballon (demande),
     frappe, accompagnement ; le gardien plonge bras tendus vers le ballon, à la bonne hauteur, puis retombe.
   - Page d'essai mise à jour le 14 décembre au soir. Reste à voir sur son téléphone : fluidité et temps de chargement.
+  - Premier essai sur son téléphone : « le gardien ne part pas là où on clique ». Cause : pendant le téléchargement du joueur,
+    le match tournait déjà mais l'écran montrait une scène 3D figée. Désormais la scène dessinée reste affichée (avec
+    « Chargement de la 3D… ») et la 3D prend le relais entre deux tirs, une fois prête.
 
 ## Compte à rebours (14 décembre, décision du porteur du projet)
-- Pour tirer comme pour plonger, on a **3 secondes** (contre l'ordi comme entre amis) : une pastille « 3, 2, 1 » et une barre
+- Pour tirer comme pour plonger, on a **5 secondes** (contre l'ordi comme entre amis ; 3 au départ, passé à 5 le 14 décembre à sa demande) : une pastille « 5, 4, 3, 2, 1 » et une barre
   qui se vide en haut de la scène, un petit « tic » chaque seconde, en rouge avec une vibration à la dernière. Trop tard : la
   zone est tirée au hasard. La durée se règle en une ligne (`DELAI` dans le prototype) ; à ajuster d'après les essais.
 

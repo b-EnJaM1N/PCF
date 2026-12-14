@@ -680,8 +680,8 @@ function secousse(force) {
 }
 function zonesActives(oui) { $('zones').classList.toggle('actives', oui); $('zones').classList.toggle('attention', oui); }
 let choixEnAttente = null;
-/* Compte à rebours : 3 secondes pour choisir ; trop tard = zone tirée au hasard. */
-const DELAI = 3;
+/* Compte à rebours : 5 secondes pour choisir ; trop tard = zone tirée au hasard. */
+const DELAI = 5;
 let chrono = null;
 function arreterChrono() { clearInterval(chrono); chrono = null; $('chrono').hidden = true; $('chrono').getAnimations({ subtree: true }).forEach((x) => x.cancel()); }
 function choisir(z) {

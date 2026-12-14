@@ -114,6 +114,8 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
 }
 .scene canvas.trois { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .scene.en3d .camera > :not(.zones) { display: none; }
+.attente3d { position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); z-index: 9; padding: 4px 12px; border-radius: 99px;
+  background: rgba(11, 18, 32, .72); color: #fff; font: 600 12px/1.4 system-ui, sans-serif; pointer-events: none; white-space: nowrap; }
 .camera { position: absolute; inset: 0; transform-origin: 50% 40%; }
 .decor, .decor svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .foule { animation: none; }
@@ -660,6 +662,7 @@ const anime = (el, images, options) => el.animate(images, { fill: 'forwards', ..
 let dernierPlacement = null;
 function placer(tireur, gardien) {
   dernierPlacement = [tireur, gardien];
+  if (!window.S3 && window.activer3D) window.activer3D(); // la 3D est prête : elle prend le relais entre deux tirs
   if (window.S3) { window.S3.placer(tireur, gardien); $('annonce').className = 'annonce'; return; }
   for (const id of ['tireur', 'gardien', 'ballon', 'ombre', 'camera', 'impact', 'flash']) $(id).getAnimations().forEach((x) => x.cancel());
   $('tireur').innerHTML = `<div class="anim">${personnage(tireur, 'dos')}</div>`;
@@ -686,8 +689,8 @@ function secousse(force) {
 }
 function zonesActives(oui) { $('zones').classList.toggle('actives', oui); $('zones').classList.toggle('attention', oui); }
 let choixEnAttente = null;
-/* Compte à rebours : 3 secondes pour choisir ; trop tard = zone tirée au hasard. */
-const DELAI = 3;
+/* Compte à rebours : 5 secondes pour choisir ; trop tard = zone tirée au hasard. */
+const DELAI = 5;
 let chrono = null;
 function arreterChrono() { clearInterval(chrono); chrono = null; $('chrono').hidden = true; $('chrono').getAnimations({ subtree: true }).forEach((x) => x.cancel()); }
 function choisir(z) {
@@ -945,9 +948,15 @@ if (!moi.nom) $('bonjour').textContent = 'Cinq tirs chacun, puis mort subite. Co
 import * as THREE from 'three';
 const T = THREE, TAB = window.TAB;
 const scene3 = document.getElementById('scene');
-try { await demarrer(); } catch (e) { console.warn('3D indisponible, scène dessinée gardée', e); }
+const attente3D = document.createElement('div');
+attente3D.className = 'attente3d'; attente3D.textContent = 'Chargement de la 3D…';
+scene3.append(attente3D);
+try { await demarrer(); } catch (e) { console.warn('3D indisponible, scène dessinée gardée', e); attente3D.remove(); }
 
 async function demarrer() {
+  // le joueur 3D (3,4 Mo) se télécharge pendant qu'on prépare le reste ; en attendant, la scène dessinée sert
+  const fichierJoueur = fetch(new URL('joueur.json', location.href).href).then((r) => { if (!r.ok) throw new Error('joueur.json ' + r.status); return r.json(); });
+  fichierJoueur.catch(() => {});
   const essai = document.createElement('canvas');
   if (!essai.getContext('webgl2') && !essai.getContext('webgl')) throw new Error('pas de WebGL');
   try { await document.fonts.load('800 80px "Barlow Condensed"'); } catch { /* police de secours */ }
@@ -959,8 +968,6 @@ async function demarrer() {
   rendu.toneMapping = T.ACESFilmicToneMapping; rendu.toneMappingExposure = 1.05;
   rendu.shadowMap.enabled = true; rendu.shadowMap.type = T.PCFSoftShadowMap;
   rendu.domElement.className = 'trois';
-  scene3.prepend(rendu.domElement);
-  scene3.classList.add('en3d');
 
   const monde = new T.Scene();
   monde.background = new T.Color('#0b1220');
@@ -1229,7 +1236,9 @@ async function demarrer() {
   try {
     const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
     const SU = await import('three/addons/utils/SkeletonUtils.js');
-    const gltf = await new GLTFLoader().loadAsync(new URL('joueur.json', location.href).href);
+    // le fichier contient le modèle .glb écrit en base64 (la page d'essai n'accepte pas les fichiers .glb)
+    const b64 = (await fichierJoueur).glb, octets = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    const gltf = await new GLTFLoader().parseAsync(octets.buffer, '');
     let peau = null; gltf.scene.traverse((o) => { if (o.material?.name === 'MI_Superhero_Male') peau = o.material.map; });
     modele = { gltf, SU, peau, clip: (n) => gltf.animations.find((a) => a.name === n) };
   } catch (e) { console.warn('Modèle de joueur indisponible : figurines gardées', e); }
@@ -1524,12 +1533,18 @@ async function demarrer() {
     rendu.render(monde, camera);
   }
 
-  window.S3 = {
-    placer(jt, jg) { dernier = [jt, jg]; placer(jt, jg); },
-    tir,
+  /* La 3D remplace la scène dessinée tout de suite si aucun match n'est en cours, sinon au tir suivant
+     (jamais au milieu d'un tir). */
+  window.activer3D = () => {
+    window.activer3D = null;
+    scene3.prepend(rendu.domElement); scene3.classList.add('en3d'); attente3D.remove();
+    window.S3 = { placer(jt, jg) { dernier = [jt, jg]; placer(jt, jg); }, tir };
+    taille();
   };
-  taille();
-  const d = TAB.dernierPlacement(); if (d) window.S3.placer(d[0], d[1]);
+  if (scene3.offsetParent === null) {
+    window.activer3D();
+    const d = TAB.dernierPlacement(); if (d) window.S3.placer(d[0], d[1]);
+  }
   requestAnimationFrame(boucle);
 }
 </script>
