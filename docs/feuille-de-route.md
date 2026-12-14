@@ -6,7 +6,12 @@ Appli : https://handslam.fr/ · version de test : https://handslam.fr/preview/ �
 l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie inconnue restante : des groupes qui ne connaissent pas
 le porteur du projet jouent-ils entre eux dans la durée ?
 
-**Où on en est (13 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+**Où on en est (14 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Panne du 14 décembre (signalée par le porteur du projet et un testeur)** : l'appli s'ouvrait sans mise en page ni logo.
+  Cause : la publication de GitHub Pages du 13 décembre au soir (déclenchée par une mise en ligne de la version de test) a
+  servi **une quarantaine de fichiers vides** sur handslam.fr (`js/app.js`, `sw.js`, `audio/index.json`, une trentaine de
+  modules…), alors que la branche gh-pages et la version de test étaient intactes. Réparé en relançant une publication
+  complète. À envisager : une vérification après chaque mise en ligne (aucun fichier publié vide).
 - **Anglais préparé à l'avance (13 décembre, décision du porteur du projet ; exception à la règle « pas de nouvelles
   fonctionnalités »)** : **quelques jours après la sortie sur le Play Store** (appli acceptée et stable), mettre en place un
   système de langue (chaque texte passe par un dictionnaire français / anglais) puis traduire les menus et les écrans par petits
