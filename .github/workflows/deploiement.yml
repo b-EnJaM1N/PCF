@@ -87,6 +87,7 @@ jobs:
           fi
 
       - name: Publier sur la branche gh-pages
+        id: publier
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -111,3 +112,21 @@ jobs:
           if git diff --cached --quiet; then echo "Rien de nouveau à publier"; exit 0; fi
           git commit -qm "Mise en ligne de $GITHUB_REF_NAME ($(git -C .. rev-parse --short HEAD))"
           git push origin HEAD:gh-pages
+          echo "publie=oui" >> "$GITHUB_OUTPUT"; echo "dossier=${DOSSIER:-}" >> "$GITHUB_OUTPUT"
+
+      # Panne du 14 décembre : GitHub Pages a servi des fichiers vides (js/app.js, sw.js…) alors que gh-pages était intacte.
+      # On attend la nouvelle version en ligne, on compare chaque fichier ; s'il en reste de faux, on republie une fois
+      # (commit vide sur gh-pages), puis on revérifie : en cas d'échec, la mise en ligne passe au rouge.
+      - name: Vérifier le site en ligne
+        if: steps.publier.outputs.publie == 'oui'
+        run: |
+          D="${{ steps.publier.outputs.dossier }}"
+          BASE="https://$(cat site/CNAME)${D:+/$D}"
+          COMMIT=$(git rev-parse --short HEAD)
+          chmod +x outils/verifier-site.sh
+          if outils/verifier-site.sh "site${D:+/$D}" "$BASE" "$COMMIT"; then exit 0; fi
+          echo "Republication du site…"
+          cd site && git fetch -q origin gh-pages && git checkout -q --detach origin/gh-pages
+          git commit -q --allow-empty -m "Republication ($GITHUB_REF_NAME, fichiers mal servis)" && git push origin HEAD:gh-pages
+          cd .. && sleep 120
+          outils/verifier-site.sh "site${D:+/$D}" "$BASE" "$COMMIT"
