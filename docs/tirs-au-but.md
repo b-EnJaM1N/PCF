@@ -1,0 +1,73 @@
+# Tirs au but (nom provisoire) – jeu à part
+
+Jeu à part, inspiré de HandSlam, lancé le 14 décembre à la demande du porteur du projet. Comme Chifoumania – Riposte
+(voir [`invaders.md`](invaders.md)) : **un projet séparé, suivi dans une session Claude à part. Les sessions HandSlam n'y
+touchent pas, et ce projet ne touche pas à HandSlam** (ni à `app/`, ni à la base, ni à la mise en ligne). La feuille de route
+de HandSlam n'y renvoie que par un lien.
+
+- Prototype (un seul fichier) : [`prototypes/tirs-au-but.html`](prototypes/tirs-au-but.html).
+- Page privée Claude pour l'essayer sur le téléphone : https://claude.ai/artifact/6MLZsK6XQhYDsnTjbAqX47 (visible seulement
+  par le porteur du projet ; il peut la partager depuis son menu « Partager »). À republier à chaque changement du prototype.
+  On l'essaie là, pas sur https://handslam.fr/preview/.
+
+## Décisions du porteur du projet (14 décembre)
+- **Une séance de tirs au but en duel.** 3 zones, **gauche, milieu, droite**, pour le tireur comme pour le gardien : même
+  zone = arrêt, zone différente = but.
+- **On tire puis on garde, à tour de rôle.**
+- **5 tirs chacun, puis mort subite** (un tir chacun jusqu'à ce que l'un marque et pas l'autre). La séance s'arrête dès qu'un
+  joueur ne peut plus être rattrapé (par exemple 3-0 après trois tirs chacun), comme dans le vrai règlement.
+- **Des maillots à personnaliser** (à la place des gants de HandSlam).
+- **Un univers original** : pas d'équipes, de clubs ni de joueurs réels (pas de noms, logos, couleurs « officielles »).
+- **Duels entre amis à tour de rôle, sans être connectés en même temps.**
+
+## Ce que fait le prototype (14 décembre)
+- **Accueil** : « Jouer contre l'ordi », « Défier un ami », « J'ai reçu un code », « Mon maillot », la liste « Mes duels
+  entre amis » (à toi de jouer / en attente de… / terminé), et le son (coupable).
+- **Mon maillot** : nom au dos (12 lettres), numéro (1 à 99), 8 motifs (uni, rayures, cerceaux, moitié-moitié, écharpe,
+  damier, manches, chevron), couleur principale, seconde couleur, couleur du nom et du numéro (13 couleurs). Aperçu devant et
+  dos. On le crée au premier match ; il est gardé sur le téléphone et suit le joueur dans tous ses duels (le gardien porte
+  le même maillot, avec des gants de la seconde couleur).
+- **Le match** : vue de derrière le tireur (on voit son nom et son numéro dans le dos), le gardien adverse dans la cage. On
+  touche la cage là où on tire, ou là où on plonge. Élan, frappe, plongeon, « BUT ! » ou « ARRÊT ! », filet qui tremble,
+  clameur ou « oh » du public, vibration. Tableau en haut : nom, score, une pastille par tir (verte = but, rouge = raté).
+  Bandeau « MORT SUBITE » après 5 tirs chacun à égalité.
+- **Contre l'ordi** : un adversaire tiré au sort parmi 6 personnages inventés (Moustik, Granite, Pivoine, Le Phare, Cactus,
+  Mandarine), chacun avec son maillot. L'ordi joue au hasard une fois sur deux, sinon il vise ou plonge du côté que le joueur
+  a le plus choisi dans ses derniers tirs.
+- **Duel entre amis (chacun son tour)** : chaque tour tient en un message.
+  1. Alice lance le duel et choisit son premier tir ; le jeu lui donne un message à copier (avec un code « TAB1.… ») qu'elle
+     envoie par SMS ou WhatsApp.
+  2. Bob ouvre le jeu, touche « J'ai reçu un code », colle le message. Il crée son maillot s'il n'en a pas, plonge sur le tir
+     d'Alice (il voit tout de suite si c'est but), puis choisit son propre tir, et renvoie le message.
+  3. Alice colle le message : elle revoit son tir (Bob a plongé), plonge sur celui de Bob, tire, renvoie… et ainsi de suite.
+  4. À la fin, celui qui a fait le dernier plongeon envoie le résultat : l'autre revoit son dernier tir et l'écran de fin.
+  Le code contient tout le duel (les deux maillots et tous les tirs) ; le tir pas encore joué y est brouillé pour qu'on ne le
+  lise pas d'un coup d'œil. **Ce n'est pas un vrai secret** : quelqu'un de très motivé pourrait le décoder. Pour une vraie
+  appli, il faudra un serveur (voir plus bas).
+- Pourquoi un code à copier plutôt qu'un lien : la page privée Claude ne laisse pas passer un lien avec le duel dedans, ni
+  le bouton « Partager » du téléphone. Dans une vraie appli, ce serait un lien qui ouvre directement le duel.
+
+## Vérifié le 14 décembre
+- Une partie complète contre l'ordi, et un duel complet entre deux téléphones simulés (11 messages échangés, 4-5 à la fin,
+  les deux joueurs voient le même résultat), sans erreur, dans un navigateur.
+- Les règles de fin : 3-0 après trois tirs chacun (fini), 5-5 (mort subite), 6-5 après le 6e tir d'Alice (pas fini tant que
+  Bob n'a pas tiré), 6-5 après les deux (fini), 0-4 après quatre tirs chacun (fini).
+
+## À décider par le porteur du projet
+- **Le nom** (difficile à changer ensuite ; vérifier marque à l'INPI, nom sur le Play Store, nom de domaine). « Tirs au
+  but » est un nom de travail, trop générique pour une marque.
+- **Football ou un autre sport ?** Le prototype est du football (cage, ballon rond). Un univers plus décalé est possible
+  (des animaux, des objets…) tant qu'il reste original.
+- **Faut-il un serveur ?** Pour un vrai jeu entre amis (lien direct, notification « à toi de jouer », tirs vraiment cachés,
+  liste de ses amis) il en faut un. Réutiliser celui de HandSlam (Supabase) ou en faire un à part : à décider, et à ne pas
+  faire depuis une session HandSlam.
+- **Le temps de choix** : aujourd'hui, on prend tout son temps pour choisir. Un compte à rebours (3 secondes ?) ajouterait
+  du stress et du réflexe.
+
+## Idées pour plus tard (rien de décidé)
+- Le gardien qui « bluffe » (se déplace avant le tir), le tireur qui hésite dans l'élan.
+- Une 4e et 5e zone (haut / bas) pour les joueurs confirmés, ou une jauge de puissance (trop fort = au-dessus).
+- Des maillots à débloquer en gagnant (motifs rares), des chaussures, des gants de gardien, des stades (de nuit, sous la
+  neige, sur la plage) ; toujours de l'apparence, jamais d'avantage pour gagner.
+- Un petit championnat entre amis (classement des victoires), un tournoi à 8.
+- Commentaires et chants de supporters (sur le modèle des voix de HandSlam).

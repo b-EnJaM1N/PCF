@@ -24,3 +24,4 @@ Voir `docs/feuille-de-route.md` (étapes faites, décisions, prochain lot à fai
   annexe ni le message de commit. Une démarche qu'il garde pour lui (prestataire…) s'y note sans détails : ce qui se passe et les
   dates, sans nom ni prix.
 HandSlam Invaders (jeu à part, prototype `docs/prototypes/handslam-invaders.html`) : voir `docs/invaders.md`. Il est suivi dans une session à part ; ne pas y toucher depuis une session HandSlam (et inversement).
+Tirs au but (jeu à part, nom provisoire, prototype `docs/prototypes/tirs-au-but.html`) : voir `docs/tirs-au-but.md`. Même règle : session à part, on n'y touche pas depuis HandSlam (et inversement).
