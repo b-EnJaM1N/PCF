@@ -10,7 +10,7 @@
 #    En cas d'écart : nouvel essai une minute plus tard (le temps que le cache se mette à jour), 3 fois.
 # Code de sortie : 0 si tout est bon, 1 si la version n'arrive pas, 2 si des fichiers restent faux.
 set -u
-DOSSIER=$1; BASE=${2%/}; COMMIT=$3
+DOSSIER=$1; BASE=${2%/}; COMMIT=${3:0:7}   # les 7 premiers caractères : ceux de js/version.js
 
 echo "Attente de la version $COMMIT sur $BASE…"
 ok=""

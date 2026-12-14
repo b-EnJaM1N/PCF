@@ -122,9 +122,10 @@ jobs:
         run: |
           D="${{ steps.publier.outputs.dossier }}"
           BASE="https://$(cat site/CNAME)${D:+/$D}"
-          COMMIT=$(git rev-parse --short HEAD)
+          COMMIT=$(git rev-parse HEAD)
           chmod +x outils/verifier-site.sh
-          if outils/verifier-site.sh "site${D:+/$D}" "$BASE" "$COMMIT"; then exit 0; fi
+          outils/verifier-site.sh "site${D:+/$D}" "$BASE" "$COMMIT" && exit 0 || code=$?
+          if [ "$code" != 2 ]; then exit 1; fi   # 1 : la version n'est pas arrivée (pas de republication)
           echo "Republication du site…"
           cd site && git fetch -q origin gh-pages && git checkout -q --detach origin/gh-pages
           git commit -q --allow-empty -m "Republication ($GITHUB_REF_NAME, fichiers mal servis)" && git push origin HEAD:gh-pages
