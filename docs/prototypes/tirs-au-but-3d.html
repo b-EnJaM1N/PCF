@@ -1332,7 +1332,7 @@ async function demarrer() {
   function melanger(a, b, x) { return a.map(([n, d], i) => [n, entre(d, b[i][1], x)]); }
   // Frappe du pied droit : armer, toucher le ballon, accompagner.
   const BRAS_FRAPPE = [['upperarm_l', V(.9, -.15, .35)], ['lowerarm_l', V(.8, -.3, .5)], ['upperarm_r', V(-.45, -.8, -.35)], ['lowerarm_r', V(-.35, -.85, -.1)]];
-  const APPUI = [['thigh_l', V(.08, -.97, .12)], ['calf_l', V(.05, -.97, -.2)]];
+  const APPUI = [['thigh_l', V(.02, -.96, .26)], ['calf_l', V(0, -.99, .1)]];
   const ARMER = [...APPUI, ['thigh_r', V(-.06, -.82, -.55)], ['calf_r', V(-.05, -.15, -.98)], ...BRAS_FRAPPE];
   const IMPACT = [...APPUI, ['thigh_r', V(-.03, -.85, .5)], ['calf_r', V(-.03, -.97, .22)], ...BRAS_FRAPPE];
   const ACCOMPAGNER = [...APPUI, ['thigh_r', V(-.1, -.2, .97)], ['calf_r', V(-.1, -.05, .99)], ['upperarm_l', V(.85, .1, -.1)], ['lowerarm_l', V(.8, 0, .2)], ['upperarm_r', V(-.5, -.75, .3)], ['lowerarm_r', V(-.3, -.8, .5)]];
@@ -1392,7 +1392,7 @@ async function demarrer() {
   async function tir({ s, d, but, frappe }) {
     mode = 'tir';
     const cible = new T.Vector3([-2.55, 0, 2.55][s] + (Math.random() - .5) * .5, .35 + Math.random() * 1.75, 0);
-    const depart = tireur.racine.position.clone(), arrivee = new T.Vector3(-.42, 0, 11.38);
+    const depart = tireur.racine.position.clone(), arrivee = new T.Vector3(-.14, 0, 11.36);
     const camDepart = camera.position.clone(), camFin = new T.Vector3(.05, 2.55, 20.2);
     // élan
     if (tireur.modele) { tireur.jouer('Sprint_Loop', .12, 1.15); tireur.racine.rotation.y = Math.atan2(arrivee.x - depart.x, arrivee.z - depart.z); }
@@ -1420,7 +1420,7 @@ async function demarrer() {
       ballon.position.lerpVectors(p0, cible, Math.min(1, x * e + x * (1 - e)));
       ballon.position.y += Math.sin(Math.PI * x) * .35;
       ballon.rotation.x -= .5; ballon.rotation.z += .2;
-      if (tireur.modele) { tireur.frappe = 1 + x; tireur.racine.position.z -= .004; } else tireur.hanched.rotation.x = -1.3 + x * .9;
+      if (tireur.modele) tireur.frappe = 1 + x; else tireur.hanched.rotation.x = -1.3 + x * .9;
       plonge(x);
       if (!TAB.calme) camera.lookAt(new T.Vector3().lerpVectors(CAM.vise, new T.Vector3(cible.x * .2, -1.22, 0), lisse(x)));
     });
