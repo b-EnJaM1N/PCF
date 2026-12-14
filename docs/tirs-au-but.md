@@ -47,6 +47,19 @@ de HandSlam n'y renvoie que par un lien.
 - Pourquoi un code à copier plutôt qu'un lien : la page privée Claude ne laisse pas passer un lien avec le duel dedans, ni
   le bouton « Partager » du téléphone. Dans une vraie appli, ce serait un lien qui ouvre directement le duel.
 
+## Graphismes revus (14 décembre, demande du porteur du projet)
+- **Stade de nuit** : ciel étoilé, deux projecteurs avec halos et faisceaux, tribunes pleines (public qui saute après un but,
+  flashs d'appareils photo), panneaux lumineux autour du terrain, pelouse tondue en bandes, en perspective.
+- **Cage en relief** (poteaux arrondis, filets sur les côtés, au fond et au-dessus).
+- **Joueurs plus détaillés** : ombres et plis sur le maillot, chaussettes et chaussures, gants de gardien, visage ; couleur de
+  peau, de cheveux et coiffure propres à chaque joueur (toujours les mêmes pour lui). Le gardien bouge en attendant le tir.
+- **Animations** : élan du tireur, ballon qui tourne et monte en courbe avec son ombre au sol, gardien qui se ramasse puis
+  plonge, caméra qui avance vers la cage ; sur un but : flash, filet qui se gonfle, confettis aux couleurs du tireur, écran qui
+  tremble ; sur un arrêt : étincelles et ballon repoussé.
+- **Tableau des scores** façon panneau lumineux, avec le maillot de chacun. Ballon dessiné en logo à l'accueil, et le stade
+  derrière les deux joueurs.
+- Les mouvements sont coupés si le téléphone demande moins d'animations (réglage d'accessibilité).
+
 ## Vérifié le 14 décembre
 - Une partie complète contre l'ordi, et un duel complet entre deux téléphones simulés (11 messages échangés, 4-5 à la fin,
   les deux joueurs voient le même résultat), sans erreur, dans un navigateur.

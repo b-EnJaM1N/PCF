@@ -29,6 +29,8 @@ body {
 }
 h1, h2 { font-family: var(--titre); font-weight: 800; line-height: 1.05; margin: 0; }
 h1 { font-size: 46px; letter-spacing: .01em; }
+h1 .logo { display: inline-block; width: 40px; height: 40px; vertical-align: -4px; margin-right: 8px; }
+h1 .logo svg { width: 100%; height: 100%; display: block; }
 h1 small { display: block; font-size: 17px; font-weight: 700; color: var(--or); letter-spacing: .04em; }
 h2 { font-size: 30px; }
 p { margin: 0; }
@@ -47,10 +49,14 @@ button:disabled { opacity: .45; cursor: default; }
 .haut button { flex: none; }
 
 /* Accueil */
-.affiche { display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 210px; position: relative; }
-.affiche .pers { width: 120px; }
-.affiche .pers:last-child { transform: scaleX(-1); }
-.affiche::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: 0; height: 14px; border-radius: 50%; background: rgba(0,0,0,.35); z-index: -1; }
+.affiche {
+  display: flex; align-items: flex-end; justify-content: center; gap: 0; height: 250px; position: relative; isolation: isolate;
+  border-radius: 18px; overflow: hidden; padding-bottom: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.45);
+}
+.affiche .fond { position: absolute; inset: 0; z-index: -1; }
+.affiche .fond svg { width: 100%; height: 100%; display: block; }
+.affiche .pers { width: 118px; }
+.affiche .pers:nth-child(2) { transform: translateX(8%); }
 .liste { display: flex; flex-direction: column; gap: 8px; }
 .duel {
   display: flex; gap: 12px; align-items: center; background: var(--panneau); border-radius: 14px; padding: 10px 12px;
@@ -83,44 +89,45 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
 /* Match */
 .tableau {
   display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 8px; align-items: center;
-  background: rgba(0,0,0,.3); border-radius: 14px; padding: 8px 10px;
+  background: linear-gradient(#0b1119, #04070b); border-radius: 14px; padding: 8px 10px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), 0 6px 16px rgba(0,0,0,.35);
 }
+.equipe .nom { display: flex; align-items: center; gap: 6px; max-width: 100%; }
+.equipe:last-child .nom { flex-direction: row-reverse; }
+.equipe .nom svg { width: 22px; height: 22px; flex: none; }
 .equipe { display: flex; flex-direction: column; gap: 3px; }
 .equipe:last-child { align-items: flex-end; text-align: right; }
 .equipe b { font-family: var(--titre); font-size: 18px; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .points { display: flex; gap: 3px; flex-wrap: wrap; }
 .points i { width: 13px; height: 13px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); }
-.points i.b { background: var(--but); box-shadow: none; }
-.points i.r { background: var(--rate); box-shadow: none; }
+.points i.b { background: var(--but); box-shadow: 0 0 6px var(--but); }
+.points i.r { background: var(--rate); box-shadow: 0 0 6px var(--rate); }
 .score { font: 800 34px/1 var(--titre); font-variant-numeric: tabular-nums; }
+.tableau .score { color: var(--or); text-shadow: 0 0 10px rgba(255,200,61,.55); background: #000; border-radius: 8px; padding: 4px 10px; }
 .consigne { text-align: center; font: 700 22px/1.15 var(--titre); min-height: 26px; }
 .consigne small { display: block; font: 15px var(--texte); color: var(--doux); }
 
 .scene {
   position: relative; width: 100%; aspect-ratio: 3 / 3.7; border-radius: 16px; overflow: hidden; isolation: isolate;
-  background: repeating-linear-gradient(180deg, var(--herbe) 0 8%, var(--herbe2) 8% 16%);
+  background: #0a1424; box-shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.08);
 }
-.tribune {
-  position: absolute; inset: 0 0 auto 0; height: 22%;
-  background:
-    radial-gradient(circle at 25% 40%, #e85a5a 0 2px, transparent 3px) 0 0 / 14px 12px,
-    radial-gradient(circle at 70% 60%, #f2d14b 0 2px, transparent 3px) 0 0 / 17px 11px,
-    radial-gradient(circle at 50% 50%, #6fb7ff 0 2px, transparent 3px) 0 0 / 11px 13px,
-    linear-gradient(#1b2433, #2a3446);
+.camera { position: absolute; inset: 0; transform-origin: 50% 40%; }
+.decor, .decor svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.foule { animation: none; }
+.scene.fete .foule { animation: saut .32s ease-in-out 6 alternate; }
+.scene.fete .foule.f2 { animation-delay: .16s; }
+@keyframes saut { to { transform: translateY(-1.6px); } }
+.photo { animation: crepite 3.2s steps(1) infinite; opacity: 0; }
+@keyframes crepite { 0% { opacity: 1; } 4% { opacity: 0; } }
+.cage { position: absolute; left: 12%; width: 76%; top: 24%; height: 26%; }
+.impact {
+  position: absolute; width: 34%; aspect-ratio: 1; border-radius: 50%; opacity: 0; pointer-events: none; transform: translate(-50%, -50%) scale(.3);
+  background: radial-gradient(circle, rgba(0,0,0,.18) 0 20%, rgba(255,255,255,.4) 23% 28%, rgba(255,255,255,.12) 40%, transparent 62%);
 }
-.tribune::after { content: ""; position: absolute; inset: auto 0 0 0; height: 18%; background: #e9eef4; opacity: .9; }
-.scene .surface { position: absolute; left: 4%; right: 4%; top: 50%; height: 28%; border: 3px solid rgba(255,255,255,.75); border-top: 0; clip-path: none; }
-.scene .ligne-but { position: absolute; left: 0; right: 0; top: 50%; height: 3px; background: rgba(255,255,255,.8); }
-.scene .point-pen { position: absolute; left: 49%; top: 73%; width: 2%; height: 1.2%; border-radius: 50%; background: #fff; }
-.cage {
-  position: absolute; left: 12%; width: 76%; top: 24%; height: 26%;
-  border: 6px solid #fff; border-bottom: 0; border-radius: 3px 3px 0 0;
-  background:
-    repeating-linear-gradient(45deg, rgba(255,255,255,.22) 0 1px, transparent 1px 9px),
-    repeating-linear-gradient(-45deg, rgba(255,255,255,.22) 0 1px, transparent 1px 9px), rgba(0,0,0,.18);
-}
-.cage.secoue { animation: filet .5s ease-out; }
-@keyframes filet { 30% { transform: scale(1.02, 1.04); } }
+.flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 9; }
+.eclats { position: absolute; inset: 0; pointer-events: none; z-index: 7; }
+.eclats i { position: absolute; width: 2.2%; height: 1.2%; border-radius: 1px; }
+.ombre-ballon { position: absolute; left: 46%; top: 75.3%; width: 8%; height: 1.6%; border-radius: 50%; background: rgba(0,0,0,.45); filter: blur(1px); z-index: 5; }
 .zones { position: absolute; inset: 0; display: flex; z-index: 5; }
 .zones button {
   flex: 1; height: 100%; min-height: 0; border-radius: 0; background: transparent; color: var(--blanc); padding: 4px;
@@ -133,22 +140,27 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
 .zones:not(.actives) { pointer-events: none; }
 .zones.attention { animation: appel 1.2s ease-in-out infinite; }
 @keyframes appel { 50% { filter: brightness(1.35); } }
-.gardien { position: absolute; left: 39%; width: 22%; bottom: 50%; transform-origin: 50% 85%; transition: transform .45s cubic-bezier(.2,.8,.3,1); z-index: 3; }
-.tireur { position: absolute; left: 9%; width: 28%; top: 60%; transition: transform .5s ease-in; z-index: 4; }
-.ballon {
-  position: absolute; left: 46.5%; top: 69.5%; width: 7%; aspect-ratio: 1; z-index: 6;
-  transition: left .5s cubic-bezier(.25,.7,.4,1), top .5s cubic-bezier(.25,.7,.4,1), width .5s;
-}
+.gardien { position: absolute; left: 38.5%; width: 23%; bottom: 49.4%; transform-origin: 50% 85%; z-index: 3; }
+.gardien .anim { animation: guette 1.6s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+@keyframes guette { 0% { transform: translateX(-4%) rotate(-1.5deg); } 100% { transform: translateX(4%) rotate(1.5deg); } }
+.gardien.plonge .anim { animation: none; }
+.tireur { position: absolute; left: 9%; width: 29%; top: 59%; z-index: 4; }
+.tireur .anim { animation: souffle 2.4s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes souffle { 50% { transform: scaleY(1.012); } }
+.ballon { position: absolute; left: 46.5%; top: 69.5%; width: 7%; aspect-ratio: 1; z-index: 6; }
+.ballon.vole svg { animation: tourne .35s linear infinite; }
+@keyframes tourne { to { transform: rotate(360deg); } }
 .ballon svg, .gardien svg, .tireur svg, .pers svg, .mini svg { display: block; width: 100%; height: auto; overflow: visible; }
 .annonce {
-  position: absolute; left: 0; right: 0; top: 56%; text-align: center; z-index: 8; pointer-events: none;
-  font: 800 64px/1 var(--titre); letter-spacing: .02em; text-shadow: 0 4px 0 rgba(0,0,0,.45);
-  transform: scale(.4); opacity: 0; transition: transform .25s cubic-bezier(.3,1.6,.5,1), opacity .2s;
+  position: absolute; left: 0; right: 0; top: 54%; text-align: center; z-index: 10; pointer-events: none;
+  font: 800 76px/1 var(--titre); letter-spacing: .02em; font-style: italic;
+  text-shadow: 0 3px 0 rgba(0,0,0,.55), 0 0 24px rgba(0,0,0,.5), 0 0 2px #000;
+  transform: scale(.3) rotate(-8deg); opacity: 0; transition: transform .3s cubic-bezier(.3,1.7,.5,1), opacity .2s;
 }
-.annonce.vue { transform: scale(1); opacity: 1; }
+.annonce.vue { transform: scale(1) rotate(-4deg); opacity: 1; }
 .annonce.b { color: var(--but); }
 .annonce.r { color: var(--rate); }
-.annonce.o { color: var(--or); font-size: 44px; }
+.annonce.o { color: var(--or); font-size: 46px; }
 .bandeau { background: var(--panneau); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
 .code { font: 600 13px/1.35 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; background: rgba(0,0,0,.3); border-radius: 10px; padding: 10px; user-select: all; -webkit-user-select: all; }
 .fin { text-align: center; display: flex; flex-direction: column; gap: 6px; align-items: center; }
@@ -158,8 +170,8 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
 .boite > div { background: var(--nuit2); border-radius: 18px; padding: 18px; max-width: 460px; width: 100%; display: flex; flex-direction: column; gap: 12px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .gardien, .tireur, .ballon, .annonce { transition-duration: .01s !important; }
-  .cage.secoue, .zones.attention { animation: none; }
+  .annonce { transition-duration: .01s !important; }
+  .zones.attention, .gardien .anim, .tireur .anim, .scene.fete .foule, .photo, .ballon.vole svg { animation: none; }
 }
 </style>
 </head>
@@ -168,7 +180,7 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
 <!-- ACCUEIL -->
 <section class="ecran" id="accueil">
   <div class="haut">
-    <h1>Tirs au but<small>Duel, nom provisoire</small></h1>
+    <h1><span class="logo" aria-hidden="true"></span>Tirs au but<small>Duel, nom provisoire</small></h1>
     <button class="second petit" id="son" aria-pressed="true" aria-label="Son">🔊</button>
   </div>
   <div class="affiche" id="affiche" aria-hidden="true"></div>
@@ -207,9 +219,10 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
   <div class="tableau" id="tableau"></div>
   <p class="consigne" id="consigne" aria-live="polite"></p>
   <div class="scene" id="scene">
-    <div class="tribune"></div>
-    <div class="surface"></div><div class="ligne-but"></div><div class="point-pen"></div>
+    <div class="camera" id="camera">
+    <div class="decor" id="decor"></div>
     <div class="cage" id="cage">
+      <div class="impact" id="impact"></div>
       <div class="zones" id="zones">
         <button data-z="0"><span>Gauche</span></button>
         <button data-z="1"><span>Milieu</span></button>
@@ -218,7 +231,11 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
     </div>
     <div class="gardien" id="gardien"></div>
     <div class="tireur" id="tireur"></div>
+    <div class="ombre-ballon" id="ombre"></div>
     <div class="ballon" id="ballon"></div>
+    <div class="eclats" id="eclats"></div>
+    </div>
+    <div class="flash" id="flash"></div>
     <div class="annonce" id="annonce"></div>
   </div>
   <div class="fin" id="fin" hidden></div>
@@ -295,45 +312,162 @@ function motifSVG(m) {
     default: return `<rect width="100" height="100" fill="${c1}"/>`;
   }
 }
-/* Le maillot seul, dans un carré 100 × 100. */
+/* Le maillot seul, dans un carré 100 × 100 (avec ombre et plis pour le relief). */
 function maillotG(mBrut, { dos = false, nom = '' } = {}) {
   const m = maillotSur(mBrut);
   const id = 'mc' + (++compteurId);
-  const col = dos ? `<path d="M41 6 Q50 10 59 6" stroke="${m.c2}" stroke-width="3" fill="none"/>` : `<path d="M41 6 Q50 18 59 6" stroke="${m.c2}" stroke-width="3.5" fill="none"/>`;
+  const col = dos ? `<path d="M41 6 Q50 10 59 6" stroke="${m.c2}" stroke-width="3" fill="none"/>` : `<path d="M41 6 Q50 18 59 6" stroke="${m.c2}" stroke-width="3.5" fill="none"/><path d="M42.5 7.5 Q50 15 57.5 7.5" stroke="rgba(0,0,0,.25)" stroke-width="1" fill="none"/>`;
+  const police = 'font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800"';
   const texte = dos
-    ? `<text x="50" y="30" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="${nom.length > 8 ? 8 : 10}" fill="${m.c3}" stroke="rgba(0,0,0,.25)" stroke-width=".4">${echap(nom.toUpperCase())}</text>
-       <text x="50" y="72" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="38" fill="${m.c3}" stroke="rgba(0,0,0,.3)" stroke-width=".8">${m.num}</text>`
-    : `<text x="61" y="34" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="11" fill="${m.c3}" stroke="rgba(0,0,0,.25)" stroke-width=".4">${m.num}</text>`;
-  return `<clipPath id="${id}"><path d="${CORPS}"/></clipPath>
-    <g clip-path="url(#${id})">${motifSVG(m)}</g>
-    <path d="${CORPS}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.5" stroke-linejoin="round"/>${col}${texte}`;
+    ? `<text x="50" y="30" text-anchor="middle" ${police} font-size="${nom.length > 8 ? 8 : 10}" fill="${m.c3}" stroke="rgba(0,0,0,.5)" stroke-width=".9" paint-order="stroke">${echap(nom.toUpperCase())}</text>
+       <text x="50" y="72" text-anchor="middle" ${police} font-size="38" fill="${m.c3}" stroke="rgba(0,0,0,.55)" stroke-width="1.3" paint-order="stroke">${m.num}</text>`
+    : `<text x="61" y="34" text-anchor="middle" ${police} font-size="11" fill="${m.c3}" stroke="rgba(0,0,0,.25)" stroke-width=".4">${m.num}</text>
+       <path d="M35 27 l4 -3 l4 3 l-1 6 l-3 2 l-3 -2 Z" fill="${m.c3}" stroke="rgba(0,0,0,.25)" stroke-width=".5"/>`;
+  return `<defs><clipPath id="${id}"><path d="${CORPS}"/></clipPath>
+      <linearGradient id="${id}o" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient></defs>
+    <g clip-path="url(#${id})">${motifSVG(m)}
+      <rect width="100" height="100" fill="url(#${id}o)"/>
+      <path d="M38 40 Q44 60 40 92 M62 46 Q57 66 61 92 M28 35 Q34 38 36 46" stroke="rgba(0,0,0,.14)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M7 27 L17 42 M93 27 L83 42" stroke="${m.c2}" stroke-width="5"/>
+    </g>
+    <path d="${CORPS}" fill="none" stroke="rgba(0,0,0,.4)" stroke-width="1.5" stroke-linejoin="round"/>${col}${texte}`;
 }
 const svgMaillot = (m, opts) => `<svg viewBox="0 0 100 100" role="img" aria-label="Maillot">${maillotG(m, opts)}</svg>`;
 
-/* Un joueur entier (100 × 150) : de dos pour le tireur, de face pour le gardien. */
+/* Apparence du joueur (peau, cheveux, coiffure), tirée de son identifiant : toujours la même pour un joueur. */
+const PEAUX = ['#f3cfae', '#e3ad80', '#c98d5e', '#9e6842', '#6f452b'];
+const CHEVEUX = ['#1d1612', '#3b2a1d', '#6b4423', '#b07a3c', '#e0c27a', '#2a2a2a', '#8c2f1a'];
+function graine(t) { let h = 2166136261; for (const c of String(t)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function apparence(j) {
+  const h = graine((j && (j.u || j.nom)) || 'x');
+  return { peau: PEAUX[h % 5], cheveux: CHEVEUX[(h >> 3) % 7], coupe: (h >> 7) % 5 };
+}
+function cheveuxSVG(a, vue) {
+  const c = a.cheveux;
+  const dessus = vue === 'dos'
+    ? `<path d="M37.5 16 A12.5 12.5 0 0 1 62.5 16 L61.5 24 Q50 28.5 38.5 24 Z" fill="${c}"/>`
+    : `<path d="M37.5 15 A12.5 12.5 0 0 1 62.5 15 Q60 9 52 9.5 Q44 10 40 14 Z" fill="${c}"/>`;
+  switch (a.coupe) {
+    case 1: return `<g fill="${c}">${[[39, 9], [45, 5], [52, 4.5], [58, 7], [62, 12], [37, 15], [63, 18]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5.6"/>`).join('')}</g>` + (vue === 'dos' ? `<path d="M37 16 Q50 30 63 16 L63 22 Q50 29 37 22 Z" fill="${c}"/>` : '');
+    case 2: return vue === 'dos' ? `<path d="M37.5 16 A12.5 12.5 0 0 1 62.5 16 L61.5 24 Q50 28.5 38.5 24 Z" fill="${c}" opacity=".45"/>` : `<path d="M37.5 14 A12.5 12.5 0 0 1 62.5 14 Q50 8 37.5 14 Z" fill="${c}" opacity=".5"/>`;
+    case 3: return (vue === 'dos' ? `<path d="M47 24 Q44 34 48 40 Q52 34 53 24 Z" fill="${c}"/>` : '') + dessus;
+    case 4: return `<circle cx="50" cy="2.5" r="5.5" fill="${c}"/>` + dessus;
+    default: return dessus;
+  }
+}
+/* Un joueur entier (100 × 150) : de dos pour le tireur, de face pour le gardien (en position, bras levés). */
 function personnage(j, vue) {
-  const m = maillotSur(j?.m);
-  const peau = '#e0a777', cheveux = '#3a2a1e', short = m.c1 === '#111827' ? '#f5f7fa' : '#111827';
-  const tete = vue === 'dos'
-    ? `<circle cx="50" cy="15" r="12" fill="${peau}"/><path d="M38 15 A12 12 0 0 1 62 15 L62 20 Q50 25 38 20 Z" fill="${cheveux}"/>`
-    : `<circle cx="50" cy="15" r="12" fill="${peau}"/><path d="M38 13 A12 12 0 0 1 62 13 Q50 6 38 13 Z" fill="${cheveux}"/><circle cx="45.5" cy="16" r="1.6" fill="#1b1b1b"/><circle cx="54.5" cy="16" r="1.6" fill="#1b1b1b"/><path d="M46 21 Q50 23.5 54 21" stroke="#1b1b1b" stroke-width="1.3" fill="none"/>`;
+  const m = maillotSur(j?.m), a = apparence(j), id = 'p' + (++compteurId);
+  const short = m.c1 === '#111827' ? '#f5f7fa' : '#151b26';
+  const defs = `<defs><radialGradient id="${id}t" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></radialGradient>
+    <linearGradient id="${id}j" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>`;
+  const jambe = (x1, y1, x2, y2, x3, y3) => `
+    <path d="M${x1} ${y1} L${x2} ${y2} L${x3} ${y3}" stroke="${a.peau}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M${(x2 + (x3 - x2) * .15).toFixed(1)} ${(y2 + (y3 - y2) * .15).toFixed(1)} L${x3} ${y3}" stroke="${m.c2}" stroke-width="11" stroke-linecap="round" fill="none"/>
+    <path d="M${(x2 + (x3 - x2) * .15).toFixed(1)} ${(y2 + (y3 - y2) * .15).toFixed(1)} l${((x3 - x2) * .12).toFixed(1)} ${((y3 - y2) * .12).toFixed(1)}" stroke="${m.c1}" stroke-width="11.4" fill="none"/>
+    <ellipse cx="${x3}" cy="${y3 + 5}" rx="8.5" ry="4.6" fill="#0d0f14"/><path d="M${x3 - 6} ${y3 + 4} h12" stroke="${m.c3}" stroke-width="1.6" opacity=".9"/>`;
+  const jambes = vue === 'face'
+    ? jambe(42, 104, 33, 121, 34, 137) + jambe(58, 104, 67, 121, 66, 137)
+    : jambe(43, 104, 41, 121, 40, 137) + jambe(57, 104, 59, 121, 60, 137);
+  const shortSVG = `<path d="M29 92 L71 92 L73 112 L53 113 L50 105 L47 113 L27 112 Z" fill="${short}"/><path d="M29 92 L27 112 M71 92 L73 112" stroke="${m.c2}" stroke-width="2.4"/><path d="M29 92 L71 92 L73 112 L53 113 L50 105 L47 113 L27 112 Z" fill="url(#${id}j)"/>`;
+  const gant = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-7" y="-9" width="14" height="17" rx="6" fill="#f5f7fa" stroke="rgba(0,0,0,.35)"/><rect x="-7.5" y="4" width="15" height="5" rx="2" fill="${m.c2}"/><path d="M-3 -8 v6 M1 -9 v7 M5 -8 v6" stroke="rgba(0,0,0,.18)" stroke-width="1.2"/></g>`;
   const bras = vue === 'face'
-    ? `<path d="M18 46 L6 18" stroke="${peau}" stroke-width="7" stroke-linecap="round"/><path d="M82 46 L94 18" stroke="${peau}" stroke-width="7" stroke-linecap="round"/><circle cx="6" cy="15" r="7" fill="${m.c2}" stroke="rgba(0,0,0,.3)"/><circle cx="94" cy="15" r="7" fill="${m.c2}" stroke="rgba(0,0,0,.3)"/>`
-    : `<path d="M17 50 L12 70" stroke="${peau}" stroke-width="7" stroke-linecap="round"/><path d="M83 50 L88 70" stroke="${peau}" stroke-width="7" stroke-linecap="round"/>`;
-  return `<svg viewBox="0 0 100 150" aria-hidden="true">
-    <ellipse cx="50" cy="146" rx="30" ry="4" fill="rgba(0,0,0,.25)"/>
-    <rect x="35" y="104" width="11" height="34" rx="4" fill="${peau}"/><rect x="54" y="104" width="11" height="34" rx="4" fill="${peau}"/>
-    <rect x="34" y="118" width="13" height="20" rx="3" fill="${m.c2}"/><rect x="53" y="118" width="13" height="20" rx="3" fill="${m.c2}"/>
-    <rect x="31" y="136" width="17" height="8" rx="4" fill="#111"/><rect x="52" y="136" width="17" height="8" rx="4" fill="#111"/>
-    <path d="M30 92 L70 92 L72 112 L52 112 L50 104 L48 112 L28 112 Z" fill="${short}"/>
-    ${bras}
+    ? `<path d="M17 60 L7 42 L8 24" stroke="${a.peau}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+       <path d="M83 60 L93 42 L92 24" stroke="${a.peau}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+    : `<path d="M14 62 L13 76 L16 88" stroke="${a.peau}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="16" cy="89" r="4.2" fill="${a.peau}"/>
+       <path d="M86 62 L87 76 L84 88" stroke="${a.peau}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="84" cy="89" r="4.2" fill="${a.peau}"/>`;
+  const visage = vue === 'face'
+    ? `<ellipse cx="45.5" cy="17" rx="2" ry="2.2" fill="#fff"/><ellipse cx="54.5" cy="17" rx="2" ry="2.2" fill="#fff"/>
+       <circle cx="45.7" cy="17.4" r="1.3" fill="#1b1b1b"/><circle cx="54.3" cy="17.4" r="1.3" fill="#1b1b1b"/>
+       <path d="M42.5 13.6 L48 14.6 M57.5 13.6 L52 14.6" stroke="${a.cheveux}" stroke-width="1.5" stroke-linecap="round"/>
+       <path d="M50 18 L49 21.5 L51 21.8" stroke="rgba(0,0,0,.25)" stroke-width="1" fill="none"/>
+       <path d="M46.5 24 Q50 25.5 53.5 24" stroke="#5a2a20" stroke-width="1.4" fill="none" stroke-linecap="round"/>`
+    : `<ellipse cx="37.6" cy="18" rx="2" ry="3" fill="${a.peau}"/><ellipse cx="62.4" cy="18" rx="2" ry="3" fill="${a.peau}"/>`;
+  return `<svg viewBox="0 0 100 150" aria-hidden="true">${defs}
+    <ellipse cx="50" cy="146" rx="32" ry="4.5" fill="rgba(0,0,0,.35)"/>
+    ${jambes}${shortSVG}${bras}
+    <rect x="44" y="22" width="12" height="10" fill="${a.peau}"/><rect x="44" y="22" width="12" height="10" fill="rgba(0,0,0,.15)"/>
     <g transform="translate(0 24)">${maillotG(m, { dos: vue === 'dos', nom: nomDe(j) })}</g>
-    ${tete}
+    ${vue === 'face' ? gant(8, 20, -12) + gant(92, 20, 12) : ''}
+    <circle cx="50" cy="16" r="12.5" fill="${a.peau}"/>${visage}${cheveuxSVG(a, vue)}
+    <circle cx="50" cy="16" r="12.5" fill="url(#${id}t)"/>
   </svg>`;
 }
-const BALLON = `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#fff" stroke="#1b1b1b" stroke-width="1.5"/>
-  <polygon points="20,12 27.6,17.5 24.7,26.5 15.3,26.5 12.4,17.5" fill="#1b1b1b"/>
-  <path d="M20 12 V3 M27.6 17.5 L36 14 M24.7 26.5 L30 34 M15.3 26.5 L10 34 M12.4 17.5 L4 14" stroke="#1b1b1b" stroke-width="1.5"/></svg>`;
+function ballonSVG() {
+  const id = 'b' + (++compteurId);
+  return `<svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="${id}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#e6ebf0"/><stop offset="1" stop-color="#9aa6b2"/></radialGradient>
+    <clipPath id="${id}c"><circle cx="20" cy="20" r="18.5"/></clipPath></defs>
+    <circle cx="20" cy="20" r="18.5" fill="url(#${id})"/>
+    <g clip-path="url(#${id}c)" fill="#1b2230">
+      <polygon points="20,13 26.7,17.8 24.1,25.7 15.9,25.7 13.3,17.8"/>
+      <polygon points="20,-2 26,2 24,7 16,7 14,2"/><polygon points="36,12 42,16 40,23 34,22 32,16"/><polygon points="31,33 37,35 36,42 29,42 27,37"/>
+      <polygon points="9,33 13,37 11,42 4,42 3,35"/><polygon points="4,12 8,16 6,22 0,23 -2,16"/>
+    </g>
+    <path d="M20 13 V7 M26.7 17.8 L32 16 M24.1 25.7 L27.5 31 M15.9 25.7 L12.5 31 M13.3 17.8 L8 16" stroke="#5b6573" stroke-width=".8" fill="none" clip-path="url(#${id}c)"/>
+    <circle cx="20" cy="20" r="18.5" fill="none" stroke="#2b3340" stroke-width="1"/></svg>`;
+}
+
+/* Le stade (300 × 370) : ciel de nuit, projecteurs, tribunes pleines, panneaux, pelouse en perspective, cage en relief. */
+function decorSVG({ cage = true, pre = 'd', cadre = 'xMidYMid' } = {}) {
+  let g = 7; const rnd = () => (g = (g * 16807) % 2147483647) / 2147483647;
+  const habits = ['#d62839', '#3aa0ff', '#ffc83d', '#f5f7fa', '#2bb673', '#f26b21', '#6b2fa8', '#ff7eb6', '#1d3fa6', '#9aa5b1'];
+  const teints = ['#d9a982', '#b98660', '#8a5a3c', '#e8c3a2', '#5d3b26'];
+  let foule = ['', ''];
+  for (let r = 0; r < 9; r++) {
+    const y = 30 + r * 5.6, e = .72 + r * .045;
+    for (let x = -2 + rnd() * 3; x < 304; x += 4.4 * e + rnd() * 1.2) {
+      const hab = habits[Math.floor(rnd() * habits.length)], dy = rnd() * 1.2;
+      foule[(r + Math.round(x / 9)) % 2] += `<ellipse cx="${x.toFixed(1)}" cy="${(y + 2.8 * e + dy).toFixed(1)}" rx="${(2.4 * e).toFixed(2)}" ry="${(2.2 * e).toFixed(2)}" fill="${hab}"/><circle cx="${x.toFixed(1)}" cy="${(y + dy).toFixed(1)}" r="${(1.4 * e).toFixed(2)}" fill="${teints[Math.floor(rnd() * 5)]}"/>`;
+    }
+  }
+  const photos = [...Array(14)].map(() => `<circle class="photo" cx="${(rnd() * 300).toFixed(0)}" cy="${(30 + rnd() * 46).toFixed(0)}" r="1.4" fill="#fff" style="animation-delay:${(rnd() * 3.2).toFixed(2)}s"/>`).join('');
+  const bandes = []; const n = 10;
+  for (let i = 0; i < n; i++) { const y1 = 90 + 280 * (i / n) ** 1.45, y2 = 90 + 280 * ((i + 1) / n) ** 1.45; bandes.push(`<rect y="${y1.toFixed(1)}" width="300" height="${(y2 - y1 + .5).toFixed(1)}" fill="${i % 2 ? '#2a8442' : '#319a4c'}"/>`); }
+  const panneaux = [['#1d3fa6', 'TIRS AU BUT'], ['#d62839', 'DUEL'], ['#0f6e3a', 'MORT SUBITE'], ['#f26b21', 'TIRS AU BUT']].map(([c, t], i) =>
+    `<rect x="${i * 75 + 1}" y="79" width="73" height="11" rx="1" fill="${c}"/><text x="${i * 75 + 37.5}" y="87.6" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="8.4" fill="#fff" letter-spacing=".6">${t}</text>`).join('');
+  const projecteur = (x) => `<g><rect x="${x - 16}" y="3" width="32" height="13" rx="2" fill="#2a3446"/>${[0, 1, 2, 3].map((c) => [0, 1].map((l) => `<circle cx="${x - 11.5 + c * 7.6}" cy="${6.6 + l * 5.6}" r="2.4" fill="#fffbe6"/>`).join('')).join('')}</g>`;
+  const cageSVG = !cage ? '' : `
+    <polygon points="36,185 264,185 247,175 53,175" fill="rgba(0,0,0,.18)"/>
+    <rect x="53" y="93" width="194" height="82" fill="rgba(4,10,18,.35)"/><rect x="53" y="93" width="194" height="82" fill="url(#filet)"/>
+    <polygon points="36,89 53,93 53,175 36,185" fill="rgba(4,10,18,.25)"/><polygon points="36,89 53,93 53,175 36,185" fill="url(#filet)"/>
+    <polygon points="264,89 247,93 247,175 264,185" fill="rgba(4,10,18,.25)"/><polygon points="264,89 247,93 247,175 264,185" fill="url(#filet)"/>
+    <polygon points="36,89 264,89 247,93 53,93" fill="url(#filet)"/>
+    <path d="M53 93 V175 M247 93 V175 M53 93 H247" stroke="#c9d1da" stroke-width="1.2" opacity=".7"/>
+    <ellipse cx="36" cy="186" rx="7" ry="1.8" fill="rgba(0,0,0,.4)"/><ellipse cx="264" cy="186" rx="7" ry="1.8" fill="rgba(0,0,0,.4)"/>
+    <rect x="32.5" y="86" width="7" height="99.5" rx="1.5" fill="url(#poteau)"/><rect x="260.5" y="86" width="7" height="99.5" rx="1.5" fill="url(#poteau)"/>
+    <rect x="32.5" y="85.5" width="235" height="7" rx="1.5" fill="url(#barre)"/>`;
+  return `<svg viewBox="0 0 300 370" preserveAspectRatio="${cadre} slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a14"/><stop offset="1" stop-color="#16233a"/></linearGradient>
+    <linearGradient id="gradin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121a28"/><stop offset="1" stop-color="#253248"/></linearGradient>
+    <radialGradient id="halo"><stop offset="0" stop-color="#fffbe6" stop-opacity=".9"/><stop offset=".25" stop-color="#fff3c4" stop-opacity=".35"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
+    <linearGradient id="faisceau" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8dc" stop-opacity=".16"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></linearGradient>
+    <radialGradient id="lumiere" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#eaffd9" stop-opacity=".2"/><stop offset="1" stop-color="#eaffd9" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vignette" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+    <linearGradient id="poteau" x1="0" x2="1"><stop offset="0" stop-color="#b9c2cc"/><stop offset=".4" stop-color="#fff"/><stop offset="1" stop-color="#aab3bd"/></linearGradient>
+    <linearGradient id="barre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b5bec8"/></linearGradient>
+    <pattern id="filet" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 H6 M0 0 V6" stroke="#fff" stroke-opacity=".38" stroke-width=".7"/></pattern>
+  </defs>
+  <rect width="300" height="370" fill="url(#ciel)"/>
+  ${[...Array(18)].map(() => `<circle cx="${(rnd() * 300).toFixed(0)}" cy="${(rnd() * 20).toFixed(1)}" r=".6" fill="#fff" opacity="${(.3 + rnd() * .5).toFixed(2)}"/>`).join('')}
+  <polygon points="0,26 300,26 300,79 0,79" fill="url(#gradin)"/>
+  <path d="M0 23 H300 V27 H0 Z" fill="#0b111b"/>${[...Array(30)].map((_, i) => `<circle cx="${i * 10 + 5}" cy="25" r=".9" fill="#ffd98a" opacity=".8"/>`).join('')}
+  <g class="foule">${foule[0]}</g><g class="foule f2">${foule[1]}</g>${photos}
+  ${[44, 61].map((y) => `<rect y="${y}" width="300" height="1.3" fill="#0b111b" opacity=".75"/>`).join('')}
+  <rect y="77" width="300" height="14" fill="#06090f"/>${panneaux}
+  ${bandes.join('')}
+  <rect y="90" width="300" height="280" fill="url(#lumiere)"/>
+  <path d="M0 185 H300" stroke="#f3f6f2" stroke-opacity=".85" stroke-width="1.8"/>
+  <path d="M0 227 H300" stroke="#f3f6f2" stroke-opacity=".8" stroke-width="2.2"/>
+  <path d="M0 352 H300" stroke="#f3f6f2" stroke-opacity=".8" stroke-width="3"/>
+  <ellipse cx="150" cy="276" rx="4.5" ry="1.9" fill="#f3f6f2" opacity=".9"/>
+  ${cageSVG}
+  <polygon points="22,12 -60,370 40,370" fill="url(#faisceau)"/><polygon points="278,12 340,370 260,370" fill="url(#faisceau)"/>
+  ${projecteur(22)}${projecteur(278)}
+  <circle cx="22" cy="10" r="38" fill="url(#halo)"/><circle cx="278" cy="10" r="38" fill="url(#halo)"/>
+  <rect width="300" height="370" fill="url(#vignette)"/>
+</svg>`.replace(/id="(\w+)"/g, `id="${pre}$1"`).replace(/url\(#(\w+)\)/g, `url(#${pre}$1)`);
+}
 
 /* ---------- Sons (synthétisés, aucun fichier) ---------- */
 let ac = null;
@@ -428,7 +562,7 @@ function accueil() {
   partie = null;
   montrer('accueil');
   const riv = RIVAUX[hasard(RIVAUX.length)];
-  $('affiche').innerHTML = `<div class="pers">${personnage(moi, 'dos')}</div><div class="pers">${personnage(riv, 'face')}</div>`;
+  $('affiche').innerHTML = `<div class="fond">${decorSVG({ cage: false, pre: 'a', cadre: 'xMidYMin' })}</div><div class="pers">${personnage(moi, 'dos')}</div><div class="pers">${personnage(riv, 'face')}</div>`;
   $('son').textContent = sonActif ? '🔊' : '🔇';
   $('son').setAttribute('aria-pressed', String(sonActif));
   const duels = Object.entries(lire('duels', {})).sort((a, b) => b[1].quand - a[1].quand).slice(0, 8);
@@ -477,7 +611,7 @@ const avecMaillot = (suite) => (moi.nom ? suite() : atelier(suite));
 
 /* ---------- La partie ---------- */
 /* partie = { mode: 'ordi' | 'ami', id, joueurs: [j0, j1], moi: 0 | 1, tirs: [] } */
-let partie = null, occupe = false;
+let partie = null;
 
 function tableau() {
   const p = partie, b = bilan(p.tirs);
@@ -487,18 +621,36 @@ function tableau() {
     return `<i class="${!t || t.d === null ? '' : t.s !== t.d ? 'b' : 'r'}"></i>`;
   }).join('');
   const nomAff = (j) => (j === p.moi ? 'Toi' : p.joueurs[j] ? nomDe(p.joueurs[j]) : 'Ton ami');
-  $('tableau').innerHTML = `<div class="equipe"><b>${echap(nomAff(0))}</b><div class="points">${pts(0)}</div></div>
-    <div class="score">${b.buts[0]}–${b.buts[1]}</div>
-    <div class="equipe"><b>${echap(nomAff(1))}</b><div class="points">${pts(1)}</div></div>`;
+  const gris = { c1: '#9aa5b1', c2: '#ffffff', c3: '#ffffff', motif: 'uni', num: 1 };
+  const eq = (j) => `<div class="equipe"><div class="nom">${svgMaillot(p.joueurs[j] ? p.joueurs[j].m : gris)}<b>${echap(nomAff(j))}</b></div><div class="points">${pts(j)}</div></div>`;
+  $('tableau').innerHTML = `${eq(0)}<div class="score">${b.buts[0]}–${b.buts[1]}</div>${eq(1)}`;
 }
 function consigne(t, petit = '') { $('consigne').innerHTML = echap(t) + (petit ? `<small>${echap(petit)}</small>` : ''); }
+const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const anime = (el, images, options) => el.animate(images, { fill: 'forwards', ...options });
 function placer(tireur, gardien) {
-  $('tireur').innerHTML = personnage(tireur, 'dos');
-  $('gardien').innerHTML = personnage(gardien, 'face');
-  $('tireur').style.transform = ''; $('gardien').style.transform = '';
-  const ballon = $('ballon'); ballon.style.transition = 'none'; ballon.style.left = ''; ballon.style.top = ''; ballon.style.width = '';
-  void ballon.offsetWidth; ballon.style.transition = '';
+  for (const id of ['tireur', 'gardien', 'ballon', 'ombre', 'camera', 'impact', 'flash']) $(id).getAnimations().forEach((x) => x.cancel());
+  $('tireur').innerHTML = `<div class="anim">${personnage(tireur, 'dos')}</div>`;
+  $('gardien').innerHTML = `<div class="anim">${personnage(gardien, 'face')}</div>`;
+  $('gardien').classList.remove('plonge'); $('ballon').classList.remove('vole'); $('eclats').innerHTML = '';
   $('annonce').className = 'annonce';
+}
+/* Confettis (but) ou étincelles (arrêt), partis d'un point de la scène, en %. */
+function eclats(x, y, couleurs, nombre, force) {
+  if (calme) return;
+  const zone = $('eclats');
+  for (let i = 0; i < nombre; i++) {
+    const e = document.createElement('i'); e.style.left = x + '%'; e.style.top = y + '%'; e.style.background = couleurs[i % couleurs.length];
+    zone.appendChild(e);
+    const ang = Math.random() * Math.PI * 2, v = force * (.4 + Math.random() * .8);
+    const dx = Math.cos(ang) * v, dy = Math.sin(ang) * v * .7 - force * .5;
+    e.animate([{ transform: 'translate(0,0) rotate(0)', opacity: 1 }, { transform: `translate(${dx}px, ${dy}px) rotate(${hasard(360)}deg)`, opacity: 1, offset: .45 },
+      { transform: `translate(${dx * 1.3}px, ${dy + force * 1.6}px) rotate(${hasard(720)}deg)`, opacity: 0 }], { duration: 1300 + hasard(600), easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'forwards' });
+  }
+}
+function secousse(force) {
+  if (calme) return;
+  anime($('camera'), [0, 1, 2, 3, 4, 5].map((i) => ({ transform: `scale(1.06) translate(${i % 2 ? force : -force}px, ${i % 3 ? -force / 2 : force / 2}px)` })).concat([{ transform: 'scale(1.06)' }]), { duration: 320, fill: 'forwards' });
 }
 function zonesActives(oui) { $('zones').classList.toggle('actives', oui); $('zones').classList.toggle('attention', oui); }
 let choixEnAttente = null;
@@ -517,25 +669,45 @@ async function jouerTir(k) {
   const p = partie, t = p.tirs[k], tireur = p.joueurs[k % 2], gardien = p.joueurs[1 - (k % 2)];
   placer(tireur, gardien);
   await attendre(250);
-  $('tireur').style.transform = 'translate(72%, -14%)';
-  await attendre(480);
+  anime($('tireur'), [{ transform: 'none' }, { transform: 'translate(40%, -6%)', offset: .6 }, { transform: 'translate(72%, -14%) rotate(6deg)' }], { duration: 520, easing: 'ease-in' });
+  if (!calme) anime($('camera'), [{ transform: 'none' }, { transform: 'scale(1.06) translateY(2%)' }], { duration: 900, easing: 'ease-in-out' });
+  await attendre(500);
   frappe();
-  const centre = [24.7, 50, 75.3][t.s], haut = 27 + hasard(12);
-  const ballon = $('ballon');
-  ballon.style.left = (centre - 2.4) + '%'; ballon.style.top = haut + '%'; ballon.style.width = '4.8%';
-  const dive = ['translate(-95%, 12%) rotate(-72deg)', 'translateY(-18%)', 'translate(95%, 12%) rotate(72deg)'][t.d];
-  setTimeout(() => { $('gardien').style.transform = dive; }, 120);
-  await attendre(520);
-  const but = t.s !== t.d;
+  const centre = [24.7, 50, 75.3][t.s], haut = 27 + hasard(12), but = t.s !== t.d;
+  const ballon = $('ballon'); ballon.classList.add('vole');
+  const fin = { left: (centre - 2.4) + '%', top: haut + '%', width: '4.8%' };
+  anime(ballon, [{ left: '46.5%', top: '69.5%', width: '7%' }, { left: (48 + (centre - 50) * .55 - 2.9) + '%', top: (haut - 4) + '%', width: '5.8%', offset: .55 }, fin], { duration: 480, easing: 'cubic-bezier(.3,.6,.5,1)' });
+  anime($('ombre'), [{ left: '46%', top: '75.3%', width: '8%', opacity: 1 }, { left: (centre - 3) + '%', top: '49.2%', width: '5%', opacity: .35 }], { duration: 480, easing: 'cubic-bezier(.3,.6,.5,1)' });
+  setTimeout(() => {
+    $('gardien').classList.add('plonge');
+    const fins = ['translate(-98%, 14%) rotate(-74deg)', 'translateY(-20%) scale(1.04)', 'translate(98%, 14%) rotate(74deg)'];
+    const milieux = ['translate(-55%, -14%) rotate(-40deg)', 'translateY(-24%) scale(1.04)', 'translate(55%, -14%) rotate(40deg)'];
+    anime($('gardien'), [{ transform: 'none' }, { transform: 'translateY(4%) scaleY(.93)', offset: .2 }, { transform: milieux[t.d], offset: .6 }, { transform: fins[t.d] }], { duration: 470, easing: 'ease-out' });
+  }, 60);
+  await attendre(500);
+  ballon.classList.remove('vole');
+  const ombreSur = (o) => anime($('ombre'), [{ opacity: .35 }, { opacity: o }], { duration: 200 });
   if (but) {
-    $('cage').classList.remove('secoue'); void $('cage').offsetWidth; $('cage').classList.add('secoue');
+    anime(ballon, [fin, { left: (centre - 2) + '%', top: (haut - 1.5) + '%', width: '4%' }], { duration: 160, easing: 'ease-out' });
+    const imp = $('impact'); imp.style.left = ((centre - 12) / 76 * 100) + '%'; imp.style.top = ((haut + 2.4 - 24) / 26 * 100) + '%';
+    anime(imp, [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.3)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1.1)', offset: .3 }, { opacity: 0, transform: 'translate(-50%,-50%) scale(1.3)' }], { duration: 700 });
+    if (!calme) anime($('flash'), [{ opacity: .55 }, { opacity: 0 }], { duration: 350 });
+    const m = maillotSur(tireur?.m);
+    eclats(centre, haut + 2, [m.c1, m.c2, m.c3, '#ffc83d'], 46, 110);
+    secousse(4); ombreSur(0);
+    $('scene').classList.remove('fete'); void $('scene').offsetWidth; $('scene').classList.add('fete');
     clameur(); vibrer(60);
     await annonce('BUT !', 'b');
   } else {
-    ballon.style.left = (centre - 2.4 + (t.s === 1 ? 8 : t.s === 0 ? 10 : -10)) + '%'; ballon.style.top = '56%';
+    const rebond = centre + (t.s === 1 ? 9 : t.s === 0 ? 12 : -12);
+    anime(ballon, [fin, { left: (rebond - 3) + '%', top: (haut - 8) + '%', width: '5.4%', offset: .4 }, { left: (rebond - 3.5) + '%', top: '58%', width: '6.2%' }], { duration: 650, easing: 'ease-out' });
+    anime($('ombre'), [{ left: (centre - 3) + '%', top: '49.2%', opacity: .35 }, { left: (rebond - 4) + '%', top: '64%', width: '7%', opacity: .9 }], { duration: 650 });
+    eclats(centre, haut + 2, ['#ffffff', '#fff3c4', '#ffc83d'], 18, 55);
+    secousse(2);
     oh(); vibrer([30, 40, 30]);
     await annonce('ARRÊT !', 'r');
   }
+  $('scene').classList.remove('fete');
   tableau();
   return but;
 }
@@ -652,7 +824,7 @@ async function tourAmi() {
   consigne('À toi de tirer', p.joueurs[1 - p.moi] ? `${adv()} découvrira ton tir en plongeant.` : 'Ton ami découvrira ton tir en plongeant.');
   const s = await choisirZone(); if (partie !== p) return;
   p.tirs.push({ s, d: null });
-  $('tireur').style.transform = 'translate(72%, -14%)';
+  anime($('tireur'), [{ transform: 'none' }, { transform: 'translate(40%, -6%)' }], { duration: 400, easing: 'ease-out' });
   consigne(`Tir préparé ${ZONES[s]}`, 'Le résultat, quand ton ami aura plongé.');
   tableau(); rangerDuel(p); montrerEnvoi(false);
 }
@@ -700,7 +872,9 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-$('ballon').innerHTML = BALLON;
+$('ballon').innerHTML = ballonSVG();
+$('decor').innerHTML = decorSVG({ pre: 's' });
+document.querySelector('h1 .logo').innerHTML = ballonSVG();
 accueil();
 if (!moi.nom) $('bonjour').textContent = 'Cinq tirs chacun, puis mort subite. Commence par créer ton maillot : il te suit dans tous tes duels.';
 }
