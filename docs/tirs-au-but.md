@@ -87,6 +87,18 @@ faites par un graphiste ou un outil d'images, chaque maillot à recolorer (plus 
   le gardien plonge vraiment, le ballon tourne, confettis aux couleurs du tireur.
 - Si la 3D ne se charge pas (vieux téléphone), le jeu reprend tout seul la scène dessinée.
 - L'accueil reste dessiné pour l'instant. À vérifier sur son téléphone : la fluidité.
+- Figurines jugées « ridicules » (il veut un niveau « PES sur PlayStation 2 », pas plus) : **vrais personnages 3D gratuits**
+  à la place, validés sur images et vidéos (14 décembre). Corps : « Universal Base Characters » (homme) et animations :
+  « Universal Animation Library » (attente, course, sprint, accroupi, saut), toutes deux de **Quaternius, licence CC0**
+  (domaine public : gratuit, sans mention obligatoire ; on le crédite quand même). Les animations, faites pour un autre
+  squelette, sont transférées sur ce corps une fois pour toutes ; le tout tient dans `prototypes/joueur.json` (3,4 Mo ; format
+  glTF en JSON, car la page d'essai n'accepte pas les fichiers `.glb`).
+  - Un premier mannequin (pièces assemblées) a été écarté : « le buste fait de 3 morceaux ».
+  - Tenue peinte par le jeu sur le corps (maillot, short, chaussettes, chaussures, cheveux), visage et peau de la texture du
+    modèle teintés selon le joueur ; maillot un peu ample à la taille et reliefs adoucis, pour un dos homogène (demande).
+  - Frappe et plongeon dessinés dans le code par-dessus l'animation : armer, pied d'appui posé à côté du ballon (demande),
+    frappe, accompagnement ; le gardien plonge bras tendus vers le ballon, à la bonne hauteur, puis retombe.
+  - Page d'essai mise à jour le 14 décembre au soir. Reste à voir sur son téléphone : fluidité et temps de chargement.
 
 ## Compte à rebours (14 décembre, décision du porteur du projet)
 - Pour tirer comme pour plonger, on a **3 secondes** (contre l'ordi comme entre amis) : une pastille « 3, 2, 1 » et une barre

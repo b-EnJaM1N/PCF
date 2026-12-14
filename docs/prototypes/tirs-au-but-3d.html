@@ -1229,7 +1229,7 @@ async function demarrer() {
   try {
     const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
     const SU = await import('three/addons/utils/SkeletonUtils.js');
-    const gltf = await new GLTFLoader().loadAsync(new URL('joueur.glb', location.href).href);
+    const gltf = await new GLTFLoader().loadAsync(new URL('joueur.json', location.href).href);
     let peau = null; gltf.scene.traverse((o) => { if (o.material?.name === 'MI_Superhero_Male') peau = o.material.map; });
     modele = { gltf, SU, peau, clip: (n) => gltf.animations.find((a) => a.name === n) };
   } catch (e) { console.warn('Modèle de joueur indisponible : figurines gardées', e); }

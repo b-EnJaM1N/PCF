@@ -10,6 +10,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
 - **Nouveau jeu à part « Tirs au but » (nom provisoire, 14 décembre, demande du porteur du projet)** : séance de tirs au but
   en duel, maillots à personnaliser, duels entre amis chacun son tour. Projet séparé, comme Riposte : tout est dans
   [`tirs-au-but.md`](tirs-au-but.md) ; une session à part s'en occupe, les sessions HandSlam n'y touchent pas.
+  Le 14 décembre au soir, il valide la **3D avec de vrais personnages gratuits (Quaternius, licence CC0)** ; page d'essai
+  mise à jour, à tester sur son téléphone.
 - **Panne du 14 décembre (signalée par le porteur du projet et un testeur)** : l'appli s'ouvrait sans mise en page ni logo.
   Cause : la publication de GitHub Pages du 13 décembre au soir (déclenchée par une mise en ligne de la version de test) a
   servi **une quarantaine de fichiers vides** sur handslam.fr (`js/app.js`, `sw.js`, `audio/index.json`, une trentaine de
