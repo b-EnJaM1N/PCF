@@ -58,6 +58,11 @@ de HandSlam n'y renvoie que par un lien.
 - **Les trois cases (gauche, milieu, droite) se voient en entier** : trois cadres blancs sur toute la cage, au-dessus du
   gardien (on le voit à travers), avec leur nom en haut ; la case touchée s'allume en jaune.
 
+**Retour du porteur du projet (même jour)** : il préfère **la cage d'avant** (stade de nuit, projecteurs, panneaux
+lumineux, cage en relief avec filet en losanges) : elle est remise, sans le mur blanc ni les photographes. On garde le **gros
+plan sur le tireur** et les **trois cases visibles en entier**. Le maillot des joueurs faisait « une robe » : il est
+raccourci, on voit le short en dessous (dans l'atelier, le maillot seul garde sa taille).
+
 ## Compte à rebours (14 décembre, décision du porteur du projet)
 - Pour tirer comme pour plonger, on a **3 secondes** (contre l'ordi comme entre amis) : une pastille « 3, 2, 1 » et une barre
   qui se vide en haut de la scène, un petit « tic » chaque seconde, en rouge avec une vibration à la dernière. Trop tard : la
