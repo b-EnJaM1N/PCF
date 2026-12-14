@@ -1277,6 +1277,15 @@ async function demarrer() {
     else if (P.y > .115) { col = P.y > .43 ? uC1 : uC2; rug = .85; }
     else { col = vec3(.03); rug = .35; if (P.y > .05 && P.y < .07) col = uC3; }
     diffuseColor.rgb = col;`;
+  /* Le maillot ne colle pas à la peau : au tronc, on gonfle un peu la taille et on adoucit les reliefs des muscles,
+     pour un dos d'un seul tenant (sans cassure sous les omoplates). */
+  const AMPLE = `float ampleW = smoothstep(.9, .99, position.y) * (1. - smoothstep(1.3, 1.46, position.y)) * (1. - smoothstep(.19, .24, abs(position.x)));`;
+  const AMPLE_N = AMPLE + `
+    vec3 cyl = normalize(vec3(position.x, 0., (position.z + .01) * 1.25));
+    objectNormal = normalize(mix(objectNormal, cyl, ampleW * .6));`;
+  const AMPLE_P = `{ ${AMPLE}
+    float gonfle = ampleW * (.09 * (1. - smoothstep(1.12, 1.4, position.y)) + .02);
+    transformed.xz = vec2(0., -.01) + (transformed.xz - vec2(0., -.01)) * (1. + gonfle); }`;
   function materiauTenue(j, gardien) {
     const m = TAB.maillotSur(j?.m), a = TAB.apparence(j);
     const u = {
@@ -1288,7 +1297,9 @@ async function demarrer() {
     const mt = new T.MeshStandardMaterial({ roughness: .68, metalness: 0, map: modele.peau });
     mt.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, u);
-      sh.vertexShader = 'varying vec3 vBind;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvBind = position;');
+      sh.vertexShader = 'varying vec3 vBind;\n' + sh.vertexShader
+        .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n' + AMPLE_N)
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvBind = position;\n' + AMPLE_P);
       sh.fragmentShader = 'varying vec3 vBind;\nuniform vec3 uC1, uC2, uC3, uPeau, uCheveux, uShort;\nuniform float uMotif, uGardien;\nuniform sampler2D uDos;\n'
         + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + KIT);
     };
