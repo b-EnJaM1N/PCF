@@ -1313,9 +1313,39 @@ async function demarrer() {
     const jouer = (n, fondu = .2, vitesse = 1) => { const a = actions[n]; if (!a || a === courante) return; a.reset().setEffectiveTimeScale(vitesse).play(); if (courante) a.crossFadeFrom(courante, fondu, false); courante = a; };
     return { racine, corps, os, mixer, jouer, modele: true };
   }
-  /* Frappe : la jambe droite part vers l'avant (on tourne les os après l'animation). */
-  const qTmp = new T.Quaternion(), axeX = new T.Vector3(1, 0, 0);
-  function plierOs(o, angle, axe = axeX) { if (!o) return; qTmp.setFromAxisAngle(axe, angle); o.quaternion.multiply(qTmp); }
+  /* Poses dessinées à la main par-dessus l'animation : on oriente un membre (os → os suivant) vers une direction
+     donnée dans le repère du joueur (x : sa gauche, y : le haut, z : devant lui). */
+  const vA = new T.Vector3(), vB = new T.Vector3(), vC = new T.Vector3(), qA = new T.Quaternion(), qB = new T.Quaternion(), qR = new T.Quaternion();
+  const CHAINE = { thigh_l: 'calf_l', calf_l: 'foot_l', thigh_r: 'calf_r', calf_r: 'foot_r', upperarm_l: 'lowerarm_l', lowerarm_l: 'hand_l', upperarm_r: 'lowerarm_r', lowerarm_r: 'hand_r', spine_01: 'neck_01' };
+  function viser(j, nom, dir, poids) {
+    const o = j.os[nom], c = j.os[CHAINE[nom]]; if (!o || !c || poids <= 0) return;
+    o.getWorldPosition(vA); c.getWorldPosition(vB); vB.sub(vA).normalize();
+    vC.copy(dir).normalize().applyQuaternion(j.racine.getWorldQuaternion(qR));
+    qA.setFromUnitVectors(vB, vC);
+    o.getWorldQuaternion(qB).premultiply(qA).premultiply(o.parent.getWorldQuaternion(qR).invert());
+    o.quaternion.slerp(qB, Math.min(1, poids)); o.updateMatrixWorld(true);
+  }
+  const V = (x, y, z) => new T.Vector3(x, y, z).normalize();
+  const entre = (a, b, x) => new T.Vector3().lerpVectors(a, b, x).normalize();
+  /* Pose : liste [os, direction] ; une pose « entre » deux autres se mélange membre par membre. */
+  function poser(j, pose, poids) { j.racine.updateMatrixWorld(true); for (const [n, d] of pose) viser(j, n, d, poids); }
+  function melanger(a, b, x) { return a.map(([n, d], i) => [n, entre(d, b[i][1], x)]); }
+  // Frappe du pied droit : armer, toucher le ballon, accompagner.
+  const BRAS_FRAPPE = [['upperarm_l', V(.9, -.15, .35)], ['lowerarm_l', V(.8, -.3, .5)], ['upperarm_r', V(-.45, -.8, -.35)], ['lowerarm_r', V(-.35, -.85, -.1)]];
+  const APPUI = [['thigh_l', V(.08, -.97, .12)], ['calf_l', V(.05, -.97, -.2)]];
+  const ARMER = [...APPUI, ['thigh_r', V(-.06, -.82, -.55)], ['calf_r', V(-.05, -.15, -.98)], ...BRAS_FRAPPE];
+  const IMPACT = [...APPUI, ['thigh_r', V(-.03, -.85, .5)], ['calf_r', V(-.03, -.97, .22)], ...BRAS_FRAPPE];
+  const ACCOMPAGNER = [...APPUI, ['thigh_r', V(-.1, -.2, .97)], ['calf_r', V(-.1, -.05, .99)], ['upperarm_l', V(.85, .1, -.1)], ['lowerarm_l', V(.8, 0, .2)], ['upperarm_r', V(-.5, -.75, .3)], ['lowerarm_r', V(-.3, -.8, .5)]];
+  function poseFrappe(j, f) {
+    if (f < .5) return poser(j, ARMER, lisse(f / .5));
+    if (f < 1) return poser(j, melanger(ARMER, IMPACT, lisse((f - .5) / .5)), 1);
+    if (f < 2) return poser(j, melanger(IMPACT, ACCOMPAGNER, lisse(Math.min(1, (f - 1) / .5))), 1);
+    poser(j, ACCOMPAGNER, 1 - lisse(Math.min(1, f - 2)));
+  }
+  // Plongeon : bras tendus vers le ballon, jambes allongées (la jambe d'appel se replie un peu).
+  const BRAS_HAUT = [['upperarm_l', V(.12, .97, .15)], ['lowerarm_l', V(.06, .98, .12)], ['upperarm_r', V(-.12, .97, .15)], ['lowerarm_r', V(-.06, .98, .12)]];
+  const ETIRE = [['spine_01', V(0, 1, .05)], ...BRAS_HAUT, ['thigh_l', V(.16, -.98, .05)], ['calf_l', V(.14, -.98, -.05)], ['thigh_r', V(-.14, -.97, .12)], ['calf_r', V(-.1, -.75, -.6)]];
+  const SAUT = [...BRAS_HAUT];
 
   /* ---------- Animation : petites « tâches » avec durée ---------- */
   let taches = [], horloge = performance.now() / 1000, temps = 0;
@@ -1368,11 +1398,17 @@ async function demarrer() {
     if (tireur.modele) { tireur.jouer('Sprint_Loop', .12, 1.15); tireur.racine.rotation.y = Math.atan2(arrivee.x - depart.x, arrivee.z - depart.z); }
     await tache(.62, (x) => {
       tireur.racine.position.lerpVectors(depart, arrivee, x);
+      if (tireur.modele && x > .72) tireur.frappe = (x - .72) / .28 * .5;
       if (!tireur.modele) poseCourse(tireur, x * Math.PI * 3.2);
       if (!TAB.calme) { camera.position.lerpVectors(camDepart, camFin, lisse(x)); camera.lookAt(CAM.vise); }
     });
     // frappe : la jambe droite part vers l'avant
-    if (tireur.modele) await tache(.14, (x) => { tireur.frappe = x; });
+    if (tireur.modele) {
+      tireur.jouer('Idle_Loop', .15);
+      const p0 = tireur.racine.position.clone();
+      const r0 = tireur.racine.rotation.y;
+      await tache(.13, (x) => { tireur.frappe = .5 + x * .5; tireur.racine.position.z = p0.z - x * .15; tireur.racine.rotation.y = r0 + (Math.PI - .12 - r0) * x; });
+    }
     else await tache(.12, (x) => { poseCourse(tireur, Math.PI * 3.2, .1); tireur.hanched.rotation.x = .9 - x * 2.2; tireur.genoud.rotation.x = 1.2 * (1 - x); });
     frappe && frappe();
     // vol du ballon et plongeon du gardien
@@ -1384,11 +1420,13 @@ async function demarrer() {
       ballon.position.lerpVectors(p0, cible, Math.min(1, x * e + x * (1 - e)));
       ballon.position.y += Math.sin(Math.PI * x) * .35;
       ballon.rotation.x -= .5; ballon.rotation.z += .2;
-      if (tireur.modele) tireur.frappe = 1 + x; else tireur.hanched.rotation.x = -1.3 + x * .9;
+      if (tireur.modele) { tireur.frappe = 1 + x; tireur.racine.position.z -= .004; } else tireur.hanched.rotation.x = -1.3 + x * .9;
       plonge(x);
       if (!TAB.calme) camera.lookAt(new T.Vector3().lerpVectors(CAM.vise, new T.Vector3(cible.x * .2, -1.22, 0), lisse(x)));
     });
     mode = 'suite';
+    if (tireur.modele) tache(.8, (x) => { tireur.frappe = 2 + x; });
+    if (gardien.chute) tache(.32, gardien.chute);
     if (but) {
       // le ballon finit dans le filet, qui se gonfle
       const p1 = ballon.position.clone(), p2 = new T.Vector3(cible.x * .95, Math.max(.2, cible.y - .2), -P + .15);
@@ -1407,14 +1445,24 @@ async function demarrer() {
   function gardienPlonge(d, cible) {
     const g = gardien, cote = d === 0 ? -1 : d === 2 ? 1 : 0, x0 = 0;
     if (g.modele) {
-      g.jouer('Jump_Loop', .1);
+      g.jouer(cote === 0 ? 'Jump_Loop' : 'Jump_Start', .08, cote === 0 ? 1 : .6);
+      if (cote === 0) return (x) => { const k = Math.min(1, x / .85); g.plonge = { pose: SAUT, e: lisse(Math.min(1, k * 2)) }; g.racine.position.y = Math.sin(Math.PI * Math.min(1, k * 1.1)) * .5; };
+      // angle et hauteur pour que les mains aillent vers le ballon (ou vers la case choisie s'il part ailleurs)
+      const vise = Math.sign(cible.x) === cote ? cible : new T.Vector3(cote * 2.55, .9, 0);
+      const dx = Math.max(.4, Math.abs(vise.x) - .9), dy = Math.max(.1, vise.y - .1);
+      const angle = Math.min(1.5, Math.max(.55, Math.atan2(dx, dy))), haut = Math.max(0, Math.hypot(dx, dy) - 2.15) * Math.cos(angle);
+      let fin = null;
+      g.chute = (x) => { // retombée au sol
+        if (!fin) fin = { y: g.racine.position.y, a: Math.abs(g.racine.rotation.z) };
+        const e = x * x; g.racine.position.y = fin.y * (1 - e) + .14 * e; g.racine.rotation.z = -cote * (fin.a + (1.48 - fin.a) * e);
+      };
       return (x) => {
-        const k = Math.min(1, x / .85), e = lisse(k);
-        g.plonge = { cote, e };
-        if (cote === 0) { g.racine.position.y = Math.sin(Math.PI * Math.min(1, k * 1.1)) * .5; return; }
-        g.racine.position.x = cote * 1.05 * e;
-        g.racine.position.y = Math.sin(Math.PI * k) * .5 + e * .3;
-        g.racine.rotation.z = -cote * 1.3 * e;
+        const k = Math.min(1, x / .8), e = lisse(k), elan = Math.min(1, k / .25);
+        g.plonge = { pose: ETIRE, e: lisse(elan) };
+        g.racine.position.x = cote * .9 * e;
+        g.racine.position.y = Math.sin(Math.PI * k) * .25 + e * (haut + .15);
+        g.racine.rotation.z = -cote * angle * e;
+        g.racine.rotation.y = -cote * .15 * e;
       };
     }
     return (x) => {
@@ -1457,14 +1505,8 @@ async function demarrer() {
     taches = taches.filter((t) => { const x = Math.min(1, (temps - t.debut) / t.duree); t.maj(x); if (x >= 1) { t.ok(); return false; } return true; });
     if (tireur?.modele) {
       tireur.mixer.update(dt); gardien.mixer.update(dt);
-      if (tireur.frappe !== undefined) { // jambe droite : armer puis frapper
-        const f = tireur.frappe, a = f < 1 ? -.9 + f * 2.2 : 1.3 - (f - 1) * .6;
-        plierOs(tireur.os.thigh_r, a); plierOs(tireur.os.calf_r, f < 1 ? 1.2 * (1 - f) : 0);
-      }
-      if (gardien.plonge && gardien.plonge.cote !== 0) { // bras tendus au-dessus de la tête
-        const e = gardien.plonge.e;
-        plierOs(gardien.os.upperarm_l, -2.4 * e); plierOs(gardien.os.upperarm_r, -2.4 * e);
-      }
+      if (tireur.frappe !== undefined) poseFrappe(tireur, tireur.frappe);
+      if (gardien.plonge) poser(gardien, gardien.plonge.pose, gardien.plonge.e);
     } else if (mode === 'attente' && gardien) { poseGardienPret(gardien, temps); poseDebout(tireur); tireur.bassin.position.y = .95 + Math.sin(temps * 2) * .006; }
     if (fete > 0) { fete = Math.max(0, fete - dt * .35); placerFoule(Math.min(1, fete * 2), temps); if (fete === 0) placerFoule(0, 0); }
     majConfettis(dt);
