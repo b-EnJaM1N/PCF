@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tirs au but 3D</title>
 <meta name="claude:search" content="Jeu de séance de tirs au but en duel : on choisit où tirer (gauche, milieu, droite), puis où plonger comme gardien, cinq tirs chacun puis mort subite. On joue contre l'ordinateur ou contre un ami, chacun son tour, en s'envoyant un code. Terrain de football dessiné, maillots à personnaliser (couleurs, motif, numéro, nom).">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap">
 <style>
@@ -941,7 +942,7 @@ if (!moi.nom) $('bonjour').textContent = 'Cinq tirs chacun, puis mort subite. Co
 </script>
 <script type="module">
 /* Essai 3D (Three.js) : la scène du penalty en vraie 3D. Si la 3D ne se charge pas, le jeu garde la scène dessinée. */
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+import * as THREE from 'three';
 const T = THREE, TAB = window.TAB;
 const scene3 = document.getElementById('scene');
 try { await demarrer(); } catch (e) { console.warn('3D indisponible, scène dessinée gardée', e); }
@@ -1223,6 +1224,93 @@ async function demarrer() {
     confettis.instanceMatrix.needsUpdate = true;
   }
 
+  /* ---------- Joueurs réalistes : corps et animations de Quaternius (licence CC0, libre et gratuit) ---------- */
+  let modele = null;
+  try {
+    const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+    const SU = await import('three/addons/utils/SkeletonUtils.js');
+    const gltf = await new GLTFLoader().loadAsync(new URL('joueur.glb', location.href).href);
+    modele = { gltf, SU, clip: (n) => gltf.animations.find((a) => a.name === n) };
+  } catch (e) { console.warn('Modèle de joueur indisponible : figurines gardées', e); }
+
+  const MOTIF_N = { uni: 0, rayures: 1, cerceaux: 2, moitie: 3, echarpe: 4, damier: 5, manches: 6, chevron: 7 };
+  function textureDos(j) {
+    const m = TAB.maillotSur(j?.m), nom = TAB.nomDe(j).toUpperCase();
+    const [c, g] = toile(512, 512);
+    const police = (t) => `800 ${t}px "Barlow Condensed", "Arial Narrow", sans-serif`;
+    g.textAlign = 'center'; g.lineJoin = 'round'; g.strokeStyle = 'rgba(0,0,0,.45)'; g.fillStyle = m.c3;
+    g.font = police(nom.length > 9 ? 62 : 78); g.lineWidth = 8; g.strokeText(nom, 256, 92); g.fillText(nom, 256, 92);
+    g.font = police(300); g.lineWidth = 14; g.strokeText(String(m.num), 256, 400); g.fillText(String(m.num), 256, 400);
+    return texture(c);
+  }
+  /* La tenue est peinte sur le corps selon la hauteur (pose de référence, bras écartés, 1,83 m) : maillot, short,
+     chaussettes, chaussures, peau, cheveux ; motif du maillot, nom et numéro dans le dos. */
+  const KIT = `
+    vec3 P = vBind; float ax = abs(P.x); vec3 col = uPeau; float rug = .6;
+    if (ax > .19 && P.y > 1.27) {
+      float manche = uGardien > .5 ? .64 : .36;
+      if (ax < manche) { col = uMotif == 6. ? uC2 : uC1; rug = .75; }
+      if (uGardien > .5 && ax > .67) col = vec3(.9, .92, .95);
+      if (uGardien > .5 && ax > .63 && ax < .67) col = uC2;
+    } else if (P.y > 1.56) {
+      if (P.y > 1.72 || (P.z < -.015 && P.y > 1.6) || (P.y > 1.68 && P.z < .06)) col = uCheveux;
+      if (P.z > .07 && abs(ax - .036) < .013 && abs(P.y - 1.685) < .009) col = vec3(.06);
+      if (P.z > .07 && abs(ax - .036) < .02 && abs(P.y - 1.71) < .004) col = uCheveux;
+    } else if (P.y > 1.47 && ax < .072) {
+      col = uPeau;
+    } else if (P.y > .93) {
+      col = uC1; rug = .75;
+      if (uMotif == 1.) col = mod(floor(P.x * 13. + .5), 2.) > .5 ? uC2 : uC1;
+      else if (uMotif == 2.) col = mod(floor(P.y * 8.5), 2.) > .5 ? uC2 : uC1;
+      else if (uMotif == 3.) col = P.x > 0. ? uC2 : uC1;
+      else if (uMotif == 4.) col = abs(P.x + (P.y - 1.2) * .9) < .07 ? uC2 : uC1;
+      else if (uMotif == 5.) col = mod(floor(P.x * 11.) + floor(P.y * 11.), 2.) > .5 ? uC2 : uC1;
+      else if (uMotif == 7.) col = abs(P.y - (1.32 - ax * .9)) < .045 ? uC2 : uC1;
+      if (P.y > 1.45 && ax < .095) col = uC2;
+      if (P.z < 0. && ax < .2) {
+        vec2 uv = vec2(.5 - P.x / .36, (P.y - .98) / .46);
+        if (uv.x > 0. && uv.x < 1. && uv.y > 0. && uv.y < 1.) { vec4 t = texture2D(uDos, uv); col = mix(col, t.rgb, t.a); }
+      }
+      if (P.y < .99) col *= .8;
+    } else if (P.y > .63) { col = uShort; rug = .7; if (ax > .17 && ax < .19) col = uC2; }
+    else if (P.y > .5) col = uPeau;
+    else if (P.y > .13) { col = P.y > .45 ? uC1 : uC2; rug = .85; }
+    else { col = vec3(.03); rug = .35; if (P.y > .05 && P.y < .07) col = uC3; }
+    diffuseColor.rgb = col;`;
+  function materiauTenue(j, gardien) {
+    const m = TAB.maillotSur(j?.m), a = TAB.apparence(j);
+    const u = {
+      uC1: { value: new T.Color(m.c1) }, uC2: { value: new T.Color(m.c2) }, uC3: { value: new T.Color(m.c3) },
+      uPeau: { value: new T.Color(a.peau) }, uCheveux: { value: new T.Color(a.cheveux) },
+      uShort: { value: new T.Color(m.c1 === '#111827' ? '#f1f3f6' : '#151b26') },
+      uMotif: { value: MOTIF_N[m.motif] ?? 0 }, uGardien: { value: gardien ? 1 : 0 }, uDos: { value: textureDos(j) },
+    };
+    const mt = new T.MeshStandardMaterial({ roughness: .68, metalness: 0 });
+    mt.onBeforeCompile = (sh) => {
+      Object.assign(sh.uniforms, u);
+      sh.vertexShader = 'varying vec3 vBind;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvBind = position;');
+      sh.fragmentShader = 'varying vec3 vBind;\nuniform vec3 uC1, uC2, uC3, uPeau, uCheveux, uShort;\nuniform float uMotif, uGardien;\nuniform sampler2D uDos;\n'
+        + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + KIT);
+    };
+    mt.customProgramCacheKey = () => 'tenue';
+    return mt;
+  }
+  function joueurModele(j, gardien) {
+    const racine = new T.Group(), corps = modele.SU.clone(modele.gltf.scene);
+    const mt = materiauTenue(j, gardien);
+    corps.traverse((o) => { if (o.isMesh) { o.material = mt; o.castShadow = true; o.frustumCulled = false; } });
+    racine.add(corps);
+    const os = {}; corps.traverse((o) => { if (o.isBone) os[o.name] = o; });
+    const mixer = new T.AnimationMixer(corps), actions = {};
+    for (const n of ['Idle_Loop', 'Jog_Fwd_Loop', 'Sprint_Loop', 'Crouch_Idle_Loop', 'Jump_Start', 'Jump_Loop', 'Dance_Loop']) { const c = modele.clip(n); if (c) actions[n] = mixer.clipAction(c); }
+    let courante = null;
+    const jouer = (n, fondu = .2, vitesse = 1) => { const a = actions[n]; if (!a || a === courante) return; a.reset().setEffectiveTimeScale(vitesse).play(); if (courante) a.crossFadeFrom(courante, fondu, false); courante = a; };
+    return { racine, corps, os, mixer, jouer, modele: true };
+  }
+  /* Frappe : la jambe droite part vers l'avant (on tourne les os après l'animation). */
+  const qTmp = new T.Quaternion(), axeX = new T.Vector3(1, 0, 0);
+  function plierOs(o, angle, axe = axeX) { if (!o) return; qTmp.setFromAxisAngle(axe, angle); o.quaternion.multiply(qTmp); }
+
   /* ---------- Animation : petites « tâches » avec durée ---------- */
   let taches = [], horloge = performance.now() / 1000, temps = 0;
   const tache = (duree, maj) => new Promise((ok) => taches.push({ debut: temps, duree, maj, ok }));
@@ -1231,12 +1319,18 @@ async function demarrer() {
   /* ---------- État de la scène ---------- */
   let tireur = null, gardien = null, mode = 'attente', fete = 0, bulle = null;
   const etat = { course: 0 };
-  function vider(o) { if (!o) return; monde.remove(o.racine); o.racine.traverse((x) => { if (x.isMesh) { x.geometry.dispose(); } }); }
+  function vider(o) { if (!o) return; monde.remove(o.racine); if (o.modele) { o.mixer.stopAllAction(); return; } o.racine.traverse((x) => { if (x.isMesh) { x.geometry.dispose(); } }); }
   function placer(jt, jg) {
     vider(tireur); vider(gardien); taches.forEach((t) => t.ok()); taches = [];
-    tireur = joueur(jt, false); gardien = joueur(jg, true);
-    tireur.racine.position.set(-.75, 0, 14.1); tireur.racine.rotation.y = -.18; poseDebout(tireur);
-    gardien.racine.position.set(0, 0, .25); gardien.racine.rotation.y = Math.PI;
+    if (modele) {
+      tireur = joueurModele(jt, false); gardien = joueurModele(jg, true);
+      tireur.racine.position.set(-.75, 0, 14.1); tireur.racine.rotation.y = Math.PI - .18; tireur.jouer('Idle_Loop', 0);
+      gardien.racine.position.set(0, 0, .3); gardien.jouer('Crouch_Idle_Loop', 0);
+    } else {
+      tireur = joueur(jt, false); gardien = joueur(jg, true);
+      tireur.racine.position.set(-.75, 0, 14.1); tireur.racine.rotation.y = -.18; poseDebout(tireur);
+      gardien.racine.position.set(0, 0, .25); gardien.racine.rotation.y = Math.PI;
+    }
     monde.add(tireur.racine, gardien.racine);
     ballon.position.copy(SPOT); ballon.rotation.set(0, 0, 0);
     mode = 'attente'; confettis.visible = false; fete = 0; bulle = null; remettreFilet();
@@ -1265,13 +1359,15 @@ async function demarrer() {
     const depart = tireur.racine.position.clone(), arrivee = new T.Vector3(-.42, 0, 11.38);
     const camDepart = camera.position.clone(), camFin = new T.Vector3(.05, 2.55, 20.2);
     // élan
+    if (tireur.modele) { tireur.jouer('Sprint_Loop', .12, 1.15); tireur.racine.rotation.y = Math.atan2(arrivee.x - depart.x, arrivee.z - depart.z); }
     await tache(.62, (x) => {
       tireur.racine.position.lerpVectors(depart, arrivee, x);
-      poseCourse(tireur, x * Math.PI * 3.2);
+      if (!tireur.modele) poseCourse(tireur, x * Math.PI * 3.2);
       if (!TAB.calme) { camera.position.lerpVectors(camDepart, camFin, lisse(x)); camera.lookAt(CAM.vise); }
     });
     // frappe : la jambe droite part vers l'avant
-    await tache(.12, (x) => { poseCourse(tireur, Math.PI * 3.2, .1); tireur.hanched.rotation.x = .9 - x * 2.2; tireur.genoud.rotation.x = 1.2 * (1 - x); });
+    if (tireur.modele) await tache(.14, (x) => { tireur.frappe = x; });
+    else await tache(.12, (x) => { poseCourse(tireur, Math.PI * 3.2, .1); tireur.hanched.rotation.x = .9 - x * 2.2; tireur.genoud.rotation.x = 1.2 * (1 - x); });
     frappe && frappe();
     // vol du ballon et plongeon du gardien
     const duree = .55, p0 = SPOT.clone();
@@ -1282,7 +1378,7 @@ async function demarrer() {
       ballon.position.lerpVectors(p0, cible, Math.min(1, x * e + x * (1 - e)));
       ballon.position.y += Math.sin(Math.PI * x) * .35;
       ballon.rotation.x -= .5; ballon.rotation.z += .2;
-      tireur.hanched.rotation.x = -1.3 + x * .9;
+      if (tireur.modele) tireur.frappe = 1 + x; else tireur.hanched.rotation.x = -1.3 + x * .9;
       plonge(x);
       if (!TAB.calme) camera.lookAt(new T.Vector3().lerpVectors(CAM.vise, new T.Vector3(cible.x * .2, -1.22, 0), lisse(x)));
     });
@@ -1304,6 +1400,17 @@ async function demarrer() {
   }
   function gardienPlonge(d, cible) {
     const g = gardien, cote = d === 0 ? -1 : d === 2 ? 1 : 0, x0 = 0;
+    if (g.modele) {
+      g.jouer('Jump_Loop', .1);
+      return (x) => {
+        const k = Math.min(1, x / .85), e = lisse(k);
+        g.plonge = { cote, e };
+        if (cote === 0) { g.racine.position.y = Math.sin(Math.PI * Math.min(1, k * 1.1)) * .5; return; }
+        g.racine.position.x = cote * 1.05 * e;
+        g.racine.position.y = Math.sin(Math.PI * k) * .5 + e * .3;
+        g.racine.rotation.z = -cote * 1.3 * e;
+      };
+    }
     return (x) => {
       const k = Math.min(1, x / .85);
       if (cote === 0) {
@@ -1342,7 +1449,17 @@ async function demarrer() {
     if (scene3.offsetParent === null) return; // écran de match caché
     temps += dt;
     taches = taches.filter((t) => { const x = Math.min(1, (temps - t.debut) / t.duree); t.maj(x); if (x >= 1) { t.ok(); return false; } return true; });
-    if (mode === 'attente' && gardien) { poseGardienPret(gardien, temps); poseDebout(tireur); tireur.bassin.position.y = .95 + Math.sin(temps * 2) * .006; }
+    if (tireur?.modele) {
+      tireur.mixer.update(dt); gardien.mixer.update(dt);
+      if (tireur.frappe !== undefined) { // jambe droite : armer puis frapper
+        const f = tireur.frappe, a = f < 1 ? -.9 + f * 2.2 : 1.3 - (f - 1) * .6;
+        plierOs(tireur.os['DEF-thigh.R'], a); plierOs(tireur.os['DEF-shin.R'], f < 1 ? 1.2 * (1 - f) : 0);
+      }
+      if (gardien.plonge && gardien.plonge.cote !== 0) { // bras tendus au-dessus de la tête
+        const e = gardien.plonge.e;
+        plierOs(gardien.os['DEF-upper_arm.L'], -2.4 * e); plierOs(gardien.os['DEF-upper_arm.R'], -2.4 * e);
+      }
+    } else if (mode === 'attente' && gardien) { poseGardienPret(gardien, temps); poseDebout(tireur); tireur.bassin.position.y = .95 + Math.sin(temps * 2) * .006; }
     if (fete > 0) { fete = Math.max(0, fete - dt * .35); placerFoule(Math.min(1, fete * 2), temps); if (fete === 0) placerFoule(0, 0); }
     majConfettis(dt);
     rendu.render(monde, camera);
