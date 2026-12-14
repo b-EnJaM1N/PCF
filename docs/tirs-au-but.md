@@ -47,6 +47,16 @@ de HandSlam n'y renvoie que par un lien.
 - Pourquoi un code à copier plutôt qu'un lien : la page privée Claude ne laisse pas passer un lien avec le duel dedans, ni
   le bouton « Partager » du téléphone. Dans une vraie appli, ce serait un lien qui ouvre directement le duel.
 
+## Compte à rebours (14 décembre, décision du porteur du projet)
+- Pour tirer comme pour plonger, on a **3 secondes** (contre l'ordi comme entre amis) : une pastille « 3, 2, 1 » et une barre
+  qui se vide en haut de la scène, un petit « tic » chaque seconde, en rouge avec une vibration à la dernière. Trop tard : la
+  zone est tirée au hasard. La durée se règle en une ligne (`DELAI` dans le prototype) ; à ajuster d'après les essais.
+
+## Image de départ (proposé le 14 décembre)
+- Le porteur du projet peut envoyer une photo ou une image pour améliorer les graphismes : soit elle sert de modèle (style,
+  couleurs, ambiance) et les dessins sont refaits à la main dans le jeu, soit elle est mise directement dans le jeu (seulement
+  une image à lui ou libre de droits, sans stade, club, marque ni joueur réels reconnaissables).
+
 ## Graphismes revus (14 décembre, demande du porteur du projet)
 - **Stade de nuit** : ciel étoilé, deux projecteurs avec halos et faisceaux, tribunes pleines (public qui saute après un but,
   flashs d'appareils photo), panneaux lumineux autour du terrain, pelouse tondue en bandes, en perspective.
@@ -74,8 +84,6 @@ de HandSlam n'y renvoie que par un lien.
 - **Faut-il un serveur ?** Pour un vrai jeu entre amis (lien direct, notification « à toi de jouer », tirs vraiment cachés,
   liste de ses amis) il en faut un. Réutiliser celui de HandSlam (Supabase) ou en faire un à part : à décider, et à ne pas
   faire depuis une session HandSlam.
-- **Le temps de choix** : aujourd'hui, on prend tout son temps pour choisir. Un compte à rebours (3 secondes ?) ajouterait
-  du stress et du réflexe.
 
 ## Idées pour plus tard (rien de décidé)
 - Le gardien qui « bluffe » (se déplace avant le tir), le tireur qui hésite dans l'élan.

@@ -124,6 +124,20 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
   position: absolute; width: 34%; aspect-ratio: 1; border-radius: 50%; opacity: 0; pointer-events: none; transform: translate(-50%, -50%) scale(.3);
   background: radial-gradient(circle, rgba(0,0,0,.18) 0 20%, rgba(255,255,255,.4) 23% 28%, rgba(255,255,255,.12) 40%, transparent 62%);
 }
+.chrono {
+  position: absolute; left: 50%; top: 2.5%; transform: translateX(-50%); z-index: 11; pointer-events: none;
+  display: flex; align-items: center; gap: 8px; background: rgba(4,8,14,.82); border-radius: 999px; padding: 4px 12px 4px 6px;
+  box-shadow: 0 0 0 1.5px rgba(255,255,255,.18), 0 4px 12px rgba(0,0,0,.4);
+}
+.chrono b {
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--or); color: var(--nuit);
+  font: 800 24px/1 var(--titre);
+}
+.chrono span { width: 90px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.15); overflow: hidden; }
+.chrono i { display: block; height: 100%; background: var(--or); transform-origin: left; }
+.chrono.urgent b, .chrono.urgent i { background: var(--rate); color: #fff; }
+.chrono.urgent b { animation: bat .5s ease-in-out infinite alternate; }
+@keyframes bat { to { transform: scale(1.15); } }
 .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 9; }
 .eclats { position: absolute; inset: 0; pointer-events: none; z-index: 7; }
 .eclats i { position: absolute; width: 2.2%; height: 1.2%; border-radius: 1px; }
@@ -171,7 +185,7 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .annonce { transition-duration: .01s !important; }
-  .zones.attention, .gardien .anim, .tireur .anim, .scene.fete .foule, .photo, .ballon.vole svg { animation: none; }
+  .chrono.urgent b, .zones.attention, .gardien .anim, .tireur .anim, .scene.fete .foule, .photo, .ballon.vole svg { animation: none; }
 }
 </style>
 </head>
@@ -236,6 +250,7 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
     <div class="eclats" id="eclats"></div>
     </div>
     <div class="flash" id="flash"></div>
+    <div class="chrono" id="chrono" hidden aria-live="off"><b>3</b><span><i></i></span></div>
     <div class="annonce" id="annonce"></div>
   </div>
   <div class="fin" id="fin" hidden></div>
@@ -489,6 +504,12 @@ function sifflet() {
   o.connect(g).connect(a.destination); o.start(); v.start(); o.stop(a.currentTime + .5); v.stop(a.currentTime + .5);
 }
 const frappe = () => bruit(.12, 900, .5, .005);
+function tic(fort) {
+  const a = audio(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain();
+  o.frequency.value = fort ? 1320 : 880; g.gain.setValueAtTime(.12, a.currentTime); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + .12);
+  o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + .13);
+}
 const clameur = () => bruit(1.6, 700, .35, .25);
 const oh = () => bruit(.9, 350, .25, .15);
 const vibrer = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch { /* rien */ } };
@@ -654,10 +675,29 @@ function secousse(force) {
 }
 function zonesActives(oui) { $('zones').classList.toggle('actives', oui); $('zones').classList.toggle('attention', oui); }
 let choixEnAttente = null;
-const choisirZone = () => new Promise((r) => { zonesActives(true); choixEnAttente = r; });
+/* Compte à rebours : 3 secondes pour choisir ; trop tard = zone tirée au hasard. */
+const DELAI = 3;
+let chrono = null;
+function arreterChrono() { clearInterval(chrono); chrono = null; $('chrono').hidden = true; $('chrono').getAnimations({ subtree: true }).forEach((x) => x.cancel()); }
+function choisir(z) {
+  if (!choixEnAttente) return;
+  const r = choixEnAttente; choixEnAttente = null; arreterChrono(); zonesActives(false); audio(); r(z);
+}
+const choisirZone = () => new Promise((r) => {
+  zonesActives(true); choixEnAttente = r;
+  let reste = DELAI; const c = $('chrono'), chiffre = c.querySelector('b');
+  c.hidden = false; c.classList.remove('urgent'); chiffre.textContent = reste;
+  c.querySelector('i').animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: DELAI * 1000, easing: 'linear', fill: 'forwards' });
+  tic(false);
+  chrono = setInterval(async () => {
+    reste--;
+    if (reste > 0) { chiffre.textContent = reste; c.classList.toggle('urgent', reste === 1); tic(reste === 1); if (reste === 1) vibrer(40); return; }
+    if (choixEnAttente !== r) return;
+    choisir(hasard(3));
+  }, 1000);
+});
 $('zones').addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-z]'); if (!b || !choixEnAttente) return;
-  const r = choixEnAttente; choixEnAttente = null; zonesActives(false); audio(); r(Number(b.dataset.z));
+  const b = e.target.closest('button[data-z]'); if (b) choisir(Number(b.dataset.z));
 });
 
 async function annonce(texte, classe, ms = 1100) {
@@ -733,7 +773,7 @@ async function partieOrdi() {
     placer(partie.joueurs[k % 2], partie.joueurs[1 - (k % 2)]);
     const mesTirs = partie.tirs.filter((_, i) => i % 2 === 0).map((t) => t.s);
     if (jeTire) {
-      consigne('À toi de tirer', 'Touche la cage là où tu veux tirer.');
+      consigne('À toi de tirer', 'Touche la cage là où tu veux tirer, vite !');
       const s = await choisirZone(); if (!partie) return;
       partie.tirs.push({ s, d: choixOrdi(mesTirs) });
     } else {
@@ -851,7 +891,7 @@ $('b-ordi').addEventListener('click', () => { audio(); avecMaillot(partieOrdi); 
 $('b-defier').addEventListener('click', () => { audio(); nouveauDuel(); });
 $('b-maillot').addEventListener('click', () => atelier());
 $('son').addEventListener('click', () => { sonActif = !sonActif; ecrire('son', sonActif); accueil(); });
-$('j-quitter').addEventListener('click', () => { const r = choixEnAttente; choixEnAttente = null; partie = null; zonesActives(false); accueil(); if (r) r(0); });
+$('j-quitter').addEventListener('click', () => { const r = choixEnAttente; choixEnAttente = null; arreterChrono(); partie = null; zonesActives(false); accueil(); if (r) r(0); });
 $('b-recu').addEventListener('click', () => { $('r-texte').value = ''; $('r-erreur').hidden = true; $('boite-recu').hidden = false; $('r-texte').focus(); });
 $('r-annuler').addEventListener('click', () => { $('boite-recu').hidden = true; });
 $('r-ok').addEventListener('click', () => {
@@ -868,7 +908,7 @@ $('mes-duels').addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !$('boite-recu').hidden) $('boite-recu').hidden = true;
   if (choixEnAttente && ['ArrowLeft', 'ArrowUp', 'ArrowRight'].includes(e.key)) {
-    const r = choixEnAttente; choixEnAttente = null; zonesActives(false); r({ ArrowLeft: 0, ArrowUp: 1, ArrowRight: 2 }[e.key]);
+    choisir({ ArrowLeft: 0, ArrowUp: 1, ArrowRight: 2 }[e.key]);
   }
 });
 
