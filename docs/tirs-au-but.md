@@ -63,6 +63,9 @@ lumineux, cage en relief avec filet en losanges) : elle est remise, sans le mur 
 plan sur le tireur** et les **trois cases visibles en entier**. Le maillot des joueurs faisait « une robe » : il est
 raccourci, on voit le short en dessous (dans l'atelier, le maillot seul garde sa taille).
 
+**Encore un retour (même jour)** : **cage agrandie** (elle prend presque toute la largeur, le gardien est plus grand) et
+**maillot encore raccourci** (il s'arrête à la taille, nom et numéro un peu plus petits dans le dos).
+
 ## Compte à rebours (14 décembre, décision du porteur du projet)
 - Pour tirer comme pour plonger, on a **3 secondes** (contre l'ordi comme entre amis) : une pastille « 3, 2, 1 » et une barre
   qui se vide en haut de la scène, un petit « tic » chaque seconde, en rouge avec une vibration à la dernière. Trop tard : la

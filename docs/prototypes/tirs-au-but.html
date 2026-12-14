@@ -119,7 +119,7 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
 @keyframes saut { to { transform: translateY(-1.6px); } }
 .photo { animation: crepite 3.2s steps(1) infinite; opacity: 0; }
 @keyframes crepite { 0% { opacity: 1; } 4% { opacity: 0; } }
-.cage, .zones { position: absolute; left: 12%; width: 76%; top: 24%; height: 26%; }
+.cage, .zones { position: absolute; left: 6.7%; width: 86.6%; top: 21.6%; height: 28.4%; }
 .impact {
   position: absolute; width: 34%; aspect-ratio: 1; border-radius: 50%; opacity: 0; pointer-events: none; transform: translate(-50%, -50%) scale(.3);
   background: radial-gradient(circle, rgba(0,0,0,.18) 0 20%, rgba(255,255,255,.4) 23% 28%, rgba(255,255,255,.12) 40%, transparent 62%);
@@ -153,7 +153,7 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
 .zones:not(.actives) { pointer-events: none; }
 .zones.attention { animation: appel 1.2s ease-in-out infinite; }
 @keyframes appel { 50% { filter: brightness(1.35); } }
-.gardien { position: absolute; left: 38.5%; width: 23%; bottom: 49.4%; transform-origin: 50% 85%; z-index: 3; }
+.gardien { position: absolute; left: 37.5%; width: 25%; bottom: 49.4%; transform-origin: 50% 85%; z-index: 3; }
 .gardien .anim { animation: guette 1.6s ease-in-out infinite alternate; transform-origin: 50% 100%; }
 @keyframes guette { 0% { transform: translateX(-4%) rotate(-1.5deg); } 100% { transform: translateX(4%) rotate(1.5deg); } }
 .gardien.plonge .anim { animation: none; }
@@ -312,7 +312,7 @@ const maillotSur = (m) => ({
 let compteurId = 0;
 
 /* ---------- Dessins (SVG) ---------- */
-const CORPS_COURT = 'M30 10 L41 6 Q50 13 59 6 L70 10 L93 27 L83 42 L72 35 L73 74 Q50 78 27 74 L28 35 L17 42 L7 27 Z';
+const CORPS_COURT = 'M30 10 L41 6 Q50 13 59 6 L70 10 L93 27 L83 42 L72 35 L73 64 Q50 68 27 64 L28 35 L17 42 L7 27 Z';
 const CORPS_LONG = 'M30 10 L41 6 Q50 13 59 6 L70 10 L93 27 L83 42 L72 35 L72 95 L28 95 L28 35 L17 42 L7 27 Z';
 function motifSVG(m) {
   const { c1, c2, motif } = m;
@@ -335,8 +335,8 @@ function maillotG(mBrut, { dos = false, nom = '', court = false } = {}) {
   const col = dos ? `<path d="M41 6 Q50 10 59 6" stroke="${m.c2}" stroke-width="3" fill="none"/>` : `<path d="M41 6 Q50 18 59 6" stroke="${m.c2}" stroke-width="3.5" fill="none"/><path d="M42.5 7.5 Q50 15 57.5 7.5" stroke="rgba(0,0,0,.25)" stroke-width="1" fill="none"/>`;
   const police = 'font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800"';
   const texte = dos
-    ? `<text x="50" y="30" text-anchor="middle" ${police} font-size="${nom.length > 8 ? 8 : 10}" fill="${m.c3}" stroke="rgba(0,0,0,.5)" stroke-width=".9" paint-order="stroke">${echap(nom.toUpperCase())}</text>
-       <text x="50" y="${court ? 62 : 72}" text-anchor="middle" ${police} font-size="${court ? 32 : 38}" fill="${m.c3}" stroke="rgba(0,0,0,.55)" stroke-width="1.3" paint-order="stroke">${m.num}</text>`
+    ? `<text x="50" y="${court ? 27 : 30}" text-anchor="middle" ${police} font-size="${court ? (nom.length > 8 ? 7 : 8.5) : nom.length > 8 ? 8 : 10}" fill="${m.c3}" stroke="rgba(0,0,0,.5)" stroke-width=".9" paint-order="stroke">${echap(nom.toUpperCase())}</text>
+       <text x="50" y="${court ? 55 : 72}" text-anchor="middle" ${police} font-size="${court ? 27 : 38}" fill="${m.c3}" stroke="rgba(0,0,0,.55)" stroke-width="1.3" paint-order="stroke">${m.num}</text>`
     : `<text x="61" y="34" text-anchor="middle" ${police} font-size="11" fill="${m.c3}" stroke="rgba(0,0,0,.25)" stroke-width=".4">${m.num}</text>
        <path d="M35 27 l4 -3 l4 3 l-1 6 l-3 2 l-3 -2 Z" fill="${m.c3}" stroke="rgba(0,0,0,.25)" stroke-width=".5"/>`;
   return `<defs><clipPath id="${id}"><path d="${CORPS}"/></clipPath>
@@ -383,16 +383,16 @@ function personnage(j, vue) {
     <path d="M${(x2 + (x3 - x2) * .15).toFixed(1)} ${(y2 + (y3 - y2) * .15).toFixed(1)} l${((x3 - x2) * .12).toFixed(1)} ${((y3 - y2) * .12).toFixed(1)}" stroke="${m.c1}" stroke-width="11.4" fill="none"/>
     <ellipse cx="${x3}" cy="${y3 + 5}" rx="8.5" ry="4.6" fill="#0d0f14"/><path d="M${x3 - 6} ${y3 + 4} h12" stroke="${m.c3}" stroke-width="1.6" opacity=".9"/>`;
   const jambes = vue === 'face'
-    ? jambe(42, 104, 33, 121, 34, 137) + jambe(58, 104, 67, 121, 66, 137)
-    : jambe(43, 104, 41, 121, 40, 137) + jambe(57, 104, 59, 121, 60, 137);
-  const forme = "M29 94 L71 94 L74 116 L53 117 L50 108 L47 117 L26 116 Z";
-  const shortSVG = `<path d="${forme}" fill="${short}"/><path d="M29 94 L26 116 M71 94 L74 116" stroke="${m.c2}" stroke-width="2.4"/><path d="${forme}" fill="url(#${id}j)"/>`;
+    ? jambe(42, 98, 33, 117, 34, 136) + jambe(58, 98, 67, 117, 66, 136)
+    : jambe(43, 98, 41, 117, 40, 136) + jambe(57, 98, 59, 117, 60, 136);
+  const forme = "M29 84 L71 84 L74 106 L53 107 L50 98 L47 107 L26 106 Z";
+  const shortSVG = `<path d="${forme}" fill="${short}"/><path d="M29 84 L26 106 M71 84 L74 106" stroke="${m.c2}" stroke-width="2.4"/><path d="${forme}" fill="url(#${id}j)"/>`;
   const gant = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-7" y="-9" width="14" height="17" rx="6" fill="#f5f7fa" stroke="rgba(0,0,0,.35)"/><rect x="-7.5" y="4" width="15" height="5" rx="2" fill="${m.c2}"/><path d="M-3 -8 v6 M1 -9 v7 M5 -8 v6" stroke="rgba(0,0,0,.18)" stroke-width="1.2"/></g>`;
   const bras = vue === 'face'
     ? `<path d="M17 60 L7 42 L8 24" stroke="${a.peau}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
        <path d="M83 60 L93 42 L92 24" stroke="${a.peau}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
-    : `<path d="M14 62 L13 76 L16 88" stroke="${a.peau}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="16" cy="89" r="4.2" fill="${a.peau}"/>
-       <path d="M86 62 L87 76 L84 88" stroke="${a.peau}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="84" cy="89" r="4.2" fill="${a.peau}"/>`;
+    : `<path d="M14 62 L13 73 L16 82" stroke="${a.peau}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="16" cy="83" r="4.2" fill="${a.peau}"/>
+       <path d="M86 62 L87 73 L84 82" stroke="${a.peau}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="84" cy="83" r="4.2" fill="${a.peau}"/>`;
   const visage = vue === 'face'
     ? `<ellipse cx="45.5" cy="17" rx="2" ry="2.2" fill="#fff"/><ellipse cx="54.5" cy="17" rx="2" ry="2.2" fill="#fff"/>
        <circle cx="45.7" cy="17.4" r="1.3" fill="#1b1b1b"/><circle cx="54.3" cy="17.4" r="1.3" fill="#1b1b1b"/>
@@ -444,15 +444,15 @@ function decorSVG({ cage = true, pre = 'd', cadre = 'xMidYMid' } = {}) {
     `<rect x="${i * 75 + 1}" y="79" width="73" height="11" rx="1" fill="${c}"/><text x="${i * 75 + 37.5}" y="87.6" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="8.4" fill="#fff" letter-spacing=".6">${t}</text>`).join('');
   const projecteur = (x) => `<g><rect x="${x - 16}" y="3" width="32" height="13" rx="2" fill="#2a3446"/>${[0, 1, 2, 3].map((c) => [0, 1].map((l) => `<circle cx="${x - 11.5 + c * 7.6}" cy="${6.6 + l * 5.6}" r="2.4" fill="#fffbe6"/>`).join('')).join('')}</g>`;
   const cageSVG = !cage ? '' : `
-    <polygon points="36,185 264,185 247,175 53,175" fill="rgba(0,0,0,.18)"/>
-    <rect x="53" y="93" width="194" height="82" fill="rgba(4,10,18,.35)"/><rect x="53" y="93" width="194" height="82" fill="url(#filet)"/>
-    <polygon points="36,89 53,93 53,175 36,185" fill="rgba(4,10,18,.25)"/><polygon points="36,89 53,93 53,175 36,185" fill="url(#filet)"/>
-    <polygon points="264,89 247,93 247,175 264,185" fill="rgba(4,10,18,.25)"/><polygon points="264,89 247,93 247,175 264,185" fill="url(#filet)"/>
-    <polygon points="36,89 264,89 247,93 53,93" fill="url(#filet)"/>
-    <path d="M53 93 V175 M247 93 V175 M53 93 H247" stroke="#c9d1da" stroke-width="1.2" opacity=".7"/>
-    <ellipse cx="36" cy="186" rx="7" ry="1.8" fill="rgba(0,0,0,.4)"/><ellipse cx="264" cy="186" rx="7" ry="1.8" fill="rgba(0,0,0,.4)"/>
-    <rect x="32.5" y="86" width="7" height="99.5" rx="1.5" fill="url(#poteau)"/><rect x="260.5" y="86" width="7" height="99.5" rx="1.5" fill="url(#poteau)"/>
-    <rect x="32.5" y="85.5" width="235" height="7" rx="1.5" fill="url(#barre)"/>`;
+    <polygon points="20,185 280,185 260,175 40,175" fill="rgba(0,0,0,.18)"/>
+    <rect x="40" y="86" width="220" height="89" fill="rgba(4,10,18,.35)"/><rect x="40" y="86" width="220" height="89" fill="url(#filet)"/>
+    <polygon points="20,80 40,86 40,175 20,185" fill="rgba(4,10,18,.25)"/><polygon points="20,80 40,86 40,175 20,185" fill="url(#filet)"/>
+    <polygon points="280,80 260,86 260,175 280,185" fill="rgba(4,10,18,.25)"/><polygon points="280,80 260,86 260,175 280,185" fill="url(#filet)"/>
+    <polygon points="20,80 280,80 260,86 40,86" fill="url(#filet)"/>
+    <path d="M40 86 V175 M260 86 V175 M40 86 H260" stroke="#c9d1da" stroke-width="1.2" opacity=".7"/>
+    <ellipse cx="20" cy="186" rx="7" ry="1.8" fill="rgba(0,0,0,.4)"/><ellipse cx="280" cy="186" rx="7" ry="1.8" fill="rgba(0,0,0,.4)"/>
+    <rect x="16.5" y="77" width="7" height="108.5" rx="1.5" fill="url(#poteau)"/><rect x="276.5" y="77" width="7" height="108.5" rx="1.5" fill="url(#poteau)"/>
+    <rect x="16.5" y="76.5" width="267" height="7" rx="1.5" fill="url(#barre)"/>`;
   return `<svg viewBox="0 0 300 370" preserveAspectRatio="${cadre} slice" aria-hidden="true">
   <defs>
     <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a14"/><stop offset="1" stop-color="#16233a"/></linearGradient>
@@ -715,15 +715,15 @@ async function jouerTir(k) {
   if (!calme) anime($('camera'), [{ transform: 'none' }, { transform: 'scale(1.06) translateY(2%)' }], { duration: 900, easing: 'ease-in-out' });
   await attendre(500);
   frappe();
-  const centre = [24.7, 50, 75.3][t.s], haut = 27 + hasard(12), but = t.s !== t.d;
+  const centre = [21.1, 50, 78.9][t.s], haut = 24 + hasard(14), but = t.s !== t.d;
   const ballon = $('ballon'); ballon.classList.add('vole');
   const fin = { left: (centre - 2.4) + '%', top: haut + '%', width: '4.8%' };
   anime(ballon, [{ left: '46.5%', top: '69.5%', width: '7%' }, { left: (48 + (centre - 50) * .55 - 2.9) + '%', top: (haut - 4) + '%', width: '5.8%', offset: .55 }, fin], { duration: 480, easing: 'cubic-bezier(.3,.6,.5,1)' });
   anime($('ombre'), [{ left: '46%', top: '75.3%', width: '8%', opacity: 1 }, { left: (centre - 3) + '%', top: '49.2%', width: '5%', opacity: .35 }], { duration: 480, easing: 'cubic-bezier(.3,.6,.5,1)' });
   setTimeout(() => {
     $('gardien').classList.add('plonge');
-    const fins = ['translate(-98%, 14%) rotate(-74deg)', 'translateY(-20%) scale(1.04)', 'translate(98%, 14%) rotate(74deg)'];
-    const milieux = ['translate(-55%, -14%) rotate(-40deg)', 'translateY(-24%) scale(1.04)', 'translate(55%, -14%) rotate(40deg)'];
+    const fins = ['translate(-60%, -2%) rotate(-74deg)', 'translateY(-20%) scale(1.04)', 'translate(60%, -2%) rotate(74deg)'];
+    const milieux = ['translate(-36%, -14%) rotate(-40deg)', 'translateY(-24%) scale(1.04)', 'translate(36%, -14%) rotate(40deg)'];
     anime($('gardien'), [{ transform: 'none' }, { transform: 'translateY(4%) scaleY(.93)', offset: .2 }, { transform: milieux[t.d], offset: .6 }, { transform: fins[t.d] }], { duration: 470, easing: 'ease-out' });
   }, 60);
   await attendre(500);
@@ -731,7 +731,7 @@ async function jouerTir(k) {
   const ombreSur = (o) => anime($('ombre'), [{ opacity: .35 }, { opacity: o }], { duration: 200 });
   if (but) {
     anime(ballon, [fin, { left: (centre - 2) + '%', top: (haut - 1.5) + '%', width: '4%' }], { duration: 160, easing: 'ease-out' });
-    const imp = $('impact'); imp.style.left = ((centre - 12) / 76 * 100) + '%'; imp.style.top = ((haut + 2.4 - 24) / 26 * 100) + '%';
+    const imp = $('impact'); imp.style.left = ((centre - 6.7) / 86.6 * 100) + '%'; imp.style.top = ((haut + 2.4 - 21.6) / 28.4 * 100) + '%';
     anime(imp, [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.3)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1.1)', offset: .3 }, { opacity: 0, transform: 'translate(-50%,-50%) scale(1.3)' }], { duration: 700 });
     if (!calme) anime($('flash'), [{ opacity: .55 }, { opacity: 0 }], { duration: 350 });
     const m = maillotSur(tireur?.m);
