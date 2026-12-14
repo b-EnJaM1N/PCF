@@ -46,7 +46,7 @@ export function installerChallenge(ctx) {
     const exemple = versionDeTest() && etat !== "en_cours" && etat !== "fini";
     const d = exemple ? EXEMPLE : donnees;
     let corps = "";
-    if (etat === "avant" && !exemple) corps = `<p class="challenge-etat">Il commence le <b>15 décembre</b> : prépare-toi !</p>`;
+    if (etat === "avant" && !exemple) corps = `<p class="challenge-etat">Il commence le <b>20 décembre</b> : prépare-toi !</p>`;
     else if (!uid && !exemple) corps = `<p class="hint">${charge ? "Crée ton compte (gratuit, sans mot de passe) pour participer au Challenge." : "Chargement du classement…"}</p>`;
     else if (!d) corps = `<p class="hint">${charge ? "Le classement n'est pas joignable pour l'instant. Réessaie dans un moment." : "Chargement du classement…"}</p>`;
     else {
@@ -61,7 +61,7 @@ export function installerChallenge(ctx) {
       corps = (exemple ? `<p class="hint">🧪 Version de test : un classement d'exemple, rien de vrai.</p>` : "") + tete + detail
         + (lignes ? `<ol class="challenge-top">${lignes}</ol>` : `<p class="hint">Personne n'a encore de points.</p>`);
     }
-    el.innerHTML = `<h2 class="challenge-titre">🏆 Challenge de Noël</h2><p class="hint">Du 15 décembre au 6 janvier.</p>`
+    el.innerHTML = `<h2 class="challenge-titre">🏆 Challenge de Noël</h2><p class="hint">Du 20 décembre au 6 janvier.</p>`
       // (5 décembre, demande du porteur du projet : moins d'explications ; la bague en grand, une accroche, le reste à déplier)
       + `<div class="challenge-prix"><span class="challenge-bague">${bagueGrande(datesChallenge(jourParis()).debut.slice(0, 4))}</span><p class="challenge-accroche">Une seule bague. Un seul Champion de Noël. Ce sera toi ?</p></div>`
       + `<details class="challenge-recompenses"><summary>🎁 Les autres récompenses</summary><p class="hint">Pour le 1er, à garder toute l'année :</p><ul><li>Le décor de camp <b>Nuit étoilée</b></li><li>Le trophée <b>Champion de Noël</b></li><li>Le <b>poignet brodé à ton pseudo</b></li><li>Un <b>chant de supporters à ton nom</b></li></ul><p class="hint">Et pour tout le podium : son article dans les Cahiers.</p></details>`
@@ -72,7 +72,7 @@ export function installerChallenge(ctx) {
   let ligneChargee = false;
   function texteLigne() {
     const etat = donnees?.etat || etatChallenge(jourParis()), t = "🏆 Challenge de Noël";
-    if (etat === "avant") return `${t}\nDès le 15 décembre`;
+    if (etat === "avant") return `${t}\nDès le 20 décembre`;
     if (etat === "fini") return donnees?.champion ? `${t}\n🎅 ${donnees.champion.pseudo} champion !` : t;
     if (uid && !donnees && !ligneChargee) { ligneChargee = true; charger(); }
     const m = donnees?.moi;

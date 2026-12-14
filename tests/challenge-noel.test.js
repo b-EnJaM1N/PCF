@@ -8,11 +8,12 @@ import { TITRES } from "../app/js/profil.js";
 import { BAGUES } from "../app/js/avatar.js";
 import { bagueSVG, chatonPereNoel } from "../app/js/bijoux.js";
 
-test("du 15 décembre au 6 janvier, à cheval sur deux années", () => {
-  assert.deepEqual(datesChallenge("2026-12-04"), { debut: "2026-12-15", fin: "2027-01-06" });
-  assert.deepEqual(datesChallenge("2027-01-03"), { debut: "2026-12-15", fin: "2027-01-06" });
+test("du 20 décembre au 6 janvier, à cheval sur deux années", () => {
+  assert.deepEqual(datesChallenge("2026-12-04"), { debut: "2026-12-20", fin: "2027-01-06" });
+  assert.deepEqual(datesChallenge("2027-01-03"), { debut: "2026-12-20", fin: "2027-01-06" });
   assert.equal(etatChallenge("2026-12-14"), "avant");
-  assert.equal(etatChallenge("2026-12-15"), "en_cours");
+  assert.equal(etatChallenge("2026-12-19"), "avant");
+  assert.equal(etatChallenge("2026-12-20"), "en_cours");
   assert.equal(etatChallenge("2027-01-06"), "en_cours");
   assert.equal(etatChallenge("2027-01-07"), "fini");
   assert.equal(etatChallenge("2027-06-01"), "fini", "le classement final reste visible jusqu'au prochain");
@@ -26,7 +27,8 @@ test("le barème de l'appli est celui du serveur (étape 96)", () => {
   assert.ok(sql.includes(`${POINTS.caseAvent} * coalesce(cc.n, 0) + ${POINTS.jourJoue} * coalesce(jj.n, 0) + ${POINTS.mdjGagne} * coalesce(mm.g, 0) + coalesce(mm.p, 0)`));
   assert.equal(POINTS.mdjPerdu, 1);
   assert.ok(sql.includes(`${POINTS.journeeComplete} * coalesce(co.n, 0)`));
-  assert.ok(sql.includes("interval '22 days'") && sql.includes("12, 15)"), "du 15 décembre au 6 janvier");
+  const sql98 = readFileSync(new URL("../supabase/etape-98-challenge-20-decembre.sql", import.meta.url), "utf8");
+  assert.ok(sql98.includes("interval '17 days'") && sql98.includes("12, 20)"), "du 20 décembre au 6 janvier (étape 98)");
   assert.equal(BAREME.length, 5);
 });
 
