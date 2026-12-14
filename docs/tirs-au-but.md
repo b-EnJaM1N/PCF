@@ -47,6 +47,17 @@ de HandSlam n'y renvoie que par un lien.
 - Pourquoi un code à copier plutôt qu'un lien : la page privée Claude ne laisse pas passer un lien avec le duel dedans, ni
   le bouton « Partager » du téléphone. Dans une vraie appli, ce serait un lien qui ouvre directement le duel.
 
+## Nouveau cadrage (14 décembre, d'après une image envoyée par le porteur du projet)
+- Image de modèle : une capture d'un jeu de football connu (vue de derrière le tireur). **Elle sert seulement d'inspiration
+  pour l'ambiance et le cadrage, on ne la recopie pas** (ni joueur, ni club, ni maillot réels).
+- **Gros plan sur le tireur** : il est grand, en bas à gauche, de dos ; on lit bien son nom et son numéro. Le ballon est sur le
+  point de penalty, à sa droite.
+- **La cage au fond prend presque toute la largeur**, avec un filet à mailles carrées bien visible ; derrière, un **mur blanc**
+  avec des photographes sur trépieds, et les tribunes au-dessus. Pelouse plus réaliste (grain, terre usée au point de
+  penalty et devant la cage).
+- **Les trois cases (gauche, milieu, droite) se voient en entier** : trois cadres blancs sur toute la cage, au-dessus du
+  gardien (on le voit à travers), avec leur nom en haut ; la case touchée s'allume en jaune.
+
 ## Compte à rebours (14 décembre, décision du porteur du projet)
 - Pour tirer comme pour plonger, on a **3 secondes** (contre l'ordi comme entre amis) : une pastille « 3, 2, 1 » et une barre
   qui se vide en haut de la scène, un petit « tic » chaque seconde, en rouge avec une vibration à la dernière. Trop tard : la
