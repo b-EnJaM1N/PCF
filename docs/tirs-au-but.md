@@ -66,6 +66,14 @@ raccourci, on voit le short en dessous (dans l'atelier, le maillot seul garde sa
 **Encore un retour (même jour)** : **cage agrandie** (elle prend presque toute la largeur, le gardien est plus grand) et
 **maillot encore raccourci** (il s'arrête à la taille, nom et numéro un peu plus petits dans le dos).
 
+**Photo de modèle (même jour)** : le porteur du projet a envoyé une image d'un penalty (vue de derrière le tireur) en
+disant « je voudrais que ça ressemble à ça ». Fait, en gardant la grande cage : **public jusqu'au mur** (plus de projecteurs
+ni de panneaux lumineux), **deux stadiers en gilet** (orange, vert fluo), **mur blanc avec photographes** derrière le filet,
+**filet à mailles carrées**, pelouse plus verte avec du grain ; **gardien accroupi**, bras écartés vers le bas, prêt à
+plonger ; **tireur qui court** vers le ballon ; **ballon blanc à bandes rouges** (dessin original). On ne reprend ni le joueur,
+ni le maillot, ni le club de la photo. Le jeu reste dessiné : un rendu « comme une vraie photo » demanderait des images 3D
+faites par un graphiste ou un outil d'images, chaque maillot à recolorer (plus lourd et payant, à décider plus tard).
+
 ## Compte à rebours (14 décembre, décision du porteur du projet)
 - Pour tirer comme pour plonger, on a **3 secondes** (contre l'ordi comme entre amis) : une pastille « 3, 2, 1 » et une barre
   qui se vide en haut de la scène, un petit « tic » chaque seconde, en rouge avec une vibration à la dernière. Trop tard : la

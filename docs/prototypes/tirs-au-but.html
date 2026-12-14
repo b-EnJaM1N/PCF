@@ -383,16 +383,16 @@ function personnage(j, vue) {
     <path d="M${(x2 + (x3 - x2) * .15).toFixed(1)} ${(y2 + (y3 - y2) * .15).toFixed(1)} l${((x3 - x2) * .12).toFixed(1)} ${((y3 - y2) * .12).toFixed(1)}" stroke="${m.c1}" stroke-width="11.4" fill="none"/>
     <ellipse cx="${x3}" cy="${y3 + 5}" rx="8.5" ry="4.6" fill="#0d0f14"/><path d="M${x3 - 6} ${y3 + 4} h12" stroke="${m.c3}" stroke-width="1.6" opacity=".9"/>`;
   const jambes = vue === 'face'
-    ? jambe(42, 98, 33, 117, 34, 136) + jambe(58, 98, 67, 117, 66, 136)
-    : jambe(43, 98, 41, 117, 40, 136) + jambe(57, 98, 59, 117, 60, 136);
+    ? jambe(41, 98, 28, 115, 31, 136) + jambe(59, 98, 72, 115, 69, 136)
+    : jambe(57, 98, 63, 115, 71, 127) + jambe(43, 98, 39, 117, 36, 136);
   const forme = "M29 84 L71 84 L74 106 L53 107 L50 98 L47 107 L26 106 Z";
   const shortSVG = `<path d="${forme}" fill="${short}"/><path d="M29 84 L26 106 M71 84 L74 106" stroke="${m.c2}" stroke-width="2.4"/><path d="${forme}" fill="url(#${id}j)"/>`;
   const gant = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-7" y="-9" width="14" height="17" rx="6" fill="#f5f7fa" stroke="rgba(0,0,0,.35)"/><rect x="-7.5" y="4" width="15" height="5" rx="2" fill="${m.c2}"/><path d="M-3 -8 v6 M1 -9 v7 M5 -8 v6" stroke="rgba(0,0,0,.18)" stroke-width="1.2"/></g>`;
   const bras = vue === 'face'
-    ? `<path d="M17 60 L7 42 L8 24" stroke="${a.peau}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-       <path d="M83 60 L93 42 L92 24" stroke="${a.peau}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
-    : `<path d="M14 62 L13 73 L16 82" stroke="${a.peau}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="16" cy="83" r="4.2" fill="${a.peau}"/>
-       <path d="M86 62 L87 73 L84 82" stroke="${a.peau}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="84" cy="83" r="4.2" fill="${a.peau}"/>`;
+    ? `<path d="M17 60 L8 76 L12 88" stroke="${a.peau}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+       <path d="M83 60 L92 76 L88 88" stroke="${a.peau}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+    : `<path d="M14 62 L7 73 L9 84" stroke="${a.peau}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="9" cy="85" r="4.2" fill="${a.peau}"/>
+       <path d="M86 62 L93 71 L95 81" stroke="${a.peau}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="95" cy="82" r="4.2" fill="${a.peau}"/>`;
   const visage = vue === 'face'
     ? `<ellipse cx="45.5" cy="17" rx="2" ry="2.2" fill="#fff"/><ellipse cx="54.5" cy="17" rx="2" ry="2.2" fill="#fff"/>
        <circle cx="45.7" cy="17.4" r="1.3" fill="#1b1b1b"/><circle cx="54.3" cy="17.4" r="1.3" fill="#1b1b1b"/>
@@ -405,7 +405,7 @@ function personnage(j, vue) {
     ${jambes}${shortSVG}${bras}
     <rect x="44" y="22" width="12" height="10" fill="${a.peau}"/><rect x="44" y="22" width="12" height="10" fill="rgba(0,0,0,.15)"/>
     <g transform="translate(0 24)">${maillotG(m, { dos: vue === 'dos', nom: nomDe(j), court: true })}</g>
-    ${vue === 'face' ? gant(8, 20, -12) + gant(92, 20, 12) : ''}
+    ${vue === 'face' ? gant(12, 92, 195) + gant(88, 92, 165) : ''}
     <circle cx="50" cy="16" r="12.5" fill="${a.peau}"/>${visage}${cheveuxSVG(a, vue)}
     <circle cx="50" cy="16" r="12.5" fill="url(#${id}t)"/>
   </svg>`;
@@ -415,73 +415,76 @@ function ballonSVG() {
   return `<svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="${id}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#e6ebf0"/><stop offset="1" stop-color="#9aa6b2"/></radialGradient>
     <clipPath id="${id}c"><circle cx="20" cy="20" r="18.5"/></clipPath></defs>
     <circle cx="20" cy="20" r="18.5" fill="url(#${id})"/>
-    <g clip-path="url(#${id}c)" fill="#1b2230">
-      <polygon points="20,13 26.7,17.8 24.1,25.7 15.9,25.7 13.3,17.8"/>
-      <polygon points="20,-2 26,2 24,7 16,7 14,2"/><polygon points="36,12 42,16 40,23 34,22 32,16"/><polygon points="31,33 37,35 36,42 29,42 27,37"/>
-      <polygon points="9,33 13,37 11,42 4,42 3,35"/><polygon points="4,12 8,16 6,22 0,23 -2,16"/>
+    <g clip-path="url(#${id}c)">
+      <path d="M-2 13 Q20 3 42 17 L42 22.5 Q20 9 -2 18.5 Z" fill="#d6263a"/>
+      <path d="M3 33 Q16 23 29 41 L24 42 Q15 29 7 37 Z" fill="#d6263a"/>
+      <path d="M33 26 Q38 30 40 36 L37 38 Q35 32 31 29 Z" fill="#d6263a"/>
+      <path d="M2 24 Q20 16 38 28 M20 2 Q12 20 20 38 M30 6 Q24 20 30 34" stroke="#a9b3bd" stroke-width=".7" fill="none"/>
     </g>
-    <path d="M20 13 V7 M26.7 17.8 L32 16 M24.1 25.7 L27.5 31 M15.9 25.7 L12.5 31 M13.3 17.8 L8 16" stroke="#5b6573" stroke-width=".8" fill="none" clip-path="url(#${id}c)"/>
     <circle cx="20" cy="20" r="18.5" fill="none" stroke="#2b3340" stroke-width="1"/></svg>`;
 }
 
-/* Le stade (300 × 370) : ciel de nuit, projecteurs, tribunes pleines, panneaux, pelouse en perspective, cage en relief. */
+/* Le stade (300 × 370), vu de derrière le tireur (d'après la photo du porteur du projet) : public, stadiers, mur blanc
+   avec photographes, grande cage au filet à mailles carrées, pelouse en perspective. */
 function decorSVG({ cage = true, pre = 'd', cadre = 'xMidYMid' } = {}) {
   let g = 7; const rnd = () => (g = (g * 16807) % 2147483647) / 2147483647;
-  const habits = ['#d62839', '#3aa0ff', '#ffc83d', '#f5f7fa', '#2bb673', '#f26b21', '#6b2fa8', '#ff7eb6', '#1d3fa6', '#9aa5b1'];
-  const teints = ['#d9a982', '#b98660', '#8a5a3c', '#e8c3a2', '#5d3b26'];
-  let foule = ['', ''];
-  for (let r = 0; r < 9; r++) {
-    const y = 30 + r * 5.6, e = .72 + r * .045;
-    for (let x = -2 + rnd() * 3; x < 304; x += 4.4 * e + rnd() * 1.2) {
-      const hab = habits[Math.floor(rnd() * habits.length)], dy = rnd() * 1.2;
-      foule[(r + Math.round(x / 9)) % 2] += `<ellipse cx="${x.toFixed(1)}" cy="${(y + 2.8 * e + dy).toFixed(1)}" rx="${(2.4 * e).toFixed(2)}" ry="${(2.2 * e).toFixed(2)}" fill="${hab}"/><circle cx="${x.toFixed(1)}" cy="${(y + dy).toFixed(1)}" r="${(1.4 * e).toFixed(2)}" fill="${teints[Math.floor(rnd() * 5)]}"/>`;
+  const habits = ['#2b3445', '#3a4558', '#4a5568', '#1f2633', '#d8dde4', '#b9374a', '#5b6b84', '#2d3a52', '#e6e9ee', '#7a8699', '#8c2f3c', '#c9d1db'];
+  const teints = ['#c99a77', '#a87b58', '#7a5238', '#dcb595', '#563724'];
+  const foule = ['', ''];
+  for (let r = 0; r < 15; r++) {
+    const e = .7 + r * .05, y = 2 + r * 8.2;
+    for (let x = -3 + rnd() * 3; x < 304; x += 5.6 * e + rnd() * 1.6) {
+      const hab = habits[Math.floor(rnd() * habits.length)], dy = rnd() * 1.5, xs = x.toFixed(1);
+      let p = `<path d="M${(x - 3.2 * e).toFixed(1)} ${(y + 8 * e + dy).toFixed(1)} Q${xs} ${(y + 1.2 * e + dy).toFixed(1)} ${(x + 3.2 * e).toFixed(1)} ${(y + 8 * e + dy).toFixed(1)} Z" fill="${hab}"/>`;
+      if (rnd() < .25) p += `<rect x="${(x - 1.6 * e).toFixed(1)}" y="${(y + 2.6 * e + dy).toFixed(1)}" width="${(3.2 * e).toFixed(1)}" height="${(1.3 * e).toFixed(1)}" fill="${rnd() < .5 ? '#e9edf2' : '#c23a4a'}"/>`;
+      p += `<circle cx="${xs}" cy="${(y + dy).toFixed(1)}" r="${(1.7 * e).toFixed(2)}" fill="${teints[Math.floor(rnd() * 5)]}"/>`;
+      foule[(r + Math.round(x / 11)) % 2] += p;
     }
   }
-  const photos = [...Array(14)].map(() => `<circle class="photo" cx="${(rnd() * 300).toFixed(0)}" cy="${(30 + rnd() * 46).toFixed(0)}" r="1.4" fill="#fff" style="animation-delay:${(rnd() * 3.2).toFixed(2)}s"/>`).join('');
+  const photos = [...Array(10)].map(() => `<circle class="photo" cx="${(rnd() * 300).toFixed(0)}" cy="${(4 + rnd() * 110).toFixed(0)}" r="1.4" fill="#fff" style="animation-delay:${(rnd() * 3.2).toFixed(2)}s"/>`).join('');
+  const stadier = (x, c) => `<g><circle cx="${x}" cy="101" r="3.6" fill="#b98660"/><path d="M${x - 7} 124 L${x - 6.5} 108 Q${x} 104 ${x + 6.5} 108 L${x + 7} 124 Z" fill="${c}"/><path d="M${x - 6} 114 H${x + 6} M${x - 6.3} 118 H${x + 6.3}" stroke="#e8eef3" stroke-width="1.1"/></g>`;
+  const trepied = (x) => `<g stroke="#262b33" stroke-width="1.2" fill="none"><path d="M${x} 154 L${x - 6} 170 M${x} 154 L${x + 6} 170 M${x} 154 V170"/></g>
+    <rect x="${x - 5}" y="145" width="10" height="8" rx="1.2" fill="#262b33"/><circle cx="${x - 1}" cy="149" r="2.4" fill="#0e1116" stroke="#5c6672" stroke-width=".7"/><rect x="${x - 3}" y="142.5" width="4" height="2.6" fill="#262b33"/>`;
   const bandes = []; const n = 10;
-  for (let i = 0; i < n; i++) { const y1 = 90 + 280 * (i / n) ** 1.45, y2 = 90 + 280 * ((i + 1) / n) ** 1.45; bandes.push(`<rect y="${y1.toFixed(1)}" width="300" height="${(y2 - y1 + .5).toFixed(1)}" fill="${i % 2 ? '#2a8442' : '#319a4c'}"/>`); }
-  const panneaux = [['#1d3fa6', 'TIRS AU BUT'], ['#d62839', 'DUEL'], ['#0f6e3a', 'MORT SUBITE'], ['#f26b21', 'TIRS AU BUT']].map(([c, t], i) =>
-    `<rect x="${i * 75 + 1}" y="79" width="73" height="11" rx="1" fill="${c}"/><text x="${i * 75 + 37.5}" y="87.6" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" font-size="8.4" fill="#fff" letter-spacing=".6">${t}</text>`).join('');
-  const projecteur = (x) => `<g><rect x="${x - 16}" y="3" width="32" height="13" rx="2" fill="#2a3446"/>${[0, 1, 2, 3].map((c) => [0, 1].map((l) => `<circle cx="${x - 11.5 + c * 7.6}" cy="${6.6 + l * 5.6}" r="2.4" fill="#fffbe6"/>`).join('')).join('')}</g>`;
+  for (let i = 0; i < n; i++) { const y1 = 174 + 196 * (i / n) ** 1.3, y2 = 174 + 196 * ((i + 1) / n) ** 1.3; bandes.push(`<rect y="${y1.toFixed(1)}" width="300" height="${(y2 - y1 + .5).toFixed(1)}" fill="${i % 2 ? '#43902f' : '#4b9a36'}"/>`); }
   const cageSVG = !cage ? '' : `
-    <polygon points="20,185 280,185 260,175 40,175" fill="rgba(0,0,0,.18)"/>
-    <rect x="40" y="86" width="220" height="89" fill="rgba(4,10,18,.35)"/><rect x="40" y="86" width="220" height="89" fill="url(#filet)"/>
-    <polygon points="20,80 40,86 40,175 20,185" fill="rgba(4,10,18,.25)"/><polygon points="20,80 40,86 40,175 20,185" fill="url(#filet)"/>
-    <polygon points="280,80 260,86 260,175 280,185" fill="rgba(4,10,18,.25)"/><polygon points="280,80 260,86 260,175 280,185" fill="url(#filet)"/>
-    <polygon points="20,80 280,80 260,86 40,86" fill="url(#filet)"/>
-    <path d="M40 86 V175 M260 86 V175 M40 86 H260" stroke="#c9d1da" stroke-width="1.2" opacity=".7"/>
-    <ellipse cx="20" cy="186" rx="7" ry="1.8" fill="rgba(0,0,0,.4)"/><ellipse cx="280" cy="186" rx="7" ry="1.8" fill="rgba(0,0,0,.4)"/>
+    <polygon points="20,185 280,185 260,175 40,175" fill="rgba(0,0,0,.12)"/>
+    <rect x="40" y="86" width="220" height="89" fill="url(#filet)"/>
+    <polygon points="20,80 40,86 40,175 20,185" fill="url(#filet)"/><polygon points="280,80 260,86 260,175 280,185" fill="url(#filet)"/>
+    <polygon points="20,80 280,80 260,86 40,86" fill="url(#filet)"/><polygon points="20,80 280,80 260,86 40,86" fill="rgba(255,255,255,.18)"/>
+    <path d="M40 86 V175 M260 86 V175 M40 86 H260" stroke="#e8edf2" stroke-width="1" opacity=".75"/>
+    <ellipse cx="20" cy="186" rx="6" ry="1.6" fill="rgba(0,0,0,.35)"/><ellipse cx="280" cy="186" rx="6" ry="1.6" fill="rgba(0,0,0,.35)"/>
     <rect x="16.5" y="77" width="7" height="108.5" rx="1.5" fill="url(#poteau)"/><rect x="276.5" y="77" width="7" height="108.5" rx="1.5" fill="url(#poteau)"/>
     <rect x="16.5" y="76.5" width="267" height="7" rx="1.5" fill="url(#barre)"/>`;
   return `<svg viewBox="0 0 300 370" preserveAspectRatio="${cadre} slice" aria-hidden="true">
   <defs>
-    <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a14"/><stop offset="1" stop-color="#16233a"/></linearGradient>
-    <linearGradient id="gradin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121a28"/><stop offset="1" stop-color="#253248"/></linearGradient>
-    <radialGradient id="halo"><stop offset="0" stop-color="#fffbe6" stop-opacity=".9"/><stop offset=".25" stop-color="#fff3c4" stop-opacity=".35"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
-    <linearGradient id="faisceau" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8dc" stop-opacity=".16"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></linearGradient>
-    <radialGradient id="lumiere" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#eaffd9" stop-opacity=".2"/><stop offset="1" stop-color="#eaffd9" stop-opacity="0"/></radialGradient>
-    <radialGradient id="vignette" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
-    <linearGradient id="poteau" x1="0" x2="1"><stop offset="0" stop-color="#b9c2cc"/><stop offset=".4" stop-color="#fff"/><stop offset="1" stop-color="#aab3bd"/></linearGradient>
-    <linearGradient id="barre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b5bec8"/></linearGradient>
-    <pattern id="filet" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 H6 M0 0 V6" stroke="#fff" stroke-opacity=".38" stroke-width=".7"/></pattern>
+    <linearGradient id="gradin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e131b"/><stop offset="1" stop-color="#1e2632"/></linearGradient>
+    <linearGradient id="mur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f5f8"/><stop offset="1" stop-color="#d9dee5"/></linearGradient>
+    <linearGradient id="ombreHaut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <radialGradient id="lumiere" cx=".5" cy=".2" r=".8"><stop offset="0" stop-color="#f6ffe8" stop-opacity=".14"/><stop offset="1" stop-color="#f6ffe8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vignette" cx=".5" cy=".5" r=".75"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></radialGradient>
+    <radialGradient id="use"><stop offset="0" stop-color="#7a7a4a" stop-opacity=".45"/><stop offset="1" stop-color="#6f7a40" stop-opacity="0"/></radialGradient>
+    <linearGradient id="poteau" x1="0" x2="1"><stop offset="0" stop-color="#c3cad2"/><stop offset=".4" stop-color="#fff"/><stop offset="1" stop-color="#b3bcc6"/></linearGradient>
+    <linearGradient id="barre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bfc7d0"/></linearGradient>
+    <pattern id="filet" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 .3 H5 M.3 0 V5" stroke="#fff" stroke-opacity=".8" stroke-width=".6"/></pattern>
+    <filter id="herbe" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="1.3 .5" numOctaves="2" seed="4"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 .12  0 0 0 0 0  0 0 0 -1.7 1.05"/></filter>
   </defs>
-  <rect width="300" height="370" fill="url(#ciel)"/>
-  ${[...Array(18)].map(() => `<circle cx="${(rnd() * 300).toFixed(0)}" cy="${(rnd() * 20).toFixed(1)}" r=".6" fill="#fff" opacity="${(.3 + rnd() * .5).toFixed(2)}"/>`).join('')}
-  <polygon points="0,26 300,26 300,79 0,79" fill="url(#gradin)"/>
-  <path d="M0 23 H300 V27 H0 Z" fill="#0b111b"/>${[...Array(30)].map((_, i) => `<circle cx="${i * 10 + 5}" cy="25" r=".9" fill="#ffd98a" opacity=".8"/>`).join('')}
+  <rect width="300" height="370" fill="url(#gradin)"/>
   <g class="foule">${foule[0]}</g><g class="foule f2">${foule[1]}</g>${photos}
-  ${[44, 61].map((y) => `<rect y="${y}" width="300" height="1.3" fill="#0b111b" opacity=".75"/>`).join('')}
-  <rect y="77" width="300" height="14" fill="#06090f"/>${panneaux}
+  <rect width="300" height="40" fill="url(#ombreHaut)"/>
+  ${stadier(98, '#f2702a')}${stadier(226, '#b6e83a')}
+  <rect y="124" width="300" height="48" fill="url(#mur)"/>
+  ${[14, 44, 78, 110, 190, 222, 256, 286].map(trepied).join('')}
+  <rect y="171" width="300" height="3.5" fill="#20262f"/>
   ${bandes.join('')}
-  <rect y="90" width="300" height="280" fill="url(#lumiere)"/>
-  <path d="M0 185 H300" stroke="#f3f6f2" stroke-opacity=".85" stroke-width="1.8"/>
-  <path d="M0 227 H300" stroke="#f3f6f2" stroke-opacity=".8" stroke-width="2.2"/>
-  <path d="M0 352 H300" stroke="#f3f6f2" stroke-opacity=".8" stroke-width="3"/>
-  <ellipse cx="150" cy="276" rx="4.5" ry="1.9" fill="#f3f6f2" opacity=".9"/>
+  <rect y="174" width="300" height="196" filter="url(#herbe)" opacity=".6"/>
+  <ellipse cx="150" cy="278" rx="30" ry="7" fill="url(#use)"/><ellipse cx="150" cy="188" rx="70" ry="5" fill="url(#use)"/>
+  <rect y="174" width="300" height="196" fill="url(#lumiere)"/>
+  <path d="M0 185 H300" stroke="#f3f6f2" stroke-opacity=".92" stroke-width="1.8"/>
+  <path d="M0 212 H300" stroke="#f3f6f2" stroke-opacity=".85" stroke-width="2"/>
+  <ellipse cx="150" cy="277" rx="5" ry="2" fill="#f3f6f2" opacity=".9"/>
   ${cageSVG}
-  <polygon points="22,12 -60,370 40,370" fill="url(#faisceau)"/><polygon points="278,12 340,370 260,370" fill="url(#faisceau)"/>
-  ${projecteur(22)}${projecteur(278)}
-  <circle cx="22" cy="10" r="38" fill="url(#halo)"/><circle cx="278" cy="10" r="38" fill="url(#halo)"/>
   <rect width="300" height="370" fill="url(#vignette)"/>
 </svg>`.replace(/id="(\w+)"/g, `id="${pre}$1"`).replace(/url\(#(\w+)\)/g, `url(#${pre}$1)`);
 }
