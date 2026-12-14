@@ -74,6 +74,20 @@ plonger ; **tireur qui court** vers le ballon ; **ballon blanc à bandes rouges*
 ni le maillot, ni le club de la photo. Le jeu reste dessiné : un rendu « comme une vraie photo » demanderait des images 3D
 faites par un graphiste ou un outil d'images, chaque maillot à recolorer (plus lourd et payant, à décider plus tard).
 
+## Essai en 3D (14 décembre, choix du porteur du projet)
+- Après la photo de modèle, le dessin à plat « ne convient pas ». Trois pistes proposées (3D, fond en image réaliste, dessin
+  animé soigné) : **il choisit la 3D**.
+- Essai sur une page à part, pour comparer : [`prototypes/tirs-au-but-3d.html`](prototypes/tirs-au-but-3d.html), page privée
+  https://claude.ai/artifact/2fzD4PH9ygJASwEzopeh4S . La version dessinée ne bouge pas.
+- Technique : **Three.js** (bibliothèque 3D gratuite, chargée depuis cdn.jsdelivr.net, version 0.170.0). Tout est fait dans
+  le code, sans fichier 3D à acheter : pelouse avec bandes, grain et lignes, cage aux vraies mesures (7,32 m × 2,44 m) avec
+  filet qui se gonfle, mur blanc et photographes, tribunes et environ 1 300 spectateurs qui sautent sur un but, deux
+  stadiers, lumière et ombres. Joueurs en 3D articulés (style « figurine »), avec **le maillot personnalisé enroulé sur le
+  buste** (nom et numéro dans le dos). Caméra derrière le tireur, cadrée comme la photo ; le tireur prend son élan et frappe,
+  le gardien plonge vraiment, le ballon tourne, confettis aux couleurs du tireur.
+- Si la 3D ne se charge pas (vieux téléphone), le jeu reprend tout seul la scène dessinée.
+- L'accueil reste dessiné pour l'instant. À vérifier sur son téléphone : la fluidité.
+
 ## Compte à rebours (14 décembre, décision du porteur du projet)
 - Pour tirer comme pour plonger, on a **3 secondes** (contre l'ordi comme entre amis) : une pastille « 3, 2, 1 » et une barre
   qui se vide en haut de la scène, un petit « tic » chaque seconde, en rouge avec une vibration à la dernière. Trop tard : la
