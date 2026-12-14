@@ -49,6 +49,19 @@ button:disabled { opacity: .45; cursor: default; }
 .haut { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .haut button { flex: none; }
 
+/* Accueil : menu en grandes cases, comme celui de HandSlam (icône, titre, une ligne d'explication) */
+.menu { display: flex; flex-direction: column; gap: 10px; }
+button.hub {
+  display: grid; grid-template-columns: 48px 1fr; gap: 12px; align-items: center; text-align: left; min-height: 0;
+  padding: 13px 14px; border-radius: 14px; color: var(--blanc); background: var(--panneau); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.16);
+  font: 400 16px/1.3 var(--texte); letter-spacing: 0;
+}
+button.hub b { display: block; font: 800 23px/1.1 var(--titre); letter-spacing: .01em; }
+button.hub small { display: block; color: var(--doux); font-size: 14px; margin-top: 3px; line-height: 1.3; }
+.hub-i { font-size: 30px; text-align: center; line-height: 1; }
+button.hub:active { transform: scale(.99); }
+#b-ordi { background: linear-gradient(135deg, rgba(255,200,61,.22), rgba(255,200,61,.08)); box-shadow: inset 0 0 0 1.5px rgba(255,200,61,.55); }
+
 /* Accueil */
 .affiche {
   display: flex; align-items: flex-end; justify-content: center; gap: 0; height: 250px; position: relative; isolation: isolate;
@@ -203,12 +216,12 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
   </div>
   <div class="affiche" id="affiche" aria-hidden="true"></div>
   <p class="doux" id="bonjour">Cinq tirs chacun, puis mort subite. Tu tires, puis tu gardes : à chaque tir, trois choix, gauche, milieu ou droite.</p>
-  <button id="b-ordi">Jouer contre l'ordi</button>
-  <div class="ligne">
-    <button class="second" id="b-defier">Défier un ami</button>
-    <button class="second" id="b-recu">J'ai reçu un code</button>
-  </div>
-  <button class="second" id="b-maillot">Mon maillot</button>
+  <nav class="menu" aria-label="Menu">
+    <button class="hub" id="b-ordi"><span class="hub-i" aria-hidden="true">🤖</span><span><b>Contre l'ordi</b><small>Une séance tout de suite : 5 tirs chacun, puis mort subite</small></span></button>
+    <button class="hub" id="b-defier"><span class="hub-i" aria-hidden="true">🤝</span><span><b>Défier un ami</b><small>Chacun son tour, quand il veut : vous vous envoyez un code</small></span></button>
+    <button class="hub" id="b-recu"><span class="hub-i" aria-hidden="true">📩</span><span><b>J'ai reçu un code</b><small>Colle le code d'un ami pour jouer ton tour</small></span></button>
+    <button class="hub" id="b-maillot"><span class="hub-i" aria-hidden="true">👕</span><span><b>Mon maillot</b><small>Couleurs, motif, ton nom et ton numéro dans le dos</small></span></button>
+  </nav>
   <div class="liste" id="mes-duels"></div>
 </section>
 
