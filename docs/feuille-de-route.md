@@ -939,6 +939,14 @@ Les réflexions chiffrées (coûts, prix, revenus, statut) sont gardées par le 
 - **Lancement** : signalement des joueurs et réveil quotidien de Supabase (étape 10) ; notifications (étape 11).
 
 ## Idées notées en chemin
+- **Motif personnel sur le gant** (15 décembre, idée du porteur du projet, *pas codée : nouvelle fonctionnalité, à revoir après la
+  sortie*) : le joueur choisit une photo de son téléphone, recadrée et réduite, posée comme motif sur son gant (comme les motifs
+  actuels ; image stockée dans Supabase). **Contrôle des images indispensable** : filtre automatique (service d'analyse d'images :
+  nudité, violence, symboles haineux) **plus validation à la main** par le porteur du projet (l'image n'est visible que par son
+  propriétaire tant qu'elle n'est pas acceptée). Points à peser : règles Google Play sur le contenu des utilisateurs dès que les
+  autres le voient (bouton « signaler », blocage, retrait rapide, questionnaire de la fiche à mettre à jour) ; droits (logos,
+  personnages, visages d'autrui : règle dans les conditions d'utilisation). Version plus simple possible : motif visible par le
+  joueur seul (presque sans risque, mais moins d'intérêt).
 - **Entrée en scène « moonwalk »** (7 décembre, idée du porteur du projet, *pas encore codée : nouvelle fonctionnalité*) : le gant
   du joueur, retourné, fait le moonwalk sur deux doigts avant le match (animation déjà dessinée pour le Short « trop la
   confiance », avec le vrai dessin des gants de `avatar.js` ; brouillon dans le dossier de travail de la session, à refaire).
