@@ -13,7 +13,7 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   Le 14 décembre au soir, il valide la **3D avec de vrais personnages gratuits (Quaternius, licence CC0)** ; page d'essai
   mise à jour, à tester sur son téléphone.
   Le 15 décembre, il les trouve encore caricaturaux : nouveaux joueurs **MakeHuman (CC0)** au visage réaliste et **frappe en
-  capture de mouvement** (université Carnegie Mellon) ; à lui montrer avant mise à jour de la page d'essai. Duels sans code
+  capture de mouvement** (université Carnegie Mellon), validés par lui le même jour ; page d'essai mise à jour. Duels sans code
   (24 h par tour, notification) : il préfère un **serveur Supabase à part** (gratuit), pas encore fait.
 - **Panne du 14 décembre (signalée par le porteur du projet et un testeur)** : l'appli s'ouvrait sans mise en page ni logo.
   Cause : la publication de GitHub Pages du 13 décembre au soir (déclenchée par une mise en ligne de la version de test) a

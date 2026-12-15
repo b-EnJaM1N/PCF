@@ -112,7 +112,7 @@ faites par un graphiste ou un outil d'images, chaque maillot à recolorer (plus 
     libre d'utilisation), de l'élan à l'accompagnement ; le jeu place le joueur pour que son pied arrive sur le ballon
     (`CAPTURE` dans le prototype). Le plongeon du gardien reste dessiné dans le code (validé ; pas de plongeon dans la base).
   - Les autres animations (attente, sprint, accroupi, saut) restent celles de Quaternius, transférées sur ce corps.
-  - `joueur.json` : 2,8 Mo. À montrer au porteur du projet avant de mettre la page d'essai à jour.
+  - `joueur.json` : 2,8 Mo. **Validé le 15 décembre** (« c'est très bien, on peut garder cette animation ») ; page d'essai mise à jour.
 
 ## Compte à rebours (14 décembre, décision du porteur du projet)
 - Pour tirer comme pour plonger, on a **5 secondes** (contre l'ordi comme entre amis ; 3 au départ, passé à 5 le 14 décembre à sa demande) : une pastille « 5, 4, 3, 2, 1 » et une barre
