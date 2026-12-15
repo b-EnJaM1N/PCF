@@ -143,6 +143,8 @@ faites par un graphiste ou un outil d'images, chaque maillot à recolorer (plus 
   - **Son souhait (15 décembre)** : ne plus passer par un code. Une fois le duel accepté et commencé, chacun a **24 h pour
     jouer son tour**, et une **notification** prévient quand c'est son tour. Cela demande le serveur (comptes ou pseudos,
     duels enregistrés, délai de 24 h, notifications) : choix à valider avec lui avant de commencer.
+  - **15 décembre : il choisit un serveur à part** (Supabase, séparé de HandSlam) et commence à créer l'organisation de son
+    côté. Rien n'est encore codé.
 
 ## Idées pour plus tard (rien de décidé)
 - Le gardien qui « bluffe » (se déplace avant le tir), le tireur qui hésite dans l'élan.
