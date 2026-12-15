@@ -140,6 +140,9 @@ faites par un graphiste ou un outil d'images, chaque maillot à recolorer (plus 
 - **Faut-il un serveur ?** Pour un vrai jeu entre amis (lien direct, notification « à toi de jouer », tirs vraiment cachés,
   liste de ses amis) il en faut un. Réutiliser celui de HandSlam (Supabase) ou en faire un à part : à décider, et à ne pas
   faire depuis une session HandSlam.
+  - **Son souhait (15 décembre)** : ne plus passer par un code. Une fois le duel accepté et commencé, chacun a **24 h pour
+    jouer son tour**, et une **notification** prévient quand c'est son tour. Cela demande le serveur (comptes ou pseudos,
+    duels enregistrés, délai de 24 h, notifications) : choix à valider avec lui avant de commencer.
 
 ## Idées pour plus tard (rien de décidé)
 - Le gardien qui « bluffe » (se déplace avant le tir), le tireur qui hésite dans l'élan.
