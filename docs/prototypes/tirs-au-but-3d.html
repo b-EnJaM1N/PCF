@@ -70,6 +70,7 @@ button.hub:active { transform: scale(.99); }
   border-radius: 18px; overflow: hidden; padding-bottom: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.45);
 }
 .affiche .fond { position: absolute; inset: 0; z-index: -1; }
+.affiche .affiche3d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -1; }
 .affiche .fond svg { width: 100%; height: 100%; display: block; }
 .affiche .pers { width: 118px; }
 .affiche .pers:nth-child(2) { transform: translateX(8%); }
@@ -610,11 +611,16 @@ function montrer(id) {
   window.scrollTo(0, 0);
 }
 
+let afficheJoueurs = null;
 function accueil() {
   partie = null;
   montrer('accueil');
   const riv = RIVAUX[hasard(RIVAUX.length)];
+  afficheJoueurs = [moi, riv];
   $('affiche').innerHTML = `<div class="fond">${decorSVG({ cage: false, pre: 'a', cadre: 'xMidYMin' })}</div><div class="pers">${personnage(moi, 'dos')}</div><div class="pers">${personnage(riv, 'face')}</div>`;
+  if (window.S3?.affiche) window.S3.affiche(moi, riv); // en 3D, si elle est chargée
+  $('bonjour').textContent = moi.nom ? 'Cinq tirs chacun, puis mort subite. Tu tires, puis tu gardes : à chaque tir, trois choix, gauche, milieu ou droite.'
+    : 'Cinq tirs chacun, puis mort subite. Commence par créer ton maillot : il te suit dans tous tes duels.';
   $('son').textContent = sonActif ? '🔊' : '🔇';
   $('son').setAttribute('aria-pressed', String(sonActif));
   // matchs en cours : ceux à jouer d'abord, puis ceux en attente de l'ami, puis les terminés
@@ -964,12 +970,11 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-window.TAB = { maillotSur, apparence, nomDe, calme, dernierPlacement: () => dernierPlacement };
+window.TAB = { maillotSur, apparence, nomDe, calme, dernierPlacement: () => dernierPlacement, affiche: () => afficheJoueurs };
 $('ballon').innerHTML = ballonSVG();
 $('decor').innerHTML = decorSVG({ pre: 's' });
 document.querySelector('h1 .logo').innerHTML = ballonSVG();
 accueil();
-if (!moi.nom) $('bonjour').textContent = 'Cinq tirs chacun, puis mort subite. Commence par créer ton maillot : il te suit dans tous tes duels.';
 }
 </script>
 <script type="module">
@@ -1342,6 +1347,7 @@ async function demarrer() {
         + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + KIT);
     };
     mt.customProgramCacheKey = () => 'tenue';
+    mt.userData.dos = u.uDos.value;
     return mt;
   }
   function joueurModele(j, gardien) {
@@ -1360,7 +1366,8 @@ async function demarrer() {
     for (const n of ['Idle_Loop', 'Jog_Fwd_Loop', 'Sprint_Loop', 'Crouch_Idle_Loop', 'Jump_Start', 'Jump_Loop', 'Dance_Loop']) { const c = modele.clip(n); if (c) actions[n] = mixer.clipAction(c); }
     let courante = null;
     const jouer = (n, fondu = .2, vitesse = 1) => { const a = actions[n]; if (!a || a === courante) return; a.reset().setEffectiveTimeScale(vitesse).play(); if (courante) a.crossFadeFrom(courante, fondu, false); courante = a; };
-    return { racine, corps, os, mixer, jouer, modele: true };
+    const liberer = () => { mixer.stopAllAction(); mt.userData.dos?.dispose(); mt.dispose(); sourcils.dispose(); };
+    return { racine, corps, os, mixer, jouer, liberer, modele: true };
   }
   /* Poses dessinées à la main par-dessus l'animation : on oriente un membre (os → os suivant) vers une direction
      donnée dans le repère du joueur (x : sa gauche, y : le haut, z : devant lui). */
@@ -1404,7 +1411,7 @@ async function demarrer() {
   /* ---------- État de la scène ---------- */
   let tireur = null, gardien = null, mode = 'attente', fete = 0, bulle = null;
   const etat = { course: 0 };
-  function vider(o) { if (!o) return; monde.remove(o.racine); if (o.modele) { o.mixer.stopAllAction(); return; } o.racine.traverse((x) => { if (x.isMesh) { x.geometry.dispose(); } }); }
+  function vider(o) { if (!o) return; monde.remove(o.racine); if (o.modele) { o.liberer(); return; } o.racine.traverse((x) => { if (x.isMesh) { x.geometry.dispose(); } }); }
   function placer(jt, jg) {
     vider(tireur); vider(gardien); taches.forEach((t) => t.ok()); taches = [];
     if (modele) {
@@ -1562,17 +1569,41 @@ async function demarrer() {
     rendu.render(monde, camera);
   }
 
+  /* Affiche de l'accueil : ton joueur et le gardien adverse en 3D, devant la cage. On dessine une seule image
+     (avec le moteur du match, qu'on remet ensuite à la taille de la scène). */
+  function affiche(jm, jr) {
+    const el = document.getElementById('affiche'), r = el.getBoundingClientRect(); if (!r.width) return;
+    const a = joueurModele(jm, false), b = joueurModele(jr, true);
+    a.racine.position.set(-.5, 0, 3.4); a.racine.rotation.y = .28; a.jouer('Idle_Loop', 0); a.mixer.update(.9);
+    b.racine.position.set(.52, 0, 3.2); b.racine.rotation.y = -.32; b.jouer('Idle_Loop', 0); b.mixer.update(1.7);
+    const caches = [tireur, gardien].filter(Boolean).map((o) => [o.racine, o.racine.visible]);
+    caches.forEach(([o]) => { o.visible = false; });
+    const ballonVu = ballon.visible; ballon.visible = false;
+    monde.add(a.racine, b.racine);
+    const cam = new T.PerspectiveCamera(30, r.width / r.height, .1, 200);
+    cam.position.set(0, 1.15, 7.75); cam.lookAt(0, .98, 3);
+    rendu.setSize(r.width, r.height, false); rendu.render(monde, cam);
+    const c = document.createElement('canvas'), pr = rendu.getPixelRatio();
+    c.width = Math.round(r.width * pr); c.height = Math.round(r.height * pr); c.className = 'affiche3d';
+    c.getContext('2d').drawImage(rendu.domElement, 0, 0, c.width, c.height);
+    monde.remove(a.racine, b.racine); a.liberer(); b.liberer();
+    caches.forEach(([o, v]) => { o.visible = v; }); ballon.visible = ballonVu;
+    taille();
+    el.replaceChildren(c);
+  }
+
   /* La 3D remplace la scène dessinée tout de suite si aucun match n'est en cours, sinon au tir suivant
      (jamais au milieu d'un tir). */
   window.activer3D = () => {
     window.activer3D = null;
     scene3.prepend(rendu.domElement); scene3.classList.add('en3d'); attente3D.remove();
-    window.S3 = { placer(jt, jg) { dernier = [jt, jg]; placer(jt, jg); }, tir };
+    window.S3 = { placer(jt, jg) { dernier = [jt, jg]; placer(jt, jg); }, tir, affiche: modele ? affiche : null };
     taille();
   };
   if (scene3.offsetParent === null) {
     window.activer3D();
     const d = TAB.dernierPlacement(); if (d) window.S3.placer(d[0], d[1]);
+    const a = TAB.affiche(); if (a && window.S3.affiche) window.S3.affiche(a[0], a[1]);
   }
   requestAnimationFrame(boucle);
 }
