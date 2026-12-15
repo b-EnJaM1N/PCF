@@ -60,6 +60,8 @@ button.hub b { display: block; font: 800 23px/1.1 var(--titre); letter-spacing: 
 button.hub small { display: block; color: var(--doux); font-size: 14px; margin-top: 3px; line-height: 1.3; }
 .hub-i { font-size: 30px; text-align: center; line-height: 1; }
 button.hub:active { transform: scale(.99); }
+.pastille { display: inline-block; min-width: 22px; height: 22px; padding: 0 6px; margin-left: 8px; border-radius: 99px; vertical-align: 3px;
+  background: var(--rate); color: #fff; font: 700 14px/22px var(--texte); text-align: center; }
 #b-ordi { background: linear-gradient(135deg, rgba(255,200,61,.22), rgba(255,200,61,.08)); box-shadow: inset 0 0 0 1.5px rgba(255,200,61,.55); }
 
 /* Accueil */
@@ -219,9 +221,15 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
   <nav class="menu" aria-label="Menu">
     <button class="hub" id="b-ordi"><span class="hub-i" aria-hidden="true">🤖</span><span><b>Contre l'ordi</b><small>Une séance tout de suite : 5 tirs chacun, puis mort subite</small></span></button>
     <button class="hub" id="b-defier"><span class="hub-i" aria-hidden="true">🤝</span><span><b>Défier un ami</b><small>Chacun son tour, quand il veut : vous vous envoyez un code</small></span></button>
-    <button class="hub" id="b-recu"><span class="hub-i" aria-hidden="true">📩</span><span><b>J'ai reçu un code</b><small>Colle le code d'un ami pour jouer ton tour</small></span></button>
+    <button class="hub" id="b-encours"><span class="hub-i" aria-hidden="true">📋</span><span><b>Matchs en cours<span class="pastille" id="pastille-encours" hidden></span></b><small id="encours-resume">Tes duels entre amis, et les codes reçus</small></span></button>
     <button class="hub" id="b-maillot"><span class="hub-i" aria-hidden="true">👕</span><span><b>Mon maillot</b><small>Couleurs, motif, ton nom et ton numéro dans le dos</small></span></button>
   </nav>
+</section>
+
+<!-- MATCHS EN COURS (duels entre amis) -->
+<section class="ecran" id="encours" hidden>
+  <div class="haut"><h2>Matchs en cours</h2><button class="second petit" id="e-retour">‹ Retour</button></div>
+  <button class="second" id="b-recu">📩 J'ai reçu un code</button>
   <div class="liste" id="mes-duels"></div>
 </section>
 
@@ -598,7 +606,7 @@ function aQuiLeTour(duel) {
 
 /* ---------- Écrans ---------- */
 function montrer(id) {
-  for (const e of ['accueil', 'atelier', 'match']) $(e).hidden = e !== id;
+  for (const e of ['accueil', 'atelier', 'match', 'encours']) $(e).hidden = e !== id;
   window.scrollTo(0, 0);
 }
 
@@ -609,14 +617,20 @@ function accueil() {
   $('affiche').innerHTML = `<div class="fond">${decorSVG({ cage: false, pre: 'a', cadre: 'xMidYMin' })}</div><div class="pers">${personnage(moi, 'dos')}</div><div class="pers">${personnage(riv, 'face')}</div>`;
   $('son').textContent = sonActif ? '🔊' : '🔇';
   $('son').setAttribute('aria-pressed', String(sonActif));
-  const duels = Object.entries(lire('duels', {})).sort((a, b) => b[1].quand - a[1].quand).slice(0, 8);
-  $('mes-duels').innerHTML = duels.length ? '<h2 style="font-size:22px">Mes duels entre amis</h2>' + duels.map(([id, d]) => {
+  // matchs en cours : ceux à jouer d'abord, puis ceux en attente de l'ami, puis les terminés
+  const rang = (d) => d.fini ? 2 : d.aMoi ? 0 : 1;
+  const duels = Object.entries(lire('duels', {})).sort((a, b) => rang(a[1]) - rang(b[1]) || b[1].quand - a[1].quand).slice(0, 12);
+  const aJouer = duels.filter(([, d]) => !d.fini && d.aMoi).length, enCours = duels.filter(([, d]) => !d.fini).length;
+  $('encours-resume').textContent = !enCours ? 'Aucun pour l\'instant. Tes duels entre amis s\'afficheront ici'
+    : `${enCours} match${enCours > 1 ? 's' : ''} en cours` + (aJouer ? ` · ${aJouer === 1 ? 'un est' : aJouer + ' sont'} à toi de jouer` : ' · en attente de tes amis');
+  $('pastille-encours').hidden = !aJouer; $('pastille-encours').textContent = aJouer;
+  $('mes-duels').innerHTML = !duels.length ? '<p class="doux">Pas encore de match entre amis. Touche « Défier un ami » sur l\'accueil, ou colle ici le code qu\'un ami t\'a envoyé.</p>' : duels.map(([id, d]) => {
     const b = depuisCode(d.code); const sc = b ? bilan(b.tirs).buts : [0, 0];
     const etat = d.fini ? 'Terminé' : d.aMoi ? 'À toi de jouer' : `En attente de ${echap(d.adv || 'ton ami')}`;
     return `<div class="duel"><div class="mini">${svgMaillot(d.advM || { c1: '#9aa5b1', c2: '#ffffff', c3: '#ffffff', motif: 'uni', num: 0 })}</div>
       <div class="infos"><b>${echap(d.adv || 'Ami (pas encore venu)')}</b><span>${etat}${b && b.tirs.length ? ` · ${sc[0]} – ${sc[1]}` : ''}</span></div>
       <button class="second petit" data-duel="${echap(id)}">${d.fini ? 'Revoir' : d.aMoi ? 'Jouer' : 'Code'}</button></div>`;
-  }).join('') : '';
+  }).join('');
 }
 
 /* --- Atelier du maillot --- */
@@ -926,6 +940,8 @@ function montrerEnvoi(final) {
 $('b-ordi').addEventListener('click', () => { audio(); avecMaillot(partieOrdi); });
 $('b-defier').addEventListener('click', () => { audio(); nouveauDuel(); });
 $('b-maillot').addEventListener('click', () => atelier());
+$('b-encours').addEventListener('click', () => { audio(); montrer('encours'); });
+$('e-retour').addEventListener('click', () => accueil());
 $('son').addEventListener('click', () => { sonActif = !sonActif; ecrire('son', sonActif); accueil(); });
 $('j-quitter').addEventListener('click', () => { const r = choixEnAttente; choixEnAttente = null; arreterChrono(); partie = null; zonesActives(false); accueil(); if (r) r(0); });
 $('b-recu').addEventListener('click', () => { $('r-texte').value = ''; $('r-erreur').hidden = true; $('boite-recu').hidden = false; $('r-texte').focus(); });
