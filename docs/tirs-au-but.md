@@ -102,6 +102,17 @@ faites par un graphiste ou un outil d'images, chaque maillot à recolorer (plus 
   - Premier essai sur son téléphone : « le gardien ne part pas là où on clique ». Cause : pendant le téléchargement du joueur,
     le match tournait déjà mais l'écran montrait une scène 3D figée. Désormais la scène dessinée reste affichée (avec
     « Chargement de la 3D… ») et la 3D prend le relais entre deux tirs, une fois prête.
+- 15 décembre : encore jugés « caricaturaux » (visages et frappe). Il demande plus de réalisme et choisit de commencer
+  par la **capture de mouvement** et **MakeHuman** :
+  - **Corps, visage, yeux, sourcils et cheveux : MakeHuman** (logiciel libre, éléments en **licence CC0**), homme jeune un
+    peu musclé, 1,84 m, peau claire teintée selon le joueur, cheveux courts dans sa couleur. Construit une fois pour toutes
+    par un script (hors du dépôt) : pose en T, squelette ramené aux mêmes noms d'os qu'avant ; les orteils sont fondus en
+    une forme de chaussure. Matériaux nommés `corps`, `yeux`, `sourcils`, `cheveux`.
+  - **Frappe : vraie capture de mouvement** (base de l'université Carnegie Mellon, enregistrement 11_01 « soccer kick »,
+    libre d'utilisation), de l'élan à l'accompagnement ; le jeu place le joueur pour que son pied arrive sur le ballon
+    (`CAPTURE` dans le prototype). Le plongeon du gardien reste dessiné dans le code (validé ; pas de plongeon dans la base).
+  - Les autres animations (attente, sprint, accroupi, saut) restent celles de Quaternius, transférées sur ce corps.
+  - `joueur.json` : 2,8 Mo. À montrer au porteur du projet avant de mettre la page d'essai à jour.
 
 ## Compte à rebours (14 décembre, décision du porteur du projet)
 - Pour tirer comme pour plonger, on a **5 secondes** (contre l'ordi comme entre amis ; 3 au départ, passé à 5 le 14 décembre à sa demande) : une pastille « 5, 4, 3, 2, 1 » et une barre

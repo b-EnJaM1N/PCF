@@ -1265,7 +1265,8 @@ async function demarrer() {
     confettis.instanceMatrix.needsUpdate = true;
   }
 
-  /* ---------- Joueurs réalistes : corps et animations de Quaternius (licence CC0, libre et gratuit) ---------- */
+  /* ---------- Joueurs réalistes : corps, visage et cheveux de MakeHuman (licence CC0, libre et gratuit), animations de
+     Quaternius (CC0) et frappe enregistrée sur un vrai joueur (capture de mouvement de l'université Carnegie Mellon) ---------- */
   let modele = null;
   try {
     const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
@@ -1273,10 +1274,18 @@ async function demarrer() {
     // le fichier contient le modèle .glb écrit en base64 (la page d'essai n'accepte pas les fichiers .glb)
     const b64 = (await fichierJoueur).glb, octets = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
     const gltf = await new GLTFLoader().parseAsync(octets.buffer, '');
-    let peau = null; gltf.scene.traverse((o) => { if (o.material?.name === 'MI_Superhero_Male') peau = o.material.map; });
+    let peau = null; gltf.scene.traverse((o) => { if (o.material?.name === 'corps') peau = o.material.map; });
     modele = { gltf, SU, peau, clip: (n) => gltf.animations.find((a) => a.name === n) };
   } catch (e) { console.warn('Modèle de joueur indisponible : figurines gardées', e); }
 
+  /* Frappe enregistrée (base de capture de mouvement de l'université Carnegie Mellon, enregistrement 11_01) : dans
+     l'enregistrement, le pied droit touche le ballon à 1,47 s, ballon en (-0,98 ; 2,22) au sol, tir dans la direction
+     (-0,13 ; 1). On tourne et on place le joueur pour que ce point tombe sur le point de penalty, tir vers la cage. */
+  const CAPTURE = (() => {
+    const dir = new T.Vector3(-.13, 0, 1).normalize(), angle = Math.PI - Math.atan2(dir.x, dir.z);
+    const b = new T.Vector3(-.98, 0, 2.22).applyAxisAngle(new T.Vector3(0, 1, 0), angle);
+    return { contact: 1.48, angle, depart: new T.Vector3(SPOT.x - b.x, 0, SPOT.z - b.z) };
+  })();
   const MOTIF_N = { uni: 0, rayures: 1, cerceaux: 2, moitie: 3, echarpe: 4, damier: 5, manches: 6, chevron: 7 };
   function textureDos(j) {
     const m = TAB.maillotSur(j?.m), nom = TAB.nomDe(j).toUpperCase();
@@ -1287,19 +1296,17 @@ async function demarrer() {
     g.font = police(300); g.lineWidth = 14; g.strokeText(String(m.num), 256, 400); g.fillText(String(m.num), 256, 400);
     return texture(c);
   }
-  /* La tenue est peinte sur le corps selon la position (pose de référence, bras écartés, 1,81 m) : maillot, short,
-     chaussettes, chaussures ; la peau et le visage viennent de la texture du modèle, teintés selon le joueur. */
+  /* La tenue est peinte sur le corps selon la position (pose de référence en T, 1,84 m) : maillot, short, chaussettes,
+     chaussures ; la peau et le visage viennent de la texture du modèle (peau claire), teintés selon le joueur. */
   const KIT = `
-    vec3 P = vBind; float ax = abs(P.x); vec3 peau = clamp(diffuseColor.rgb * uPeau / vec3(.80, .58, .45), 0., 1.);
+    vec3 P = vBind; float ax = abs(P.x); vec3 peau = clamp(diffuseColor.rgb * uPeau / vec3(.76, .42, .27), 0., 1.);
     vec3 col = peau; float rug = .6;
-    if (ax > .2 && P.y > 1.3) {
-      float manche = uGardien > .5 ? .68 : .36;
+    if (ax > .2 && P.y > 1.36) {
+      float manche = uGardien > .5 ? .73 : .37;
       if (ax < manche) { col = uMotif == 6. ? uC2 : uC1; rug = .75; }
-      if (uGardien > .5 && ax > .69) col = vec3(.9, .92, .95);
-      if (uGardien > .5 && ax > .65 && ax < .69) col = uC2;
-    } else if (P.y > 1.6) {
-      if (P.y > 1.765 || (P.z < -.035 && P.y > 1.62) || (P.y > 1.71 && P.z < .075 && ax > .02) || (ax > .078 && P.y > 1.66 && P.z < .03)) col = uCheveux;
-    } else if (P.y > 1.5 && length(vec2(P.x, P.z + .035)) < .078) {
+      if (uGardien > .5 && ax > .74) col = vec3(.9, .92, .95);
+      if (uGardien > .5 && ax > .7 && ax < .74) col = uC2;
+    } else if (P.y > 1.52 || (P.y > 1.47 && length(vec2(P.x, P.z - .01)) < .07)) {
       col = peau;
     } else if (P.y > .97) {
       col = uC1; rug = .75;
@@ -1309,16 +1316,16 @@ async function demarrer() {
       else if (uMotif == 4.) col = abs(P.x + (P.y - 1.2) * .9) < .07 ? uC2 : uC1;
       else if (uMotif == 5.) col = mod(floor(P.x * 11.) + floor(P.y * 11.), 2.) > .5 ? uC2 : uC1;
       else if (uMotif == 7.) col = abs(P.y - (1.32 - ax * .9)) < .045 ? uC2 : uC1;
-      if (P.y > 1.46 && length(vec2(P.x, P.z + .035)) < .1) col = uC2;
-      if (P.z < 0. && ax < .2) {
-        vec2 uv = vec2(.5 - P.x / .34, (P.y - 1.03) / .44);
+      if (P.y > 1.44 && length(vec2(P.x, P.z - .01)) < .095) col = uC2;
+      if (P.z < -.02 && ax < .2) {
+        vec2 uv = vec2(.5 - P.x / .34, (P.y - 1.02) / .44);
         if (uv.x > 0. && uv.x < 1. && uv.y > 0. && uv.y < 1.) { vec4 t = texture2D(uDos, uv); col = mix(col, t.rgb, t.a); }
       }
       if (P.y < 1.) col *= .82;
-    } else if (P.y > .64) { col = uShort; rug = .7; if (ax > .175 && ax < .2 && P.y > .7) col = uC2; }
-    else if (P.y > .48) col = peau;
-    else if (P.y > .115) { col = P.y > .43 ? uC1 : uC2; rug = .85; }
-    else { col = vec3(.03); rug = .35; if (P.y > .05 && P.y < .07) col = uC3; }
+    } else if (P.y > .66) { col = uShort; rug = .7; if (ax > .17 && ax < .2 && P.y > .72) col = uC2; }
+    else if (P.y > .47) col = peau;
+    else if (P.y > .125) { col = P.y > .42 ? uC1 : uC2; rug = .85; }
+    else { col = vec3(.03); rug = .35; if (P.y > .055 && P.y < .075) col = uC3; }
     diffuseColor.rgb = col;`;
   /* Le maillot ne colle pas à la peau : au tronc, on gonfle un peu la taille et on adoucit les reliefs des muscles,
      pour un dos d'un seul tenant (sans cassure sous les omoplates). */
@@ -1353,21 +1360,31 @@ async function demarrer() {
   function joueurModele(j, gardien) {
     const racine = new T.Group(), corps = modele.SU.clone(modele.gltf.scene);
     const mt = materiauTenue(j, gardien);
-    const sourcils = new T.MeshStandardMaterial({ color: TAB.apparence(j).cheveux, roughness: .9 });
+    const cheveux = new T.Color(TAB.apparence(j).cheveux), poils = [];
     corps.traverse((o) => {
       if (!o.isMesh) return;
       o.frustumCulled = false;
-      if (o.material.name === 'MI_Superhero_Male') { o.material = mt; o.castShadow = true; }
-      else if (o.material.name === 'MI_Hair_1') o.material = sourcils;
+      if (o.material.name === 'corps') { o.material = mt; o.castShadow = true; }
+      else if (o.material.name === 'cheveux' || o.material.name === 'sourcils') {
+        // cheveux et sourcils : on garde le dessin des mèches, dans la couleur du joueur
+        const m = o.material.clone(), fonce = o.material.name === 'sourcils' ? .5 : 1;
+        m.onBeforeCompile = (sh) => {
+          sh.uniforms.uCheveux = { value: cheveux };
+          sh.fragmentShader = 'uniform vec3 uCheveux;\n' + sh.fragmentShader.replace('#include <color_fragment>',
+            `#include <color_fragment>\n diffuseColor.rgb = uCheveux * ${fonce.toFixed(1)} * clamp(dot(diffuseColor.rgb, vec3(.3, .59, .11)) / .048, .3, 1.7);`);
+        };
+        o.material = m; o.castShadow = o.material.name === 'cheveux'; poils.push(m);
+      }
     });
     racine.add(corps);
     const os = {}; corps.traverse((o) => { if (o.isBone) os[o.name] = o; });
     const mixer = new T.AnimationMixer(corps), actions = {};
-    for (const n of ['Idle_Loop', 'Jog_Fwd_Loop', 'Sprint_Loop', 'Crouch_Idle_Loop', 'Jump_Start', 'Jump_Loop', 'Dance_Loop']) { const c = modele.clip(n); if (c) actions[n] = mixer.clipAction(c); }
+    for (const n of ['Idle_Loop', 'Jog_Fwd_Loop', 'Sprint_Loop', 'Crouch_Idle_Loop', 'Jump_Start', 'Jump_Loop', 'Dance_Loop', 'Frappe']) { const c = modele.clip(n); if (c) actions[n] = mixer.clipAction(c); }
+    if (actions.Frappe) { actions.Frappe.setLoop(T.LoopOnce); actions.Frappe.clampWhenFinished = true; }
     let courante = null;
     const jouer = (n, fondu = .2, vitesse = 1) => { const a = actions[n]; if (!a || a === courante) return; a.reset().setEffectiveTimeScale(vitesse).play(); if (courante) a.crossFadeFrom(courante, fondu, false); courante = a; };
-    const liberer = () => { mixer.stopAllAction(); mt.userData.dos?.dispose(); mt.dispose(); sourcils.dispose(); };
-    return { racine, corps, os, mixer, jouer, liberer, modele: true };
+    const liberer = () => { mixer.stopAllAction(); mt.userData.dos?.dispose(); mt.dispose(); poils.forEach((m) => m.dispose()); };
+    return { racine, corps, os, mixer, jouer, liberer, modele: true, capture: !gardien && !!actions.Frappe };
   }
   /* Poses dessinées à la main par-dessus l'animation : on oriente un membre (os → os suivant) vers une direction
      donnée dans le repère du joueur (x : sa gauche, y : le haut, z : devant lui). */
@@ -1416,7 +1433,9 @@ async function demarrer() {
     vider(tireur); vider(gardien); taches.forEach((t) => t.ok()); taches = [];
     if (modele) {
       tireur = joueurModele(jt, false); gardien = joueurModele(jg, true);
-      tireur.racine.position.set(-.75, 0, 14.1); tireur.racine.rotation.y = Math.PI - .18; tireur.jouer('Idle_Loop', 0);
+      if (tireur.capture) { tireur.racine.position.copy(CAPTURE.depart); tireur.racine.rotation.y = CAPTURE.angle; }
+      else { tireur.racine.position.set(-.75, 0, 14.1); tireur.racine.rotation.y = Math.PI - .18; }
+      tireur.jouer('Idle_Loop', 0);
       gardien.racine.position.set(0, 0, .3); gardien.jouer('Crouch_Idle_Loop', 0);
     } else {
       tireur = joueur(jt, false); gardien = joueur(jg, true);
@@ -1450,6 +1469,11 @@ async function demarrer() {
     const cible = new T.Vector3([-2.55, 0, 2.55][s] + (Math.random() - .5) * .5, .35 + Math.random() * 1.75, 0);
     const depart = tireur.racine.position.clone(), arrivee = new T.Vector3(-.14, 0, 11.36);
     const camDepart = camera.position.clone(), camFin = new T.Vector3(.05, 2.55, 20.2);
+    // élan et frappe enregistrés sur un vrai joueur (capture de mouvement)
+    if (tireur.capture) {
+      tireur.jouer('Frappe', .3);
+      await tache(CAPTURE.contact, (x) => { if (!TAB.calme) { camera.position.lerpVectors(camDepart, camFin, lisse(x)); camera.lookAt(CAM.vise); } });
+    } else {
     // élan
     if (tireur.modele) { tireur.jouer('Sprint_Loop', .12, 1.15); tireur.racine.rotation.y = Math.atan2(arrivee.x - depart.x, arrivee.z - depart.z); }
     await tache(.62, (x) => {
@@ -1466,6 +1490,7 @@ async function demarrer() {
       await tache(.13, (x) => { tireur.frappe = .5 + x * .5; tireur.racine.position.z = p0.z - x * .15; tireur.racine.rotation.y = r0 + (Math.PI - .12 - r0) * x; });
     }
     else await tache(.12, (x) => { poseCourse(tireur, Math.PI * 3.2, .1); tireur.hanched.rotation.x = .9 - x * 2.2; tireur.genoud.rotation.x = 1.2 * (1 - x); });
+    }
     frappe && frappe();
     // vol du ballon et plongeon du gardien
     const duree = .55, p0 = SPOT.clone();
@@ -1476,12 +1501,12 @@ async function demarrer() {
       ballon.position.lerpVectors(p0, cible, Math.min(1, x * e + x * (1 - e)));
       ballon.position.y += Math.sin(Math.PI * x) * .35;
       ballon.rotation.x -= .5; ballon.rotation.z += .2;
-      if (tireur.modele) tireur.frappe = 1 + x; else tireur.hanched.rotation.x = -1.3 + x * .9;
+      if (tireur.capture) { /* l'enregistrement continue tout seul */ } else if (tireur.modele) tireur.frappe = 1 + x; else tireur.hanched.rotation.x = -1.3 + x * .9;
       plonge(x);
       if (!TAB.calme) camera.lookAt(new T.Vector3().lerpVectors(CAM.vise, new T.Vector3(cible.x * .2, -1.22, 0), lisse(x)));
     });
     mode = 'suite';
-    if (tireur.modele) tache(.8, (x) => { tireur.frappe = 2 + x; });
+    if (tireur.modele && !tireur.capture) tache(.8, (x) => { tireur.frappe = 2 + x; });
     if (gardien.chute) tache(.32, gardien.chute);
     if (but) {
       // le ballon finit dans le filet, qui se gonfle

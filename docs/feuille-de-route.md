@@ -6,12 +6,15 @@ Appli : https://handslam.fr/ · version de test : https://handslam.fr/preview/ �
 l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie inconnue restante : des groupes qui ne connaissent pas
 le porteur du projet jouent-ils entre eux dans la durée ?
 
-**Où on en est (14 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+**Où on en est (15 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
 - **Nouveau jeu à part « Tirs au but » (nom provisoire, 14 décembre, demande du porteur du projet)** : séance de tirs au but
   en duel, maillots à personnaliser, duels entre amis chacun son tour. Projet séparé, comme Riposte : tout est dans
   [`tirs-au-but.md`](tirs-au-but.md) ; une session à part s'en occupe, les sessions HandSlam n'y touchent pas.
   Le 14 décembre au soir, il valide la **3D avec de vrais personnages gratuits (Quaternius, licence CC0)** ; page d'essai
   mise à jour, à tester sur son téléphone.
+  Le 15 décembre, il les trouve encore caricaturaux : nouveaux joueurs **MakeHuman (CC0)** au visage réaliste et **frappe en
+  capture de mouvement** (université Carnegie Mellon) ; à lui montrer avant mise à jour de la page d'essai. Duels sans code
+  (24 h par tour, notification) : il préfère un **serveur Supabase à part** (gratuit), pas encore fait.
 - **Panne du 14 décembre (signalée par le porteur du projet et un testeur)** : l'appli s'ouvrait sans mise en page ni logo.
   Cause : la publication de GitHub Pages du 13 décembre au soir (déclenchée par une mise en ligne de la version de test) a
   servi **une quarantaine de fichiers vides** sur handslam.fr (`js/app.js`, `sw.js`, `audio/index.json`, une trentaine de
