@@ -766,8 +766,11 @@ async function jouerTir(k) {
     /* Version 3D : la scène joue l'élan, la frappe, le plongeon et la suite (filet, confettis, public). */
     const but = t.s !== t.d;
     await window.S3.tir({ s: t.s, d: t.d, but, frappe, p: t.p });
+    // gestes des joueurs (célébration ou dépit), en même temps que l'annonce ; plus marqués sur le tir de la victoire
+    const geste = window.S3.reaction ? window.S3.reaction(but, bilan(p.tirs.slice(0, k + 1)).fini) : null;
     if (but) { if (!calme) anime($('flash'), [{ opacity: .45 }, { opacity: 0 }], { duration: 350 }); clameur(); vibrer(60); await annonce('BUT !', 'b'); }
     else { oh(); vibrer([30, 40, 30]); await annonce('ARRÊT !', 'r'); }
+    if (geste) await geste;
     tableau();
     return but;
   }
@@ -1427,6 +1430,64 @@ async function demarrer() {
   const BRAS_HAUT = [['upperarm_l', V(.12, .97, .15)], ['lowerarm_l', V(.06, .98, .12)], ['upperarm_r', V(-.12, .97, .15)], ['lowerarm_r', V(-.06, .98, .12)]];
   const ETIRE = [['spine_01', V(0, 1, .05)], ...BRAS_HAUT, ['thigh_l', V(.16, -.98, .05)], ['calf_l', V(.14, -.98, -.05)], ['thigh_r', V(-.14, -.97, .12)], ['calf_r', V(-.1, -.75, -.6)]];
   const SAUT = [...BRAS_HAUT];
+  /* Gestes après le tir, sans en faire trop : célébrations quand c'est but (poing serré, index vers le ciel, poings
+     rageurs, bras levés pour la victoire), dépit quand c'est arrêté (mains sur la tête, mains sur le visage, bras ballants
+     et tête basse). poings : mains fermées ; index : main fermée, index tendu ; tete : tête relevée (< 0) ou baissée (> 0). */
+  const CELEBRATIONS = {
+    poing: { pose: [['spine_01', V(0, 1, .15)], ['upperarm_r', V(-.25, -.95, -.15)], ['lowerarm_r', V(-.05, .3, .95)], ['upperarm_l', V(.2, -.97, .05)], ['lowerarm_l', V(.15, -.95, .25)]], poings: 'r', tete: -.1 },
+    index: { pose: [['spine_01', V(0, 1, -.05)], ['upperarm_r', V(-.15, .98, .1)], ['lowerarm_r', V(-.08, .99, .1)], ['upperarm_l', V(.2, -.97, .05)], ['lowerarm_l', V(.15, -.95, .2)]], poings: 'l', index: 'r', tete: -.45 },
+    rageur: { pose: [['spine_01', V(0, .97, .25)], ['upperarm_l', V(.88, -.4, .25)], ['lowerarm_l', V(.3, .75, .58)], ['upperarm_r', V(-.88, -.4, .25)], ['lowerarm_r', V(-.3, .75, .58)]], poings: 'lr', tete: -.35 },
+  };
+  const VICTOIRE = { pose: [['spine_01', V(0, 1, -.08)], ['upperarm_l', V(.55, .82, .1)], ['lowerarm_l', V(.4, .9, .1)], ['upperarm_r', V(-.55, .82, .1)], ['lowerarm_r', V(-.4, .9, .1)]], poings: 'lr', tete: -.35 };
+  const DEPITS = {
+    tete: { pose: [['spine_01', V(0, 1, .05)], ['upperarm_l', V(.75, .6, .25)], ['lowerarm_l', V(-.92, .39, -.09)], ['upperarm_r', V(-.75, .6, .25)], ['lowerarm_r', V(.92, .39, -.09)]], tete: .2 },
+    visage: { pose: [['spine_01', V(0, .95, .3)], ['upperarm_l', V(.25, -.6, .76)], ['lowerarm_l', V(-.6, .75, -.2)], ['upperarm_r', V(-.25, -.6, .76)], ['lowerarm_r', V(.6, .75, -.2)]], tete: .5 },
+    ballants: { pose: [['spine_01', V(0, .93, .35)], ['upperarm_l', V(.15, -.98, .05)], ['lowerarm_l', V(.1, -.97, .2)], ['upperarm_r', V(-.15, -.98, .05)], ['lowerarm_r', V(-.1, -.97, .2)]], tete: .6 },
+  };
+  const AXE_X = new T.Vector3(1, 0, 0), AXE_Y = new T.Vector3(0, 1, 0), AXE_Z = new T.Vector3(0, 0, 1);
+  function serrer(j, c, e, indexTendu) { // ferme la main (doigts repliés vers la paume)
+    const sens = c === 'l' ? -1 : 1;
+    for (const d of ['index', 'middle', 'ring', 'pinky']) {
+      if (indexTendu && d === 'index') continue;
+      for (const k of [1, 2, 3]) { const o = j.os[`${d}_0${k}_${c}`]; if (o) o.quaternion.slerp(qA.setFromAxisAngle(AXE_Z, sens * (k === 1 ? 1.25 : 1.45)), e); }
+    }
+    for (const k of [2, 3]) { const o = j.os[`thumb_0${k}_${c}`]; if (o) o.quaternion.slerp(qA.setFromAxisAngle(AXE_Z, sens * .6), e); }
+  }
+  function appliquerGeste(j) {
+    const g = j.geste; if (!g || g.e <= 0) return;
+    if (g.pose) poser(j, g.pose, g.e);
+    if (g.ciel) { // bras tendu vers le ciel, quel que soit le corps (gardien au sol)
+      const haut = AXE_Y.clone().applyQuaternion(j.racine.getWorldQuaternion(new T.Quaternion()).invert());
+      viser(j, 'upperarm_' + g.ciel, haut, g.e); viser(j, 'lowerarm_' + g.ciel, haut, g.e);
+    }
+    for (const c of g.poings || '') serrer(j, c, g.e, false);
+    if (g.index) serrer(j, g.index, g.e, true);
+    if (g.ciel) serrer(j, g.ciel, g.e, false);
+    if (g.tete && j.os.Head) j.os.Head.quaternion.multiply(qA.setFromAxisAngle(AXE_X, g.tete * g.e));
+  }
+  function auHasard(liste) { const v = Object.values(liste); return v[Math.floor(Math.random() * v.length)]; }
+  /* Après le tir : le tireur se retourne (à demi s'il a raté) et fait son geste ; le gardien qui a arrêté lève le poing. */
+  function reaction(but, fin) {
+    const t = tireur, g = gardien; if (!t?.modele) return null;
+    const geste = but ? (fin ? VICTOIRE : auHasard(CELEBRATIONS)) : auHasard(DEPITS);
+    const duree = fin ? 2.4 : 1.5;
+    return (async () => {
+      await tache(.45, () => {});
+      if (t !== tireur) return;
+      t.racine.updateMatrixWorld(true);
+      const P = t.os.pelvis.getWorldPosition(new T.Vector3()), Lp = t.racine.worldToLocal(P.clone());
+      const r0 = t.racine.rotation.y, face = Math.atan2(camera.position.x - P.x, camera.position.z - P.z) + (Math.random() - .5) * .5;
+      const dr = Math.atan2(Math.sin(face - r0), Math.cos(face - r0)) * (but ? 1 : .45);
+      t.geste = { ...geste, e: 0 };
+      if (!but && g.modele) g.geste = g.cotePlonge ? { ciel: g.cotePlonge > 0 ? 'r' : 'l', e: 0 } : { ...CELEBRATIONS.poing, e: 0 };
+      await tache(duree, (x) => {
+        const s = x * duree, r = t.racine.rotation.y = r0 + dr * lisse(Math.min(1, s / .55));
+        const v = Lp.clone().applyAxisAngle(AXE_Y, r); t.racine.position.x = P.x - v.x; t.racine.position.z = P.z - v.z;
+        t.geste.e = lisse(Math.min(1, s / .45)); if (g.geste) g.geste.e = lisse(Math.min(1, s / .5));
+        if (fin && but && !TAB.calme) t.racine.position.y = s > .4 && s < 1.9 ? Math.abs(Math.sin((s - .4) * Math.PI * 1.35)) * .2 : 0; // sauts de joie
+      });
+    })();
+  }
   /* Plongeon d'un côté (c = 1 : vers sa gauche, -1 : vers sa droite). Côté ballon : jambe « proche » ; l'autre : « loin ». */
   function posesPlongeon(c) {
     const [P, F] = c > 0 ? ['l', 'r'] : ['r', 'l'];
@@ -1555,6 +1616,7 @@ async function demarrer() {
   }
   function gardienPlonge(d, cible) {
     const g = gardien, cote = d === 0 ? -1 : d === 2 ? 1 : 0, x0 = 0;
+    g.cotePlonge = cote;
     if (g.modele) {
       g.jouer(cote === 0 ? 'Jump_Loop' : 'Jump_Start', .08, cote === 0 ? 1 : .6);
       if (cote === 0) return (x) => { const k = Math.min(1, x / .85); g.plonge = { pose: SAUT, e: lisse(Math.min(1, k * 2)) }; g.racine.position.y = Math.sin(Math.PI * Math.min(1, k * 1.1)) * .5; };
@@ -1640,6 +1702,7 @@ async function demarrer() {
       tireur.mixer.update(dt); gardien.mixer.update(dt);
       if (tireur.frappe !== undefined) poseFrappe(tireur, tireur.frappe);
       if (gardien.plonge) poser(gardien, gardien.plonge.pose, gardien.plonge.e);
+      appliquerGeste(tireur); appliquerGeste(gardien);
     } else if (mode === 'attente' && gardien) { poseGardienPret(gardien, temps); poseDebout(tireur); tireur.bassin.position.y = .95 + Math.sin(temps * 2) * .006; }
     if (fete > 0) { fete = Math.max(0, fete - dt * .35); placerFoule(Math.min(1, fete * 2), temps); if (fete === 0) placerFoule(0, 0); }
     majConfettis(dt);
@@ -1676,7 +1739,7 @@ async function demarrer() {
     scene3.prepend(rendu.domElement); scene3.classList.add('en3d'); attente3D.remove();
     // les cases sont dans la « caméra » de la scène dessinée : on retire le zoom qu'elle a pu garder (sinon elles sont décalées)
     document.getElementById('camera')?.getAnimations().forEach((a) => a.cancel());
-    window.S3 = { placer(jt, jg) { dernier = [jt, jg]; placer(jt, jg); }, tir, affiche: modele ? affiche : null };
+    window.S3 = { placer(jt, jg) { dernier = [jt, jg]; placer(jt, jg); }, tir, reaction, affiche: modele ? affiche : null };
     taille();
   };
   if (scene3.offsetParent === null) {

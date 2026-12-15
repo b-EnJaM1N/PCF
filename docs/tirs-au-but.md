@@ -68,6 +68,12 @@ de HandSlam n'y renvoie que par un lien.
   dans la case (haut, bas, près du poteau…) donne la trajectoire du ballon. La règle ne change pas : seule la case compte
   (le gardien arrête s'il part du bon côté). Entre amis, ce point voyage dans le code du duel (deux nombres de 0 à 100 en
   plus pour chaque tir ; les anciens codes restent lisibles). Si le temps est écoulé, le point est pris au hasard dans la case.
+- **Célébrations et dépit (15 décembre, demande du porteur du projet ; « sans être exagéré »)** : après chaque tir, le
+  tireur se retourne vers la caméra et fait un geste tiré au hasard. But : poing serré, index vers le ciel ou poings
+  rageurs. Raté : mains sur la tête, mains sur le visage, ou bras ballants tête basse (il ne se retourne qu'à moitié). Le
+  gardien qui arrête lève le poing au ciel (couché au sol s'il a plongé). Tir de la victoire : les deux bras levés et des
+  petits sauts. Gestes dessinés dans le code (`CELEBRATIONS`, `DEPITS`, `VICTOIRE`) ; environ une demi-seconde de plus par
+  tir. Les sauts sont coupés si le téléphone demande moins d'animations.
 
 **Retour du porteur du projet (même jour)** : il préfère **la cage d'avant** (stade de nuit, projecteurs, panneaux
 lumineux, cage en relief avec filet en losanges) : elle est remise, sans le mur blanc ni les photographes. On garde le **gros
