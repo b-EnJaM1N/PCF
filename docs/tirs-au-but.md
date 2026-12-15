@@ -79,9 +79,15 @@ de HandSlam n'y renvoie que par un lien.
   subite ; le gardien est un sixième joueur (n° 1). Tout se déduit de l'identifiant du joueur (`equipier`, `acteurs`) :
   rien de plus dans les codes de duel. Visages : 12 variantes MakeHuman dans `joueur.json` (traits africains, asiatiques,
   européens, tête carrée ou ovale, menton, nez large ou busqué, lèvres, mâchoire, âge, sourcils), mélangées différemment
-  pour chaque joueur (`apparence(j).visage`) ; peau foncée → cheveux foncés le plus souvent. `joueur.json` : 3,5 Mo.
-  Cheveux longs : seule la coupe courte MakeHuman est disponible ici (les autres coiffures sont stockées sur GitHub d'une
-  façon que la session ne peut pas télécharger) ; à chercher.
+  pour chaque joueur (`apparence(j).visage`) ; peau foncée → cheveux foncés le plus souvent.
+- **Coiffures (15 décembre, demande du porteur du projet)** : six coiffures MakeHuman, licence CC0 (trouvées dans une copie
+  publique des fichiers de MakeHuman sur GitHub) : trois courtes (`cheveux`, `cheveux_short03`, `cheveux_short04`),
+  cheveux longs (`cheveux_long01`), queue de cheval (`cheveux_ponytail01`) et une longue tresse (`cheveux_braid01`).
+  Toutes sont dans `joueur.json` ; le jeu n'affiche que celle du joueur (`apparence(j).coiffure`, courtes le plus
+  souvent, plus de tresses pour les peaux foncées), teintée dans sa couleur de cheveux. La coiffure « afro » de MakeHuman
+  a été écartée (elle ressemblait à une coupe courte et alourdissait le fichier). Pour garder `joueur.json` léger
+  (4,4 Mo au lieu de 6,4) : poids des os et rotations des animations en entiers, indices sur 16 bits, déformations du
+  visage ignorées sur les cheveux en dessous de 1,5 mm.
 
 **Retour du porteur du projet (même jour)** : il préfère **la cage d'avant** (stade de nuit, projecteurs, panneaux
 lumineux, cage en relief avec filet en losanges) : elle est remise, sans le mur blanc ni les photographes. On garde le **gros

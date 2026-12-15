@@ -380,6 +380,7 @@ const svgMaillot = (m, opts) => `<svg viewBox="0 0 100 100" role="img" aria-labe
 /* Apparence du joueur (peau, cheveux, coiffure), tirée de son identifiant : toujours la même pour un joueur. */
 const PEAUX = ['#f3cfae', '#e3ad80', '#c98d5e', '#9e6842', '#6f452b'];
 const CHEVEUX = ['#1d1612', '#3b2a1d', '#6b4423', '#b07a3c', '#e0c27a', '#2a2a2a', '#8c2f1a'];
+const COIFFURES = ['cheveux', 'cheveux_short03', 'cheveux_short04', 'cheveux_long01', 'cheveux_ponytail01', 'cheveux_braid01'];
 function graine(t) { let h = 2166136261; for (const c of String(t)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 function apparence(j) {
   const h = graine((j && (j.u || j.nom)) || 'x');
@@ -394,7 +395,11 @@ function apparence(j) {
   };
   const fonces = [0, 1, 5]; // peau foncée : cheveux foncés le plus souvent
   const cheveux = peau >= 3 && (h >>> 11) % 5 ? CHEVEUX[fonces[(h >>> 3) % 3]] : CHEVEUX[(h >>> 3) % 7];
-  return { peau: PEAUX[peau], cheveux, coupe: (h >>> 7) % 5, visage };
+  // coiffure des joueurs 3D (cheveux MakeHuman, licence CC0) : courtes le plus souvent, longues ou attachées plus rarement
+  const poidsCoiffures = peau >= 3 ? [3, 2, 3, .6, .6, 2] : [3, 3, 2, 1.2, 1, .3];
+  let tirage = r() * poidsCoiffures.reduce((a, b) => a + b, 0), n = 0;
+  while (n < COIFFURES.length - 1 && (tirage -= poidsCoiffures[n]) > 0) n++;
+  return { peau: PEAUX[peau], cheveux, coupe: (h >>> 7) % 5, visage, coiffure: COIFFURES[n] };
 }
 /* Cinq tireurs par équipe (décision du 15 décembre) : le joueur lui-même tire en premier, puis quatre coéquipiers au même
    maillot (autre visage, autre numéro, pas de nom), puis on recommence ; le gardien est encore un autre joueur (n° 1). */
@@ -1397,24 +1402,27 @@ async function demarrer() {
   function joueurModele(j, gardien) {
     const racine = new T.Group(), corps = modele.SU.clone(modele.gltf.scene);
     const mt = materiauTenue(j, gardien);
-    const cheveux = new T.Color(TAB.apparence(j).cheveux), poils = [];
+    const app = TAB.apparence(j), cheveux = new T.Color(app.cheveux), poils = [];
     corps.traverse((o) => {
       if (!o.isMesh) return;
       o.frustumCulled = false;
-      if (o.material.name === 'corps') { o.material = mt; o.castShadow = true; }
-      else if (o.material.name === 'cheveux' || o.material.name === 'sourcils') {
+      const nomMat = o.material.name;
+      // une seule coiffure visible : celle du joueur (le fichier les contient toutes)
+      if (nomMat.startsWith('cheveux') && nomMat !== (app.coiffure || 'cheveux')) { o.visible = false; return; }
+      if (nomMat === 'corps') { o.material = mt; o.castShadow = true; }
+      else if (nomMat.startsWith('cheveux') || nomMat === 'sourcils') {
         // cheveux et sourcils : on garde le dessin des mèches, dans la couleur du joueur
-        const m = o.material.clone(), fonce = o.material.name === 'sourcils' ? .5 : 1;
+        const m = o.material.clone(), fonce = nomMat === 'sourcils' ? .5 : 1;
         m.onBeforeCompile = (sh) => {
           sh.uniforms.uCheveux = { value: cheveux };
           sh.fragmentShader = 'uniform vec3 uCheveux;\n' + sh.fragmentShader.replace('#include <color_fragment>',
             `#include <color_fragment>\n diffuseColor.rgb = uCheveux * ${fonce.toFixed(1)} * clamp(dot(diffuseColor.rgb, vec3(.3, .59, .11)) / .048, .3, 1.7);`);
         };
-        o.material = m; o.castShadow = o.material.name === 'cheveux'; poils.push(m);
+        o.material = m; o.castShadow = nomMat !== 'sourcils'; poils.push(m);
       }
     });
     // visage propre au joueur (variantes MakeHuman du fichier, mélangées)
-    const visage = TAB.apparence(j).visage || {};
+    const visage = app.visage || {};
     corps.traverse((o) => { if (o.morphTargetDictionary) for (const [n, i] of Object.entries(o.morphTargetDictionary)) o.morphTargetInfluences[i] = visage[n] || 0; });
     racine.add(corps);
     const os = {}; corps.traverse((o) => { if (o.isBone) os[o.name] = o; });
