@@ -64,6 +64,10 @@ de HandSlam n'y renvoie que par un lien.
   décision du porteur du projet : avec 5 cases, chaque choix pèse moins et les habitudes de l'adversaire se lisent moins
   bien. **Idée pour plus tard** : un mode de jeu à part avec 5 cases et des règles plus variées (par exemple, gardien du bon
   côté mais à la mauvaise hauteur = petite chance d'arrêt « du bout des doigts » ; coins du haut un peu risqués).
+- **Le ballon part là où on touche (15 décembre, demande du porteur du projet)** : quand on tire, l'endroit exact touché
+  dans la case (haut, bas, près du poteau…) donne la trajectoire du ballon. La règle ne change pas : seule la case compte
+  (le gardien arrête s'il part du bon côté). Entre amis, ce point voyage dans le code du duel (deux nombres de 0 à 100 en
+  plus pour chaque tir ; les anciens codes restent lisibles). Si le temps est écoulé, le point est pris au hasard dans la case.
 
 **Retour du porteur du projet (même jour)** : il préfère **la cage d'avant** (stade de nuit, projecteurs, panneaux
 lumineux, cage en relief avec filet en losanges) : elle est remise, sans le mur blanc ni les photographes. On garde le **gros

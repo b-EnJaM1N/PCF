@@ -569,7 +569,7 @@ function bilan(tirs) {
 const CLE = 'tirsaubut-duel';
 function brouiller(octets) { return octets.map((o, i) => o ^ CLE.charCodeAt(i % CLE.length) ^ (i * 7 & 255)); }
 function versCode(duel) {
-  const brut = JSON.stringify({ v: 1, id: duel.id, j: duel.joueurs.map((x) => x && { u: x.u, nom: x.nom, m: x.m }), t: duel.tirs.map((t) => [t.s, t.d ?? -1]) });
+  const brut = JSON.stringify({ v: 1, id: duel.id, j: duel.joueurs.map((x) => x && { u: x.u, nom: x.nom, m: x.m }), t: duel.tirs.map((t) => [t.s, t.d ?? -1, ...(t.p ? t.p.map((v) => Math.round(v * 100)) : [])]) });
   const octets = brouiller([...new TextEncoder().encode(brut)]);
   let bin = ''; octets.forEach((o) => { bin += String.fromCharCode(o); });
   return PREFIXE + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -584,7 +584,8 @@ function depuisCode(texte) {
     const o = JSON.parse(new TextDecoder().decode(new Uint8Array(octets)));
     if (o.v !== 1 || typeof o.id !== 'string' || !Array.isArray(o.j) || !Array.isArray(o.t)) return null;
     const zoneOk = (z) => z === 0 || z === 1 || z === 2;
-    const tirs = o.t.map(([s, d]) => ({ s, d: d === -1 ? null : d }));
+    const centieme = (v) => Number.isInteger(v) && v >= 0 && v <= 100;
+    const tirs = o.t.map(([s, d, px, py]) => ({ s, d: d === -1 ? null : d, p: centieme(px) && centieme(py) ? [px / 100, py / 100] : null }));
     if (!tirs.every((t, i) => zoneOk(t.s) && (zoneOk(t.d) || (t.d === null && i === tirs.length - 1)))) return null;
     const joueurs = o.j.slice(0, 2).map((x) => x && { u: String(x.u || '').slice(0, 12), nom: String(x.nom || 'Joueur').slice(0, 12), m: maillotSur(x.m) });
     while (joueurs.length < 2) joueurs.push(null);
@@ -730,8 +731,11 @@ function choisir(z) {
   if (!choixEnAttente) return;
   const r = choixEnAttente; choixEnAttente = null; arreterChrono(); zonesActives(false); audio(); r(z);
 }
+/* Endroit exact touché dans la cage (de 0 à 1, de gauche à droite et de haut en bas) : le ballon part là. Seule la case
+   compte pour le résultat ; null si le temps est écoulé (case tirée au hasard). */
+let pointChoisi = null;
 const choisirZone = () => new Promise((r) => {
-  zonesActives(true); choixEnAttente = r;
+  zonesActives(true); choixEnAttente = r; pointChoisi = null;
   let reste = DELAI; const c = $('chrono'), chiffre = c.querySelector('b');
   c.hidden = false; c.classList.remove('urgent'); chiffre.textContent = reste;
   c.querySelector('i').animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: DELAI * 1000, easing: 'linear', fill: 'forwards' });
@@ -744,7 +748,10 @@ const choisirZone = () => new Promise((r) => {
   }, 1000);
 });
 $('zones').addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-z]'); if (b) choisir(Number(b.dataset.z));
+  const b = e.target.closest('button[data-z]'); if (!b) return;
+  const r = $('zones').getBoundingClientRect(), dans = (v) => Math.min(1, Math.max(0, v));
+  if (e.clientX || e.clientY) pointChoisi = [dans((e.clientX - r.left) / r.width), dans((e.clientY - r.top) / r.height)];
+  choisir(Number(b.dataset.z));
 });
 
 async function annonce(texte, classe, ms = 1100) {
@@ -758,7 +765,7 @@ async function jouerTir(k) {
   if (window.S3) {
     /* Version 3D : la scène joue l'élan, la frappe, le plongeon et la suite (filet, confettis, public). */
     const but = t.s !== t.d;
-    await window.S3.tir({ s: t.s, d: t.d, but, frappe });
+    await window.S3.tir({ s: t.s, d: t.d, but, frappe, p: t.p });
     if (but) { if (!calme) anime($('flash'), [{ opacity: .45 }, { opacity: 0 }], { duration: 350 }); clameur(); vibrer(60); await annonce('BUT !', 'b'); }
     else { oh(); vibrer([30, 40, 30]); await annonce('ARRÊT !', 'r'); }
     tableau();
@@ -769,7 +776,8 @@ async function jouerTir(k) {
   if (!calme) anime($('camera'), [{ transform: 'none' }, { transform: 'scale(1.06) translateY(2%)' }], { duration: 900, easing: 'ease-in-out' });
   await attendre(500);
   frappe();
-  const centre = [21.1, 50, 78.9][t.s], haut = 24 + hasard(14), but = t.s !== t.d;
+  const dans = (v, a, b) => Math.min(b, Math.max(a, v)), bord = [[8.5, 34], [37, 63], [66, 91.5]][t.s];
+  const centre = t.p ? dans(6.7 + t.p[0] * 86.6, ...bord) : [21.1, 50, 78.9][t.s], haut = t.p ? dans(19.2 + t.p[1] * 28.4, 22, 45) : 24 + hasard(14), but = t.s !== t.d;
   const ballon = $('ballon'); ballon.classList.add('vole');
   const fin = { left: (centre - 2.4) + '%', top: haut + '%', width: '4.8%' };
   anime(ballon, [{ left: '46.5%', top: '69.5%', width: '7%' }, { left: (48 + (centre - 50) * .55 - 2.9) + '%', top: (haut - 4) + '%', width: '5.8%', offset: .55 }, fin], { duration: 480, easing: 'cubic-bezier(.3,.6,.5,1)' });
@@ -831,7 +839,7 @@ async function partieOrdi() {
     if (jeTire) {
       consigne('À toi de tirer', 'Touche la cage là où tu veux tirer, vite !');
       const s = await choisirZone(); if (!partie) return;
-      partie.tirs.push({ s, d: choixOrdi(mesTirs) });
+      partie.tirs.push({ s, d: choixOrdi(mesTirs), p: pointChoisi });
     } else {
       consigne(`${partie.joueurs[1].nom} va tirer`, 'Touche la cage là où tu plonges.');
       const d = await choisirZone(); if (!partie) return;
@@ -919,7 +927,7 @@ async function tourAmi() {
   placer(p.joueurs[p.moi], p.joueurs[1 - p.moi] || { nom: '?', m: { c1: '#9aa5b1', c2: '#ffffff', c3: '#ffffff', motif: 'uni', num: 1 } });
   consigne('À toi de tirer', p.joueurs[1 - p.moi] ? `${adv()} découvrira ton tir en plongeant.` : 'Ton ami découvrira ton tir en plongeant.');
   const s = await choisirZone(); if (partie !== p) return;
-  p.tirs.push({ s, d: null });
+  p.tirs.push({ s, d: null, p: pointChoisi });
   anime($('tireur'), [{ transform: 'none' }, { transform: 'translate(12%, -2%)' }], { duration: 400, easing: 'ease-out' });
   consigne(`Tir préparé ${ZONES[s]}`, 'Le résultat, quand ton ami aura plongé.');
   tableau(); rangerDuel(p); montrerEnvoi(false);
@@ -1480,9 +1488,12 @@ async function demarrer() {
   }
 
   /* Un tir : élan, frappe, plongeon ; la promesse se termine quand le ballon arrive (but ou arrêt). */
-  async function tir({ s, d, but, frappe }) {
+  async function tir({ s, d, but, frappe, p }) {
     mode = 'tir';
-    const cible = new T.Vector3([-2.55, 0, 2.55][s] + (Math.random() - .5) * .5, .35 + Math.random() * 1.75, 0);
+    // le ballon va là où le tireur a touché (gardé dans sa case et dans la cage), sinon au hasard dans la case
+    const dans = (v, a, b) => Math.min(b, Math.max(a, v)), gauche = -L / 2 + s * L / 3;
+    const cible = p ? new T.Vector3(dans(-L / 2 + p[0] * L, Math.max(gauche + .12, -L / 2 + .3), Math.min(gauche + L / 3 - .12, L / 2 - .3)), dans(H * (1 - p[1]), .2, H - .25), 0)
+      : new T.Vector3([-2.55, 0, 2.55][s] + (Math.random() - .5) * .5, .35 + Math.random() * 1.75, 0);
     const depart = tireur.racine.position.clone(), arrivee = new T.Vector3(-.14, 0, 11.36);
     const camDepart = camera.position.clone(), camFin = new T.Vector3(.05, 2.55, 20.2);
     // élan et frappe enregistrés sur un vrai joueur (capture de mouvement)
