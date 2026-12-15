@@ -15,6 +15,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   Le 15 décembre, il les trouve encore caricaturaux : nouveaux joueurs **MakeHuman (CC0)** au visage réaliste et **frappe en
   capture de mouvement** (université Carnegie Mellon), validés par lui le même jour ; page d'essai mise à jour. Duels sans code
   (24 h par tour, notification) : il préfère un **serveur Supabase à part** (gratuit), pas encore fait.
+  Toujours le 15 décembre : nouveau plongeon du gardien, et **passage à 5 cases** (4 coins + milieu, environ 80 % de buts
+  comme en vrai) ; cases recentrées sur la cage.
 - **Panne du 14 décembre (signalée par le porteur du projet et un testeur)** : l'appli s'ouvrait sans mise en page ni logo.
   Cause : la publication de GitHub Pages du 13 décembre au soir (déclenchée par une mise en ligne de la version de test) a
   servi **une quarantaine de fichiers vides** sur handslam.fr (`js/app.js`, `sw.js`, `audio/index.json`, une trentaine de

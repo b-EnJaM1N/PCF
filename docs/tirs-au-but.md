@@ -13,6 +13,13 @@ de HandSlam n'y renvoie que par un lien.
 ## Décisions du porteur du projet (14 décembre)
 - **Une séance de tirs au but en duel.** 3 zones, **gauche, milieu, droite**, pour le tireur comme pour le gardien : même
   zone = arrêt, zone différente = but.
+  - **15 décembre : passage à 5 cases** (décision du porteur du projet, pour coller aux vrais penalties, dont environ 4 sur 5
+    sont marqués) : les quatre coins (haut et bas, à gauche et à droite) et le milieu, sur toute la hauteur. Le gardien
+    devine juste une fois sur 5. Numéros : 0 haut gauche, 1 bas gauche, 2 milieu, 3 haut droite, 4 bas droite. Les codes
+    de duel passent en version 2 ; un ancien code (3 cases) est encore lu (gauche → bas gauche, droite → bas droite). Le
+    gardien plonge vers sa case (haut ou ras du sol) ou, s'il a deviné, vers le ballon. Le prototype dessiné à part
+    (`tirs-au-but.html`) reste à 3 cases ; seul le prototype 3D est à jour. Pas de risque de rater dans les coins du haut
+    (idée proposée, non retenue pour l'instant).
 - **On tire puis on garde, à tour de rôle.**
 - **5 tirs chacun, puis mort subite** (un tir chacun jusqu'à ce que l'un marque et pas l'autre). La séance s'arrête dès qu'un
   joueur ne peut plus être rattrapé (par exemple 3-0 après trois tirs chacun), comme dans le vrai règlement.
@@ -57,6 +64,9 @@ de HandSlam n'y renvoie que par un lien.
   penalty et devant la cage).
 - **Les trois cases (gauche, milieu, droite) se voient en entier** : trois cadres blancs sur toute la cage, au-dessus du
   gardien (on le voit à travers), avec leur nom en haut ; la case touchée s'allume en jaune.
+  15 décembre : il signale des cases décalées sur la cage (débord à gauche, vide à droite). Deux causes, corrigées : les
+  cases étaient calées sur l'ancienne position de la caméra (elle bouge pendant le tir), et le petit zoom de la scène
+  dessinée, jouée pendant le chargement de la 3D, restait appliqué aux cases.
 
 **Retour du porteur du projet (même jour)** : il préfère **la cage d'avant** (stade de nuit, projecteurs, panneaux
 lumineux, cage en relief avec filet en losanges) : elle est remise, sans le mur blanc ni les photographes. On garde le **gros

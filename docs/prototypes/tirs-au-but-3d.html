@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tirs au but 3D</title>
-<meta name="claude:search" content="Jeu de séance de tirs au but en duel : on choisit où tirer (gauche, milieu, droite), puis où plonger comme gardien, cinq tirs chacun puis mort subite. On joue contre l'ordinateur ou contre un ami, chacun son tour, en s'envoyant un code. Terrain de football dessiné, maillots à personnaliser (couleurs, motif, numéro, nom).">
+<meta name="claude:search" content="Jeu de séance de tirs au but en duel : on choisit où tirer (un des quatre coins ou le milieu), puis où plonger comme gardien, cinq tirs chacun puis mort subite. On joue contre l'ordinateur ou contre un ami, chacun son tour, en s'envoyant un code. Terrain de football dessiné, maillots à personnaliser (couleurs, motif, numéro, nom).">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap">
@@ -163,9 +163,10 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
 .eclats { position: absolute; inset: 0; pointer-events: none; z-index: 7; }
 .eclats i { position: absolute; width: 2.2%; height: 1.2%; border-radius: 1px; }
 .ombre-ballon { position: absolute; left: 46%; top: 75.3%; width: 8%; height: 1.6%; border-radius: 50%; background: rgba(0,0,0,.45); filter: blur(1px); z-index: 5; }
-.zones { display: flex; gap: 3px; z-index: 7; }
+.zones { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; z-index: 7; }
+.zones .hg { grid-area: 1 / 1; } .zones .bg { grid-area: 2 / 1; } .zones .mi { grid-area: 1 / 2 / 3 / 3; } .zones .hd { grid-area: 1 / 3; } .zones .bd { grid-area: 2 / 3; }
 .zones button {
-  flex: 1; height: 100%; min-height: 0; border-radius: 6px; background: transparent; color: var(--blanc); padding: 4px;
+  height: 100%; min-height: 0; border-radius: 6px; background: transparent; color: var(--blanc); padding: 4px;
   display: flex; align-items: flex-start; justify-content: center; font-size: 14px; opacity: 0; transition: opacity .2s, background .2s;
 }
 .zones.actives button { opacity: 1; background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 2px rgba(255,255,255,.9), 0 0 0 1px rgba(0,0,0,.35); }
@@ -218,7 +219,7 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
     <button class="second petit" id="son" aria-pressed="true" aria-label="Son">🔊</button>
   </div>
   <div class="affiche" id="affiche" aria-hidden="true"></div>
-  <p class="doux" id="bonjour">Cinq tirs chacun, puis mort subite. Tu tires, puis tu gardes : à chaque tir, trois choix, gauche, milieu ou droite.</p>
+  <p class="doux" id="bonjour">Cinq tirs chacun, puis mort subite. Tu tires, puis tu gardes : à chaque tir, cinq choix, les quatre coins ou le milieu.</p>
   <nav class="menu" aria-label="Menu">
     <button class="hub" id="b-ordi"><span class="hub-i" aria-hidden="true">🤖</span><span><b>Contre l'ordi</b><small>Une séance tout de suite : 5 tirs chacun, puis mort subite</small></span></button>
     <button class="hub" id="b-defier"><span class="hub-i" aria-hidden="true">🤝</span><span><b>Défier un ami</b><small>Chacun son tour, quand il veut : vous vous envoyez un code</small></span></button>
@@ -265,9 +266,11 @@ legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
       <div class="impact" id="impact"></div>
     </div>
     <div class="zones" id="zones">
-      <button data-z="0"><span>Gauche</span></button>
-      <button data-z="1"><span>Milieu</span></button>
-      <button data-z="2"><span>Droite</span></button>
+      <button data-z="0" class="hg"><span>Haut</span></button>
+      <button data-z="1" class="bg"><span>Bas</span></button>
+      <button data-z="2" class="mi"><span>Milieu</span></button>
+      <button data-z="3" class="hd"><span>Haut</span></button>
+      <button data-z="4" class="bd"><span>Bas</span></button>
     </div>
     <div class="gardien" id="gardien"></div>
     <div class="tireur" id="tireur"></div>
@@ -302,7 +305,12 @@ const MOTIFS = [
   ['uni', 'Uni'], ['rayures', 'Rayures'], ['cerceaux', 'Cerceaux'], ['moitie', 'Moitié-moitié'],
   ['echarpe', 'Écharpe'], ['damier', 'Damier'], ['manches', 'Manches'], ['chevron', 'Chevron'],
 ];
-const ZONES = ['à gauche', 'au milieu', 'à droite'];
+/* Cinq cases (décision du 15 décembre, pour coller aux vrais penalties : environ 4 sur 5 sont marqués) :
+   0 en haut à gauche, 1 en bas à gauche, 2 au milieu, 3 en haut à droite, 4 en bas à droite. */
+const ZONES = ['en haut à gauche', 'en bas à gauche', 'au milieu', 'en haut à droite', 'en bas à droite'];
+const NB_ZONES = ZONES.length;
+const colonne = (z) => (z < 2 ? 0 : z === 2 ? 1 : 2); // 0 gauche, 1 milieu, 2 droite
+const enHaut = (z) => z === 0 || z === 3;
 /* Adversaires de l'ordi : un univers inventé, aucun vrai club ni joueur. */
 const RIVAUX = [
   { nom: 'MOUSTIK', m: { c1: '#ffc83d', c2: '#111827', c3: '#111827', motif: 'rayures', num: 7 } },
@@ -569,7 +577,7 @@ function bilan(tirs) {
 const CLE = 'tirsaubut-duel';
 function brouiller(octets) { return octets.map((o, i) => o ^ CLE.charCodeAt(i % CLE.length) ^ (i * 7 & 255)); }
 function versCode(duel) {
-  const brut = JSON.stringify({ v: 1, id: duel.id, j: duel.joueurs.map((x) => x && { u: x.u, nom: x.nom, m: x.m }), t: duel.tirs.map((t) => [t.s, t.d ?? -1]) });
+  const brut = JSON.stringify({ v: 2, id: duel.id, j: duel.joueurs.map((x) => x && { u: x.u, nom: x.nom, m: x.m }), t: duel.tirs.map((t) => [t.s, t.d ?? -1]) });
   const octets = brouiller([...new TextEncoder().encode(brut)]);
   let bin = ''; octets.forEach((o) => { bin += String.fromCharCode(o); });
   return PREFIXE + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -582,9 +590,10 @@ function depuisCode(texte) {
     const bin = atob(b64 + '==='.slice((b64.length + 3) % 4));
     const octets = brouiller([...bin].map((c) => c.charCodeAt(0)));
     const o = JSON.parse(new TextDecoder().decode(new Uint8Array(octets)));
-    if (o.v !== 1 || typeof o.id !== 'string' || !Array.isArray(o.j) || !Array.isArray(o.t)) return null;
-    const zoneOk = (z) => z === 0 || z === 1 || z === 2;
-    const tirs = o.t.map(([s, d]) => ({ s, d: d === -1 ? null : d }));
+    if ((o.v !== 1 && o.v !== 2) || typeof o.id !== 'string' || !Array.isArray(o.j) || !Array.isArray(o.t)) return null;
+    const zoneOk = (z) => Number.isInteger(z) && z >= 0 && z < NB_ZONES;
+    const ancien = (z) => (o.v === 1 ? [1, 2, 4][z] ?? -2 : z); // codes d'avant (3 cases : gauche, milieu, droite)
+    const tirs = o.t.map(([s, d]) => ({ s: ancien(s), d: d === -1 ? null : ancien(d) }));
     if (!tirs.every((t, i) => zoneOk(t.s) && (zoneOk(t.d) || (t.d === null && i === tirs.length - 1)))) return null;
     const joueurs = o.j.slice(0, 2).map((x) => x && { u: String(x.u || '').slice(0, 12), nom: String(x.nom || 'Joueur').slice(0, 12), m: maillotSur(x.m) });
     while (joueurs.length < 2) joueurs.push(null);
@@ -619,7 +628,7 @@ function accueil() {
   afficheJoueurs = [moi, riv];
   $('affiche').innerHTML = `<div class="fond">${decorSVG({ cage: false, pre: 'a', cadre: 'xMidYMin' })}</div><div class="pers">${personnage(moi, 'dos')}</div><div class="pers">${personnage(riv, 'face')}</div>`;
   if (window.S3?.affiche) window.S3.affiche(moi, riv); // en 3D, si elle est chargée
-  $('bonjour').textContent = moi.nom ? 'Cinq tirs chacun, puis mort subite. Tu tires, puis tu gardes : à chaque tir, trois choix, gauche, milieu ou droite.'
+  $('bonjour').textContent = moi.nom ? 'Cinq tirs chacun, puis mort subite. Tu tires, puis tu gardes : à chaque tir, cinq choix, les quatre coins ou le milieu.'
     : 'Cinq tirs chacun, puis mort subite. Commence par créer ton maillot : il te suit dans tous tes duels.';
   $('son').textContent = sonActif ? '🔊' : '🔇';
   $('son').setAttribute('aria-pressed', String(sonActif));
@@ -740,7 +749,7 @@ const choisirZone = () => new Promise((r) => {
     reste--;
     if (reste > 0) { chiffre.textContent = reste; c.classList.toggle('urgent', reste === 1); tic(reste === 1); if (reste === 1) vibrer(40); return; }
     if (choixEnAttente !== r) return;
-    choisir(hasard(3));
+    choisir(hasard(NB_ZONES));
   }, 1000);
 });
 $('zones').addEventListener('click', (e) => {
@@ -769,7 +778,7 @@ async function jouerTir(k) {
   if (!calme) anime($('camera'), [{ transform: 'none' }, { transform: 'scale(1.06) translateY(2%)' }], { duration: 900, easing: 'ease-in-out' });
   await attendre(500);
   frappe();
-  const centre = [21.1, 50, 78.9][t.s], haut = 24 + hasard(14), but = t.s !== t.d;
+  const centre = [21.1, 50, 78.9][colonne(t.s)], haut = t.s === 2 ? 24 + hasard(14) : enHaut(t.s) ? 24 + hasard(5) : 33 + hasard(5), but = t.s !== t.d;
   const ballon = $('ballon'); ballon.classList.add('vole');
   const fin = { left: (centre - 2.4) + '%', top: haut + '%', width: '4.8%' };
   anime(ballon, [{ left: '46.5%', top: '69.5%', width: '7%' }, { left: (48 + (centre - 50) * .55 - 2.9) + '%', top: (haut - 4) + '%', width: '5.8%', offset: .55 }, fin], { duration: 480, easing: 'cubic-bezier(.3,.6,.5,1)' });
@@ -778,7 +787,7 @@ async function jouerTir(k) {
     $('gardien').classList.add('plonge');
     const fins = ['translate(-60%, -2%) rotate(-74deg)', 'translateY(-20%) scale(1.04)', 'translate(60%, -2%) rotate(74deg)'];
     const milieux = ['translate(-36%, -14%) rotate(-40deg)', 'translateY(-24%) scale(1.04)', 'translate(36%, -14%) rotate(40deg)'];
-    anime($('gardien'), [{ transform: 'none' }, { transform: 'translateY(4%) scaleY(.93)', offset: .2 }, { transform: milieux[t.d], offset: .6 }, { transform: fins[t.d] }], { duration: 470, easing: 'ease-out' });
+    anime($('gardien'), [{ transform: 'none' }, { transform: 'translateY(4%) scaleY(.93)', offset: .2 }, { transform: milieux[colonne(t.d)], offset: .6 }, { transform: fins[colonne(t.d)] }], { duration: 470, easing: 'ease-out' });
   }, 60);
   await attendre(500);
   ballon.classList.remove('vole');
@@ -795,7 +804,7 @@ async function jouerTir(k) {
     clameur(); vibrer(60);
     await annonce('BUT !', 'b');
   } else {
-    const rebond = centre + (t.s === 1 ? 9 : t.s === 0 ? 12 : -12);
+    const rebond = centre + (t.s === 2 ? 9 : colonne(t.s) === 0 ? 12 : -12);
     anime(ballon, [fin, { left: (rebond - 3) + '%', top: (haut - 8) + '%', width: '5.4%', offset: .4 }, { left: (rebond - 3.5) + '%', top: '56%', width: '6.2%' }], { duration: 650, easing: 'ease-out' });
     anime($('ombre'), [{ left: (centre - 3) + '%', top: '49.2%', opacity: .35 }, { left: (rebond - 4) + '%', top: '62%', width: '7%', opacity: .9 }], { duration: 650 });
     eclats(centre, haut + 2, ['#ffffff', '#fff3c4', '#ffc83d'], 18, 55);
@@ -809,9 +818,9 @@ async function jouerTir(k) {
 }
 /* L'ordi : il retient un peu les habitudes du joueur. */
 function choixOrdi(historique) {
-  if (historique.length < 2 || Math.random() < .5) return hasard(3);
-  const compte = [0, 0, 0]; historique.slice(-6).forEach((z) => { compte[z]++; });
-  const max = Math.max(...compte); const favoris = [0, 1, 2].filter((z) => compte[z] === max);
+  if (historique.length < 2 || Math.random() < .5) return hasard(NB_ZONES);
+  const compte = ZONES.map(() => 0); historique.slice(-6).forEach((z) => { compte[z]++; });
+  const max = Math.max(...compte); const favoris = ZONES.map((_, z) => z).filter((z) => compte[z] === max);
   return favoris[hasard(favoris.length)];
 }
 async function messageMortSubite() {
@@ -835,7 +844,7 @@ async function partieOrdi() {
     } else {
       consigne(`${partie.joueurs[1].nom} va tirer`, 'Touche la cage là où tu plonges.');
       const d = await choisirZone(); if (!partie) return;
-      partie.tirs.push({ s: hasard(3), d });
+      partie.tirs.push({ s: hasard(NB_ZONES), d });
     }
     consigne(''); await jouerTir(k); if (!partie) return;
     await messageMortSubite();
@@ -970,7 +979,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-window.TAB = { maillotSur, apparence, nomDe, calme, dernierPlacement: () => dernierPlacement, affiche: () => afficheJoueurs };
+window.TAB = { maillotSur, apparence, nomDe, calme, colonne, enHaut, dernierPlacement: () => dernierPlacement, affiche: () => afficheJoueurs };
 $('ballon').innerHTML = ballonSVG();
 $('decor').innerHTML = decorSVG({ pre: 's' });
 document.querySelector('h1 .logo').innerHTML = ballonSVG();
@@ -1469,9 +1478,10 @@ async function demarrer() {
     fondGeo.attributes.position.needsUpdate = true;
   }
 
-  /* Les trois cases suivent la cage à l'écran. */
+  /* Les cinq cases suivent la cage à l'écran. */
   function zones() {
     const z = document.getElementById('zones'); if (!z) return;
+    camera.updateMatrixWorld(); // la caméra vient peut-être d'être replacée : sans ça, les cases suivraient son ancienne position
     const proj = (x, y) => new T.Vector3(x, y, 0).project(camera);
     const a = proj(-L / 2, H), b = proj(L / 2, 0);
     const l = (a.x + 1) / 2 * 100, r = (b.x + 1) / 2 * 100, t = (1 - a.y) / 2 * 100, bas = (1 - b.y) / 2 * 100;
@@ -1481,7 +1491,8 @@ async function demarrer() {
   /* Un tir : élan, frappe, plongeon ; la promesse se termine quand le ballon arrive (but ou arrêt). */
   async function tir({ s, d, but, frappe }) {
     mode = 'tir';
-    const cible = new T.Vector3([-2.55, 0, 2.55][s] + (Math.random() - .5) * .5, .35 + Math.random() * 1.75, 0);
+    const col = TAB.colonne(s), cible = new T.Vector3([-2.55, 0, 2.55][col] + (Math.random() - .5) * .5,
+      col === 1 ? .4 + Math.random() * 1.4 : TAB.enHaut(s) ? 1.55 + Math.random() * .45 : .25 + Math.random() * .45, 0);
     const depart = tireur.racine.position.clone(), arrivee = new T.Vector3(-.14, 0, 11.36);
     const camDepart = camera.position.clone(), camFin = new T.Vector3(.05, 2.55, 20.2);
     // élan et frappe enregistrés sur un vrai joueur (capture de mouvement)
@@ -1509,10 +1520,10 @@ async function demarrer() {
     frappe && frappe();
     // vol du ballon et plongeon du gardien
     const duree = .55, p0 = SPOT.clone();
-    const plonge = gardienPlonge(d, cible);
+    const plonge = gardienPlonge(d, cible, s);
     let rebond = null;
     // la caméra glisse un peu sur le côté du plongeon et monte : le tireur ne cache plus le gardien
-    const camVol = camera.position.clone(), cote = d === 0 ? -1 : d === 2 ? 1 : (cible.x < 0 ? -1 : 1);
+    const camVol = camera.position.clone(), cote = [-1, 0, 1][TAB.colonne(d)] || (cible.x < 0 ? -1 : 1);
     await tache(duree, (x) => {
       if (!TAB.calme) { const e = lisse(Math.min(1, x * 1.6)); camera.position.set(camVol.x + cote * 1.4 * e, camVol.y + .5 * e, camVol.z); }
       const e = 1 - (1 - x) * (1 - x) * .35;
@@ -1541,15 +1552,15 @@ async function demarrer() {
     }
     return rebond ? undefined : undefined;
   }
-  function gardienPlonge(d, cible) {
-    const g = gardien, cote = d === 0 ? -1 : d === 2 ? 1 : 0, x0 = 0;
+  function gardienPlonge(d, cible, s) {
+    const g = gardien, cote = [-1, 0, 1][TAB.colonne(d)], x0 = 0;
     if (g.modele) {
       g.jouer(cote === 0 ? 'Jump_Loop' : 'Jump_Start', .08, cote === 0 ? 1 : .6);
       if (cote === 0) return (x) => { const k = Math.min(1, x / .85); g.plonge = { pose: SAUT, e: lisse(Math.min(1, k * 2)) }; g.racine.position.y = Math.sin(Math.PI * Math.min(1, k * 1.1)) * .5; };
       /* Plongeon en trois temps, comme un vrai gardien : petit pas d'appel du côté du ballon, poussée sur cette jambe
          (l'autre genou monte), puis vol allongé, bras tendus vers le ballon. C'est le bassin qui suit une courbe en l'air
          (le corps tourne autour de lui, pas autour des pieds), puis le gardien retombe sur le côté. */
-      const vise = Math.sign(cible.x) === cote ? cible : new T.Vector3(cote * 2.4, .9, 0);
+      const vise = s === d ? cible : new T.Vector3(cote * 2.4, TAB.enHaut(d) ? 1.75 : .45, 0); // vers le ballon s'il a deviné, sinon vers sa case
       const L = 1.25, H0 = .93, hx = Math.abs(vise.x), hy = Math.max(.15, vise.y);
       const angle = Math.min(1.42, Math.max(.45, Math.atan2(hx, Math.max(.05, hy - .5))));
       const fin = new T.Vector3(Math.min(1.75, Math.max(.6, hx - Math.sin(angle) * L)), Math.max(.4, hy - Math.cos(angle) * L), 0);
@@ -1662,6 +1673,8 @@ async function demarrer() {
   window.activer3D = () => {
     window.activer3D = null;
     scene3.prepend(rendu.domElement); scene3.classList.add('en3d'); attente3D.remove();
+    // les cases sont dans la « caméra » de la scène dessinée : on retire le zoom qu'elle a pu garder (sinon elles sont décalées)
+    document.getElementById('camera')?.getAnimations().forEach((a) => a.cancel());
     window.S3 = { placer(jt, jg) { dernier = [jt, jg]; placer(jt, jg); }, tir, affiche: modele ? affiche : null };
     taille();
   };
