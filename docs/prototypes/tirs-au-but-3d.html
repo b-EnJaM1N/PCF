@@ -1424,7 +1424,8 @@ async function demarrer() {
     let courante = null;
     const jouer = (n, fondu = .2, vitesse = 1) => { const a = actions[n]; if (!a || a === courante) return; a.reset().setEffectiveTimeScale(vitesse).play(); if (courante) a.crossFadeFrom(courante, fondu, false); courante = a; };
     const liberer = () => { mixer.stopAllAction(); mt.userData.dos?.dispose(); mt.dispose(); poils.forEach((m) => m.dispose()); };
-    return { racine, corps, os, mixer, jouer, liberer, modele: true, capture: !gardien && !!actions.Frappe };
+    const poids = (n) => (actions[n] ? actions[n].getEffectiveWeight() : 0);
+    return { racine, corps, os, mixer, jouer, poids, liberer, modele: true, capture: !gardien && !!actions.Frappe };
   }
   /* Poses dessinées à la main par-dessus l'animation : on oriente un membre (os → os suivant) vers une direction
      donnée dans le repère du joueur (x : sa gauche, y : le haut, z : devant lui). */
@@ -1463,7 +1464,7 @@ async function demarrer() {
      rageurs, bras levés pour la victoire), dépit quand c'est arrêté (mains sur la tête, mains sur le visage, bras ballants
      et tête basse). poings : mains fermées ; index : main fermée, index tendu ; tete : tête relevée (< 0) ou baissée (> 0). */
   const CELEBRATIONS = {
-    poing: { pose: [['spine_01', V(0, 1, .15)], ['upperarm_r', V(-.25, -.95, -.15)], ['lowerarm_r', V(-.05, .3, .95)], ['upperarm_l', V(.2, -.97, .05)], ['lowerarm_l', V(.15, -.95, .25)]], poings: 'r', tete: -.1 },
+    poing: { pose: [['spine_01', V(0, 1, .15)], ['upperarm_r', V(-.25, -.95, -.1)], ['lowerarm_r', V(0, .62, .78)], ['upperarm_l', V(.2, -.97, .05)], ['lowerarm_l', V(.15, -.95, .25)]], poings: 'r', tete: -.1 },
     index: { pose: [['spine_01', V(0, 1, -.05)], ['upperarm_r', V(-.15, .98, .1)], ['lowerarm_r', V(-.08, .99, .1)], ['upperarm_l', V(.2, -.97, .05)], ['lowerarm_l', V(.15, -.95, .2)]], poings: 'l', index: 'r', tete: -.45 },
     rageur: { pose: [['spine_01', V(0, .97, .25)], ['upperarm_l', V(.88, -.4, .25)], ['lowerarm_l', V(.3, .75, .58)], ['upperarm_r', V(-.88, -.4, .25)], ['lowerarm_r', V(-.3, .75, .58)]], poings: 'lr', tete: -.35 },
   };
@@ -1510,11 +1511,13 @@ async function demarrer() {
       const P = t.os.pelvis.getWorldPosition(new T.Vector3()), Lp = t.racine.worldToLocal(P.clone());
       const r0 = t.racine.rotation.y, face = Math.atan2(camera.position.x - P.x, camera.position.z - P.z) + (Math.random() - .5) * .5;
       const dr = Math.atan2(Math.sin(face - r0), Math.cos(face - r0)) * (but ? 1 : .45);
+      // il revient en position debout (fin de la frappe → attente) : le bassin reste sur place pendant le fondu
+      t.jouer('Idle_Loop', .35);
       t.geste = { ...geste, e: 0 };
       if (!but && g.modele) g.geste = g.cotePlonge ? { ciel: g.cotePlonge > 0 ? 'r' : 'l', e: 0 } : { ...CELEBRATIONS.poing, e: 0 };
       await tache(duree, (x) => {
         const s = x * duree, r = t.racine.rotation.y = r0 + dr * lisse(Math.min(1, s / .55));
-        const v = Lp.clone().applyAxisAngle(AXE_Y, r); t.racine.position.x = P.x - v.x; t.racine.position.z = P.z - v.z;
+        const v = Lp.clone().multiplyScalar(1 - t.poids('Idle_Loop')).applyAxisAngle(AXE_Y, r); t.racine.position.x = P.x - v.x; t.racine.position.z = P.z - v.z;
         t.geste.e = lisse(Math.min(1, s / .45)); if (g.geste) g.geste.e = lisse(Math.min(1, s / .5));
         if (fin && but && !TAB.calme) t.racine.position.y = s > .4 && s < 1.9 ? Math.abs(Math.sin((s - .4) * Math.PI * 1.35)) * .2 : 0; // sauts de joie
       });
