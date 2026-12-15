@@ -74,6 +74,14 @@ de HandSlam n'y renvoie que par un lien.
   gardien qui arrête lève le poing au ciel (couché au sol s'il a plongé). Tir de la victoire : les deux bras levés et des
   petits sauts. Gestes dessinés dans le code (`CELEBRATIONS`, `DEPITS`, `VICTOIRE`) ; environ une demi-seconde de plus par
   tir. Les sauts sont coupés si le téléphone demande moins d'animations.
+- **5 tireurs par équipe et visages variés (15 décembre, décision du porteur du projet)** : le joueur tire en premier, puis
+  quatre coéquipiers au même maillot (autre visage, autre numéro, pas de nom dans le dos), puis on recommence en mort
+  subite ; le gardien est un sixième joueur (n° 1). Tout se déduit de l'identifiant du joueur (`equipier`, `acteurs`) :
+  rien de plus dans les codes de duel. Visages : 12 variantes MakeHuman dans `joueur.json` (traits africains, asiatiques,
+  européens, tête carrée ou ovale, menton, nez large ou busqué, lèvres, mâchoire, âge, sourcils), mélangées différemment
+  pour chaque joueur (`apparence(j).visage`) ; peau foncée → cheveux foncés le plus souvent. `joueur.json` : 3,5 Mo.
+  Cheveux longs : seule la coupe courte MakeHuman est disponible ici (les autres coiffures sont stockées sur GitHub d'une
+  façon que la session ne peut pas télécharger) ; à chercher.
 
 **Retour du porteur du projet (même jour)** : il préfère **la cage d'avant** (stade de nuit, projecteurs, panneaux
 lumineux, cage en relief avec filet en losanges) : elle est remise, sans le mur blanc ni les photographes. On garde le **gros

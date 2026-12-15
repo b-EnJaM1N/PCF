@@ -17,6 +17,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   (24 h par tour, notification) : il préfère un **serveur Supabase à part** (gratuit), pas encore fait.
   Toujours le 15 décembre : nouveau plongeon du gardien, cases recentrées sur la cage ; 5 cases essayées puis écartées
   (on reste à 3, un mode 5 cases avec des règles plus variées est une idée pour plus tard).
+  Puis : ballon qui part où on touche, célébrations et gestes de dépit, 5 tireurs différents par équipe et visages variés.
+  Reste demandé : des cheveux longs (coiffures gratuites à trouver).
 - **Panne du 14 décembre (signalée par le porteur du projet et un testeur)** : l'appli s'ouvrait sans mise en page ni logo.
   Cause : la publication de GitHub Pages du 13 décembre au soir (déclenchée par une mise en ligne de la version de test) a
   servi **une quarantaine de fichiers vides** sur handslam.fr (`js/app.js`, `sw.js`, `audio/index.json`, une trentaine de

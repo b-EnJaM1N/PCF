@@ -329,7 +329,7 @@ const $ = (id) => document.getElementById(id);
 const echap = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
 const hasard = (n) => Math.floor(Math.random() * n);
-const nomDe = (j) => (j && j.nom) || 'Joueur';
+const nomDe = (j) => (j?.coequipier ? '' : (j && j.nom) || 'Joueur'); // un coéquipier n'a que son numéro dans le dos
 const couleurSure = (c) => (/^#[0-9a-f]{6}$/i.test(c) ? c : '#ffffff');
 const maillotSur = (m) => ({
   c1: couleurSure(m?.c1), c2: couleurSure(m?.c2), c3: couleurSure(m?.c3),
@@ -383,7 +383,33 @@ const CHEVEUX = ['#1d1612', '#3b2a1d', '#6b4423', '#b07a3c', '#e0c27a', '#2a2a2a
 function graine(t) { let h = 2166136261; for (const c of String(t)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 function apparence(j) {
   const h = graine((j && (j.u || j.nom)) || 'x');
-  return { peau: PEAUX[h % 5], cheveux: CHEVEUX[(h >>> 3) % 7], coupe: (h >>> 7) % 5 };
+  const peau = h % 5;
+  // visage (joueurs 3D) : mélange des variantes MakeHuman, toujours le même pour un joueur
+  let x = graine(((j && (j.u || j.nom)) || 'x') + '·visage');
+  const r = () => { x = Math.imul(x ^ (x >>> 15), 2246822507) >>> 0; x = (x ^ (x >>> 13)) >>> 0; return x / 4294967296; };
+  const visage = {
+    africain: peau / 4 * (.5 + .6 * r()), europeen: (1 - peau / 4) * (.2 + .8 * r()), asiatique: peau < 3 && r() < .3 ? .5 + .5 * r() : 0,
+    carre: r() * 1.4 - .3, ovale: r() * 1.2 - .2, menton: r() * 1.5 - .5, nez_large: r() * 1.5 - .5, nez_bosse: r() * 1.3 - .3,
+    levres: r() * 1.4 - .4, machoire: r() * 1.4 - .4, age: r() * 1.2 - .2, sourcils_bas: r() * 1.2 - .2,
+  };
+  const fonces = [0, 1, 5]; // peau foncée : cheveux foncés le plus souvent
+  const cheveux = peau >= 3 && (h >>> 11) % 5 ? CHEVEUX[fonces[(h >>> 3) % 3]] : CHEVEUX[(h >>> 3) % 7];
+  return { peau: PEAUX[peau], cheveux, coupe: (h >>> 7) % 5, visage };
+}
+/* Cinq tireurs par équipe (décision du 15 décembre) : le joueur lui-même tire en premier, puis quatre coéquipiers au même
+   maillot (autre visage, autre numéro, pas de nom), puis on recommence ; le gardien est encore un autre joueur (n° 1). */
+const NUMEROS = [10, 9, 11, 8, 4, 6, 5, 3, 2, 14, 17, 7, 21];
+function equipier(j, n) {
+  if (!j || n === 0) return j;
+  const m = maillotSur(j.m), id = (j.u || j.nom || 'x');
+  if (n === 'g') return { ...j, u: id + '·g', coequipier: true, m: { ...m, num: 1 } };
+  const libres = NUMEROS.filter((x) => x !== m.num).sort((a, b) => graine(id + a) - graine(id + b));
+  return { ...j, u: id + '·' + n, coequipier: true, m: { ...m, num: libres[n - 1] } };
+}
+// pour le tir n° k : [tireur, gardien]
+function acteurs(p, k, gardienParDefaut) {
+  const jt = p.joueurs[k % 2], jg = p.joueurs[1 - (k % 2)] || gardienParDefaut;
+  return [equipier(jt, Math.floor(k / 2) % 5), equipier(jg, 'g')];
 }
 function cheveuxSVG(a, vue) {
   const c = a.cheveux;
@@ -760,7 +786,7 @@ async function annonce(texte, classe, ms = 1100) {
 }
 /* Joue un tir à l'écran : élan, frappe, plongeon, résultat. */
 async function jouerTir(k) {
-  const p = partie, t = p.tirs[k], tireur = p.joueurs[k % 2], gardien = p.joueurs[1 - (k % 2)];
+  const p = partie, t = p.tirs[k], [tireur, gardien] = acteurs(p, k);
   placer(tireur, gardien);
   if (window.S3) {
     /* Version 3D : la scène joue l'élan, la frappe, le plongeon et la suite (filet, confettis, public). */
@@ -837,7 +863,7 @@ async function partieOrdi() {
   sifflet();
   while (!bilan(partie.tirs).fini && partie) {
     const k = partie.tirs.length, jeTire = k % 2 === 0;
-    placer(partie.joueurs[k % 2], partie.joueurs[1 - (k % 2)]);
+    placer(...acteurs(partie, k));
     const mesTirs = partie.tirs.filter((_, i) => i % 2 === 0).map((t) => t.s);
     if (jeTire) {
       consigne('À toi de tirer', 'Touche la cage là où tu veux tirer, vite !');
@@ -857,7 +883,7 @@ async function partieOrdi() {
 function ouvrirMatch(titre) {
   montrer('match'); $('j-mode').textContent = titre;
   $('envoi').hidden = true; $('fin').hidden = true; $('scene').hidden = false;
-  placer(partie.joueurs[0], partie.joueurs[1] || { nom: '?', m: { c1: '#9aa5b1', c2: '#ffffff', c3: '#ffffff', motif: 'uni', num: 1 } });
+  placer(...acteurs(partie, partie.tirs.length, { nom: '?', m: { c1: '#9aa5b1', c2: '#ffffff', c3: '#ffffff', motif: 'uni', num: 1 } }));
   tableau();
 }
 
@@ -917,7 +943,7 @@ async function tourAmi() {
   // 2. Plonger sur le tir de l'ami.
   const enAttente = p.tirs[p.tirs.length - 1];
   if (enAttente && enAttente.d === null) {
-    placer(p.joueurs[1 - p.moi], p.joueurs[p.moi]);
+    placer(...acteurs(p, p.tirs.length - 1));
     rangerDuel(p);
     consigne(`${adv()} a tiré !`, 'Touche la cage là où tu plonges.');
     enAttente.d = await choisirZone(); if (partie !== p) return;
@@ -927,7 +953,7 @@ async function tourAmi() {
     await messageMortSubite(); if (partie !== p) return;
   } else if (k === 0) sifflet();
   // 3. Mon tir, qu'il découvrira de son côté.
-  placer(p.joueurs[p.moi], p.joueurs[1 - p.moi] || { nom: '?', m: { c1: '#9aa5b1', c2: '#ffffff', c3: '#ffffff', motif: 'uni', num: 1 } });
+  placer(...acteurs(p, p.tirs.length, { nom: '?', m: { c1: '#9aa5b1', c2: '#ffffff', c3: '#ffffff', motif: 'uni', num: 1 } }));
   consigne('À toi de tirer', p.joueurs[1 - p.moi] ? `${adv()} découvrira ton tir en plongeant.` : 'Ton ami découvrira ton tir en plongeant.');
   const s = await choisirZone(); if (partie !== p) return;
   p.tirs.push({ s, d: null, p: pointChoisi });
@@ -1387,6 +1413,9 @@ async function demarrer() {
         o.material = m; o.castShadow = o.material.name === 'cheveux'; poils.push(m);
       }
     });
+    // visage propre au joueur (variantes MakeHuman du fichier, mélangées)
+    const visage = TAB.apparence(j).visage || {};
+    corps.traverse((o) => { if (o.morphTargetDictionary) for (const [n, i] of Object.entries(o.morphTargetDictionary)) o.morphTargetInfluences[i] = visage[n] || 0; });
     racine.add(corps);
     const os = {}; corps.traverse((o) => { if (o.isBone) os[o.name] = o; });
     const mixer = new T.AnimationMixer(corps), actions = {};
