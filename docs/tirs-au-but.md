@@ -117,6 +117,8 @@ faites par un graphiste ou un outil d'images, chaque maillot à recolorer (plus 
     pas de plongeon de gardien). En trois temps : pas d'appel côté ballon depuis la position accroupie, poussée sur cette
     jambe (l'autre genou monte), vol allongé bras tendus vers le ballon ; c'est le bassin qui suit une courbe en l'air
     (le corps ne pivote plus autour des pieds), puis réception sur le côté, ballon ramené contre soi (`posesPlongeon`).
+    Pendant le vol du ballon, la caméra glisse un peu du côté du plongeon et monte, pour que le tireur ne cache plus le
+    gardien. Validé par le porteur du projet ; page d'essai mise à jour le 15 décembre.
 
 ## Compte à rebours (14 décembre, décision du porteur du projet)
 - Pour tirer comme pour plonger, on a **5 secondes** (contre l'ordi comme entre amis ; 3 au départ, passé à 5 le 14 décembre à sa demande) : une pastille « 5, 4, 3, 2, 1 » et une barre
