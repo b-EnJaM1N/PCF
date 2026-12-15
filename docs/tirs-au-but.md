@@ -1,5 +1,8 @@
 # Tirs au but (nom provisoire) – jeu à part
 
+> **15 décembre : le jeu a déménagé dans son propre dépôt, b-EnJaM1N/Tirs-au-but** (jeu, serveur, suivi à jour).
+> Ce fichier et docs/prototypes ne sont plus suivis ici.
+
 Jeu à part, inspiré de HandSlam, lancé le 14 décembre à la demande du porteur du projet. Comme Chifoumania – Riposte
 (voir [`invaders.md`](invaders.md)) : **un projet séparé, suivi dans une session Claude à part. Les sessions HandSlam n'y
 touchent pas, et ce projet ne touche pas à HandSlam** (ni à `app/`, ni à la base, ni à la mise en ligne). La feuille de route
