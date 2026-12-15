@@ -1463,7 +1463,10 @@ async function demarrer() {
     for (const c of g.poings || '') serrer(j, c, g.e, false);
     if (g.index) serrer(j, g.index, g.e, true);
     if (g.ciel) serrer(j, g.ciel, g.e, false);
-    if (g.tete && j.os.Head) j.os.Head.quaternion.multiply(qA.setFromAxisAngle(AXE_X, g.tete * g.e));
+    if (g.tete && j.os.Head) { // inclinaison mesurée depuis la tête au début du geste (sinon elle s'ajoute à chaque image)
+      g.teteBase ??= j.os.Head.quaternion.clone();
+      j.os.Head.quaternion.copy(g.teteBase).multiply(qA.setFromAxisAngle(AXE_X, g.tete * g.e));
+    }
   }
   function auHasard(liste) { const v = Object.values(liste); return v[Math.floor(Math.random() * v.length)]; }
   /* Après le tir : le tireur se retourne (à demi s'il a raté) et fait son geste ; le gardien qui a arrêté lève le poing. */
