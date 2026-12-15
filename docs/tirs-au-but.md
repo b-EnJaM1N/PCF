@@ -113,6 +113,10 @@ faites par un graphiste ou un outil d'images, chaque maillot à recolorer (plus 
     (`CAPTURE` dans le prototype). Le plongeon du gardien reste dessiné dans le code (validé ; pas de plongeon dans la base).
   - Les autres animations (attente, sprint, accroupi, saut) restent celles de Quaternius, transférées sur ce corps.
   - `joueur.json` : 2,8 Mo. **Validé le 15 décembre** (« c'est très bien, on peut garder cette animation ») ; page d'essai mise à jour.
+  - 15 décembre, à sa demande : **plongeon du gardien refait** (toujours dessiné dans le code, la base de capture n'a
+    pas de plongeon de gardien). En trois temps : pas d'appel côté ballon depuis la position accroupie, poussée sur cette
+    jambe (l'autre genou monte), vol allongé bras tendus vers le ballon ; c'est le bassin qui suit une courbe en l'air
+    (le corps ne pivote plus autour des pieds), puis réception sur le côté, ballon ramené contre soi (`posesPlongeon`).
 
 ## Compte à rebours (14 décembre, décision du porteur du projet)
 - Pour tirer comme pour plonger, on a **5 secondes** (contre l'ordi comme entre amis ; 3 au départ, passé à 5 le 14 décembre à sa demande) : une pastille « 5, 4, 3, 2, 1 » et une barre

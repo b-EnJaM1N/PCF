@@ -1419,6 +1419,21 @@ async function demarrer() {
   const BRAS_HAUT = [['upperarm_l', V(.12, .97, .15)], ['lowerarm_l', V(.06, .98, .12)], ['upperarm_r', V(-.12, .97, .15)], ['lowerarm_r', V(-.06, .98, .12)]];
   const ETIRE = [['spine_01', V(0, 1, .05)], ...BRAS_HAUT, ['thigh_l', V(.16, -.98, .05)], ['calf_l', V(.14, -.98, -.05)], ['thigh_r', V(-.14, -.97, .12)], ['calf_r', V(-.1, -.75, -.6)]];
   const SAUT = [...BRAS_HAUT];
+  /* Plongeon d'un côté (c = 1 : vers sa gauche, -1 : vers sa droite). Côté ballon : jambe « proche » ; l'autre : « loin ». */
+  function posesPlongeon(c) {
+    const [P, F] = c > 0 ? ['l', 'r'] : ['r', 'l'];
+    const bras = (dirP, dirF, avP, avF) => [['upperarm_' + P, dirP], ['lowerarm_' + P, avP], ['upperarm_' + F, dirF], ['lowerarm_' + F, avF]];
+    return {
+      appel: [['spine_01', V(c * .15, .95, .3)], ...bras(V(c * .45, -.2, .85), V(-c * .15, -.25, .95), V(c * .35, .2, .9), V(-c * .05, .1, .99)),
+        ['thigh_' + P, V(c * .45, -.75, .5)], ['calf_' + P, V(c * .3, -.9, -.3)], ['thigh_' + F, V(-c * .12, -.72, .68)], ['calf_' + F, V(-c * .08, -.88, -.45)]],
+      poussee: [['spine_01', V(c * .05, 1, .1)], ...bras(V(c * .3, .9, .35), V(c * .1, .85, .5), V(c * .2, .95, .2), V(c * .15, .9, .35)),
+        ['thigh_' + P, V(-c * .2, -.97, -.05)], ['calf_' + P, V(-c * .2, -.97, -.12)], ['thigh_' + F, V(c * .15, -.45, .88)], ['calf_' + F, V(-c * .05, -.95, .25)]],
+      vol: [['spine_01', V(0, 1, .08)], ...bras(V(c * .12, .97, .2), V(-c * .05, .96, .28), V(c * .1, .98, .15), V(c * .05, .97, .25)),
+        ['thigh_' + P, V(-c * .06, -.99, -.08)], ['calf_' + P, V(-c * .06, -.98, -.18)], ['thigh_' + F, V(-c * .22, -.95, .15)], ['calf_' + F, V(-c * .2, -.85, -.45)]],
+      sol: [['spine_01', V(0, 1, .2)], ...bras(V(c * .05, .8, .6), V(-c * .1, .75, .65), V(-c * .2, .3, .93), V(c * .3, .3, .9)),
+        ['thigh_' + P, V(0, -.97, .2)], ['calf_' + P, V(0, -.9, -.4)], ['thigh_' + F, V(-c * .1, -.8, .6)], ['calf_' + F, V(-c * .1, -.95, -.3)]],
+    };
+  }
 
   /* ---------- Animation : petites « tâches » avec durée ---------- */
   let taches = [], horloge = performance.now() / 1000, temps = 0;
@@ -1507,7 +1522,7 @@ async function demarrer() {
     });
     mode = 'suite';
     if (tireur.modele && !tireur.capture) tache(.8, (x) => { tireur.frappe = 2 + x; });
-    if (gardien.chute) tache(.32, gardien.chute);
+    if (gardien.chute) tache(.45, gardien.chute);
     if (but) {
       // le ballon finit dans le filet, qui se gonfle
       const p1 = ballon.position.clone(), p2 = new T.Vector3(cible.x * .95, Math.max(.2, cible.y - .2), -P + .15);
@@ -1528,22 +1543,44 @@ async function demarrer() {
     if (g.modele) {
       g.jouer(cote === 0 ? 'Jump_Loop' : 'Jump_Start', .08, cote === 0 ? 1 : .6);
       if (cote === 0) return (x) => { const k = Math.min(1, x / .85); g.plonge = { pose: SAUT, e: lisse(Math.min(1, k * 2)) }; g.racine.position.y = Math.sin(Math.PI * Math.min(1, k * 1.1)) * .5; };
-      // angle et hauteur pour que les mains aillent vers le ballon (ou vers la case choisie s'il part ailleurs)
-      const vise = Math.sign(cible.x) === cote ? cible : new T.Vector3(cote * 2.55, .9, 0);
-      const dx = Math.max(.4, Math.abs(vise.x) - .9), dy = Math.max(.1, vise.y - .1);
-      const angle = Math.min(1.5, Math.max(.55, Math.atan2(dx, dy))), haut = Math.max(0, Math.hypot(dx, dy) - 2.15) * Math.cos(angle);
-      let fin = null;
-      g.chute = (x) => { // retombée au sol
-        if (!fin) fin = { y: g.racine.position.y, a: Math.abs(g.racine.rotation.z) };
-        const e = x * x; g.racine.position.y = fin.y * (1 - e) + .14 * e; g.racine.rotation.z = -cote * (fin.a + (1.48 - fin.a) * e);
+      /* Plongeon en trois temps, comme un vrai gardien : petit pas d'appel du côté du ballon, poussée sur cette jambe
+         (l'autre genou monte), puis vol allongé, bras tendus vers le ballon. C'est le bassin qui suit une courbe en l'air
+         (le corps tourne autour de lui, pas autour des pieds), puis le gardien retombe sur le côté. */
+      const vise = Math.sign(cible.x) === cote ? cible : new T.Vector3(cote * 2.4, .9, 0);
+      const L = 1.25, H0 = .93, hx = Math.abs(vise.x), hy = Math.max(.15, vise.y);
+      const angle = Math.min(1.42, Math.max(.45, Math.atan2(hx, Math.max(.05, hy - .5))));
+      const fin = new T.Vector3(Math.min(1.75, Math.max(.6, hx - Math.sin(angle) * L)), Math.max(.4, hy - Math.cos(angle) * L), 0);
+      const z0 = g.racine.position.z, poses = posesPlongeon(cote);
+      const bassin = g.os.pelvis ? g.os.pelvis.getWorldPosition(new T.Vector3()).y : .75, y0 = Math.min(.85, Math.max(.6, bassin));
+      const etat = { px: 0, py: y0, a: 0 };
+      const placerCorps = (auSol) => { // racine (pieds) déduite du bassin et de l'inclinaison ; pieds jamais sous la pelouse
+        g.racine.rotation.z = -cote * etat.a;
+        const y = etat.py - Math.cos(etat.a) * H0;
+        g.racine.position.set(cote * (etat.px - Math.sin(etat.a) * H0), auSol ? Math.max(0, y) : y, z0);
+      };
+      let depart = null;
+      g.chute = (x) => { // réception sur le côté, ballon ramené contre soi
+        if (!depart) depart = { ...etat };
+        const e = lisse(x), f = x * x;
+        etat.a = depart.a + (1.5 - depart.a) * e; etat.px = depart.px + .12 * e; etat.py = depart.py + (.2 - depart.py) * f;
+        g.plonge = { pose: melanger(poses.vol, poses.sol, e), e: 1 };
+        placerCorps();
       };
       return (x) => {
-        const k = Math.min(1, x / .8), e = lisse(k), elan = Math.min(1, k / .25);
-        g.plonge = { pose: ETIRE, e: lisse(elan) };
-        g.racine.position.x = cote * .9 * e;
-        g.racine.position.y = Math.sin(Math.PI * k) * .25 + e * (haut + .15);
-        g.racine.rotation.z = -cote * angle * e;
-        g.racine.rotation.y = -cote * .15 * e;
+        const k = Math.min(1, x / .85);
+        if (k < .2) { // appel : on fléchit et on ouvre la jambe côté ballon
+          const t = lisse(k / .2);
+          etat.px = .18 * t; etat.py = y0 - .06 * t; etat.a = .12 * t;
+          g.plonge = { pose: poses.appel, e: t };
+        } else { // poussée puis vol
+          const t = (k - .2) / .8, v = 1 - (1 - t) * (1 - t);
+          etat.px = .18 + (fin.x - .18) * v;
+          etat.py = y0 - .06 + (fin.y - y0 + .06) * t + Math.sin(Math.PI * t) * (.22 + fin.y * .15);
+          etat.a = .12 + (angle - .12) * lisse(Math.min(1, t * 1.3));
+          g.plonge = { pose: t < .35 ? melanger(poses.appel, poses.poussee, lisse(t / .35)) : melanger(poses.poussee, poses.vol, lisse((t - .35) / .65)), e: 1 };
+        }
+        g.racine.rotation.y = -cote * .12 * Math.min(1, k * 2);
+        placerCorps(k < .3);
       };
     }
     return (x) => {
