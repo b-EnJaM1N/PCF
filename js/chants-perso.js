@@ -12,6 +12,8 @@ export const CHANTS_PERSO = {
   "emi#6263": ["chant_perso_emi_01", "chant_perso_emi_02"],   // (un testeur, 10 novembre)
   "shishyo#2931": ["chant_perso_shishyo_01"],   // (un testeur, 10 novembre)
   "pierre la feuill#1473": ["chant_perso_pierrelafeuille_01"],   // (un testeur, 10 novembre)
+  "coco punch#7889": ["chant_perso_cocopunch_01"],   // (« Coco, t'as du punch ! », un testeur, d'accord pour que son pseudo soit chanté, 16 décembre)
+  "le chirurgien#4910": ["chant_perso_chirurgien_01"],   // (« Allez le Chirurgien ! », un testeur, d'accord pour que son pseudo soit chanté, 16 décembre)
 };
 
 // Les cris courts (« Allez le Chiromancien ! »), pendant le match, aux moments forts (une balle de set ou de match sauvée).
