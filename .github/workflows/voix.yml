@@ -9,9 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       quoi:
-        description: "Voix : essai (10 répliques, refaites), tout (ce qui manque), tout-refaire (les rôles choisis, en entier) ou liste (les répliques de outils/a-refaire.txt). Bruitages du court : sons-essai (3 sons), sons (tous) ou sons-candidats (à écouter avant de choisir). Vidéos : voix-off (outils/voix-off.json, rien dans l'appli : fichier à télécharger et branche voix-off) ; voix-off-recuperer (ids : le numéro d'un passage précédent, sans repayer). essai-anglais : les voix anglaises (outils/essai-anglais.json), comme la voix off (branche essai-anglais)."
+        description: "Voix : essai (10 répliques, refaites), tout (ce qui manque), tout-refaire (les rôles choisis, en entier) ou liste (les répliques de outils/a-refaire.txt). Bruitages du court : sons-essai (3 sons), sons (tous) ou sons-candidats (à écouter avant de choisir). Vidéos : voix-off (outils/voix-off.json, rien dans l'appli : fichier à télécharger et branche voix-off) ; voix-off-recuperer (ids : le numéro d'un passage précédent, sans repayer). essai-anglais : les voix anglaises (outils/essai-anglais.json), comme la voix off (branche essai-anglais). anglais : les commentaires en anglais (outils/voix-anglaises.json ; ids : le numéro du lot, ou des noms de répliques), rangés sur la branche voix-anglaises, rien dans l'appli."
         type: choice
-        options: [essai, tout, tout-refaire, liste, sons-essai, sons, sons-candidats, voix-off, voix-off-recuperer, essai-anglais]
+        options: [essai, tout, tout-refaire, liste, sons-essai, sons, sons-candidats, voix-off, voix-off-recuperer, essai-anglais, anglais]
         default: essai
       roles:
         description: "Les voix à générer (séparées par des virgules)"
@@ -46,8 +46,36 @@ jobs:
           run-id: ${{ inputs.ids }}
           github-token: ${{ github.token }}
 
+      # Les commentaires en anglais : la branche voix-anglaises (à part, rien dans l'appli), reprise à chaque lot.
+      - name: Préparer la branche voix-anglaises
+        if: inputs.quoi == 'anglais'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q origin voix-anglaises:voix-anglaises; then git worktree add -q sortie/anglais voix-anglaises
+          else git worktree add -q --orphan -b voix-anglaises sortie/anglais; fi
+          ls sortie/anglais | grep -c mp3 || true
+
+      - name: Générer les voix anglaises
+        if: inputs.quoi == 'anglais'
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          IDS: ${{ inputs.ids }}
+        run: |
+          if echo "$IDS" | grep -qE '^[0-9]+$'; then node outils/generer-voix-anglaises.js --lot "$IDS" --dossier sortie/anglais
+          else node outils/generer-voix-anglaises.js --ids "$IDS" --dossier sortie/anglais; fi
+
+      - name: Ranger les voix anglaises
+        if: always() && inputs.quoi == 'anglais'
+        run: |
+          cd sortie/anglais
+          git add -A .
+          if git diff --cached --quiet; then echo "Aucun nouveau fichier"; exit 0; fi
+          git commit -qm "Voix anglaises : $(git diff --cached --name-only | wc -l) fichier(s)"
+          git push origin HEAD:refs/heads/voix-anglaises
+
       - name: Générer les voix
-        if: inputs.quoi != 'voix-off-recuperer'
+        if: inputs.quoi != 'voix-off-recuperer' && inputs.quoi != 'anglais'
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           QUOI: ${{ inputs.quoi }}
@@ -92,7 +120,7 @@ jobs:
           git push -f origin HEAD:refs/heads/${{ inputs.quoi == 'essai-anglais' && 'essai-anglais' || 'voix-off' }}
 
       - name: Enregistrer les fichiers
-        if: always() && !startsWith(inputs.quoi, 'voix-off') && inputs.quoi != 'essai-anglais'
+        if: always() && !startsWith(inputs.quoi, 'voix-off') && inputs.quoi != 'essai-anglais' && inputs.quoi != 'anglais'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

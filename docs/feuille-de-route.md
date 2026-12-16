@@ -15,7 +15,13 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   nouvelles voix en anglais** : la Monique anglaise avec un accent britannique, le Roland anglais dans le style des commentateurs
   NBA ; noms choisis : **Eleanor Pendleton** (Monique, voix ElevenLabs « Harriet », Voice ID `aAsWcN5jdLdiYG7Hq0YL`) et **Boomer Jackson** (Roland, voix
   « Grant », Voice ID `QvlD90AkjGTCqc9685Rq`). Arbitre anglais : Voice ID `XFQFwy8OEb9lvFQIMZ5a`. Essai du 16 décembre écouté : Eleanor et l'arbitre **accélérés de 22 %** (choix du
-  porteur du projet, fait après coup sur le fichier, sans crédits). Prochaine étape : choix des voix, essai de 10 répliques, puis enregistrement par lots (son accord à chaque
+  porteur du projet, fait après coup sur le fichier, sans crédits).
+  **Enregistrement (16 décembre)** : 2 662 répliques dans `outils/voix-anglaises.json` (indications de ton raccourcies, « Madam »
+  → « Eleanor », féminins tirés du masculin, ceux identiques au masculin ignorés), en 5 lots d'environ 40 000 crédits, les plus
+  fréquentes d'abord ; robot « Voix », mode **anglais** (ids : le numéro du lot), fichiers sur la branche **voix-anglaises**.
+  Lot 1 lancé le 16 décembre (accord du porteur du projet) ; la suite ce week-end. Mis de côté : le Chiromancien (pas traduit),
+  les noms des bots, le journaliste (pas de voix en français non plus). Total un peu au-dessus des crédits disponibles : le
+  dernier petit lot (féminins des répliques rares) attendra janvier si besoin. Prochaine étape : choix des voix, essai de 10 répliques, puis enregistrement par lots (son accord à chaque
   lot) avant mi-janvier. Les voix restent cachées dans la version officielle jusqu'à l'activation de l'anglais.
 - **ElevenLabs (16 décembre)** : renouvellement des crédits le **18 décembre** (date donnée par le porteur du projet). Les
   enregistrements en attente (répliques du replay, etc.) pourront se faire après ; lui demander avant un gros lot.
