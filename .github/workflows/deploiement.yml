@@ -37,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:16
+        image: public.ecr.aws/docker/library/postgres:16   # (16 décembre : Docker Hub refusait le téléchargement ; même image, miroir officiel)
         env:
           POSTGRES_PASSWORD: test
         ports: ["5432:5432"]
