@@ -3,7 +3,7 @@
 // sous le même nom que la réplique française. Les fichiers déjà présents ne sont pas refaits : on peut relancer sans repayer.
 // Une voix peut être accélérée après l'enregistrement (vitesse, avec ffmpeg : la hauteur de la voix ne change pas).
 // Usage : ELEVENLABS_API_KEY=… node outils/generer-voix-anglaises.js --lot 1 --dossier sortie/anglais [--ids id1,id2]
-import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, renameSync, unlinkSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 
 const arg = nom => { const i = process.argv.indexOf(`--${nom}`); return i < 0 ? "" : (process.argv[i + 1] ?? ""); };
@@ -37,12 +37,13 @@ async function principal() {
       if (reponse.status === 401 || reponse.status === 402 || /quota|credits/i.test(corps)) break;   // clé refusée ou crédits épuisés
       continue;
     }
-    const fichier = `${dossier}/${r.id}.mp3`;
-    writeFileSync(fichier, Buffer.from(await reponse.arrayBuffer()));
+    // (le fichier n'a son nom définitif qu'une fois accéléré : un fichier présent est toujours terminé)
+    const fichier = `${dossier}/${r.id}.mp3`, brut = `${dossier}/${r.id}.brut.mp3`;
+    writeFileSync(brut, Buffer.from(await reponse.arrayBuffer()));
     if (v.vitesse && v.vitesse !== 1) {
-      execFileSync("ffmpeg", ["-v", "error", "-y", "-i", fichier, "-af", `atempo=${v.vitesse}`, "-c:a", "libmp3lame", "-b:a", "64k", `${fichier}.tmp.mp3`]);
-      renameSync(`${fichier}.tmp.mp3`, fichier);
-    }
+      execFileSync("ffmpeg", ["-v", "error", "-y", "-i", brut, "-af", `atempo=${v.vitesse}`, "-c:a", "libmp3lame", "-b:a", "64k", fichier]);
+      unlinkSync(brut);
+    } else renameSync(brut, fichier);
     faits++; console.log(`✅ ${r.id} : ${r.texte}`);
   }
   console.log(`${faits} fichier(s) créé(s) sur ${liste.length}.`);

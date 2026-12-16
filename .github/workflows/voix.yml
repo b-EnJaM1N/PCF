@@ -55,6 +55,7 @@ jobs:
           if git fetch -q origin voix-anglaises:voix-anglaises; then git worktree add -q sortie/anglais voix-anglaises
           else git worktree add -q --orphan -b voix-anglaises sortie/anglais; fi
           ls sortie/anglais | grep -c mp3 || true
+          sudo apt-get install -y -qq ffmpeg > /dev/null   # pour accélérer Eleanor et l'arbitre
 
       - name: Générer les voix anglaises
         if: inputs.quoi == 'anglais'
@@ -69,6 +70,7 @@ jobs:
         if: always() && inputs.quoi == 'anglais'
         run: |
           cd sortie/anglais
+          rm -f *.brut.mp3   # (un fichier pas encore accéléré : il sera refait)
           git add -A .
           if git diff --cached --quiet; then echo "Aucun nouveau fichier"; exit 0; fi
           git commit -qm "Voix anglaises : $(git diff --cached --name-only | wc -l) fichier(s)"
