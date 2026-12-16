@@ -22,7 +22,10 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   Lot 1 lancé le 16 décembre (accord du porteur du projet) ; la suite ce week-end. Mis de côté : le Chiromancien (pas traduit),
   les noms des bots, le journaliste (pas de voix en français non plus). **Lot 1 fait le 16 décembre** (686 répliques,
   sans erreur) : il a coûté environ 25 000 crédits, soit à peu près le texte seul (les indications de ton entre crochets ne
-  semblent pas comptées) ; il reste donc de la marge pour les lots 2 à 5 (environ 95 000 caractères de texte). Prochaine étape : choix des voix, essai de 10 répliques, puis enregistrement par lots (son accord à chaque
+  semblent pas comptées) ; il reste donc de la marge pour les lots 2 à 5 (environ 95 000 caractères de texte). **Lot 2 fait le 16 décembre** (651
+  répliques, avec les ajouts propres à l'anglais : « He's running on fumes! », « What a banger! » et la réponse d'Eleanor ;
+  « As the young people say » retiré, « ladies and… ladies » → « ladies and gentlemen ») ; 9 dialogues essayés (duo validé).
+  Restent les lots 3 à 5 (répliques rares : replays, statistiques, mémoire, dialogues). Prochaine étape : choix des voix, essai de 10 répliques, puis enregistrement par lots (son accord à chaque
   lot) avant mi-janvier. Les voix restent cachées dans la version officielle jusqu'à l'activation de l'anglais.
 - **ElevenLabs (16 décembre)** : renouvellement des crédits le **18 décembre** (date donnée par le porteur du projet). Les
   enregistrements en attente (répliques du replay, etc.) pourront se faire après ; lui demander avant un gros lot.
