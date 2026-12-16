@@ -14,7 +14,7 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   **relue et validée** ; annonces de l'arbitre traduites (les réclamations laissées de côté : pas mises en place). **Nouveaux noms et
   nouvelles voix en anglais** : la Monique anglaise avec un accent britannique, le Roland anglais dans le style des commentateurs
   NBA ; noms choisis : **Eleanor Pendleton** (Monique, voix ElevenLabs « Harriet », Voice ID `aAsWcN5jdLdiYG7Hq0YL`) et **Boomer Jackson** (Roland, voix
-  en cours de choix ; candidate : « Jacob L. »). Arbitre anglais : Voice ID `XFQFwy8OEb9lvFQIMZ5a`. Prochaine étape : choix des voix, essai de 10 répliques, puis enregistrement par lots (son accord à chaque
+  « Grant », Voice ID `QvlD90AkjGTCqc9685Rq`). Arbitre anglais : Voice ID `XFQFwy8OEb9lvFQIMZ5a`. Prochaine étape : choix des voix, essai de 10 répliques, puis enregistrement par lots (son accord à chaque
   lot) avant mi-janvier. Les voix restent cachées dans la version officielle jusqu'à l'activation de l'anglais.
 - **ElevenLabs (16 décembre)** : renouvellement des crédits le **18 décembre** (date donnée par le porteur du projet). Les
   enregistrements en attente (répliques du replay, etc.) pourront se faire après ; lui demander avant un gros lot.
