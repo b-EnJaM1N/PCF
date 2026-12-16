@@ -10,6 +10,11 @@ le porteur du projet jouent-ils entre eux dans la durée ?
 - **Challenge de Noël décalé au 20 décembre (14 décembre, décision du porteur du projet)** : l'appli n'est pas encore sur le
   Play Store ; il commence le 20 décembre au lieu du 15 et finit toujours le 6 janvier (étape SQL 98, appli, tests). Les notes
   de version déjà envoyées à Google parlent encore du 15 décembre (impossible à changer pendant l'examen).
+- **Commentaires en anglais (16 décembre, porteur du projet)** : traduction du 11 décembre (1 741 phrases, dossier envoyé en PDF)
+  **relue et validée** ; annonces de l'arbitre traduites (les réclamations laissées de côté : pas mises en place). **Nouveaux noms et
+  nouvelles voix en anglais** : la Monique anglaise avec un accent britannique, le Roland anglais dans le style des commentateurs
+  NBA ; noms à choisir. Prochaine étape : choix des voix, essai de 10 répliques, puis enregistrement par lots (son accord à chaque
+  lot) avant mi-janvier. Les voix restent cachées dans la version officielle jusqu'à l'activation de l'anglais.
 - **ElevenLabs (16 décembre)** : renouvellement des crédits le **18 décembre** (date donnée par le porteur du projet). Les
   enregistrements en attente (répliques du replay, etc.) pourront se faire après ; lui demander avant un gros lot.
 - **Visites (14 décembre)** : baisse depuis le 10 (≈ 24 visiteurs/jour fin novembre → 10 à 12, puis 3 le 14). Normal d'après le
