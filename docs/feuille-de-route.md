@@ -13,7 +13,7 @@ le porteur du projet jouent-ils entre eux dans la durée ?
 - **Commentaires en anglais (16 décembre, porteur du projet)** : traduction du 11 décembre (1 741 phrases, dossier envoyé en PDF)
   **relue et validée** ; annonces de l'arbitre traduites (les réclamations laissées de côté : pas mises en place). **Nouveaux noms et
   nouvelles voix en anglais** : la Monique anglaise avec un accent britannique, le Roland anglais dans le style des commentateurs
-  NBA ; noms à choisir. Prochaine étape : choix des voix, essai de 10 répliques, puis enregistrement par lots (son accord à chaque
+  NBA ; noms choisis : **Eleanor Pendleton** (Monique) et **Boomer Jackson** (Roland). Prochaine étape : choix des voix, essai de 10 répliques, puis enregistrement par lots (son accord à chaque
   lot) avant mi-janvier. Les voix restent cachées dans la version officielle jusqu'à l'activation de l'anglais.
 - **ElevenLabs (16 décembre)** : renouvellement des crédits le **18 décembre** (date donnée par le porteur du projet). Les
   enregistrements en attente (répliques du replay, etc.) pourront se faire après ; lui demander avant un gros lot.
