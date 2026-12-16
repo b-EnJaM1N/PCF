@@ -1,0 +1,104 @@
+{
+  "_explication": "Essai des voix anglaises (16 décembre, accord du porteur du projet) : Boomer Jackson (le Roland anglais, voix « Grant »), Eleanor Pendleton (la Monique anglaise, voix « Harriet ») et l'arbitre anglais. Textes tirés de la traduction validée. Robot « Voix », mode essai-anglais : fichiers à télécharger et branche essai-anglais, rien dans l'appli.",
+  "voice_id": "QvlD90AkjGTCqc9685Rq",
+  "modele": "eleven_v3",
+  "format": "mp3_44100_64",
+  "stability": 0,
+  "phrases": {
+    "en_boomer_01": {
+      "texte": "[excited] [shouting] Ladies and gentlemen, there are two of them, they only have their hands, but they're going to give everything!"
+    },
+    "en_boomer_02": {
+      "texte": "[excited] [shouting] It's a great day for sport, Eleanor! The tension is rising, and we haven't played a single move yet!"
+    },
+    "en_boomer_03": {
+      "texte": "[excited] [shouting] WHAT A SMASH!"
+    },
+    "en_boomer_04": {
+      "texte": "[excited] [shouting] The smash goes through! Unstoppable!"
+    },
+    "en_boomer_05": {
+      "texte": "[excited] [shouting] Watch out, he's on fire! Call the fire brigade!"
+    },
+    "en_boomer_06": {
+      "texte": "[excited] [shouting] He's rolling, he's rolling!"
+    },
+    "en_boomer_07": {
+      "texte": "[excited] [shouting] He was waiting for it! He was waiting for it!"
+    },
+    "en_boomer_08": {
+      "texte": "[excited] [shouting] He's cracking under the pressure!"
+    },
+    "en_boomer_09": {
+      "texte": "[excited] [shouting] He's done it!"
+    },
+    "en_boomer_10": {
+      "texte": "[tense] [low voice] A whole match… for a single sign."
+    },
+    "en_eleanor_01": {
+      "texte": "[deadpan] A smash. And an opponent in pieces.",
+      "voice_id": "aAsWcN5jdLdiYG7Hq0YL"
+    },
+    "en_eleanor_02": {
+      "texte": "[deadpan] Checkmate.",
+      "voice_id": "aAsWcN5jdLdiYG7Hq0YL"
+    },
+    "en_eleanor_03": {
+      "texte": "[deadpan] Well spotted, Sherlock.",
+      "voice_id": "aAsWcN5jdLdiYG7Hq0YL"
+    },
+    "en_eleanor_04": {
+      "texte": "[deadpan] Careful, it's heating up. I'm moving my chair back.",
+      "voice_id": "aAsWcN5jdLdiYG7Hq0YL"
+    },
+    "en_eleanor_05": {
+      "texte": "[deadpan] Two minds. One idea. Never the right one.",
+      "voice_id": "aAsWcN5jdLdiYG7Hq0YL"
+    },
+    "en_eleanor_06": {
+      "texte": "[deadpan] He'll need to watch this match again. Or forget it. I recommend forgetting.",
+      "voice_id": "aAsWcN5jdLdiYG7Hq0YL"
+    },
+    "en_eleanor_07": {
+      "texte": "[deadpan] A bad start. There's still time. Luckily.",
+      "voice_id": "aAsWcN5jdLdiYG7Hq0YL"
+    },
+    "en_eleanor_08": {
+      "texte": "[deadpan] He's found the weakness. He's pressing on it. Finally, someone serious.",
+      "voice_id": "aAsWcN5jdLdiYG7Hq0YL"
+    },
+    "en_eleanor_09": {
+      "texte": "[deadpan] This is when champions reveal themselves. And the others too.",
+      "voice_id": "aAsWcN5jdLdiYG7Hq0YL"
+    },
+    "en_eleanor_10": {
+      "texte": "[deadpan] Hasta la vista, baby.",
+      "voice_id": "aAsWcN5jdLdiYG7Hq0YL"
+    },
+    "en_arbitre_01": {
+      "texte": "Match point, Yellow.",
+      "voice_id": "XFQFwy8OEb9lvFQIMZ5a",
+      "stability": 1
+    },
+    "en_arbitre_02": {
+      "texte": "Game, set and match, Yellow.",
+      "voice_id": "XFQFwy8OEb9lvFQIMZ5a",
+      "stability": 1
+    },
+    "en_arbitre_03": {
+      "texte": "Quiet, please.",
+      "voice_id": "XFQFwy8OEb9lvFQIMZ5a",
+      "stability": 1
+    },
+    "en_arbitre_04": {
+      "texte": "Two sets to love.",
+      "voice_id": "XFQFwy8OEb9lvFQIMZ5a",
+      "stability": 1
+    },
+    "en_arbitre_05": {
+      "texte": "Time violation, warning, Yellow.",
+      "voice_id": "XFQFwy8OEb9lvFQIMZ5a",
+      "stability": 1
+    }
+  }
+}
