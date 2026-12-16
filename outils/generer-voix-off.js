@@ -3,10 +3,12 @@
 // Une phrase est un texte, ou { texte, stability, style, modele, voice_id } pour régler son ton (2 décembre : une stabilité plus basse et un
 // « style » plus haut donnent une voix plus énergique ; modele « eleven_v3 », plus expressif, accepte des indications de ton entre crochets, ex. [excited] ;
 // voice_id : une autre voix que celle de la voix off, ex. celle de Monique pour une réplique propre à une vidéo, 7 décembre).
-// Usage : ELEVENLABS_API_KEY=… node outils/generer-voix-off.js [--ids vo_01_appli,vo_03_amis]
+// Usage : ELEVENLABS_API_KEY=… node outils/generer-voix-off.js [--ids vo_01_appli,vo_03_amis] [--config essai-anglais.json]
+// (--config : un autre fichier de phrases du dossier outils/, ex. l'essai des voix anglaises du 16 décembre)
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
-const config = JSON.parse(readFileSync(new URL("voix-off.json", import.meta.url), "utf8"));
+const j = process.argv.indexOf("--config");
+const config = JSON.parse(readFileSync(new URL(j < 0 ? "voix-off.json" : process.argv[j + 1], import.meta.url), "utf8"));
 const dossier = new URL("../sortie/voix-off/", import.meta.url);
 
 async function principal() {

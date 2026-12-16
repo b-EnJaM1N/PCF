@@ -10,6 +10,28 @@ le porteur du projet jouent-ils entre eux dans la durée ?
 - **Challenge de Noël décalé au 20 décembre (14 décembre, décision du porteur du projet)** : l'appli n'est pas encore sur le
   Play Store ; il commence le 20 décembre au lieu du 15 et finit toujours le 6 janvier (étape SQL 98, appli, tests). Les notes
   de version déjà envoyées à Google parlent encore du 15 décembre (impossible à changer pendant l'examen).
+- **Commentaires en anglais (16 décembre, porteur du projet)** : traduction du 11 décembre (1 741 phrases, dossier envoyé en PDF)
+  **relue et validée** ; annonces de l'arbitre traduites (les réclamations laissées de côté : pas mises en place). **Nouveaux noms et
+  nouvelles voix en anglais** : la Monique anglaise avec un accent britannique, le Roland anglais dans le style des commentateurs
+  NBA ; noms choisis : **Eleanor Pendleton** (Monique, voix ElevenLabs « Harriet », Voice ID `aAsWcN5jdLdiYG7Hq0YL`) et **Boomer Jackson** (Roland, voix
+  « Grant », Voice ID `QvlD90AkjGTCqc9685Rq`). Arbitre anglais : Voice ID `XFQFwy8OEb9lvFQIMZ5a`. Essai du 16 décembre écouté : Eleanor et l'arbitre **accélérés de 22 %** (choix du
+  porteur du projet, fait après coup sur le fichier, sans crédits).
+  **Enregistrement (16 décembre)** : 2 662 répliques dans `outils/voix-anglaises.json` (indications de ton raccourcies, « Madam »
+  → « Eleanor », féminins tirés du masculin, ceux identiques au masculin ignorés), en 5 lots d'environ 40 000 crédits, les plus
+  fréquentes d'abord ; robot « Voix », mode **anglais** (ids : le numéro du lot), fichiers sur la branche **voix-anglaises**.
+  Lot 1 lancé le 16 décembre (accord du porteur du projet) ; la suite ce week-end. Mis de côté : le Chiromancien (pas traduit),
+  les noms des bots, le journaliste (pas de voix en français non plus). **Lot 1 fait le 16 décembre** (686 répliques,
+  sans erreur) : il a coûté environ 25 000 crédits, soit à peu près le texte seul (les indications de ton entre crochets ne
+  semblent pas comptées) ; il reste donc de la marge pour les lots 2 à 5 (environ 95 000 caractères de texte). **Lot 2 fait le 16 décembre** (651
+  répliques, avec les ajouts propres à l'anglais : « He's running on fumes! », « What a banger! » et la réponse d'Eleanor ;
+  « As the young people say » retiré, « ladies and… ladies » → « ladies and gentlemen ») ; 9 dialogues essayés (duo validé).
+  Restent les lots 3 à 5 (répliques rares : replays, statistiques, mémoire, dialogues). Prochaine étape : choix des voix, essai de 10 répliques, puis enregistrement par lots (son accord à chaque
+  lot) avant mi-janvier. Les voix restent cachées dans la version officielle jusqu'à l'activation de l'anglais.
+- **ElevenLabs (16 décembre)** : renouvellement des crédits le **18 décembre** (date donnée par le porteur du projet). Les
+  enregistrements en attente (répliques du replay, etc.) pourront se faire après ; lui demander avant un gros lot.
+- **Visites (14 décembre)** : baisse depuis le 10 (≈ 24 visiteurs/jour fin novembre → 10 à 12, puis 3 le 14). Normal d'après le
+  porteur du projet : les testeurs ne joueront plus, sauf un ou deux ; **on sera environ 3 joueurs jusqu'à la sortie** sur le Play
+  Store. Ne pas s'en alarmer : le vrai test sera la sortie (Challenge du 20 décembre, vidéo).
 - **Panne du 14 décembre (signalée par le porteur du projet et un testeur)** : l'appli s'ouvrait sans mise en page ni logo.
   Cause : la publication de GitHub Pages du 13 décembre au soir (déclenchée par une mise en ligne de la version de test) a
   servi **une quarantaine de fichiers vides** sur handslam.fr (`js/app.js`, `sw.js`, `audio/index.json`, une trentaine de
@@ -936,6 +958,14 @@ Les réflexions chiffrées (coûts, prix, revenus, statut) sont gardées par le 
 - **Lancement** : signalement des joueurs et réveil quotidien de Supabase (étape 10) ; notifications (étape 11).
 
 ## Idées notées en chemin
+- **Motif personnel sur le gant** (15 décembre, idée du porteur du projet, *pas codée : nouvelle fonctionnalité, à revoir après la
+  sortie*) : le joueur choisit une photo de son téléphone, recadrée et réduite, posée comme motif sur son gant (comme les motifs
+  actuels ; image stockée dans Supabase). **Contrôle des images indispensable** : filtre automatique (service d'analyse d'images :
+  nudité, violence, symboles haineux) **plus validation à la main** par le porteur du projet (l'image n'est visible que par son
+  propriétaire tant qu'elle n'est pas acceptée). Points à peser : règles Google Play sur le contenu des utilisateurs dès que les
+  autres le voient (bouton « signaler », blocage, retrait rapide, questionnaire de la fiche à mettre à jour) ; droits (logos,
+  personnages, visages d'autrui : règle dans les conditions d'utilisation). Version plus simple possible : motif visible par le
+  joueur seul (presque sans risque, mais moins d'intérêt).
 - **Entrée en scène « moonwalk »** (7 décembre, idée du porteur du projet, *pas encore codée : nouvelle fonctionnalité*) : le gant
   du joueur, retourné, fait le moonwalk sur deux doigts avant le match (animation déjà dessinée pour le Short « trop la
   confiance », avec le vrai dessin des gants de `avatar.js` ; brouillon dans le dossier de travail de la session, à refaire).

@@ -9,9 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       quoi:
-        description: "Voix : essai (10 répliques, refaites), tout (ce qui manque), tout-refaire (les rôles choisis, en entier) ou liste (les répliques de outils/a-refaire.txt). Bruitages du court : sons-essai (3 sons), sons (tous) ou sons-candidats (à écouter avant de choisir). Vidéos : voix-off (outils/voix-off.json, rien dans l'appli : fichier à télécharger et branche voix-off) ; voix-off-recuperer (ids : le numéro d'un passage précédent, sans repayer)."
+        description: "Voix : essai (10 répliques, refaites), tout (ce qui manque), tout-refaire (les rôles choisis, en entier) ou liste (les répliques de outils/a-refaire.txt). Bruitages du court : sons-essai (3 sons), sons (tous) ou sons-candidats (à écouter avant de choisir). Vidéos : voix-off (outils/voix-off.json, rien dans l'appli : fichier à télécharger et branche voix-off) ; voix-off-recuperer (ids : le numéro d'un passage précédent, sans repayer). essai-anglais : les voix anglaises (outils/essai-anglais.json), comme la voix off (branche essai-anglais). anglais : les commentaires en anglais (outils/voix-anglaises.json ; ids : le numéro du lot, ou des noms de répliques), rangés sur la branche voix-anglaises, rien dans l'appli."
         type: choice
-        options: [essai, tout, tout-refaire, liste, sons-essai, sons, sons-candidats, voix-off, voix-off-recuperer]
+        options: [essai, tout, tout-refaire, liste, sons-essai, sons, sons-candidats, voix-off, voix-off-recuperer, essai-anglais, anglais]
         default: essai
       roles:
         description: "Les voix à générer (séparées par des virgules)"
@@ -46,8 +46,38 @@ jobs:
           run-id: ${{ inputs.ids }}
           github-token: ${{ github.token }}
 
+      # Les commentaires en anglais : la branche voix-anglaises (à part, rien dans l'appli), reprise à chaque lot.
+      - name: Préparer la branche voix-anglaises
+        if: inputs.quoi == 'anglais'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q origin voix-anglaises:voix-anglaises; then git worktree add -q sortie/anglais voix-anglaises
+          else git worktree add -q --orphan -b voix-anglaises sortie/anglais; fi
+          ls sortie/anglais | grep -c mp3 || true
+          sudo apt-get install -y -qq ffmpeg > /dev/null   # pour accélérer Eleanor et l'arbitre
+
+      - name: Générer les voix anglaises
+        if: inputs.quoi == 'anglais'
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          IDS: ${{ inputs.ids }}
+        run: |
+          if echo "$IDS" | grep -qE '^[0-9]+$'; then node outils/generer-voix-anglaises.js --lot "$IDS" --dossier sortie/anglais
+          else node outils/generer-voix-anglaises.js --ids "$IDS" --dossier sortie/anglais; fi
+
+      - name: Ranger les voix anglaises
+        if: always() && inputs.quoi == 'anglais'
+        run: |
+          cd sortie/anglais
+          rm -f *.brut.mp3   # (un fichier pas encore accéléré : il sera refait)
+          git add -A .
+          if git diff --cached --quiet; then echo "Aucun nouveau fichier"; exit 0; fi
+          git commit -qm "Voix anglaises : $(git diff --cached --name-only | wc -l) fichier(s)"
+          git push origin HEAD:refs/heads/voix-anglaises
+
       - name: Générer les voix
-        if: inputs.quoi != 'voix-off-recuperer'
+        if: inputs.quoi != 'voix-off-recuperer' && inputs.quoi != 'anglais'
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           QUOI: ${{ inputs.quoi }}
@@ -56,7 +86,8 @@ jobs:
         run: |
           # Essai du 2 novembre : les surnoms et les présentations, dits par Roland (rôle « speaker », voir outils/voix.json).
           ESSAI="speaker_presente_jaune_01,speaker_presente_rouge_01,speaker_surnom_la_quiche_01,speaker_surnom_du_pmu_01,speaker_surnom_le_menhir_01,speaker_surnom_de_beton_01,speaker_surnom_l_ouragan_01,speaker_surnom_de_l_apero_01,speaker_bot_tictac_01,speaker_finale_01"
-          if [ "$QUOI" = "voix-off" ] && [ -n "$IDS" ]; then node outils/generer-voix-off.js --ids "$IDS"
+          if [ "$QUOI" = "essai-anglais" ]; then node outils/generer-voix-off.js --config essai-anglais.json
+          elif [ "$QUOI" = "voix-off" ] && [ -n "$IDS" ]; then node outils/generer-voix-off.js --ids "$IDS"
           elif [ "$QUOI" = "voix-off" ]; then node outils/generer-voix-off.js
           elif [ "$QUOI" = "sons-candidats" ] && [ -n "$IDS" ]; then node outils/generer-sons.js --candidats --ids "$IDS"
           elif [ "$QUOI" = "sons-candidats" ]; then node outils/generer-sons.js --candidats
@@ -73,14 +104,14 @@ jobs:
       # La voix off des vidéos : un fichier à télécharger (onglet Actions, en bas du résumé) et une branche à part, « voix-off »,
       # qui ne contient que ces fichiers ; rien dans l'appli. (Une branche poussée par le robot ne relance pas la mise en ligne.)
       - name: Mettre la voix off à télécharger
-        if: always() && inputs.quoi == 'voix-off'
+        if: always() && (inputs.quoi == 'voix-off' || inputs.quoi == 'essai-anglais')
         uses: actions/upload-artifact@v4
         with:
-          name: voix-off
+          name: ${{ inputs.quoi }}
           path: sortie/voix-off/
 
       - name: Ranger la voix off sur la branche voix-off
-        if: always() && startsWith(inputs.quoi, 'voix-off')
+        if: always() && (startsWith(inputs.quoi, 'voix-off') || inputs.quoi == 'essai-anglais')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -88,10 +119,10 @@ jobs:
           git checkout -q --orphan voix-off-tmp && git rm -rqf . && git clean -fdxq
           cp /tmp/vo/*.mp3 . && git add *.mp3
           git commit -qm "Voix off : $(ls *.mp3 | wc -l) fichier(s)"
-          git push -f origin HEAD:refs/heads/voix-off
+          git push -f origin HEAD:refs/heads/${{ inputs.quoi == 'essai-anglais' && 'essai-anglais' || 'voix-off' }}
 
       - name: Enregistrer les fichiers
-        if: always() && !startsWith(inputs.quoi, 'voix-off')
+        if: always() && !startsWith(inputs.quoi, 'voix-off') && inputs.quoi != 'essai-anglais' && inputs.quoi != 'anglais'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
