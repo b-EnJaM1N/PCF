@@ -10,6 +10,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
 - **Challenge de Noël décalé au 20 décembre (14 décembre, décision du porteur du projet)** : l'appli n'est pas encore sur le
   Play Store ; il commence le 20 décembre au lieu du 15 et finit toujours le 6 janvier (étape SQL 98, appli, tests). Les notes
   de version déjà envoyées à Google parlent encore du 15 décembre (impossible à changer pendant l'examen).
+- **ElevenLabs (16 décembre)** : renouvellement des crédits le **18 décembre** (date donnée par le porteur du projet). Les
+  enregistrements en attente (répliques du replay, etc.) pourront se faire après ; lui demander avant un gros lot.
 - **Visites (14 décembre)** : baisse depuis le 10 (≈ 24 visiteurs/jour fin novembre → 10 à 12, puis 3 le 14). Normal d'après le
   porteur du projet : les testeurs ne joueront plus, sauf un ou deux ; **on sera environ 3 joueurs jusqu'à la sortie** sur le Play
   Store. Ne pas s'en alarmer : le vrai test sera la sortie (Challenge du 20 décembre, vidéo).
