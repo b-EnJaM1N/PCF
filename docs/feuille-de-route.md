@@ -25,7 +25,9 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   semblent pas comptées) ; il reste donc de la marge pour les lots 2 à 5 (environ 95 000 caractères de texte). **Lot 2 fait le 16 décembre** (651
   répliques, avec les ajouts propres à l'anglais : « He's running on fumes! », « What a banger! » et la réponse d'Eleanor ;
   « As the young people say » retiré, « ladies and… ladies » → « ladies and gentlemen ») ; 9 dialogues essayés (duo validé).
-  Restent les lots 3 à 5 (répliques rares : replays, statistiques, mémoire, dialogues). Prochaine étape : choix des voix, essai de 10 répliques, puis enregistrement par lots (son accord à chaque
+  **Lots 3 à 5 faits le 18 décembre** (crédits renouvelés, accord du porteur du projet) : **toutes les répliques anglaises
+  sont enregistrées** (2 667 fichiers sur la branche voix-anglaises, environ 65 000 crédits pour les lots 3 à 5). Reste à faire,
+  après la sortie : le système de langue dans l'appli pour les brancher ; le Chiromancien et les noms des bots en anglais. Prochaine étape : choix des voix, essai de 10 répliques, puis enregistrement par lots (son accord à chaque
   lot) avant mi-janvier. Les voix restent cachées dans la version officielle jusqu'à l'activation de l'anglais.
 - **ElevenLabs (16 décembre)** : renouvellement des crédits le **18 décembre** (date donnée par le porteur du projet). Les
   enregistrements en attente (répliques du replay, etc.) pourront se faire après ; lui demander avant un gros lot.
