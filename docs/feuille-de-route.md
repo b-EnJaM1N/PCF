@@ -12,6 +12,9 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   déjà prises) : vérifier avec quelqu'un qui n'est pas testeur ; ajouter les pays francophones d'Afrique et Haïti ; Challenge de
   Noël le 20 décembre ; publier les vidéos (lien YouTube dans la fiche) ; corriger la date du Challenge (15 → 20) dans les notes de
   version à la prochaine mise à jour ; puis l'anglais (voix déjà enregistrées).
+  **Bande-annonce sur YouTube (18 décembre)** : version longue sur l'hymne avec les vers d'Invictus (« … maître de ma main,
+  capitaine de mon âme »), validée par le porteur du projet et mise en ligne en Short public :
+  https://www.youtube.com/watch?v=lBSkkvpaXKA (à mettre dans la fiche Play Store, sous cette forme « watch?v= »).
 - **Challenge de Noël décalé au 20 décembre (14 décembre, décision du porteur du projet)** : l'appli n'est pas encore sur le
   Play Store ; il commence le 20 décembre au lieu du 15 et finit toujours le 6 janvier (étape SQL 98, appli, tests). Les notes
   de version déjà envoyées à Google parlent encore du 15 décembre (impossible à changer pendant l'examen).
