@@ -15,6 +15,11 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   **Bande-annonce sur YouTube (18 décembre)** : version longue sur l'hymne avec les vers d'Invictus (« … maître de ma main,
   capitaine de mon âme »), validée par le porteur du projet et mise en ligne en Short public :
   https://www.youtube.com/watch?v=lBSkkvpaXKA (à mettre dans la fiche Play Store, sous cette forme « watch?v= »).
+  **Écran de fin de toutes les vidéos désormais (18 décembre, demande du porteur du projet)** : « REJOINS LE CLUB ! » puis
+  « Télécharge HandSlam » et « Gratuit sur le Play Store » (au lieu de « Le chifoumi devient un sport »). Vidéo du Challenge de
+  Noël en montage (programmée le 19 décembre en fin de journée) : musique épique de Noël sans paroles faite par lui avec Suno,
+  puis essai avec la voix off. Vidéo de présentation corrigée (flash à 18 s retiré, « et match » de l'arbitre complet) à
+  reposter à la place de la première (qui disait « bientôt disponible »).
 - **Challenge de Noël décalé au 20 décembre (14 décembre, décision du porteur du projet)** : l'appli n'est pas encore sur le
   Play Store ; il commence le 20 décembre au lieu du 15 et finit toujours le 6 janvier (étape SQL 98, appli, tests). Les notes
   de version déjà envoyées à Google parlent encore du 15 décembre (impossible à changer pendant l'examen).
