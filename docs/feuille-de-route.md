@@ -20,6 +20,10 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   Noël en montage (programmée le 19 décembre en fin de journée) : musique épique de Noël sans paroles faite par lui avec Suno,
   puis essai avec la voix off. Vidéo de présentation corrigée (flash à 18 s retiré, « et match » de l'arbitre complet) à
   reposter à la place de la première (qui disait « bientôt disponible »).
+  **Présentation publiée sur TikTok le 18 décembre** (compte « HandSlam » créé le jour même ; 130 vues en 10 minutes ; épingler
+  son propre commentaire n'est pas proposé). **Anglais : on commence le 21 décembre** (décision du porteur du projet, 18 décembre),
+  par étapes passées par la version de test : 1. textes de l'appli et langue choisie selon le téléphone ; 2. branchement des
+  commentaires et des voix anglaises (branche voix-anglaises) ; 3. fiche Play Store en anglais. Mise en ligne visée début janvier.
 - **Challenge de Noël décalé au 20 décembre (14 décembre, décision du porteur du projet)** : l'appli n'est pas encore sur le
   Play Store ; il commence le 20 décembre au lieu du 15 et finit toujours le 6 janvier (étape SQL 98, appli, tests). Les notes
   de version déjà envoyées à Google parlent encore du 15 décembre (impossible à changer pendant l'examen).
