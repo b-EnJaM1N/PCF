@@ -7,6 +7,11 @@ l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie
 le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (14 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **🎉 HandSlam est sorti sur le Play Store (18 décembre)** : version de production acceptée par Google (envoyée le 11 décembre,
+  7 jours d'examen) ; « HandSlam : temple du chifoumi » apparaît dans la recherche « handslam ». À faire maintenant (décisions
+  déjà prises) : vérifier avec quelqu'un qui n'est pas testeur ; ajouter les pays francophones d'Afrique et Haïti ; Challenge de
+  Noël le 20 décembre ; publier les vidéos (lien YouTube dans la fiche) ; corriger la date du Challenge (15 → 20) dans les notes de
+  version à la prochaine mise à jour ; puis l'anglais (voix déjà enregistrées).
 - **Challenge de Noël décalé au 20 décembre (14 décembre, décision du porteur du projet)** : l'appli n'est pas encore sur le
   Play Store ; il commence le 20 décembre au lieu du 15 et finit toujours le 6 janvier (étape SQL 98, appli, tests). Les notes
   de version déjà envoyées à Google parlent encore du 15 décembre (impossible à changer pendant l'examen).
