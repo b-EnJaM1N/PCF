@@ -258,6 +258,21 @@
       "texte": "Installe HandSlam… et rejoins le club !",
       "stability": 0.35,
       "style": 0.5
+    },
+    "vo_24a_challenge": {
+      "texte": "Le Challenge de Noël commence le vingt décembre !",
+      "stability": 0.35,
+      "style": 0.5
+    },
+    "vo_24b_bague": {
+      "texte": "Une seule bague. Un seul Champion.",
+      "stability": 0.35,
+      "style": 0.5
+    },
+    "vo_24c_fin": {
+      "texte": "Rejoins le club ! Télécharge HandSlam sur le Play Store.",
+      "stability": 0.35,
+      "style": 0.5
     }
   }
 }
