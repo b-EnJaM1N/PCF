@@ -31,6 +31,11 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   **Challenge de Noël : seule la case du jour compte (20 décembre, décision du porteur du projet)** : les rattrapages de l'Avent
   ne rapportent plus de points (ni case, ni jour joué), sinon celui qui arrive tard rattrape tout d'un coup. Étape SQL 99 et texte
   du barème dans l'appli.
+  **Notifications dans l'appli Android : priorité (20 décembre, décision du porteur du projet)** : sans elles, les joueurs ne se
+  trouvent pas pour les défis. On garde l'appli WebView (pas de retour à PWABuilder) et on ajoute les notifications Android de
+  Google (Firebase, gratuit) : projet Firebase créé par le porteur du projet, clé d'envoi seulement dans les réglages de Supabase
+  (jamais dans le dépôt), appli Android et fonction « Notifier » adaptées, puis nouvelle version sur le Play Store. Commencé le
+  20 décembre, en parallèle de l'anglais. Match du jour gardé avec le compte (fusion #512, même jour).
   **Fiche Play Store (18 décembre, accord du porteur du projet)** : nouvelle description courte avec « pierre-feuille-ciseaux » et
   « Hand Slam » en deux mots dans la description complète (`docs/play-store/fiche.md`), à envoyer avec la vidéo et les pays.
 - **Challenge de Noël décalé au 20 décembre (14 décembre, décision du porteur du projet)** : l'appli n'est pas encore sur le
