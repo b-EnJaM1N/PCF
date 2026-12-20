@@ -36,6 +36,14 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   Google (Firebase, gratuit) : projet Firebase créé par le porteur du projet, clé d'envoi seulement dans les réglages de Supabase
   (jamais dans le dépôt), appli Android et fonction « Notifier » adaptées, puis nouvelle version sur le Play Store. Commencé le
   20 décembre, en parallèle de l'anglais. Match du jour gardé avec le compte (fusion #512, même jour).
+  **Plan des notifications Android (pour la session suivante)** : 1. le porteur du projet crée le projet Firebase « HandSlam »
+  (gratuit, plan Spark, sans Google Analytics ; prévu le soir du 20 décembre) ; 2. il y déclare l'appli Android (paquets
+  `fr.handslam.app` et `fr.handslam.app.essai`) et envoie le fichier `google-services.json` dans la conversation ; 3. Claude
+  ajoute Firebase Cloud Messaging à `android/` (permission de notification sur Android 13+, jeton envoyé au serveur par le pont
+  `HandSlamAndroid`) ; 4. étape SQL : les jetons Android à côté de `abonnements_push` (étape 11) ; 5. la fonction « Notifier »
+  envoie aussi par FCM (API HTTP v1), avec la clé du compte de service Firebase rangée dans les secrets de Supabase par le porteur
+  du projet (jamais dans le dépôt ni dans la conversation) ; 6. essai avec l'appli « HandSlam essai » (.apk), puis nouvelle
+  version sur le Play Store.
   **Fiche Play Store (18 décembre, accord du porteur du projet)** : nouvelle description courte avec « pierre-feuille-ciseaux » et
   « Hand Slam » en deux mots dans la description complète (`docs/play-store/fiche.md`), à envoyer avec la vidéo et les pays.
 - **Challenge de Noël décalé au 20 décembre (14 décembre, décision du porteur du projet)** : l'appli n'est pas encore sur le
