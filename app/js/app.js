@@ -2625,10 +2625,13 @@ function majDecouverte() {
 }
 // ---------------------------------------------------------------- le match du jour
 // Chaque jour, le même adversaire (et le même tirage) pour tout le monde, un seul essai, un résultat à partager.
-const resultatsDuJour = () => lire("matchsDuJour") || {};
+// (20 décembre, remarque du porteur du projet : un autre compte sur le même téléphone trouvait le match du jour déjà joué)
+// Les résultats sont gardés dans la fiche, donc avec le compte (avant, sur le téléphone seulement : on les reprend une fois).
+if (!P.matchsDuJour && lire("matchsDuJour")) { P.matchsDuJour = lire("matchsDuJour"); sauverLocal(); ecrire("matchsDuJour", null); }
+const resultatsDuJour = () => P.matchsDuJour || {};
 function noterMatchDuJour(r) {
   const { jour, numero, bot } = S.matchJour;
-  ecrire("matchsDuJour", garder(resultatsDuJour(), jour, { numero, bot, ...r }));
+  P.matchsDuJour = garder(resultatsDuJour(), jour, { numero, bot, ...r }); sauverP();
   // (Challenge de Noël) le résultat part au serveur : gagné +3, perdu +1 (un abandon ne compte pas)
   if (!r.abandon && challengeOuvert(jour) && compteUI.session()?.user) noterMdjChallenge(!!r.gagne).catch(() => {});
   renderMatchDuJour();
@@ -3464,7 +3467,7 @@ compteUI = installerCompte({
     if (assurerSurnom()) sauverP();
     if (vueCourante === "viewCarriere") renderCarriere();
     $("inPseudo").value = P.pseudo; $("inFlag").value = P.drapeau; majPseudo();
-    renderFiche(); rafraichirAvatars(); afficherBilan();
+    renderFiche(); rafraichirAvatars(); afficherBilan(); renderMatchDuJour();
   },
 });
 
