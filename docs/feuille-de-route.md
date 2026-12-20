@@ -6,7 +6,33 @@ Appli : https://handslam.fr/ · version de test : https://handslam.fr/preview/ �
 l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie inconnue restante : des groupes qui ne connaissent pas
 le porteur du projet jouent-ils entre eux dans la durée ?
 
-**Où on en est (14 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+**Où on en est (20 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **🎉 HandSlam est sorti sur le Play Store (18 décembre)** : version de production acceptée par Google (envoyée le 11 décembre,
+  7 jours d'examen) ; « HandSlam : temple du chifoumi » apparaît dans la recherche « handslam ». À faire maintenant (décisions
+  déjà prises) : vérifier avec quelqu'un qui n'est pas testeur ; ajouter les pays francophones d'Afrique et Haïti ; Challenge de
+  Noël le 20 décembre ; publier les vidéos (lien YouTube dans la fiche) ; corriger la date du Challenge (15 → 20) dans les notes de
+  version à la prochaine mise à jour ; puis l'anglais (voix déjà enregistrées).
+  **Bande-annonce sur YouTube (18 décembre)** : version longue sur l'hymne avec les vers d'Invictus (« … maître de ma main,
+  capitaine de mon âme »), validée par le porteur du projet et mise en ligne en Short public :
+  https://www.youtube.com/watch?v=lBSkkvpaXKA (à mettre dans la fiche Play Store, sous cette forme « watch?v= »).
+  **Écran de fin de toutes les vidéos désormais (18 décembre, demande du porteur du projet)** : « REJOINS LE CLUB ! » puis
+  « Télécharge HandSlam » et « Gratuit sur le Play Store » (au lieu de « Le chifoumi devient un sport »). Vidéo du Challenge de
+  Noël en montage (programmée le 19 décembre en fin de journée) : musique épique de Noël sans paroles faite par lui avec Suno,
+  puis essai avec la voix off. Vidéo de présentation corrigée (flash à 18 s retiré, « et match » de l'arbitre complet) à
+  reposter à la place de la première (qui disait « bientôt disponible »).
+  **Présentation publiée sur TikTok le 18 décembre** (compte « HandSlam » créé le jour même ; 130 vues en 10 minutes ; épingler
+  son propre commentaire n'est pas proposé). **Anglais : on commence le 21 décembre** (décision du porteur du projet, 18 décembre),
+  par étapes passées par la version de test : 1. textes de l'appli et langue choisie selon le téléphone ; 2. branchement des
+  commentaires et des voix anglaises (branche voix-anglaises) ; 3. fiche Play Store en anglais. Mise en ligne visée début janvier.
+  **Pays ajoutés le 18 décembre (envoyés à l'examen de Google)** : Burkina Faso, Bénin, Cameroun, Congo-Brazzaville, Côte d'Ivoire,
+  Djibouti, Gabon, Gambie, Guinée, Haïti, Mali, Maroc, Niger, Rwanda, Seychelles, Sénégal, Togo (23 pays en tout ; 27 installations
+  ce jour-là). Pas encore ajoutés (à chercher avec l'ajout de la vidéo dans la fiche) : RD Congo, Tchad, Centrafrique, Algérie,
+  Tunisie, Madagascar, Maurice, Comores, Burundi.
+  **Challenge de Noël : seule la case du jour compte (20 décembre, décision du porteur du projet)** : les rattrapages de l'Avent
+  ne rapportent plus de points (ni case, ni jour joué), sinon celui qui arrive tard rattrape tout d'un coup. Étape SQL 99 et texte
+  du barème dans l'appli.
+  **Fiche Play Store (18 décembre, accord du porteur du projet)** : nouvelle description courte avec « pierre-feuille-ciseaux » et
+  « Hand Slam » en deux mots dans la description complète (`docs/play-store/fiche.md`), à envoyer avec la vidéo et les pays.
 - **Challenge de Noël décalé au 20 décembre (14 décembre, décision du porteur du projet)** : l'appli n'est pas encore sur le
   Play Store ; il commence le 20 décembre au lieu du 15 et finit toujours le 6 janvier (étape SQL 98, appli, tests). Les notes
   de version déjà envoyées à Google parlent encore du 15 décembre (impossible à changer pendant l'examen).
@@ -25,7 +51,9 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   semblent pas comptées) ; il reste donc de la marge pour les lots 2 à 5 (environ 95 000 caractères de texte). **Lot 2 fait le 16 décembre** (651
   répliques, avec les ajouts propres à l'anglais : « He's running on fumes! », « What a banger! » et la réponse d'Eleanor ;
   « As the young people say » retiré, « ladies and… ladies » → « ladies and gentlemen ») ; 9 dialogues essayés (duo validé).
-  Restent les lots 3 à 5 (répliques rares : replays, statistiques, mémoire, dialogues). Prochaine étape : choix des voix, essai de 10 répliques, puis enregistrement par lots (son accord à chaque
+  **Lots 3 à 5 faits le 18 décembre** (crédits renouvelés, accord du porteur du projet) : **toutes les répliques anglaises
+  sont enregistrées** (2 667 fichiers sur la branche voix-anglaises, environ 65 000 crédits pour les lots 3 à 5). Reste à faire,
+  après la sortie : le système de langue dans l'appli pour les brancher ; le Chiromancien et les noms des bots en anglais. Prochaine étape : choix des voix, essai de 10 répliques, puis enregistrement par lots (son accord à chaque
   lot) avant mi-janvier. Les voix restent cachées dans la version officielle jusqu'à l'activation de l'anglais.
 - **ElevenLabs (16 décembre)** : renouvellement des crédits le **18 décembre** (date donnée par le porteur du projet). Les
   enregistrements en attente (répliques du replay, etc.) pourront se faire après ; lui demander avant un gros lot.

@@ -543,6 +543,13 @@ en ligne compte toujours les siens.
    accepte le défi, gardé jusqu'à une heure après l'heure prévue (pas de forfait : ensuite, annulé sans vainqueur).
 2. **Mettre à jour la fonction « Notifier »** (même manipulation) : une notification de défi programmé ouvre « Défis »
 
+## 1 nonagies novem. Challenge de Noël : seule la case du jour compte (étape 99)
+
+1. Même manipulation que d'habitude avec [`etape-99-challenge-case-du-jour.sql`](etape-99-challenge-case-du-jour.sql), **après**
+   l'étape 98 (version brute : https://raw.githubusercontent.com/b-EnJaM1N/PCF/main/supabase/etape-99-challenge-case-du-jour.sql).
+   Dans le Challenge de Noël, une case de l'Avent ne rapporte des points que si c'est la case du jour, ouverte le jour même ;
+   les rattrapages ne comptent plus (20 décembre, demande du porteur du projet).
+
 ## 1 nonagies octo. Le Challenge de Noël commence le 20 décembre (étape 98)
 
 1. Même manipulation que d'habitude avec [`etape-98-challenge-20-decembre.sql`](etape-98-challenge-20-decembre.sql), **après**

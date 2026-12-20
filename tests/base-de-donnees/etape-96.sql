@@ -58,6 +58,8 @@ reset role;
 insert into avent (joueur, annee, num, via, jour) values (pg_temp.j(1), 2026, 20, 'jour', '2026-12-20');
 -- une case ouverte le 19 ne compte pas
 insert into avent (joueur, annee, num, via, jour) values (pg_temp.j(1), 2026, 19, 'jour', '2026-12-19');
+-- un rattrapage pendant le challenge ne compte pas non plus (étape 99), ni pour le jour joué du 21
+insert into avent (joueur, annee, num, via, jour) values (pg_temp.j(1), 2026, 5, 'rattrapage', '2026-12-21');
 select pg_temp.duel(1, 2, 1, 1200, 1300, '2026-12-20 10:00');   -- J1 bat un meilleur : +15 ; J2 −5
 select pg_temp.duel(1, 2, 1, 1215, 1285, '2026-12-20 10:30');   -- même adversaire le même jour : ne compte pas
 select pg_temp.duel(1, 3, 3, 1215, 1100, '2026-12-20 11:00');   -- J1 perd : −5 ; J3 bat un meilleur : +15
