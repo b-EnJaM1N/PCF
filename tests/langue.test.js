@@ -243,3 +243,15 @@ test("La Une en anglais : la phrase du match revient, seulement parmi les répli
   const lignes = [{ role: "commentateur", texte: "Balle de match !" }, { role: "commentateur", texte: "Match point!", en: true }];
   assert.equal(citationDuMatch(lignes.filter(l => l.en)).texte, "Match point!");
 });
+
+test("« Magnifique ciseau retourné » (bicycle kick) : seulement en français (21 décembre)", async () => {
+  const fs = await import("node:fs");
+  const script = fs.readFileSync(new URL("../app/js/voix/script.js", import.meta.url), "utf8");
+  const rep = fs.readFileSync(new URL("../app/js/voix/repliques.js", import.meta.url), "utf8");
+  assert.ok(script.includes("if (e.fr && enAnglais) return null;"));
+  assert.ok(/Magnifique ciseau retourné !",[^\n]*fr: true/.test(rep));
+  const { CATALOGUE } = await import("../app/js/voix/script.js");
+  assert.equal(CATALOGUE.get("commentateur_beau_coup_07")?.texte, "Magnifique ciseau retourné !", "toujours là en français");
+  assert.equal(EN["✋ La main"], "✋ Hand");
+  assert.equal(EN["🖼️ Le fond"], "🖼️ Background");
+});

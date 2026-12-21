@@ -103,6 +103,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   (`VITESSES_EN`) : Boomer 1,2, Eleanor 1,15 (déjà +22 % dans le fichier), arbitre 1, speaker 1,1 ; mesuré sur 220 répliques :
   l'anglais à 1× dure 1,2 fois le français joué. À régler à l'écoute avec le testeur. La « phrase du match » de La Une reste
   coupée en anglais (à rebrancher).
+  Vestiaire en anglais (21 décembre, porteur du projet) : « ✋ Hand » et « 🖼️ Background » (sans « The »). « Magnifique ciseau
+  retourné ! » (« bicycle kick ») retirée en anglais seulement (`fr: true` dans repliques.js).
   La Une en anglais (21 décembre, demande du porteur du projet) : la phrase du match revient, choisie parmi les répliques qui ont
   leur texte anglais (`r.en`, posé par app.js ; sinon une phrase française aurait pu être citée).
   Correctif (même jour, test du porteur du projet : pas de commentaires en anglais) : une règle du lot 1 coupait toutes les voix
