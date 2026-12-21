@@ -7,6 +7,12 @@ l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie
 le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (20 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **⚠️ Fiche du porteur du projet retombée à 4 matchs (21 décembre)** : après un rechargement de la version de test, le téléphone
+  était reparti d'une fiche à 0 (cause encore cherchée) ; quand la lecture de la fiche en ligne échouait, l'appli restait
+  connectée et envoyait ensuite la fiche du téléphone par-dessus celle en ligne, sans comparer. Fiche perdue (plan gratuit
+  Supabase : aucune sauvegarde) ; restent sur le serveur les duels contre des joueurs, le niveau officiel, les défis et le
+  Challenge. Correction seule sur `claude/synchro-fiche` (`ecran-compte.js`, drapeau `comparee` : rien n'est envoyé avant la
+  comparaison). Proposé ensuite (accord à demander) : une copie côté serveur quand une fiche perd beaucoup de matchs d'un coup.
 - **🎉 HandSlam est sorti sur le Play Store (18 décembre)** : version de production acceptée par Google (envoyée le 11 décembre,
   7 jours d'examen) ; « HandSlam : temple du chifoumi » apparaît dans la recherche « handslam ». À faire maintenant (décisions
   déjà prises) : vérifier avec quelqu'un qui n'est pas testeur ; ajouter les pays francophones d'Afrique et Haïti ; Challenge de
