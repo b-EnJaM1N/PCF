@@ -83,7 +83,7 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   cadeaux, rattrapages, pouvoirs des bots de Noël) et le Challenge de Noël. Vocabulaire : case → « box », rattrapage →
   « catch-up », jetons → « chips » (« play money »), vitrine du jour → « Today's showcase ». Vérifié dans un navigateur (sans
   compte : calendrier, Challenge, boutique).
-  Lot 9 (21 décembre, demande du porteur du projet) : les images à partager. La Une : « The HandSlam Echo », titres anglais écrits
+  Lot 9 (21 décembre, demande du porteur du projet) : les images à partager. La Une : « The HandSlam Echo » (devenu « The HandSlam Herald » le 21 décembre, choix du porteur du projet), titres anglais écrits
   dans l'esprit des titres français validés (TITRES_EN dans une-logique.js, à relire avec le testeur ; « Fanny » devient
   « bagelled » / « whitewash »), chapô, chiffre et clé du match ; sans pseudo (« You »), seulement des titres qui ne le nomment
   pas. Pas de « phrase du match » en anglais tant que les commentateurs parlent français (« The commentators were left
