@@ -13,7 +13,7 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   Supabase : aucune sauvegarde) ; restent sur le serveur les duels contre des joueurs, le niveau officiel, les défis et le
   Challenge. Correction seule sur `claude/synchro-fiche` (`ecran-compte.js`, drapeau `comparee` : rien n'est envoyé avant la
   comparaison). Fiche ensuite reconstituée à partir de ses 303 duels (297 matchs, 19 titres). Copie de secours côté serveur :
-  étape SQL 101 (PR #517), collée dans Supabase le 21 décembre. Cause probable du retour à 0 : le bouton « Remettre ma fiche à
+  étape SQL 101 (PR #517, fusionnée), collée dans Supabase le 21 décembre. Cause probable du retour à 0 : le bouton « Remettre ma fiche à
   zéro » (la fiche gardait achats, tenue, cri et routine, comme `remettreAZero`). Accord du porteur du projet : il faut
   maintenant écrire « ZÉRO » pour confirmer (`confirmeRemiseAZero`, branche `claude/remise-a-zero`).
 - **🎉 HandSlam est sorti sur le Play Store (18 décembre)** : version de production acceptée par Google (envoyée le 11 décembre,
