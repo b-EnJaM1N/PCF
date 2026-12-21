@@ -47,8 +47,10 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   **Notifications Android, étapes 3 à 5 codées (21 décembre, branche `claude/notifications-android`)** : appli 1.2.0
   (versionCode 11) avec Firebase (`Messagerie.java`, `Notifs.java`, pont `HandSlamAndroid`), étape SQL 100 (jetons « fcm:… »
   dans `abonnements_push`), fonction « Notifier » qui envoie aussi par Firebase (secret Supabase `FIREBASE_COMPTE_SERVICE`).
-  L'appli se construit sans `google-services.json`, mais sans notifications. **En attente du porteur du projet** : étapes 1 et 2
-  (projet Firebase, fichier `google-services.json`), puis la clé du compte de service dans les secrets de Supabase.
+  L'appli se construit sans `google-services.json`, mais sans notifications. Étapes 1 et 2 faites le 21 décembre : projet
+  Firebase « HandSlam », **ID `handslam-fa173`** (un 2e projet créé en double par erreur, à supprimer quand tout marchera), les
+  deux applis déclarées, `android/app/google-services.json` ajouté. **Reste** : la clé du compte de service dans les secrets de
+  Supabase (`FIREBASE_COMPTE_SERVICE`), l'étape SQL 100, redéployer « Notifier », essai avec « HandSlam essai ».
   **Fiche Play Store (18 décembre, accord du porteur du projet)** : nouvelle description courte avec « pierre-feuille-ciseaux » et
   « Hand Slam » en deux mots dans la description complète (`docs/play-store/fiche.md`), à envoyer avec la vidéo et les pays.
 - **Challenge de Noël décalé au 20 décembre (14 décembre, décision du porteur du projet)** : l'appli n'est pas encore sur le
