@@ -38,8 +38,14 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   styles, descriptions et spécialités des 68 bots (`BOTS_EN` dans textes-en.js, appliqué dans bots.js ; noms gardés quand ils
   marchent en anglais, « Santa Claus » et « Boomerang » comme dans les voix anglaises ; Tic-Tac → Tick-Tock, Miroir → Mirror,
   Rancune → Grudge, Petit Scarabée → Grasshopper…), à faire valider par le porteur du projet et son testeur sur la version de
-  test. Reste : le logo (image en français), les images à partager (statistiques, la Une), les noms des titres, les autres écrans par lots (Ma fiche, Amis,
-  tournois, carrière…).
+  test. Lot 4 (21 décembre, demande du porteur du projet) : Ma fiche (compte, carte de joueur dessinée et ses notes, détail du
+  calcul, tables, vestiaire, célébrations, stats, records, vitrine, palmarès), les 52 titres, les objets du vestiaire et de la
+  boutique, les pays, les surnoms (`SURNOMS_EN` dans surnoms.js ; en anglais l'adjectif passe avant le nom : « The Relentless
+  Cobra », sinon « The Quiche of Steel »). Notes : Imprévisibilité → Unpredictability (UNP), Polyvalence → Versatility (VER),
+  Sang-froid → Composure (COM), Victoires → Wins (WIN), GÉNÉRAL → OVERALL ; rangs de carte Bois → Wood… ; Fanny → « Bagel ».
+  Le système écrit les nombres à l'anglaise (42,3 → 42.3 ; 1 000 → 1,000). Le tout reste à faire valider sur la version de test.
+  Reste : le logo (image en français), les images à partager (statistiques, la Une), les autres écrans par lots (Amis et cercles,
+  tournois, carrière, boutique, calendrier de l'Avent…), le surnom de l'adversaire en duel (écrit par son appli, en français).
   **Pays ajoutés le 18 décembre (envoyés à l'examen de Google)** : Burkina Faso, Bénin, Cameroun, Congo-Brazzaville, Côte d'Ivoire,
   Djibouti, Gabon, Gambie, Guinée, Haïti, Mali, Maroc, Niger, Rwanda, Seychelles, Sénégal, Togo (23 pays en tout ; 27 installations
   ce jour-là). Pas encore ajoutés (à chercher avec l'ajout de la vidéo dans la fiche) : RD Congo, Tchad, Centrafrique, Algérie,

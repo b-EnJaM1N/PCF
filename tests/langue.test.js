@@ -68,3 +68,27 @@ test("les bots en anglais : chaque bot a son nom, son style, sa description et s
   assert.equal(traduction("Rancune", d), "Grudge", "les bots des tournois en ligne (noms venus du serveur)");
   assert.equal(traduction("Balle de match pour Tic-Tac", d), "Match point for Tick-Tock");
 });
+
+test("Ma fiche en anglais : nombres, titres repris en minuscule, modèles presque vides", () => {
+  const d = preparerDictionnaire(EN);
+  assert.equal(traduction("43,8 % → 99 au barème", d), "43.8% → 99 on the scale", "la virgule devient un point");
+  assert.equal(traduction("· ramenée à 70 faute de preuves (16 sur les 1 000 qu'il faut)", d), "· brought back to 70 for lack of proof (16 of the 1,000 needed)");
+  assert.equal(traduction("🔒 Obtiens le titre « Première victoire » : gagner un match.", d), "🔒 Earn the “First Win” title: win a match.");
+  assert.equal(traduction("· trophée « Phénix » : Gagner un match après avoir sauvé une balle de match", d), "· “Phoenix” trophy: Win a match after saving a match point");
+  assert.equal(traduction("🔒 Houdini", d), "🔒 Houdini");
+  assert.equal(traduction("🔒 Un texte inconnu", d), null, "« 🔒 {titre} » ne cache pas un texte qui manque");
+  assert.equal(traduction("Carte Bois · rang 1 sur 10", d), "Wood card · rank 1 of 10");
+  assert.equal(traduction("Palier Expert : carte Platine (niveau officiel 1300, ou un tournoi gagné et 30 matchs)", d), "Expert tier: Platinum card (official level 1300, or a tournament won and 30 matches)");
+});
+
+test("les surnoms en anglais : chaque nom et chaque qualificatif, l'adjectif avant le nom", async () => {
+  const { NOMS, QUALIFICATIFS, SURNOMS_EN, traduireSurnoms, surnomDe } = await import("../app/js/surnoms.js");
+  for (const x of [...NOMS, ...QUALIFICATIFS]) assert.ok(SURNOMS_EN[x.id], `surnom sans anglais : ${x.id}`);
+  traduireSurnoms();
+  try {
+    assert.equal(surnomDe({ pseudo: "x", surnom: { nom: "le_cobra", complement: "implacable" } }).texte, "The Relentless Cobra");
+    assert.equal(surnomDe({ pseudo: "x", surnom: { nom: "la_quiche", complement: "d_acier" } }).texte, "The Quiche of Steel");
+  } finally {
+    for (const x of [...NOMS, ...QUALIFICATIFS]) { x.t = x.tFr; delete x.avant; }
+  }
+});

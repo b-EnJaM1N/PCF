@@ -2175,7 +2175,7 @@ function renderCarte() {
     const miennes = Object.fromEntries(notes.map(n => [n.code === "RÉS" ? "RES" : n.code, Number(n.valeur)]));
     $("tableNotes").innerHTML = `<table><thead><tr><th>Note</th>${COLONNES_TABLE.map(([, nom]) => `<th>${nom}</th>`).join("")}</tr></thead><tbody>${tableDesNotes().map(l => `<tr${[50, 70, 90, 99].includes(l.note) ? ' class="repere"' : ""}><th>${l.note}</th>${COLONNES_TABLE.map(([c]) => `<td${miennes[c] === l.note ? ' class="moi"' : ""}>${l.pc[c] === null ? "–" : `${(Math.round(l.pc[c] * 10) / 10).toLocaleString("fr-FR")} %`}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
     await preparerPartage(canvas, { img: $("carteImg"), partager: $("cartePartager"), enregistrer: $("carteEnregistrer"), msg: $("carteMsg"),
-      fichier: "ma-carte.png", alt: `Carte de joueur de ${nomAffiche(P)} : ${c.typeNiveau.toLowerCase()} ${c.niveau}, ${c.notes.map(n => `${n.nom} ${n.valeur}`).join(", ")}.`, titre: MARQUE.nom });
+      fichier: "ma-carte.png", alt: `Carte de joueur de ${nomAffiche(P)} : ${tr(c.typeNiveau).toLowerCase()} ${c.niveau}, ${c.notes.map(n => `${tr(n.nom)} ${n.valeur}`).join(", ")}.`, titre: MARQUE.nom });
   }, 250);
 }
 
@@ -2202,7 +2202,7 @@ async function voirCarteDe(uid) {
   $("une").classList.add("show");
   const canvas = await dessinerCarte(document.createElement("canvas"), c, { nom: ligne.pseudo, numero: ligne.numero, drapeau: ligne.drapeau, av: avatarSVG({ ...J.av, brode: clePseudo(ligne.pseudo, ligne.numero) }), cadre: CADRES[J.cadre]?.couleur, cadreInterieur: CADRES[J.cadre]?.interieur, cadreFlammes: CADRES[J.cadre]?.flammes, cadreGuirlande: CADRES[J.cadre]?.guirlande });
   await preparerPartage(canvas, { img: $("uneImg"), partager: $("unePartager"), enregistrer: $("uneEnregistrer"), msg: $("uneMsg"),
-    fichier: "carte-de-joueur.png", alt: `Carte de joueur de ${nom} : ${c.typeNiveau.toLowerCase()} ${c.niveau}, ${c.notes.map(n => `${n.nom} ${n.valeur}`).join(", ")}.`, titre: MARQUE.nom });
+    fichier: "carte-de-joueur.png", alt: `Carte de joueur de ${nom} : ${tr(c.typeNiveau).toLowerCase()} ${c.niveau}, ${c.notes.map(n => `${tr(n.nom)} ${n.valeur}`).join(", ")}.`, titre: MARQUE.nom });
   return null;
 }
 // Comparer ma carte (comparer-cartes.js).

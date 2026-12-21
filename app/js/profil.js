@@ -6,6 +6,7 @@ import { possede, gesteValide, celebrationValide, cadreValide, routineChoisie } 
 import { additionner, compterMatch } from "./lecture-adversaire.js";
 import { ouverturesVides, compterOuvertures, ajouterOuvertures, RENCONTRES_OUVERTURES } from "./ouvertures.js";
 import { ARRACHES_CLES, SGF_CLES } from "./stats-match.js";
+import { enAnglais } from "./langue.js";
 
 export const ELO_DEPART = 1200;
 export const K_ELO = 32;
@@ -193,7 +194,7 @@ export function nouvelElo(elo, eloAdv, gagne, k = K_ELO) {
   return Math.round(elo + k * ((gagne ? 1 : 0) - attendu));
 }
 
-export const nomAffiche = P => P.pseudo || "Toi";
+export const nomAffiche = P => P.pseudo || (enAnglais ? "You" : "Toi");
 // Le Sang-froid (26 novembre, après la simulation entre bots) : après deux points perdus d'affilée, le point suivant est-il gagné ?
 // Les égalités sont ignorées (choix du porteur du projet) : perdu, égalité, perdu = deux points perdus d'affilée, et c'est le
 // point suivant (pas une égalité) qui compte. coups : vus de mon côté (gagnant 0 = moi). → [points gagnés, occasions]. Au hasard : 1 sur 2.
