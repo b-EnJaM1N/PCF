@@ -66,7 +66,12 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   cadeaux, rattrapages, pouvoirs des bots de Noël) et le Challenge de Noël. Vocabulaire : case → « box », rattrapage →
   « catch-up », jetons → « chips » (« play money »), vitrine du jour → « Today's showcase ». Vérifié dans un navigateur (sans
   compte : calendrier, Challenge, boutique).
-  Reste : le logo (image en français), les images à partager (statistiques, la Une), le surnom de l'adversaire en duel (écrit par
+  Lot 9 (21 décembre, demande du porteur du projet) : les images à partager. La Une : « The HandSlam Echo », titres anglais écrits
+  dans l'esprit des titres français validés (TITRES_EN dans une-logique.js, à relire avec le testeur ; « Fanny » devient
+  « bagelled » / « whitewash »), chapô, chiffre et clé du match ; sans pseudo (« You »), seulement des titres qui ne le nomment
+  pas. Pas de « phrase du match » en anglais tant que les commentateurs parlent français (« The commentators were left
+  speechless. ») : à rebrancher avec les voix anglaises (étape 2). L'image des statistiques : traduite.
+  Reste : le logo (image en français), le surnom de l'adversaire en duel (écrit par
   son appli, en français), les messages d'erreur venus du serveur.
   **Pays ajoutés le 18 décembre (envoyés à l'examen de Google)** : Burkina Faso, Bénin, Cameroun, Congo-Brazzaville, Côte d'Ivoire,
   Djibouti, Gabon, Gambie, Guinée, Haïti, Mali, Maroc, Niger, Rwanda, Seychelles, Sénégal, Togo (23 pays en tout ; 27 installations

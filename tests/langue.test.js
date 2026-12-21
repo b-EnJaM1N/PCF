@@ -143,3 +143,14 @@ test("le calendrier de l'Avent, le Challenge et les jetons en anglais", () => {
   ];
   for (const [fr, en] of cas) assert.equal(traduction(fr, d), en, fr);
 });
+
+test("la Une en anglais : un titre pour chaque situation, et rien de bancal sans pseudo", async () => {
+  const { TITRES, TITRES_EN, titresEn, titreEnjeuEn, legendeEn } = await import("../app/js/une-logique.js");
+  for (const s of Object.keys(TITRES)) {
+    assert.ok(TITRES_EN[s], `situation sans titre anglais : ${s}`);
+    for (const t of titresEn(s, "YOU", "BOOMERANG", true)) assert.ok(!t.includes("YOU"), t);
+  }
+  assert.equal(titreEnjeuEn("Loser buys the coffee", "BENJI", "CHIRO"), "BENJI BUYS THE COFFEE");
+  assert.equal(titreEnjeuEn("The bins", "YOU", "CHIRO"), "YOU HAVE TO DO IT: “THE BINS”");
+  assert.equal(legendeEn("points gagnés à 10 partout et plus"), "points won at 10-all and beyond");
+});
