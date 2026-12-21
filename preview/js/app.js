@@ -179,8 +179,8 @@ let sonActif = lire("son", true) !== false;
 // (raquette, public) ; le bouton 🔊 en haut coupe tout. L'arbitre reste tant que le son est allumé.
 let commentairesActifs = lire("sonCommentaires", true) !== false, bruitagesActifs = lire("sonBruitages", true) !== false;
 const ROLES_COMMENTAIRES = ["commentateur", "commentatrice", "journaliste"];
-// (21 décembre) En anglais, les voix françaises (commentateurs et arbitre) se taisent, en attendant les voix anglaises.
-const rolesCoupes = () => (enAnglais ? { has: () => true } : new Set(commentairesActifs ? [] : ROLES_COMMENTAIRES));
+// (21 décembre) En anglais, les voix anglaises (app/audio-en/) : une réplique sans version anglaise se tait (voir LecteurVoix).
+const rolesCoupes = () => new Set(commentairesActifs ? [] : ROLES_COMMENTAIRES);
 const appliquerReglagesSon = () => {
   voix.rolesCoupes = rolesCoupes();
   ambiance.activer(sonActif && bruitagesActifs);
