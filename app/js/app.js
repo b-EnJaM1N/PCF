@@ -46,6 +46,7 @@ import { lire, ecrire } from "./stockage.js";
 import { noterMain, mainDuel, mainDossier, htmlMains, MAX_MAINS, memoireDuDernier, classeCoup, contenuCoup } from "./historique-mains.js";
 import { messagesPossibles, momentApres, texteMessage, erreurMessageLibre, nettoyerMessage, PREFIXE_LIBRE, MESSAGE_LIBRE_MAX } from "./messages-rapides.js";
 import { VERSION } from "./version.js";
+import { enAnglais } from "./langue.js";
 import { installerCompte } from "./ecran-compte.js";
 import { clientSupabase } from "./compte.js";
 import { suivreEnLigne } from "./en-ligne.js";
@@ -173,12 +174,14 @@ let sonActif = lire("son", true) !== false;
 // (raquette, public) ; le bouton 🔊 en haut coupe tout. L'arbitre reste tant que le son est allumé.
 let commentairesActifs = lire("sonCommentaires", true) !== false, bruitagesActifs = lire("sonBruitages", true) !== false;
 const ROLES_COMMENTAIRES = ["commentateur", "commentatrice", "journaliste"];
+// (21 décembre) En anglais, les voix françaises (commentateurs et arbitre) se taisent, en attendant les voix anglaises.
+const rolesCoupes = () => (enAnglais ? { has: () => true } : new Set(commentairesActifs ? [] : ROLES_COMMENTAIRES));
 const appliquerReglagesSon = () => {
-  voix.rolesCoupes = new Set(commentairesActifs ? [] : ROLES_COMMENTAIRES);
+  voix.rolesCoupes = rolesCoupes();
   ambiance.activer(sonActif && bruitagesActifs);
 };
 voix.actif = sonActif; ambiance.actif = sonActif && bruitagesActifs;
-voix.rolesCoupes = new Set(commentairesActifs ? [] : ROLES_COMMENTAIRES);
+voix.rolesCoupes = rolesCoupes();
 // L'introduction instrumentale de l'hymne à l'ouverture (8 novembre, demande du porteur du projet ; 4 s à 20 s de « La Main
 // sacrée ») : au premier toucher (un téléphone n'accepte pas de son avant), une fois par jour, si le son et les bruitages sont
 // allumés ; elle s'éteint dès qu'un match commence. Sur la version de test, et partout une fois ouvert (ouvert("hymne")).

@@ -24,6 +24,15 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   son propre commentaire n'est pas proposé). **Anglais : on commence le 21 décembre** (décision du porteur du projet, 18 décembre),
   par étapes passées par la version de test : 1. textes de l'appli et langue choisie selon le téléphone ; 2. branchement des
   commentaires et des voix anglaises (branche voix-anglaises) ; 3. fiche Play Store en anglais. Mise en ligne visée début janvier.
+  **Anglais, étape 1 commencée le 21 décembre (branche `claude/anglais`)** : système de langue (`app/js/langue.js`) : chaque texte
+  affiché qui est dans le dictionnaire `app/js/textes-en.js` est remplacé à l'affichage (page et changements faits par le code,
+  trous `{nom}` pour les morceaux variables, `t("…")` dans le code pour le reste) ; **caché : seulement avec
+  https://handslam.fr/preview/?langue=en** (retour : `?langue=fr`), la langue du téléphone plus tard (`LANGUE_DU_TELEPHONE`) ;
+  en anglais, voix françaises coupées (commentateurs et arbitre) jusqu'à l'étape 2. **Validation (choix du porteur du projet,
+  21 décembre) : directement sur la version de test**, il signale ce qu'il faut changer. Lot 1 : en-tête, onglets, menu Jouer,
+  Options et fenêtres communes (défi, poignée de main, signalement…). Choix de mots à lui faire confirmer : jetons → « chips »,
+  cercle → « circle », Ma fiche → « My profile », gage → « dare », Coupe Monique-Latour → « Eleanor Pendleton Cup », Les Cahiers
+  du HandSlam gardés en français (« The review (in French) »). Reste : le logo (image en français), les autres écrans par lots.
   **Pays ajoutés le 18 décembre (envoyés à l'examen de Google)** : Burkina Faso, Bénin, Cameroun, Congo-Brazzaville, Côte d'Ivoire,
   Djibouti, Gabon, Gambie, Guinée, Haïti, Mali, Maroc, Niger, Rwanda, Seychelles, Sénégal, Togo (23 pays en tout ; 27 installations
   ce jour-là). Pas encore ajoutés (à chercher avec l'ajout de la vidéo dans la fiche) : RD Congo, Tchad, Centrafrique, Algérie,
