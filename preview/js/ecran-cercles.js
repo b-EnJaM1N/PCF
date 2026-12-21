@@ -6,7 +6,7 @@ import { statsFaceAFace, texteDefie } from "./duel-logique.js";
 import { EMOJI, NOM } from "./regles.js";
 import { centPourCent } from "./lecture-adversaire.js";
 import { avatarSVG, FONDS } from "./avatar.js";
-import { DIVISIONS, PRESENCES, texteDivision, divisionDe, pointPresence, amisEnTete, compterEchanges } from "./social-logique.js";
+import { DIVISIONS, texteDivision, divisionDe, pointPresence, textePresence, amisEnTete, compterEchanges } from "./social-logique.js";
 import { EMBLEMES, blasonSVG, normaliserBlason, blasonParDefaut, erreurNomCercle, lienCercle, codeCercleDepuisAdresse, rang, CLASSEMENT_DEPART, texteNiveau, texteCalibrage, provisoire } from "./social-logique.js";
 import { lire, ecrire } from "./stockage.js";
 import { clePseudo } from "./chants-perso.js";
@@ -19,7 +19,6 @@ import { filVisible, evenementsDuFil, evenementsChampionnat, evenementsDossard, 
 import { championDuCercle, texteInvitation, invitationsDuCercle } from "./tournoi-logique.js";
 import { profils } from "./duel-serveur.js";
 import { classementCercle, podiumCercle } from "./classement-cercle.js";
-import { enAnglais, t as tr } from "./langue.js";
 
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -72,14 +71,14 @@ function corpsFaceAFace(r, nom, officiels = false) {
   const apres = ([g, t] = [0, 0]) => (t ? `${Math.round(100 * g / t)} % <span class="ratio">(${g}/${t})</span>` : "–");
   const apresOuv = r.apresOuv ? ligne(apres(r.apresOuv[0]), "Sets gagnés après une ouverture gagnée", apres(r.apresOuv[1])) : "";
   const serie = r.serie.n >= 2 ? `<p class="hint">🔥 ${r.serie.n} ${r.serie.gagne ? "victoires" : "défaites"} de suite ${r.serie.gagne ? "pour toi" : `face à ${n}`}.</p>` : "";
-  const date = d => new Date(d).toLocaleDateString(enAnglais ? "en-GB" : "fr-FR", { day: "numeric", month: "short" });
-  const duelLigne = m => `<li>${tr(m.gagne ? "✅ Victoire" : "❌ Défaite")}${m.scores.length ? ` · ${m.scores.map(([x, y]) => `${x}–${y}`).join(", ")}` : ""}${m.fin === "forfait" ? ` · ${tr("forfait")}` : m.fin === "abandon" ? ` · ${tr("abandon")}` : ""} · ${tr(m.type)} · ${date(m.date)}</li>`;
+  const date = d => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+  const duelLigne = m => `<li>${m.gagne ? "✅ Victoire" : "❌ Défaite"}${m.scores.length ? ` · ${m.scores.map(([x, y]) => `${x}–${y}`).join(", ")}` : ""}${m.fin === "forfait" ? " · forfait" : m.fin === "abandon" ? " · abandon" : ""} · ${m.type} · ${date(m.date)}</li>`;
   // Les 3 derniers affrontements ; les autres en touchant « Voir tous ».
   const derniers = r.derniers.slice(0, 3).map(duelLigne).join("");
   const autres = r.derniers.length > 3
     ? `<details class="ff-tous"><summary>Voir tous (${r.derniers.length})</summary><ul class="ff-derniers">${r.derniers.slice(3).map(duelLigne).join("")}</ul></details>` : "";
   return `<div class="ff-tete"><span>Toi</span><b>${r.v} – ${r.d}</b><span>${n}</span></div>
-    <p class="hint" style="text-align:center;margin-top:0">${officiels ? tr(`${pluriel(r.matchs, "duel")} officiel${r.matchs > 1 ? "s" : ""}`) : `${tr(pluriel(r.matchs, "duel"))}${r.officiels ? tr(`, dont ${r.officiels} officiel${r.officiels > 1 ? "s" : ""}`) : ""}`} · ${tr(`${pct(r.v, r.d)} de victoires pour toi`)}</p>
+    <p class="hint" style="text-align:center;margin-top:0">${officiels ? `${pluriel(r.matchs, "duel")} officiel${r.matchs > 1 ? "s" : ""}` : `${pluriel(r.matchs, "duel")}${r.officiels ? `, dont ${r.officiels} officiel${r.officiels > 1 ? "s" : ""}` : ""}`} · ${pct(r.v, r.d)} de victoires pour toi</p>
     ${forme(r.derniers)}
     ${ligne(r.sets[0], "Sets gagnés", r.sets[1])}
     ${ligne(r.points[0], "Points gagnés", r.points[1])}
@@ -176,13 +175,13 @@ export function installerCercles(ctx) {
     if (cl) {
       const c = cl.get(uid);
       $("clDetail").textContent = c && c.joues
-        ? `${tr(pluriel(c.joues, "duel officiel"))} · ${tr(`${c.gagnes} V – ${c.joues - c.gagnes} D · meilleur : ${c.meilleur}`)}`
-        : tr(`Aucun duel officiel pour l'instant : tout le monde démarre à ${CLASSEMENT_DEPART}.`);
-      if (provisoire(c?.joues)) $("clDetail").textContent += ` ${tr(texteCalibrage(c?.joues))}`;
+        ? `${pluriel(c.joues, "duel officiel")} · ${c.gagnes} V – ${c.joues - c.gagnes} D · meilleur : ${c.meilleur}`
+        : `Aucun duel officiel pour l'instant : tout le monde démarre à ${CLASSEMENT_DEPART}.`;
+      if (provisoire(c?.joues)) $("clDetail").textContent += ` ${texteCalibrage(c?.joues)}`;
       ctx.surClassement(c ? c.points : CLASSEMENT_DEPART, c?.joues ?? 0, c?.division ?? null);
       const maDiv = c?.division ?? divisionDe(c ? c.points : CLASSEMENT_DEPART);
       if (divVue === null) chargerDivision(maDiv);
-      $("divResume").textContent = tr(`Ta division : ${texteDivision(maDiv)}`);   // visible même replié
+      $("divResume").textContent = `Ta division : ${texteDivision(maDiv)}`;   // visible même replié
     }
     if (listeAmis) { amis = listeAmis; renderAmis(); }
     if (cercles) renderCercles(cercles);
@@ -208,8 +207,6 @@ export function installerCercles(ctx) {
   const marquerDefie = (b, p) => { b.textContent = texteDefie(p); b.classList.add("alt"); b.dataset.a = "defie"; b.disabled = true; };
   // (21 novembre) un défi programmé dit son horaire : « 📅 Défi programmé envoyé · demain à 22 h 15 »
   const texteAttente = p => ctx.texteDefiProgramme?.(p.id) || `${texteDefie(p)} (en attente de sa réponse)`;
-  // (21 décembre, anglais) « En ligne · Niveau 1 234 · 12 duels officiels », chaque morceau traduit
-  const infoAmi = a => `${a.presence && PRESENCES[a.presence] ? `${tr(PRESENCES[a.presence])} · ` : ""}${tr(`Niveau ${texteNiveau(a.classement, a.joues)}`)}${a.joues ? ` · ${tr(pluriel(a.joues, "duel officiel"))}` : ""}`;
   const ligneJoueur = (p, sous, boutons) => `<div class="joueur" data-id="${p.id}">
     <span class="mini">${avatarSVG(p.avatar || {})}</span>
     <div style="min-width:0"><div class="jn">${esc(p.drapeau || "")} ${nomComplet(p)}${pointPresence(p)}</div><div class="jd">${sous}</div></div>
@@ -219,13 +216,13 @@ export function installerCercles(ctx) {
   function renderAmis() {
     const { devant, autres } = amisEnTete(amis, echanges);
     const ligne = a => a.statut === "amis"
-      ? ligneJoueur(a, infoAmi(a), boutonsAmi(a))
+      ? ligneJoueur(a, `${textePresence(a)}Niveau ${texteNiveau(a.classement, a.joues)}${a.joues ? ` · ${pluriel(a.joues, "duel officiel")}` : ""}`, boutonsAmi(a))
       : ligneJoueur(a, "Demande envoyée", `<button class="petit alt" data-a="annuler">Annuler</button>`);
     $("socAmisVide").hidden = devant.length + autres.length > 0;
     const nAmis = autres.filter(a => a.statut === "amis").length, nDemandes = autres.length - nAmis;
-    const titre = [nAmis && tr(pluriel(nAmis, "autre ami")), nDemandes && tr(`${nDemandes} ${nDemandes > 1 ? "demandes envoyées" : "demande envoyée"}`)].filter(Boolean).join(" · ");
+    const titre = [nAmis && pluriel(nAmis, "autre ami"), nDemandes && `${nDemandes} ${nDemandes > 1 ? "demandes envoyées" : "demande envoyée"}`].filter(Boolean).join(" · ");
     $("socAmis").innerHTML = devant.map(ligne).join("")
-      + (autres.length ? `<details class="amis-autres"${tousLesAmis ? " open" : ""}><summary>${tr("Voir")} ${titre}</summary>${autres.map(ligne).join("")}</details>` : "");
+      + (autres.length ? `<details class="amis-autres"${tousLesAmis ? " open" : ""}><summary>Voir ${titre}</summary>${autres.map(ligne).join("")}</details>` : "");
     $("socAmis").querySelector(".amis-autres")?.addEventListener("toggle", e => { tousLesAmis = e.target.open; });
   }
 
@@ -239,9 +236,9 @@ export function installerCercles(ctx) {
     try { r = await social.classementDivision(d); } catch { if (divVue === d) $("divMoi").textContent = "Classement indisponible pour l'instant."; return; }
     if (divVue !== d) return;
     const moi = r.moi, ici = moi && moi.division === d, ligne = r.joueurs.find(j => j.moi);
-    $("divMoi").innerHTML = `<b>${tr(texteDivision(d))}</b> · ${tr(pluriel(r.joueurs.length, "joueur classé"))}` + (!moi ? "" : ici
-      ? (ligne ? ` · ${tr("tu es")} <b>${rang(ligne.rang)}</b>` : moi.manque ? ` · ${tr(`encore ${pluriel(moi.manque, "duel officiel")} pour y figurer`)}` : moi.inactif ? ` · ${tr("joue un duel officiel pour y réapparaître")}` : "")
-      : ` · ${tr(`ta division : ${texteDivision(moi.division)}`)}`);
+    $("divMoi").innerHTML = `<b>${texteDivision(d)}</b> · ${pluriel(r.joueurs.length, "joueur classé")}` + (!moi ? "" : ici
+      ? (ligne ? ` · tu es <b>${ligne.rang}e</b>` : moi.manque ? ` · encore ${pluriel(moi.manque, "duel officiel")} pour y figurer` : moi.inactif ? " · joue un duel officiel pour y réapparaître" : "")
+      : ` · ta division : ${texteDivision(moi.division)}`);
     $("divListe").innerHTML = r.joueurs.length ? r.joueurs.map(j => `<li class="${j.moi ? "moi" : ""}" data-id="${j.id}">
       <span class="cl-rang">${j.rang}</span>
       <span class="mini">${avatarSVG(j.avatar || {})}</span>
@@ -259,7 +256,7 @@ export function installerCercles(ctx) {
     montrer("socAmi");
     $("aAvatar").innerHTML = avatarSVG({ ...(a.avatar || {}), brode: clePseudo(a.pseudo, a.numero) });   // (avec son pseudo brodé, s'il en a un)
     $("aNom").innerHTML = `${esc(a.drapeau || "")} ${nomComplet(a)}`;
-    $("aInfo").textContent = infoAmi(a);
+    $("aInfo").textContent = `${textePresence(a)}Niveau ${texteNiveau(a.classement, a.joues)}${a.joues ? ` · ${pluriel(a.joues, "duel officiel")}` : ""}`;
     $("aStats").innerHTML = `<p class="hint">Chargement…</p>`; dire("aMsg", "");
     const deja = !!ctx.dejaDefie?.(id);
     $("aDefier").disabled = deja; $("aDefier").textContent = deja ? texteAttente(a) : "⚔️ Défier"; if ($("aAnnulerDefi")) $("aAnnulerDefi").hidden = !deja;
@@ -323,7 +320,7 @@ export function installerCercles(ctx) {
     $("socCerclesVide").hidden = cercles.length > 0;
     $("socCercles").innerHTML = cercles.map(c => `<div class="joueur cliquable" data-cercle="${c.id}" role="button" tabindex="0">
       <span class="mini">${blasonSVG(c.blason)}</span>
-      <div style="min-width:0"><div class="jn">${esc(c.nom)}${c.role === "admin" ? " 👑" : ""}</div><div class="jd">${tr(pluriel(c.membres, "membre"))} · ${tr("tu es")} ${rang(c.rang)}</div></div>
+      <div style="min-width:0"><div class="jn">${esc(c.nom)}${c.role === "admin" ? " 👑" : ""}</div><div class="jd">${pluriel(c.membres, "membre")} · tu es ${rang(c.rang)}</div></div>
       <div class="actions"><button class="petit alt" data-a="voir">Voir</button></div></div>`).join("");
   }
 
@@ -488,7 +485,7 @@ export function installerCercles(ctx) {
       : "Rangé par niveau officiel. Victoires et défaites : duels joués entre membres depuis la création du cercle.";
     if (interne) {
       const moi = classementInterne.find(m => m.id === uid);
-      $("cTuileClassement").textContent = moi?.rang ? `${tr("Tu es")} ${rang(moi.rang)}` : tr("du cercle");
+      $("cTuileClassement").textContent = moi?.rang ? `Tu es ${moi.rang === 1 ? "1er" : `${moi.rang}e`}` : "du cercle";
       if (pageRangee()) renderPodium();
     }
   }
@@ -583,7 +580,7 @@ export function installerCercles(ctx) {
     if (moi) ctx.trophees?.({ duelsCercle: (moi.v || 0) + (moi.d || 0) });
     $("cBlason").innerHTML = blasonSVG(c.blason);
     $("cNom").textContent = c.nom;
-    $("cInfo").textContent = `${tr(pluriel(membres.length, "membre"))} · ${tr(`${pluriel(c.matchs, "duel")} entre membres`)}`;
+    $("cInfo").textContent = `${pluriel(membres.length, "membre")} · ${pluriel(c.matchs, "duel")} entre membres`;
     renderClassement(membres);
     if (classementOuvert()) chargerClassementInterne(id, membres);
     const dedans = new Set(membres.map(m => m.id));
@@ -616,7 +613,7 @@ export function installerCercles(ctx) {
     try {
       const r = calculerRecords(await social.recordsCercle(id, recordsFiltre === "tournois"));
       if (cercleOuvert !== id || recordsCharges !== cle) return;
-      renderRecords(r); dire("cRecordsMsg", r.duels ? tr(`D'après ${r.duels} duel${r.duels > 1 ? "s" : ""}${recordsFiltre === "tournois" ? " des tournois du cercle" : " entre membres"} (les plus récents).`) : "");
+      renderRecords(r); dire("cRecordsMsg", r.duels ? `D'après ${r.duels} duel${r.duels > 1 ? "s" : ""}${recordsFiltre === "tournois" ? " des tournois du cercle" : " entre membres"} (les plus récents).` : "");
     } catch (err) { if (cercleOuvert === id) { recordsCharges = null; dire("cRecordsMsg", err.message, true); } }
   }
   function renderRecords(r) {
@@ -649,7 +646,7 @@ export function installerCercles(ctx) {
     // Le tenant du titre, en tête du fil.
     const tenant = dossardFil?.tenant;
     $("cDossard").hidden = !tenant;
-    if (tenant) $("cDossard").innerHTML = `🟨 <b>Dossard 1</b> : ${esc(tenant.pseudo)}${dossardFil.depuis ? ` <span class="fil-quand">${tr(`depuis ${ilYA(dossardFil.depuis).replace(/^il y a /, "").replace("à l'instant", "un instant")}`)}</span>` : ""}`;
+    if (tenant) $("cDossard").innerHTML = `🟨 <b>Dossard 1</b> : ${esc(tenant.pseudo)}${dossardFil.depuis ? ` <span class="fil-quand">depuis ${ilYA(dossardFil.depuis).replace(/^il y a /, "").replace("à l'instant", "un instant")}</span>` : ""}`;
     $("cFilCarte").hidden = false; $("cFilVide").hidden = evts.length > 0;
     const plus = evts.length - FIL_PLIE;
     $("cFilPlus").hidden = plus <= 0;

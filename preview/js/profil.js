@@ -6,7 +6,6 @@ import { possede, gesteValide, celebrationValide, cadreValide, routineChoisie } 
 import { additionner, compterMatch } from "./lecture-adversaire.js";
 import { ouverturesVides, compterOuvertures, ajouterOuvertures, RENCONTRES_OUVERTURES } from "./ouvertures.js";
 import { ARRACHES_CLES, SGF_CLES } from "./stats-match.js";
-import { enAnglais, t as tr } from "./langue.js";
 
 export const ELO_DEPART = 1200;
 export const K_ELO = 32;
@@ -194,7 +193,7 @@ export function nouvelElo(elo, eloAdv, gagne, k = K_ELO) {
   return Math.round(elo + k * ((gagne ? 1 : 0) - attendu));
 }
 
-export const nomAffiche = P => P.pseudo || (enAnglais ? "You" : "Toi");
+export const nomAffiche = P => P.pseudo || "Toi";
 // Le Sang-froid (26 novembre, après la simulation entre bots) : après deux points perdus d'affilée, le point suivant est-il gagné ?
 // Les égalités sont ignorées (choix du porteur du projet) : perdu, égalité, perdu = deux points perdus d'affilée, et c'est le
 // point suivant (pas une égalité) qui compte. coups : vus de mon côté (gagnant 0 = moi). → [points gagnés, occasions]. Au hasard : 1 sur 2.
@@ -225,8 +224,7 @@ export const jeuVide = () => ({ matchs: 0, victoires: 0, signes: [0, 0, 0], smas
 // Le pourcentage de smashs réussis (qui ont gagné le point), ou null si aucun smash joué.
 export const tauxSmash = P => (P.smashsTentes ? Math.round(100 * P.smashsReussis / P.smashsTentes) : null);
 export const titresObtenus = P => TITRES.filter(t => P.titres[t.id]).sort((a, b) => P.titres[b.id] - P.titres[a.id]);
-// (en anglais : le titre traduit, pour « 🇫🇷 First Win » sous le nom, où le dictionnaire ne voit pas le titre seul)
-export const dernierTitre = P => { const nom = (titresObtenus(P)[0] || { nom: "Espoir du circuit" }).nom; return enAnglais ? tr(nom) : nom; };
+export const dernierTitre = P => (titresObtenus(P)[0] || { nom: "Espoir du circuit" }).nom;
 export const signeFavori = c => (c.reduce((a, b) => a + b, 0) ? c.indexOf(Math.max(...c)) : null);
 
 // Met la fiche à jour à la fin d'un match. Renvoie les titres obtenus pendant ce match.
@@ -330,6 +328,8 @@ export function enregistrerMatch(P, r) {
 }
 
 // Remise à zéro : on garde le pseudo, le pays et l'avatar (sans les éléments à débloquer).
+// Le mot à écrire pour confirmer la remise à zéro : « ZÉRO », avec ou sans accent ni majuscules.
+export const confirmeRemiseAZero = texte => /^z[eé]ro$/i.test(String(texte ?? "").trim());
 export function remettreAZero(P) {
   const N = profilParDefaut();
   N.pseudo = P.pseudo; N.drapeau = P.drapeau;

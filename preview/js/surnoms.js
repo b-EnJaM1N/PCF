@@ -5,7 +5,6 @@
 // On débloque les familles en montant les rangs de la carte de joueur (carte-logique.js).
 import { signeFavori, TITRES } from "./profil.js";
 import { RANGS } from "./carte-logique.js";
-import { enAnglais } from "./langue.js";
 
 // Les paliers : le rang de la carte (numéro, de 1 à 10) qui les ouvre.
 export const PALIERS = {
@@ -137,45 +136,6 @@ export const surnomValide = P => !!(NOMS.some(x => x.id === P.surnom?.nom) && QU
 export function surnomDe(P) {
   const s = surnomValide(P) ? P.surnom : surnomParDefaut(P);
   const nom = NOMS.find(x => x.id === s.nom), complement = QUALIFICATIFS.find(x => x.id === s.complement);
-  return { nom, complement, texte: composer(nom, complement) };
+  return { nom, complement, texte: `${nom.t} ${complement.t}` };
 }
-// En anglais, l'adjectif se place avant le nom (« The Relentless Cobra ») ; les autres, après (« The Cobra of Steel »).
-function composer(nom, complement) {
-  if (complement.avant) return nom.t.replace(/^The /, `The ${complement.t} `);
-  return `${nom.t} ${complement.t}`;
-}
-
-// (21 décembre) Les surnoms en anglais (étape 1 de l'anglais) : appliqués à la liste au chargement, comme les bots.
-export const SURNOMS_EN = {
-  la_loutre: "The Otter", la_limace: "The Slug", la_buse: "The Buzzard", le_cacatoes: "The Cockatoo", le_dindon: "The Turkey", le_pigeon: "The Pigeon",
-  la_morue: "The Cod", la_girafe: "The Giraffe", le_cobra: "The Cobra", le_scorpion: "The Scorpion", le_requin: "The Shark", le_faucon: "The Falcon",
-  le_tigre: "The Tiger", la_panthere: "The Panther", le_bison: "The Bison", le_pitbull: "The Pitbull", l_hippocampe: "The Seahorse",
-  le_croque_monsieur: "The Toastie", la_saucisse: "The Sausage", la_quiche: "The Quiche", le_cepe: "The Porcini", la_truffe: "The Truffle",
-  le_poing: "The Fist", la_main: "The Hand", le_marteau: "The Hammer", le_bulldozer: "The Bulldozer", le_tank: "The Tank", la_foudre: "The Thunderbolt",
-  la_tornade: "The Tornado", l_ouragan: "The Hurricane", le_gladiateur: "The Gladiator", le_cogneur: "The Slugger", le_barbare: "The Barbarian",
-  le_viking: "The Viking", le_samourai: "The Samurai", le_ninja: "The Ninja", le_menhir: "The Monolith", le_secateur: "The Shears", l_origami: "The Origami",
-  le_phenix: "The Phoenix", le_marathonien: "The Marathoner", le_gentleman: "The Gentleman", l_invaincu: "The Unbeaten", le_patron: "The Chief",
-  le_boss: "The Boss", le_taulier: "The Top Dog", le_maitre: "The Master", le_champion: "The Champion", le_crack: "The Ace", la_machine: "The Machine",
-  du_dimanche: "of the Sunday League", de_l_apero: "of Happy Hour", du_comptoir: "of the Bar Stool", du_pmu: "of the Betting Shop", de_la_cantine: "of the Canteen",
-  du_bureau: "of the Office", du_parking: "of the Car Park", du_supermarche: "of the Supermarket", du_camping: "of the Campsite", de_la_sieste: "of the Nap",
-  du_canape: "of the Couch", du_barbecue: "of the Barbecue", du_rond_point: "of the Roundabout", de_la_plage: "of the Beach",
-  du_quartier: "of the Hood", de_la_rue: "of the Street", de_la_street: "of the Block", du_bitume: "of the Asphalt", de_la_cite: "of the Estate", du_ring: "of the Ring",
-  de_l_arene: "of the Arena", de_la_jungle: "of the Jungle", du_desert: "of the Desert", des_iles: "of the Islands", du_village: "of the Village",
-  d_acier: "of Steel", de_titane: "of Titanium", de_beton: "of Concrete", de_marbre: "of Marble", de_plomb: "of Lead", de_cristal: "of Crystal",
-  de_velours: "of Velvet", de_soie: "of Silk", d_or: "of Gold", en_dentelle: "in Lace", a_paillettes: "in Sequins",
-  de_feu: "of Fire", de_glace: "of Ice", de_lave: "of Lava", de_braise: "of Embers", de_givre: "of Frost", de_tempete: "of the Storm", de_brume: "of the Mist", de_lune: "of the Moon",
-  redoutable: "Fearsome", implacable: "Relentless", impitoyable: "Ruthless", invincible: "Invincible", inarretable: "Unstoppable", intraitable: "Unyielding",
-  terrible: "Terrible", sauvage: "Savage",
-  de_la_nuit: "of the Night", de_l_ombre: "of the Shadows", du_chaos: "of Chaos", du_dimanche_soir: "of Sunday Night", du_cercle: "of the Circle", du_circuit: "of the Tour",
-  des_titans: "of the Titans", des_legendes: "of Legends", des_immortels: "of the Immortals", des_champions: "of Champions", de_l_eternite: "of Eternity",
-  de_la_gloire: "of Glory", du_destin: "of Destiny", de_l_empire: "of the Empire",
-};
-export function traduireSurnoms(dico = SURNOMS_EN) {
-  for (const x of [...NOMS, ...QUALIFICATIFS]) {
-    if (!dico[x.id]) continue;
-    x.tFr = x.t; x.t = dico[x.id];
-    if (x.famille === "caractere") x.avant = true;
-  }
-}
-if (enAnglais) traduireSurnoms();
 
