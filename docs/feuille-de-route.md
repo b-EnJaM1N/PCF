@@ -14,7 +14,10 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   #516). Plan gratuit Supabase : aucune sauvegarde. **Fiche reconstituée** : ses 303 duels exportés (une ligne `json_agg`, l'éditeur
   coupe à 100 lignes), rejoués avec le moteur de l'appli (`enregistrerMatch`) et ajoutés à sa fiche du moment, remise en ligne par
   une requête `update` : 297 matchs, 171 victoires, 19 titres (avec leur date). Perdus : ses anciens matchs contre les bots de
-  l'appli. Proposé ensuite (accord à demander) : une copie côté serveur quand une fiche perd beaucoup de matchs d'un coup.
+  l'appli. **Copie de secours côté serveur** : étape SQL 101 (`fiches_copies`, PR #517), **collée dans Supabase le 21 décembre**.
+  **Cause probable du retour à 0** : le bouton « Remettre ma fiche à zéro » (« Reset my profile ») : la fiche à 4 matchs gardait
+  ses 55 achats, sa tenue, son cri et sa routine (ce que garde `remettreAZero`, pas une fiche neuve), et elle a été envoyée à
+  15 h 40, avant le premier match (15 h 47). Idée à lui proposer : rendre ce bouton plus difficile à toucher par erreur.
 - **🎉 HandSlam est sorti sur le Play Store (18 décembre)** : version de production acceptée par Google (envoyée le 11 décembre,
   7 jours d'examen) ; « HandSlam : temple du chifoumi » apparaît dans la recherche « handslam ». À faire maintenant (décisions
   déjà prises) : vérifier avec quelqu'un qui n'est pas testeur ; ajouter les pays francophones d'Afrique et Haïti ; Challenge de
