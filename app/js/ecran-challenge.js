@@ -39,7 +39,7 @@ export function installerChallenge(ctx) {
   }
 
   // (l'exemple : les avatars des bots, le mien pour « Toi »)
-  const avatarExemple = j => j.moi ? ctx.monAvatar?.() : TOUS_LES_BOTS.find(b => b.nom === j.pseudo)?.av;
+  const avatarExemple = j => j.moi ? ctx.monAvatar?.() : TOUS_LES_BOTS.find(b => (b.nomFr ?? b.nom) === j.pseudo)?.av;
   function render() {
     const el = $("challengeNoel"); if (!el) return;
     const etat = donnees?.etat || etatChallenge(jourParis());

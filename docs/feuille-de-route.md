@@ -34,8 +34,11 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   cercle → « circle », Ma fiche → « My profile », gage → « dare », Coupe Monique-Latour → « Eleanor Pendleton Cup », Les Cahiers
   du HandSlam gardés en français (« The review (in French) ») : **mots validés par le porteur du projet le 21 décembre**. Lot 2
   (21 décembre) : l'écran de match (préparation, match, analyse, fins de set, replay, fin de match, statistiques) ; coup →
-  « throw », Pierre / Feuille / Ciseaux → Rock / Paper / Scissors. Reste : le logo (image en français), les images à partager
-  (statistiques, la Une), les noms et descriptions des bots, les noms des titres, les autres écrans par lots (Ma fiche, Amis,
+  « throw », Pierre / Feuille / Ciseaux → Rock / Paper / Scissors. Lot 3 (21 décembre, demande du porteur du projet) : les noms,
+  styles, descriptions et spécialités des 68 bots (`BOTS_EN` dans textes-en.js, appliqué dans bots.js ; noms gardés quand ils
+  marchent en anglais, « Santa Claus » et « Boomerang » comme dans les voix anglaises ; Tic-Tac → Tick-Tock, Miroir → Mirror,
+  Rancune → Grudge, Petit Scarabée → Grasshopper…), à faire valider par le porteur du projet et son testeur sur la version de
+  test. Reste : le logo (image en français), les images à partager (statistiques, la Une), les noms des titres, les autres écrans par lots (Ma fiche, Amis,
   tournois, carrière…).
   **Pays ajoutés le 18 décembre (envoyés à l'examen de Google)** : Burkina Faso, Bénin, Cameroun, Congo-Brazzaville, Côte d'Ivoire,
   Djibouti, Gabon, Gambie, Guinée, Haïti, Mali, Maroc, Niger, Rwanda, Seychelles, Sénégal, Togo (23 pays en tout ; 27 installations

@@ -46,3 +46,25 @@ test("l'anglais reste caché : seulement avec ?langue=en", () => {
   assert.equal(choisirLangue("?langue=en", "fr-FR"), "en");
   assert.equal(choisirLangue("?langue=fr", "en-US"), "fr");
 });
+
+test("les bots en anglais : chaque bot a son nom, son style, sa description et sa spécialité", async () => {
+  const { BOTS, AUTRES_BOTS, BOTS_NOEL, traduireBots } = await import("../app/js/bots.js");
+  const { BOTS_EN } = await import("../app/js/textes-en.js");
+  const tous = [...BOTS, ...AUTRES_BOTS, ...BOTS_NOEL];
+  for (const b of tous) {
+    const en = BOTS_EN[b.nom];
+    assert.ok(en, `bot sans anglais : ${b.nom}`);
+    for (const k of ["nom", "style", "desc", "specialite"]) assert.ok(en[k]?.trim(), `${b.nom} : ${k} manquant`);
+  }
+  assert.equal(new Set(Object.values(BOTS_EN).map(x => x.nom)).size, Object.keys(BOTS_EN).length, "deux bots ne portent pas le même nom anglais");
+  // (sur des copies : en français, les bots restent tels quels)
+  const copies = tous.map(b => ({ ...b }));
+  traduireBots([copies]);
+  const tictac = copies.find(b => b.id === "tictac"), mante = copies.find(b => b.id === "mante");
+  assert.deepEqual([tictac.nom, tictac.nomFr, tictac.style], ["Tick-Tock", "Tic-Tac", "The indecisive one"]);
+  assert.equal(mante.styleFr, "La patiente", "le féminin se lit toujours sur le style français");
+  assert.equal(BOTS.find(b => b.id === "tictac").nom, "Tic-Tac");
+  const d = preparerDictionnaire(EN, BOTS_EN);
+  assert.equal(traduction("Rancune", d), "Grudge", "les bots des tournois en ligne (noms venus du serveur)");
+  assert.equal(traduction("Balle de match pour Tic-Tac", d), "Match point for Tick-Tock");
+});
