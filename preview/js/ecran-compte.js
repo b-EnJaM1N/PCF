@@ -10,7 +10,7 @@ const heure = d => d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-d
 
 // ctx : { lireP(), remplacerP(fiche), sauverLocal(), rafraichir(), ouvrirFiche() }
 export function installerCompte(ctx) {
-  let session = null, email = lire("compteEmail", ""), minuterie = 0, occupe = false, choisi = false;
+  let session = null, email = lire("compteEmail", ""), minuterie = 0, occupe = false, choisi = false, comparee = false;   // (comparee : fiche du téléphone comparée avec celle en ligne)
   // Qui veut savoir quand on est connecté (avec une fiche en ligne) ou déconnecté : l'écran des duels.
   const auditeurs = [];
   const prevenir = () => auditeurs.forEach(f => { try { f(session); } catch { /* rien */ } });
@@ -38,8 +38,16 @@ export function installerCompte(ctx) {
   }
 
   // Envoie la fiche du téléphone en ligne.
+  // (21 décembre, fiche du porteur du projet retombée à 4 matchs) On n'envoie la fiche qu'après avoir comparé avec celle en
+  // ligne (apresConnexion) : si la lecture avait échoué au démarrage (réseau), on la refait d'abord, au lieu d'écraser la fiche
+  // en ligne par celle du téléphone (peut-être presque vide).
   async function envoyer() {
     if (!session) return;
+    if (!comparee) {
+      try { await apresConnexion(session); }
+      catch (e) { ecrire("synchroEnAttente", true); $("compteEtat").textContent = `⏳ ${e.message} Ta fiche sera sauvegardée dès que possible.`; }
+      return;
+    }
     const P = ctx.lireP();
     if (!pseudoValide(P.pseudo)) { $("compteEtat").textContent = "⚠️ Pseudo invalide (2 à 16 caractères, sans « # ») : ta fiche n'est pas sauvegardée en ligne."; return; }
     try {
@@ -57,7 +65,7 @@ export function installerCompte(ctx) {
 
   // Juste après la connexion : on choisit la fiche à garder, puis on synchronise.
   async function apresConnexion(s) {
-    session = s;
+    session = s; comparee = false;
     // (12 décembre, remarque du porteur du projet : un nouveau compte créé sur le même téléphone reprenait les stats de l'ancien)
     // Le téléphone retient à quel compte appartient sa fiche (« ficheDe ») : si l'on se connecte avec un autre compte, on repart
     // d'une fiche neuve (celle de ce compte en ligne est chargée juste après, s'il en a une). Une fiche jouée sans compte, elle,
@@ -71,6 +79,7 @@ export function installerCompte(ctx) {
     choisi = false;
     const choix = choisirFiche(autre ? ctx.ficheNeuve() : ctx.lireP(), ligne);
     ctx.remplacerP(choix.fiche);
+    comparee = true;
     afficherConnecte();
     prevenir();   // les écrans en ligne (partie rapide, duels…) n'attendent pas l'envoi de la fiche
     if (choix.envoyer) await envoyer();
