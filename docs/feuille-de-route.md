@@ -86,6 +86,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   (`VITESSES_EN`) : Boomer 1,2, Eleanor 1,15 (déjà +22 % dans le fichier), arbitre 1, speaker 1,1 ; mesuré sur 220 répliques :
   l'anglais à 1× dure 1,2 fois le français joué. À régler à l'écoute avec le testeur. La « phrase du match » de La Une reste
   coupée en anglais (à rebrancher).
+  Correctif (même jour, test du porteur du projet : pas de commentaires en anglais) : une règle du lot 1 coupait toutes les voix
+  en anglais (en attendant les voix anglaises) ; retirée.
   Lot 11 (21 décembre, captures du porteur du projet) : Ma fiche avec des matchs (Mon jeu, Mon dossier, failles et réflexes au
   « tu », « il » et « elle »), le vestiaire (« 🔒 Shop », « 🔒 Calendar », « 🔒 Locked », décors de Noël), l'accueil (série du
   match du jour). Leçon : mes vérifications se faisaient sans compte ni matchs ; un robot joue maintenant un match puis relève

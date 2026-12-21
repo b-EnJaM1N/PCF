@@ -223,3 +223,9 @@ test("lot 12 : compte, notifications et messages du match", () => {
   ];
   for (const [fr, en] of cas) assert.equal(traduction(fr, d), en, fr);
 });
+
+test("en anglais, les commentaires ne sont plus coupés (voix anglaises branchées le 21 décembre)", async () => {
+  const { readFileSync } = await import("node:fs");
+  const app = readFileSync(new URL("../app/js/app.js", import.meta.url), "utf8");
+  assert.ok(!/enAnglais \? \{ has: \(\) => true \}/.test(app), "les voix sont coupées en anglais");
+});
