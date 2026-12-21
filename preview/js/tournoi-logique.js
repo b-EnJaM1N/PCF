@@ -1,6 +1,5 @@
 // Tournois en ligne : ce que le téléphone déduit de l'état envoyé par le serveur.
 // Aucune connexion réseau ici : ces fonctions sont testées automatiquement.
-import { enAnglais } from "./langue.js";
 
 // Nom d'un tour d'après le nombre de tours restants : « Finale », « Demi-finales »…
 const TOURS = [["Finale", "la finale", "ta finale"], ["Demi-finales", "une demi-finale", "ta demi-finale"],
@@ -10,8 +9,7 @@ export const nomTour = (tour, nbTours) => (TOURS[nbTours - tour] || [`Tour ${tou
 export const monTour = (tour, nbTours) => (TOURS[nbTours - tour] || [, , `ton match du tour ${tour}`])[2];
 
 export const DUREES = [[15, "15 min"], [60, "1 h"], [1440, "24 h"], [4320, "3 jours"]];
-const DUREES_EN = { 15: "15 min", 60: "1 hour", 1440: "24 hours", 4320: "3 days" };
-export const texteDuree = minutes => (enAnglais ? DUREES_EN[minutes] : null) || (DUREES.find(([m]) => m === minutes) || [, `${minutes} min`])[1];
+export const texteDuree = minutes => (DUREES.find(([m]) => m === minutes) || [, `${minutes} min`])[1];
 
 // Temps restant avant la date limite : « 12 min », « 3 h 05 », « 2 j 4 h », ou null si c'est passé.
 export function texteReste(echeance, maintenant = Date.now()) {
@@ -21,8 +19,8 @@ export function texteReste(echeance, maintenant = Date.now()) {
   if (s < 60) return `${s} s`;
   const min = Math.floor(s / 60), h = Math.floor(min / 60), j = Math.floor(h / 24);
   if (h < 1) return `${min} min`;
-  if (j < 1) return enAnglais ? `${h}h${String(min % 60).padStart(2, "0")}` : `${h} h ${String(min % 60).padStart(2, "0")}`;
-  return enAnglais ? `${j}d ${h % 24}h` : `${j} j ${h % 24} h`;
+  if (j < 1) return `${h} h ${String(min % 60).padStart(2, "0")}`;
+  return `${j} j ${h % 24} h`;
 }
 
 // Comment un match a été décidé.
@@ -69,7 +67,7 @@ export const MAX_CHAMPIONNAT = 10;   // comme _max_championnat() dans supabase/e
 // Nombre de matchs de chaque joueur, et au total.
 export const matchsParJoueur = (n, allerRetour) => (n - 1) * (allerRetour ? 2 : 1);
 export const matchsTotal = (n, allerRetour) => n * (n - 1) / 2 * (allerRetour ? 2 : 1);
-export const texteDureeChampionnat = minutes => { const n = Math.round(minutes / 1440); if (enAnglais) return n === 7 ? "1 week" : n === 14 ? "2 weeks" : `${n} day${n > 1 ? "s" : ""}`; return n === 7 ? "1 semaine" : n === 14 ? "2 semaines" : `${n} jour${n > 1 ? "s" : ""}`; };
+export const texteDureeChampionnat = minutes => { const n = Math.round(minutes / 1440); return n === 7 ? "1 semaine" : n === 14 ? "2 semaines" : `${n} jour${n > 1 ? "s" : ""}`; };
 // (étape 87, 21 novembre) Les durées que l'organisateur choisit, en jours entiers.
 export const JOURS_MIN = 1, JOURS_MAX = 30;
 // Le champion du cercle : le vainqueur du dernier championnat terminé (liste dans l'ordre du serveur, ou n'importe quel ordre).
@@ -79,7 +77,7 @@ export function championDuCercle(tournois) {
   return finis[0]?.vainqueur || null;
 }
 // Le départ d'une édition de la semaine, à l'heure de Paris : « lundi 12 octobre à 12 h ».
-export const texteDepart = depart => `${new Date(depart).toLocaleDateString(enAnglais ? "en-GB" : "fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Paris" })} ${enAnglais ? "at 12:00" : "à 12 h"}`;
+export const texteDepart = depart => `${new Date(depart).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Paris" })} à 12 h`;
 // Le dernier du classement (celui qui s'y colle), ou null.
 export const dernierDuClassement = classement => (classement?.length ? classement[classement.length - 1].joueur : null);
 
@@ -134,7 +132,7 @@ export const codeTournoiDepuisAdresse = recherche => {
 
 // Sit & Go : durée approximative (matchs en sets de 11, 2 sets gagnants, environ 5 min chacun).
 export const TAILLES_SNG = [2, 8, 16, 32, 64];   // 2 : le heads-up (un seul match)
-export const dureeSng = taille => (enAnglais ? ({ 2: "5 to 10 min", 8: "15 to 20 min", 16: "20 to 25 min", 32: "25 to 35 min", 64: "30 to 40 min" }[taille] || "") : null) ?? ({ 2: "5 à 10 min", 8: "15 à 20 min", 16: "20 à 25 min", 32: "25 à 35 min", 64: "30 à 40 min" }[taille] || "");
+export const dureeSng = taille => ({ 2: "5 à 10 min", 8: "15 à 20 min", 16: "20 à 25 min", 32: "25 à 35 min", 64: "30 à 40 min" }[taille] || "");
 
 // En direct : j'ai gagné mon match et j'attends mon prochain adversaire. Renvoie null sinon, ou
 // { tour (le tour de mon prochain match), voisin (le match d'où sortira mon adversaire, s'il existe), minutes (estimation) }.
