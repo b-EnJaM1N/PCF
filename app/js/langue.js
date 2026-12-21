@@ -162,6 +162,11 @@ function installer() {
     const original = window[f].bind(window);
     window[f] = (message, ...reste) => original(message == null ? message : (traduction(String(message)) ?? String(message)), ...reste);
   }
+  // Les dates écrites par l'appli (« 21 déc. », « jeudi 26 novembre ») : à l'anglaise (« 21 Dec », « Thursday 26 November »).
+  for (const f of ["toLocaleDateString", "toLocaleTimeString", "toLocaleString"]) {
+    const original = Date.prototype[f];
+    Date.prototype[f] = function (locale, ...reste) { return original.call(this, locale === "fr-FR" ? "en-GB" : locale, ...reste); };
+  }
   window.__nonTraduits = () => [...nonTraduits].sort();
 }
 

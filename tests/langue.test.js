@@ -92,3 +92,12 @@ test("les surnoms en anglais : chaque nom et chaque qualificatif, l'adjectif ava
     for (const x of [...NOMS, ...QUALIFICATIFS]) { x.t = x.tFr; delete x.avant; }
   }
 });
+
+test("Amis et cercles en anglais : les phrases assemblées", () => {
+  const d = preparerDictionnaire(EN);
+  assert.equal(traduction("Cercle · 3 membres · invité par Benji", d), "Circle · 3 members · invited by Benji");
+  assert.equal(traduction("Défi officiel avec une mise de 50 jetons envoyé à Benji#4821 ! Il apparaîtra en haut de son menu « Jouer ». Quand il l'acceptera, tu seras prévenu : le match démarrera dès que vous serez là tous les deux.", d),
+    "Challenge (official, 50-chip stake) sent to Benji#4821! It will appear at the top of their “Play” menu. When they accept it, you'll be notified: the match will start as soon as you're both there.");
+  assert.equal(traduction("En ligne · Niveau 1234 · 12 duels officiels", d), "Online · Level 1234 · 12 official duels");
+  assert.equal(traduction("✅ Accepté · encore 12 min pour vous retrouver", d), "✅ Accepted · 12 min left to meet up");
+});

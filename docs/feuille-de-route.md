@@ -44,8 +44,15 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   Cobra », sinon « The Quiche of Steel »). Notes : Imprévisibilité → Unpredictability (UNP), Polyvalence → Versatility (VER),
   Sang-froid → Composure (COM), Victoires → Wins (WIN), GÉNÉRAL → OVERALL ; rangs de carte Bois → Wood… ; Fanny → « Bagel ».
   Le système écrit les nombres à l'anglaise (42,3 → 42.3 ; 1 000 → 1,000). Le tout reste à faire valider sur la version de test.
-  Reste : le logo (image en français), les images à partager (statistiques, la Une), les autres écrans par lots (Amis et cercles,
-  tournois, carrière, boutique, calendrier de l'Avent…), le surnom de l'adversaire en duel (écrit par son appli, en français).
+  Lot 5 (21 décembre, demande du porteur du projet, propositions du lot 4 validées) : Amis et cercles (défier un ami, salle
+  d'attente, défis programmés et leurs créneaux, page d'un ami, face-à-face, sa fiche, classement des divisions, page d'un cercle,
+  fil, records, invitations, défis du jour). Vocabulaire : niveau officiel → « official level » partout (match « official » /
+  « friendly »), enjeu → « forfeit », Dossard 1 → « Bib 1 », responsable du cercle → « manager ». En anglais, les heures
+  s'écrivent 20:00, les dates « 21 Dec ». Ces écrans demandent un compte et le serveur : vérifiés par les tests, pas encore à
+  l'œil ; à regarder avec le testeur.
+  Reste : le logo (image en français), les images à partager (statistiques, la Une), les autres écrans par lots (tournois,
+  carrière, boutique, calendrier de l'Avent…), le surnom de l'adversaire en duel (écrit par son appli, en français), les messages
+  d'erreur venus du serveur.
   **Pays ajoutés le 18 décembre (envoyés à l'examen de Google)** : Burkina Faso, Bénin, Cameroun, Congo-Brazzaville, Côte d'Ivoire,
   Djibouti, Gabon, Gambie, Guinée, Haïti, Mali, Maroc, Niger, Rwanda, Seychelles, Sénégal, Togo (23 pays en tout ; 27 installations
   ce jour-là). Pas encore ajoutés (à chercher avec l'ajout de la vidéo dans la fiche) : RD Congo, Tchad, Centrafrique, Algérie,
