@@ -90,6 +90,14 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   en anglais (en attendant les voix anglaises) ; retirée. L'arbitre anglais trop bas (porteur du projet) : enregistré 2 à 3 dB plus bas que le
   français, son volume passe de 0,55 à 0,95 en anglais (`VOLUMES_EN`). Il suit la même règle qu'en français (débuts de set,
   « Game, set and match », silence, forfait, abandon) : ses balles de set et de match n'ont pas été enregistrées en anglais.
+  **Fiche retombée à 4 matchs (21 décembre, porteur du projet, version de test)** : Ma fiche affichait 4 matchs alors que les
+  face-à-face (218 matchs contre des joueurs) étaient justes. Trou trouvé dans la synchro, **aussi présent sur la version
+  officielle** : si la lecture de la fiche en ligne échoue au démarrage (réseau), la session restait ouverte et, après le match
+  suivant, le téléphone envoyait sa fiche (presque vide) par-dessus celle en ligne, sans comparer. Corrigé sur `claude/anglais`
+  (`ecran-compte.js`, drapeau `comparee`) : rien n'est envoyé avant la comparaison ; si elle a échoué, on la refait d'abord.
+  Pas de copie de secours des fiches côté serveur. Piste pour récupérer : une autre installation (appli officielle) qui aurait
+  gardé la fiche complète la renvoie en ligne à l'ouverture (la fiche qui a le plus de matchs gagne). Aussi traduits :
+  « Niveau officiel : … » et « provisoire, encore N duels de calibrage ».
   Lot 11 (21 décembre, captures du porteur du projet) : Ma fiche avec des matchs (Mon jeu, Mon dossier, failles et réflexes au
   « tu », « il » et « elle »), le vestiaire (« 🔒 Shop », « 🔒 Calendar », « 🔒 Locked », décors de Noël), l'accueil (série du
   match du jour). Leçon : mes vérifications se faisaient sans compte ni matchs ; un robot joue maintenant un match puis relève

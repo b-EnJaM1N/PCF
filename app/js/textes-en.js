@@ -3169,6 +3169,10 @@ export const EN = {
   "Elle joue": "She plays",
   "Elle reste": "She stays",
   "à ouvrir aujourd'hui": "to open today",
+  "Niveau officiel : {n}": "Official level: {n}",
+  "Niveau officiel : {a}": "Official level: {a}",
+  "provisoire, encore {n} duels de calibrage": "provisional, {n} calibration duels left",
+  "provisoire, encore {n} duel de calibrage": "provisional, {n} calibration duel left",
   "à rattraper": "to catch up",
   // ---------------------------------------------------------------- Options
   "💬 Ton avis sur HandSlam": "💬 Your feedback on HandSlam",
