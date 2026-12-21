@@ -131,6 +131,7 @@ const FICHIERS = [
   "fonts/barlow-condensed-latin-800-normal.woff2",
   "icons/icon.svg",
   "icons/logo.svg",
+  "icons/logo-en.svg",
   "icons/icon-192.png",
   "icons/apple-touch-icon.png",
   "icons/notification-96.png",
