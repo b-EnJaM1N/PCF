@@ -11,30 +11,11 @@ export function octetsDepuisBase64Url(texte) {
   return octets;
 }
 
-// (21 décembre, étape 100) Dans l'appli Android (une WebView, sans les notifications du web), c'est l'appli qui les gère,
-// avec Firebase : elle donne un jeton, rangé dans Supabase comme un abonnement « fcm:<jeton> » (android/…/MainActivity.java).
-// Une ancienne version de l'appli a le pont HandSlamAndroid, mais sans les notifications : « mettre à jour ».
-const pontAndroid = () => (typeof window !== "undefined" ? window.HandSlamAndroid : null) || null;
-export const dansAppliAndroid = () => !!pontAndroid();
-const androidNotifs = () => (typeof pontAndroid()?.etatNotifications === "function" ? pontAndroid() : null);
-const adresseAndroid = jeton => `fcm:${jeton}`;
-// L'appli répond plus tard (fenêtre d'autorisation d'Android, jeton de Firebase) : elle appelle window.__handslamNotifs(etat, jeton).
-const demanderAndroid = pont => new Promise(ok => {
-  const fin = setTimeout(() => { window.__handslamNotifs = null; ok({ etat: "inactif", jeton: "" }); }, 60e3);
-  window.__handslamNotifs = (etat, jeton) => { clearTimeout(fin); window.__handslamNotifs = null; ok({ etat, jeton: jeton || "" }); };
-  pont.activerNotifications();
-});
-const enregistrerAndroid = jeton =>
-  essayer(async () => verifier(await clientSupabase().rpc("enregistrer_abonnement_push", { p_endpoint: adresseAndroid(jeton), p_p256dh: "", p_auth: "" })));
-
 export const notificationsPossibles = () =>
-  !!androidNotifs() || (typeof window !== "undefined" && !dansAppliAndroid() && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window);
+  typeof window !== "undefined" && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
 
-// « indisponible », « refuse », « actif » ou « inactif » (« a-mettre-a-jour » : ancienne version de l'appli Android)
+// « indisponible », « refuse », « actif » ou « inactif »
 export async function etatNotifications() {
-  const android = androidNotifs();
-  if (android) return android.etatNotifications();
-  if (dansAppliAndroid()) return "a-mettre-a-jour";
   if (!notificationsPossibles()) return "indisponible";
   if (Notification.permission === "denied") return "refuse";
   const reg = await navigator.serviceWorker.getRegistration();
@@ -49,14 +30,6 @@ const enregistrer = abo => {
 
 // Demande la permission (il faut un geste de l'utilisateur), s'abonne, et prévient Supabase.
 export async function activerNotifications() {
-  const android = androidNotifs();
-  if (android) {
-    const r = await demanderAndroid(android);
-    if (r.etat !== "actif") return r.etat;
-    if (!r.jeton) throw new Error("Le téléphone n'a pas donné son adresse de notifications (Google Play est-il à jour ?). Réessaie plus tard.");
-    await enregistrerAndroid(r.jeton);
-    return "actif";
-  }
   if (!notificationsPossibles()) return "indisponible";
   const permission = await Notification.requestPermission();
   if (permission !== "granted") return permission === "denied" ? "refuse" : "inactif";
@@ -77,13 +50,6 @@ export async function activerNotifications() {
 }
 
 export async function desactiverNotifications() {
-  const android = androidNotifs();
-  if (android) {
-    const jeton = android.jetonNotifications();
-    if (jeton) await essayer(async () => verifier(await clientSupabase().rpc("retirer_abonnement_push", { p_endpoint: adresseAndroid(jeton) }))).catch(() => {});
-    android.desactiverNotifications();
-    return "inactif";
-  }
   const reg = await navigator.serviceWorker.getRegistration();
   const abo = reg ? await reg.pushManager.getSubscription() : null;
   if (!abo) return "inactif";
@@ -112,13 +78,6 @@ export function texteTest(r) {
 
 // À chaque connexion : si ce téléphone est abonné, on le rattache au compte connecté.
 export async function rattacherAbonnement() {
-  const android = androidNotifs();
-  if (android) {
-    // (le jeton de Firebase peut changer : l'appli garde le dernier, on le redonne à chaque connexion)
-    const jeton = android.etatNotifications() === "actif" ? android.jetonNotifications() : "";
-    if (jeton) await enregistrerAndroid(jeton).catch(() => {});
-    return;
-  }
   if (!notificationsPossibles() || Notification.permission !== "granted") return;
   const reg = await navigator.serviceWorker.getRegistration();
   const abo = reg ? await reg.pushManager.getSubscription() : null;
