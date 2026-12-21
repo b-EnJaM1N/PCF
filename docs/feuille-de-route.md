@@ -17,7 +17,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   l'appli. **Copie de secours côté serveur** : étape SQL 101 (`fiches_copies`, PR #517), **collée dans Supabase le 21 décembre**.
   **Cause probable du retour à 0** : le bouton « Remettre ma fiche à zéro » (« Reset my profile ») : la fiche à 4 matchs gardait
   ses 55 achats, sa tenue, son cri et sa routine (ce que garde `remettreAZero`, pas une fiche neuve), et elle a été envoyée à
-  15 h 40, avant le premier match (15 h 47). Idée à lui proposer : rendre ce bouton plus difficile à toucher par erreur.
+  15 h 40, avant le premier match (15 h 47). Accord du porteur du projet : il faut maintenant écrire « ZÉRO » pour confirmer
+  (`confirmeRemiseAZero`, PR #518).
 - **🎉 HandSlam est sorti sur le Play Store (18 décembre)** : version de production acceptée par Google (envoyée le 11 décembre,
   7 jours d'examen) ; « HandSlam : temple du chifoumi » apparaît dans la recherche « handslam ». À faire maintenant (décisions
   déjà prises) : vérifier avec quelqu'un qui n'est pas testeur ; ajouter les pays francophones d'Afrique et Haïti ; Challenge de
