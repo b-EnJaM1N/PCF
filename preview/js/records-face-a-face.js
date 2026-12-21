@@ -8,6 +8,7 @@ import { maPlace } from "./duel-logique.js";
 import { plafondSet, nouveauMatch, jouerCoup } from "./regles.js";
 import { nouvellesStats, suivreCoup } from "./stats-match.js";
 import { ouvert } from "./nouveautes.js";
+import { t as tr } from "./langue.js";
 
 export const recordsFaceAFaceVisibles = loc => ouvert("recordsFaceAFace", loc);
 
@@ -112,15 +113,15 @@ export function recordsFaceAFace(duels, uid) {
   // (17 novembre, demande du porteur du projet : avec le score, vu du vainqueur)
   function premierTexte() {
     const v = premier.vainqueur, sc = (premier.scores_sets || []).map(([x, y]) => (v === 0 ? `${x}–${y}` : `${y}–${x}`)).join(", ");
-    const fin = premier.fin === "abandon" ? " (abandon)" : premier.fin === "forfait" ? " (forfait)" : "";
-    return `${sc ? `${sc}${fin} · ` : ""}gagné par ${qui(maPlace(premier, uid) === v ? 0 : 1)} · ${date(premier)}`;
+    const fin = premier.fin === "abandon" ? ` (${tr("abandon")})` : premier.fin === "forfait" ? ` (${tr("forfait")})` : "";
+    return `${sc ? `${sc}${fin} · ` : ""}${tr(`gagné par ${qui(maPlace(premier, uid) === v ? 0 : 1)}`)} · ${date(premier)}`;
   }
   const partages = [
-    { cle: "mains", titre: "Mains jouées ensemble", texte: `${mains.toLocaleString("fr-FR")} · en ${tries.length} match${tries.length > 1 ? "s" : ""}` },
-    long && { cle: "long", titre: "Le match le plus long", texte: `${long.n} coups · ${date(long.d)}` },
-    serre && { cle: "serre", titre: "Le match le plus serré", texte: `${serre.score} · gagné par ${qui(serre.g)} · ${date(serre.d)}` },
+    { cle: "mains", titre: "Mains jouées ensemble", texte: `${mains.toLocaleString("fr-FR")} · ${tr(`en ${tries.length} match${tries.length > 1 ? "s" : ""}`)}` },
+    long && { cle: "long", titre: "Le match le plus long", texte: `${tr(`${long.n} coups`)} · ${date(long.d)}` },
+    serre && { cle: "serre", titre: "Le match le plus serré", texte: `${serre.score} · ${tr(`gagné par ${qui(serre.g)}`)} · ${date(serre.d)}` },
     egal && { cle: "egalites", titre: "Le plus d'égalités dans un match", texte: `${egal.n} · ${date(egal.d)}` },
-    egalSerie && { cle: "egalites_serie", titre: "La plus longue série d'égalités", texte: `${egalSerie.n} d'affilée · ${date(egalSerie.d)}` },
+    egalSerie && { cle: "egalites_serie", titre: "La plus longue série d'égalités", texte: `${tr(`${egalSerie.n} d'affilée`)} · ${date(egalSerie.d)}` },
     { cle: "premier", titre: "Votre premier match", texte: premierTexte() },
   ].filter(Boolean);
   return { lignes, partages };

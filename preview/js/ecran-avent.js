@@ -2,6 +2,7 @@
 // Le calendrier vit sur le serveur (supabase/etape-89-calendrier-avent.sql). Sur la version de test, avant décembre, un essai
 // sur le téléphone seulement, avec un jour simulé (rien n'est enregistré sur le serveur, les jetons ne sont pas versés).
 import * as social from "./social-serveur.js";
+import { enAnglais, t as tr } from "./langue.js";
 import { avatarSVG, GANTS, FONDS, POIGNETS, BRACELETS } from "./avatar.js";
 import { CELEBRATIONS, CADRES } from "./catalogue.js";
 import { versionDeTest } from "./nouveautes.js";
@@ -20,6 +21,24 @@ const BOTS_DEFI = { battre_neige: "neige", battre_renne: "renne", battre_lutin: 
 // Le nom et l'aperçu d'un cadeau.
 export function decrireCadeau(c) {
   if (!c) return { nom: "", apercu: "" };
+  if (enAnglais) { const d = decrireCadeauFr(c); return { ...d, nom: nomCadeauEn(c, d.nom) }; }
+  return decrireCadeauFr(c);
+}
+// (lot 8 de l'anglais) le nom d'un cadeau en anglais : « the “Gold garland” court decor », « 50 chips »…
+function nomCadeauEn(c, nomFr) {
+  const q = (nom, quoi) => `the “${tr(nom)}” ${quoi}`;
+  if (c.type === "jetons") return `${c.n} chips`;
+  if (c.type === "gant") return c.cle === "perenoel" ? "Santa's glove" : q(GANTS[c.cle]?.[0] || c.cle, "glove");
+  if (c.type === "poignet") return q(POIGNETS[c.cle]?.[0] || c.cle, "wristband");
+  if (c.type === "fond") return q(FONDS[c.cle]?.[0] || c.cle, "background");
+  if (c.type === "celebration") return q(CELEBRATIONS[c.cle]?.nom || c.cle, "celebration");
+  if (c.type === "cadre") return q(CADRES[c.cle]?.nom || c.cle, "card frame");
+  if (c.type === "poignee") return "the frosty handshake";
+  if (c.type === "camp") return q(DECORS_CAMP[c.cle]?.[0] || c.cle, "court decor");
+  if (c.type === "bracelet") return `the ${tr(BRACELETS[c.cle]?.[0] || c.cle)}`;
+  return nomFr;
+}
+function decrireCadeauFr(c) {
   if (c.type === "jetons") return { nom: `${c.n} jetons`, apercu: `<span class="avent-gros">🪙</span>` };
   if (c.type === "gant") return { nom: c.cle === "perenoel" ? "le Gant du Père Noël" : `le gant « ${GANTS[c.cle]?.[0] || c.cle} »`, apercu: avatarSVG({ symbole: "feuille", gant: c.cle, fond: "court" }) };
   if (c.type === "poignet") return { nom: `le poignet « ${POIGNETS[c.cle]?.[0] || c.cle} »`, apercu: avatarSVG({ symbole: "pierre", gant: "blanc", poignet: c.cle, fond: "court" }) };
@@ -34,7 +53,7 @@ export function decrireCadeau(c) {
 // (27 novembre) Les cadeaux d'une case, un ou deux : les noms reliés par « et », les aperçus côte à côte.
 export function decrireCadeaux(cs) {
   const ds = (cs || []).map(decrireCadeau);
-  return { nom: ds.map(d => d.nom).join(" et "), apercu: ds.length > 1 ? `<span class="avent-double">${ds.map(d => `<span>${d.apercu}</span>`).join("")}</span>` : ds[0]?.apercu || "" };
+  return { nom: ds.map(d => d.nom).join(enAnglais ? " and " : " et "), apercu: ds.length > 1 ? `<span class="avent-double">${ds.map(d => `<span>${d.apercu}</span>`).join("")}</span>` : ds[0]?.apercu || "" };
 }
 
 // (27 novembre) La ligne de l'assiduité, sous le message : la série en cours, le prochain cadeau d'assiduité.
@@ -118,7 +137,7 @@ const SAPIN = `<svg viewBox="0 0 300 400" aria-hidden="true">
 // Le texte de la ligne du calendrier, sous les défis du jour.
 // (1er décembre, demande du porteur du projet) Le titre sur la 1re ligne, l'état sur la 2e (centrés, avec la guirlande : style.css).
 export function texteLigne(etat) {
-  const t = "🎄 Calendrier de l'Avent", l = x => `${t}\n${x} ›`;
+  const t = tr("🎄 Calendrier de l'Avent"), l = x => `${t}\n${tr(x)} ›`;   // (en anglais : chaque ligne traduite à part)
   if (!etat) return `${t} ›`;
   const j = etat.jour;
   if (!j) return l("Il s'ouvre le 1er décembre");
