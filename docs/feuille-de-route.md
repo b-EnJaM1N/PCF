@@ -74,7 +74,11 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   Logo (21 décembre, validé par le porteur du projet sur image) : `app/icons/logo-en.svg`, même dessin, texte en cercle
   « ROCK · PAPER · SCISSORS CLUB » et « EST. 2026 » (police d'origine retrouvée : Cormorant Garamond 700, taille 24 en haut,
   22 en bas). Affiché seulement en anglais (langue.js remplace l'image) ; le logo français ne change pas, l'icône non plus.
-  Reste : le surnom de l'adversaire en duel (écrit par son appli, en français), les messages d'erreur venus du serveur.
+  Lot 10 (21 décembre) : les messages d'erreur du serveur (« Pas assez de jetons », « Ce cercle est complet »…), environ 180,
+  traduits dans le dictionnaire ; un test vérifie que chaque `raise exception` des étapes SQL a son anglais (en ajouter un
+  nouveau demande donc sa traduction). Le surnom de l'adversaire en duel : pas de souci, il est calculé par l'appli du joueur
+  à partir de la fiche de l'adversaire (donc déjà en anglais). Reste de l'étape 1 : rien ; puis les voix anglaises (étape 2),
+  la fiche Play Store en anglais, et l'anglais automatique selon la langue du téléphone (LANGUE_DU_TELEPHONE).
   **Pays ajoutés le 18 décembre (envoyés à l'examen de Google)** : Burkina Faso, Bénin, Cameroun, Congo-Brazzaville, Côte d'Ivoire,
   Djibouti, Gabon, Gambie, Guinée, Haïti, Mali, Maroc, Niger, Rwanda, Seychelles, Sénégal, Togo (23 pays en tout ; 27 installations
   ce jour-là). Pas encore ajoutés (à chercher avec l'ajout de la vidéo dans la fiche) : RD Congo, Tchad, Centrafrique, Algérie,

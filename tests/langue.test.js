@@ -154,3 +154,21 @@ test("la Une en anglais : un titre pour chaque situation, et rien de bancal sans
   assert.equal(titreEnjeuEn("The bins", "YOU", "CHIRO"), "YOU HAVE TO DO IT: “THE BINS”");
   assert.equal(legendeEn("points gagnés à 10 partout et plus"), "points won at 10-all and beyond");
 });
+
+test("les messages d'erreur du serveur ont tous leur anglais", async () => {
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const d = preparerDictionnaire(EN);
+  const dossier = new URL("../supabase/", import.meta.url);
+  const manquants = [];
+  for (const f of readdirSync(dossier).filter(f => f.endsWith(".sql"))) {
+    for (const m of readFileSync(new URL(f, dossier), "utf8").matchAll(/raise exception\s+'((?:[^']|'')*)'/gi)) {
+      const fr = m[1].replace(/''/g, "'");
+      if (fr === "%") continue;
+      const exemple = fr.replace(/%/, "12").replace(/%/, "7");   // (le serveur remplace les % par des nombres)
+      if (traduction(exemple, d) === null) manquants.push(fr);
+    }
+  }
+  assert.deepEqual([...new Set(manquants)], []);
+  assert.equal(traduction("Pas assez de jetons pour une mise de 50 (tu en as 20)", d), "Not enough chips for a 50 stake (you have 20)");
+  assert.equal(traduction("Ce cercle est complet (30 membres)", d), "This circle is full (30 members)");
+});
