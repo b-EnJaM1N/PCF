@@ -4,11 +4,10 @@ import * as social from "./social-serveur.js";
 import { texteJetons } from "./jetons-logique.js";
 import { resume } from "./tournoi-logique.js";
 import { icone, texteDepart, texteDotations, enJeu, aSignaler } from "./programmes-logique.js";
-import { enAnglais } from "./langue.js";
 
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const dans = ms => { const m = Math.max(0, Math.round(ms / 60000)); return m >= 60 ? (enAnglais ? `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`) : `${m} min`; };
+const dans = ms => { const m = Math.max(0, Math.round(ms / 60000)); return m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}` : `${m} min`; };
 
 // ctx : { compte, ouvrirTournoi(id), chercherMatch(), signaler(cle, valeur), jetons() }
 export function installerProgrammes(ctx) {

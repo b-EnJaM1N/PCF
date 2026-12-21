@@ -12,7 +12,6 @@ import { IDEES, erreurEnjeu, nettoyerEnjeu } from "./enjeux.js";
 import { ouvert as nouveauteOuverte } from "./nouveautes.js";
 import { etatCourt, ouvrirPanneau } from "./creneaux-ui.js";
 import { textePlage, texteRdv } from "./creneaux.js";
-import { t as tr } from "./langue.js";
 
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -171,7 +170,7 @@ export function installerDuels(ctx) {
       const bouton = programmable(d) && !aRepondre(d) ? `<button class="petit alt" data-a="programmer" title="Proposer un autre horaire" aria-label="Proposer un autre horaire">📅</button>` : "";
       return `<div class="joueur" data-id="${d.id}">
       <span class="mini">${p ? avatarSVG(p.avatar || {}) : "🔗"}</span>
-      <div style="min-width:0"><div class="jn">${p ? nomComplet(p) : "Défi par lien"}</div><div class="jd">${d.tournoi_match ? `${tr("🏆 Match de tournoi")} · ` : ""}${FORMAT(d)}</div>${d.enjeu ? `<div class="jd enjeu">🎯 Enjeu : « ${esc(d.enjeu)} »</div>` : ""}${info && !(c?.statut === "fixe") ? `<div class="jd">${info}</div>` : ""}${rdv ? `<div class="jd">${rdv}</div>` : ""}</div>
+      <div style="min-width:0"><div class="jn">${p ? nomComplet(p) : "Défi par lien"}</div><div class="jd">${d.tournoi_match ? "🏆 Match de tournoi · " : ""}${FORMAT(d)}</div>${d.enjeu ? `<div class="jd enjeu">🎯 Enjeu : « ${esc(d.enjeu)} »</div>` : ""}${info && !(c?.statut === "fixe") ? `<div class="jd">${info}</div>` : ""}${rdv ? `<div class="jd">${rdv}</div>` : ""}</div>
       <div class="actions">${boutons}${bouton}</div></div>${programmable(d) ? `<div class="rdv" data-rdv="${d.id}" hidden></div>` : ""}`;
     };
     $("duelEnCoursCard").hidden = !enCours.length;

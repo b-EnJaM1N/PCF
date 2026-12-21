@@ -2,19 +2,16 @@
 // Ici, seulement les calculs et les textes (testés) ; l'écran est dans ecran-tournois.js.
 // Les heures sont celles du téléphone (les joueurs sont en France).
 
-import { enAnglais } from "./langue.js";
-
-const JOURS = enAnglais ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] : ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+const JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
 const debutJour = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
-// (en anglais : 20:00, 21:15)
-export const heure = d => (enAnglais ? `${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}` : `${d.getHours()} h${d.getMinutes() ? ` ${String(d.getMinutes()).padStart(2, "0")}` : ""}`);
+export const heure = d => `${d.getHours()} h${d.getMinutes() ? ` ${String(d.getMinutes()).padStart(2, "0")}` : ""}`;
 
 // « aujourd'hui », « demain », ou « jeudi 26 » (au-delà d'une semaine : « jeudi 26 novembre »).
 export function jour(d, maintenant = new Date()) {
   const ecart = Math.round((debutJour(d) - debutJour(maintenant)) / 864e5);
-  if (ecart === 0) return enAnglais ? "today" : "aujourd'hui";
-  if (ecart === 1) return enAnglais ? "tomorrow" : "demain";
-  return ecart < 7 ? `${JOURS[d.getDay()]} ${d.getDate()}` : `${JOURS[d.getDay()]} ${d.getDate()} ${d.toLocaleDateString(enAnglais ? "en-GB" : "fr-FR", { month: "long" })}`;
+  if (ecart === 0) return "aujourd'hui";
+  if (ecart === 1) return "demain";
+  return ecart < 7 ? `${JOURS[d.getDay()]} ${d.getDate()}` : `${JOURS[d.getDay()]} ${d.getDate()} ${d.toLocaleDateString("fr-FR", { month: "long" })}`;
 }
 // Une heure fixe (20 novembre, demande du porteur du projet) : une plage d'un quart d'heure exactement ; l'autre n'a que cette heure
 // à accepter.
@@ -22,11 +19,10 @@ export const heureFixe = p => new Date(p.fin) - new Date(p.debut) === 15 * 60e3;
 // « demain entre 20 h et 22 h » ; une heure fixe : « demain à 21 h ».
 export const textePlage = (p, maintenant = new Date()) => {
   const d = new Date(p.debut), f = new Date(p.fin);
-  if (enAnglais) return heureFixe(p) ? `${jour(d, maintenant)} at ${heure(d)}` : `${jour(d, maintenant)} between ${heure(d)} and ${heure(f)}`;
   return heureFixe(p) ? `${jour(d, maintenant)} à ${heure(d)}` : `${jour(d, maintenant)} entre ${heure(d)} et ${heure(f)}`;
 };
 // « jeudi 26 à 21 h » (le rendez-vous).
-export const texteRdv = (rdv, maintenant = new Date()) => { const d = new Date(rdv); return `${jour(d, maintenant)} ${enAnglais ? "at" : "à"} ${heure(d)}`; };
+export const texteRdv = (rdv, maintenant = new Date()) => { const d = new Date(rdv); return `${jour(d, maintenant)} à ${heure(d)}`; };
 
 // Les jours qu'on peut proposer : d'aujourd'hui jusqu'à la date limite (14 au plus). → [{ valeur: "AAAA-MM-JJ", texte }]
 export function joursPossibles(echeance, maintenant = new Date()) {
@@ -39,7 +35,7 @@ export function joursPossibles(echeance, maintenant = new Date()) {
 // Les heures d'une journée, de quart d'heure en quart d'heure : ["00:00", "00:15", "00:30", "00:45", … "23:45"]
 // (21 novembre, demande du porteur du projet : la demi-heure laissait trop d'écart).
 export const HEURES = Array.from({ length: 96 }, (_, i) => `${String(Math.floor(i / 4)).padStart(2, "0")}:${String((i % 4) * 15).padStart(2, "0")}`);
-export const texteHeure = hh => { const [h, m] = hh.split(":"); return enAnglais ? `${Number(h)}:${m}` : `${Number(h)} h${m === "00" ? "" : ` ${m}`}`; };
+export const texteHeure = hh => { const [h, m] = hh.split(":"); return `${Number(h)} h${m === "00" ? "" : ` ${m}`}`; };
 
 // Une plage d'après le jour et les heures choisis (« 24:00 » ou une fin avant le début : jusqu'au lendemain).
 // a = "fixe" : une heure fixe (un quart d'heure).
@@ -57,9 +53,9 @@ export function plagesRapides(echeance, maintenant = new Date()) {
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const auj = debutJour(maintenant), dem = new Date(auj.getFullYear(), auj.getMonth(), auj.getDate() + 1);
   const r = [
-    { texte: enAnglais ? "Tonight 20:00 – 22:00" : "Ce soir 20 h – 22 h", p: plage(iso(auj), "20:00", "22:00") },
-    { texte: enAnglais ? "Tomorrow lunchtime 12:00 – 14:00" : "Demain midi 12 h – 14 h", p: plage(iso(dem), "12:00", "14:00") },
-    { texte: enAnglais ? "Tomorrow evening 20:00 – 22:00" : "Demain soir 20 h – 22 h", p: plage(iso(dem), "20:00", "22:00") },
+    { texte: "Ce soir 20 h – 22 h", p: plage(iso(auj), "20:00", "22:00") },
+    { texte: "Demain midi 12 h – 14 h", p: plage(iso(dem), "12:00", "14:00") },
+    { texte: "Demain soir 20 h – 22 h", p: plage(iso(dem), "20:00", "22:00") },
   ];
   const fin = echeance ? new Date(echeance) : null;
   return r.filter(x => new Date(x.p.fin) > new Date(maintenant.getTime() + 15 * 60e3) && (!fin || new Date(x.p.debut) < fin));
