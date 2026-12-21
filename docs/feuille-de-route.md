@@ -54,7 +54,7 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   mes tournois, créer un tournoi ou un championnat, page d'un tournoi : infos, état, mon match, rendez-vous, tableau, poules,
   résultat, enjeu, série, invitations). Vocabulaire : championnat → « league », poule → « group », tableau → « bracket »,
   tête de série → « seed », entrée → « buy-in », cagnotte → « prize pool », Grand Chelem → « Grand Slam », Le Midi →
-  « Lunchtime », L'Apéro → « Happy Hour », Le Nocturne → « The Night Owl », 2 sets gagnants → « Best of 3 ». Une ligne
+  « Lunchtime », L'Apéro → « Happy Hour », Le Nocturne → « The Night Owl », 2 sets gagnants → « Best of 3 », playouts → « last-place play-off » (choix du porteur du projet). Une ligne
   « A · B · C » inconnue en entier est traduite morceau par morceau. Écrans en ligne : vérifiés par les tests, à regarder avec
   le testeur.
   Lot 7 (21 décembre, demande du porteur du projet) : la carrière solo (écran, classement, calendrier, coupe, palmarès, enjeux et

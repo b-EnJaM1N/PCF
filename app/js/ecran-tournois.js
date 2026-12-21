@@ -94,7 +94,7 @@ export function installerTournois(ctx) {
           + (form.poules === 2 ? " (the top 4 go to quarter-finals from 5 players per group)" : "")
           : "a final with 3 players, semi-finals with 4 or 5, Top 14 style from 6"}. An unplayed playoff match: whoever tried to play goes through, otherwise the better-ranked player of the season. `
           + (hebdo ? "With quarter-finals or play-off rounds: every 2 weeks. " : "") + "The champion: the winner of the final."
-          + ($("tnEnjeuOn").checked ? " With a forfeit: the bottom players play the playouts, and the loser has to do it." : "") : "");
+          + ($("tnEnjeuOn").checked ? " With a dare: the bottom players play the last-place play-off, and the loser has to do it." : "") : "");
   }
   function renderForm() {
     const ch = champ();
