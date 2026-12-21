@@ -1505,7 +1505,7 @@ function montrerStatsFin(apres, { silencieux = false } = {}) {
     try {
       const cv = dessinerStats(document.createElement("canvas"), { moi: nomAffiche(P), adv: OPP.nom, score: $("sfScore").textContent, lignes: donnees, pied });
       const blob = await new Promise(ok => cv.toBlob(ok, "image/png")), f = new File([blob], "handslam-statistiques.png", { type: "image/png" });
-      if (navigator.canShare?.({ files: [f] })) { await navigator.share({ files: [f], title: "Les statistiques de mon match HandSlam" }); return; }
+      if (navigator.canShare?.({ files: [f] })) { await navigator.share({ files: [f], title: tr("Les statistiques de mon match HandSlam") }); return; }
       const a = document.createElement("a"), url = URL.createObjectURL(blob);
       a.href = url; a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
     } catch (e) { if (e?.name !== "AbortError") console.warn("partage des statistiques", e); }
