@@ -328,6 +328,8 @@ export function enregistrerMatch(P, r) {
 }
 
 // Remise à zéro : on garde le pseudo, le pays et l'avatar (sans les éléments à débloquer).
+// Le mot à écrire pour confirmer la remise à zéro : « ZÉRO », avec ou sans accent ni majuscules.
+export const confirmeRemiseAZero = texte => /^z[eé]ro$/i.test(String(texte ?? "").trim());
 export function remettreAZero(P) {
   const N = profilParDefaut();
   N.pseudo = P.pseudo; N.drapeau = P.drapeau;
