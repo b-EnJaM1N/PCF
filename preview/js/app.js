@@ -1964,7 +1964,7 @@ async function ouvrirFicheAdv(id, nom, { jouer = true } = {}) {
   if (b) {
     $("faAv").innerHTML = avatarSVG(b.av);
     $("faNom").textContent = b.nom;
-    $("faInfo").textContent = `${b.style} · Niveau ${b.elo} · ${b.desc}`;
+    $("faInfo").textContent = tr("{style} · Niveau {elo} · {desc}", { style: b.style, elo: b.elo, desc: b.desc });
     $("faJouer").textContent = `Jouer contre ${b.nom}`; $("faJouer").dataset.bot = b.id;
     const v = f?.v || 0, d = f?.d || 0, sig = f ? pourcent(f.signes) : null;
     const contre = P.derniers.filter(x => x.adv === id);
@@ -2383,7 +2383,7 @@ function corpsDossier(d, source, vide) {
       + (d.habitudes.length ? `<ul>${d.habitudes.map(h => `<li>${esc(h)}</li>`).join("")}</ul>` : `<p class="hint">Aucune habitude nette : son jeu est bien varié.</p>`)
     : `<p class="hint">${esc(vide)}</p>`;
 }
-const botAuFeminin = b => /^La |^L'adaptative$/.test(b.style || "");
+const botAuFeminin = b => /^La |^L'adaptative$/.test(b.styleFr ?? b.style ?? "");   // (en anglais, le style français est dans styleFr)
 // Le dossier d'un bot d'entraînement : d'après mes matchs contre lui (compteurs gardés dans la fiche).
 function corpsDossierBot(b) {
   return corpsDossier(dossier(P.faceAFace[b.id]?.lect, { elle: botAuFeminin(b) }),
@@ -3101,7 +3101,7 @@ function renderAdversaires() {
     if (!matchEnCours()) renderHistoriqueVide();
     etapeEntrainement(true);   // (28 novembre) l'adversaire choisi : place au format
   }));
-  const b = botParId(amicalId); $("oppDesc").textContent = `${b.nom}, ${b.style.toLowerCase()} : ${b.desc}`;
+  const b = botParId(amicalId); $("oppDesc").textContent = tr("{nom}, {style} : {desc}", { nom: b.nom, style: b.style.toLowerCase(), desc: b.desc });
   $("advChoisi").innerHTML = `${avatarSVG(b.av)}<span><b>${esc(b.nom)}</b><small>Niveau ${b.elo}</small></span>`;
   majDossierBot();
 }

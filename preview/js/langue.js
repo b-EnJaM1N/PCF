@@ -8,7 +8,7 @@
 //
 // Pour l'instant l'anglais est caché : il ne s'active qu'avec le lien ?langue=en (retour au français : ?langue=fr), et le
 // choix est gardé sur le téléphone. Quand tout sera traduit, il suivra la langue du téléphone (LANGUE_DU_TELEPHONE).
-import { EN } from "./textes-en.js";
+import { EN, BOTS_EN, GABARITS_EN } from "./textes-en.js";
 import { lire, ecrire } from "./stockage.js";
 
 export const LANGUE_DU_TELEPHONE = false;
@@ -27,7 +27,7 @@ export const enAnglais = langue === "en";
 // ---------------------------------------------------------------- le dictionnaire
 const espaces = s => s.replace(/\s+/g, " ").trim();
 const NUMERIQUES = /^[c-z]$/;   // une seule lettre, sauf a et b (deux signes, deux noms…)
-export function preparerDictionnaire(dico) {
+export function preparerDictionnaire(dico, bots = {}) {
   const exacts = new Map(), modeles = [];
   for (const [fr, en] of Object.entries(dico)) {
     const cle = espaces(fr);
@@ -41,11 +41,13 @@ export function preparerDictionnaire(dico) {
     });
     modeles.push({ re: new RegExp(`^${motif}$`, "s"), noms, en, precision: cle.replace(/\{\w+\}/g, "").length });
   }
+  // Les noms des bots (ceux des tournois en ligne viennent du serveur, en français).
+  for (const [fr, b] of Object.entries(bots)) if (!exacts.has(fr)) exacts.set(fr, b.nom);
   // Les modèles les plus précis d'abord (« {n} fois sur {m} » avant « {n} sur {m} »).
   modeles.sort((x, y) => y.precision - x.precision);
   return { exacts, modeles };
 }
-const DICO = preparerDictionnaire(EN);
+const DICO = preparerDictionnaire(EN, BOTS_EN);
 
 // Les trous : {nom} ; avec un pluriel anglais, {n|win|wins} → « 1 win », « 0 wins », « 3 wins ».
 const remplir = (modele, valeurs) => modele.replace(/\{(\w+)(?:\|([^|{}]*)\|([^|{}]*))?\}/g, (m, k, un, plusieurs) => {
@@ -71,7 +73,7 @@ export function traduction(texte, dico = DICO, profondeur = 0) {
 // Dans le code : t("Bonjour {nom}", { nom }) ; en français, le texte tel quel (avec ses trous remplis).
 export function t(fr, valeurs = {}, dico = DICO) {
   if (!enAnglais) return remplir(fr, valeurs);
-  const cle = espaces(fr), exact = dico.exacts.get(cle);
+  const cle = espaces(fr), exact = GABARITS_EN[cle] ?? dico.exacts.get(cle);
   if (exact !== undefined) return remplir(exact, valeurs);
   const tr = traduction(remplir(fr, valeurs), dico);
   if (tr !== null) return tr;
