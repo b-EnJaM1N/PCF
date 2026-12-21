@@ -7,6 +7,9 @@ l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie
 le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (20 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **⚠️ Fiche du porteur du projet retombée à 4 matchs (21 décembre, version de test)** : trou dans la synchro (aussi sur la version
+  officielle), corrigé sur `claude/anglais` (PR #515), voir le paragraphe « Fiche retombée à 4 matchs » plus bas. Récupération en
+  cours : vérifier si l'appli officielle du téléphone garde encore la fiche complète.
 - **🎉 HandSlam est sorti sur le Play Store (18 décembre)** : version de production acceptée par Google (envoyée le 11 décembre,
   7 jours d'examen) ; « HandSlam : temple du chifoumi » apparaît dans la recherche « handslam ». À faire maintenant (décisions
   déjà prises) : vérifier avec quelqu'un qui n'est pas testeur ; ajouter les pays francophones d'Afrique et Haïti ; Challenge de
