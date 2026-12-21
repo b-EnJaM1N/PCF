@@ -62,6 +62,9 @@ export const vitesseDe = r => VITESSES_REPLIQUE[r.id] ?? VITESSES[r.role] ?? 1;
 // à 1×, d'environ 20 % (mesuré sur 220 répliques) ; Eleanor et l'arbitre sont déjà accélérés de 22 % dans le fichier.
 export const VITESSES_EN = { arbitre: 1, commentateur: 1.2, commentatrice: 1.15, speaker: 1.1, journaliste: 1 };
 export const vitesseDeEn = r => VITESSES_EN[r.role] ?? 1;
+// (21 décembre, demande du porteur du projet : « la voix de l'arbitre est trop basse ») L'arbitre anglais, enregistré 2 à 3 dB
+// plus bas que le français, monte presque au maximum.
+export const VOLUMES_EN = { ...VOLUMES, arbitre: 0.95 };
 // Les fichiers de voix (les autres, comme les bruits du stade, restent dans app/audio/ en anglais aussi).
 export const estUneVoix = id => /^(commentateur|commentatrice|arbitre|speaker|journaliste)_/.test(id);
 
@@ -164,7 +167,7 @@ export class LecteurVoix {
       const fin = () => suivante(i + 1);
       const audio = r.url ? this.audioUrl(r.url) : this.audio(r.id);   // (url : un surnom, hors de app/audio/)
       if (audio) {
-        audio.volume = VOLUMES[r.role] ?? 0.8;
+        audio.volume = (this.anglais ? VOLUMES_EN : VOLUMES)[r.role] ?? 0.8;
         audio.preservesPitch = audio.mozPreservesPitch = audio.webkitPreservesPitch = true;
         audio.defaultPlaybackRate = audio.playbackRate = this.anglais ? vitesseDeEn(r) : vitesseDe(r);
       }
