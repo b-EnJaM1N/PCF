@@ -37,7 +37,7 @@ export function preparerDictionnaire(dico, bots = {}) {
     // attraper « Classement des joueurs » ; les autres, {nom}, {bot}, {a}, {b}…, prennent n'importe quel texte)
     const motif = cle.replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace(/\{(\w+)\}/g, (_, nom) => {
       noms.push(nom);
-      return NUMERIQUES.test(nom) ? "([-+−]?\\d[\\d\\s.,–:/%−-]*?)" : "(.+?)";
+      return NUMERIQUES.test(nom) ? "([-+−]?\\d[\\d\\s.,–:/%−-]*?)" : "((?:(?! · ).)+?)";   // (un morceau ne passe pas un « · » : voir plus bas)
     });
     const precision = cle.replace(/\{\w+\}/g, "").length;
     // (un modèle presque vide, « 🔒 {titre} », ne vaut que si son morceau est traduit : sinon il cacherait les textes manquants)
@@ -79,6 +79,19 @@ export function traduction(texte, dico = DICO, profondeur = 0) {
   if (profondeur > 0 && /^[a-zà-ÿ]/.test(cle)) {
     const maj = traduction(cle.charAt(0).toUpperCase() + cle.slice(1), dico, profondeur);
     if (maj !== null) return maj.charAt(0).toLowerCase() + maj.slice(1);
+  }
+  // (lot 6) un morceau qui commence par « · » (la suite d'un texte en gras) : traduit sans le point
+  if (profondeur === 0 && cle.startsWith("· ")) {
+    const suite = traduction(cle.slice(2), dico, 0);
+    if (suite !== null) return `· ${suite}`;
+  }
+  // (21 décembre, lot 6) une ligne « A · B · C » inconnue en entier : chaque morceau traduit à part (les noms et les scores restent)
+  if (profondeur === 0 && cle.includes(" · ")) {
+    const morceaux = cle.split(" · "), traduits = morceaux.map(m => traduction(m, dico, 1));
+    if (traduits.some(x => x !== null)) {
+      morceaux.forEach((m, i) => { if (traduits[i] === null && /[A-Za-zÀ-ÿ]{3}/.test(m)) nonTraduits.add(m); });
+      return morceaux.map((m, i) => traduits[i] ?? m).join(" · ");
+    }
   }
   // (ou sans son point final : « Gagner un match » → « Win a match »)
   if (profondeur > 0 && !/[.!?…]$/.test(cle)) {
