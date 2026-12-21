@@ -163,6 +163,8 @@ function installer() {
   document.documentElement.lang = "en";
   document.title = "HandSlam – Rock Paper Scissors becomes a sport";
   traduireDans(document.body);
+  // Le logo a son texte en cercle en anglais (« Rock · Paper · Scissors Club », « Est. 2026 »).
+  for (const img of document.querySelectorAll('img[src="icons/logo.svg"]')) img.src = "icons/logo-en.svg";
   new MutationObserver(changements => {
     for (const c of changements) {
       if (c.type === "characterData") traduireNoeudTexte(c.target);

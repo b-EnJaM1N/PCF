@@ -71,8 +71,10 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   « bagelled » / « whitewash »), chapô, chiffre et clé du match ; sans pseudo (« You »), seulement des titres qui ne le nomment
   pas. Pas de « phrase du match » en anglais tant que les commentateurs parlent français (« The commentators were left
   speechless. ») : à rebrancher avec les voix anglaises (étape 2). L'image des statistiques : traduite.
-  Reste : le logo (image en français), le surnom de l'adversaire en duel (écrit par
-  son appli, en français), les messages d'erreur venus du serveur.
+  Logo (21 décembre, validé par le porteur du projet sur image) : `app/icons/logo-en.svg`, même dessin, texte en cercle
+  « ROCK · PAPER · SCISSORS CLUB » et « EST. 2026 » (police d'origine retrouvée : Cormorant Garamond 700, taille 24 en haut,
+  22 en bas). Affiché seulement en anglais (langue.js remplace l'image) ; le logo français ne change pas, l'icône non plus.
+  Reste : le surnom de l'adversaire en duel (écrit par son appli, en français), les messages d'erreur venus du serveur.
   **Pays ajoutés le 18 décembre (envoyés à l'examen de Google)** : Burkina Faso, Bénin, Cameroun, Congo-Brazzaville, Côte d'Ivoire,
   Djibouti, Gabon, Gambie, Guinée, Haïti, Mali, Maroc, Niger, Rwanda, Seychelles, Sénégal, Togo (23 pays en tout ; 27 installations
   ce jour-là). Pas encore ajoutés (à chercher avec l'ajout de la vidéo dans la fiche) : RD Congo, Tchad, Centrafrique, Algérie,
