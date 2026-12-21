@@ -543,6 +543,16 @@ en ligne compte toujours les siens.
    accepte le défi, gardé jusqu'à une heure après l'heure prévue (pas de forfait : ensuite, annulé sans vainqueur).
 2. **Mettre à jour la fonction « Notifier »** (même manipulation) : une notification de défi programmé ouvre « Défis »
 
+## 1 centies primus. Copie de secours des fiches (étape 101)
+
+1. Même manipulation que d'habitude avec [`etape-101-copie-des-fiches.sql`](etape-101-copie-des-fiches.sql), **après** l'étape 99
+   (version brute : https://raw.githubusercontent.com/b-EnJaM1N/PCF/main/supabase/etape-101-copie-des-fiches.sql ; l'étape 100,
+   les notifications Android, peut venir avant ou après). Quand une fiche enregistrée a au moins 10 matchs de moins que celle en
+   ligne, le serveur garde l'ancienne dans `fiches_copies` (les 5 dernières par joueur ; invisibles pour les joueurs). Le plan
+   gratuit de Supabase ne garde aucune sauvegarde (21 décembre : fiche du porteur du projet retombée de 297 à 4 matchs).
+2. Pour remettre la dernière copie d'un joueur : la requête d'une ligne écrite en tête du fichier (pseudo et numéro à remplacer).
+   Pour voir les copies : `select p.pseudo, c.matchs, c.matchs_apres, c.copie_le from fiches_copies c join profils p on p.id = c.joueur order by c.copie_le desc;`
+
 ## 1 centies. Les notifications dans l'appli Android (étape 100, Firebase)
 
 1. Même manipulation que d'habitude avec [`etape-100-notifications-android.sql`](etape-100-notifications-android.sql), **après**

@@ -25,7 +25,7 @@ import com.google.firebase.FirebaseApp;
  * envoie ensuite le titre, le texte, l'adresse à ouvrir et l'étiquette ; Messagerie.java les reçoit et les affiche ici.
  */
 final class Notifs {
-    static final String ACCUEIL = "https://handslam.fr/";
+    static final String ACCUEIL = BuildConfig.DEBUG ? "https://handslam.fr/preview/" : "https://handslam.fr/";   // (la version d'essai : la version de test du site)
     private static final String CANAL = "handslam";
     private static final String REGLAGES = "notifications";
 

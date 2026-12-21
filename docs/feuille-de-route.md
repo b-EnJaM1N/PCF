@@ -7,6 +7,15 @@ l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie
 le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (21 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **⚠️ Fiche du porteur du projet retombée à 4 matchs (21 décembre)** : après un rechargement de la version de test, le téléphone
+  était reparti d'une fiche à 0 (cause encore cherchée) ; quand la lecture de la fiche en ligne échouait, l'appli restait
+  connectée et envoyait ensuite la fiche du téléphone par-dessus celle en ligne, sans comparer. Fiche perdue (plan gratuit
+  Supabase : aucune sauvegarde) ; restent sur le serveur les duels contre des joueurs, le niveau officiel, les défis et le
+  Challenge. Correction seule sur `claude/synchro-fiche` (`ecran-compte.js`, drapeau `comparee` : rien n'est envoyé avant la
+  comparaison). Fiche ensuite reconstituée à partir de ses 303 duels (297 matchs, 19 titres). Copie de secours côté serveur :
+  étape SQL 101 (PR #517, fusionnée), collée dans Supabase le 21 décembre. Cause probable du retour à 0 : le bouton « Remettre ma fiche à
+  zéro » (la fiche gardait achats, tenue, cri et routine, comme `remettreAZero`). Accord du porteur du projet : il faut
+  maintenant écrire « ZÉRO » pour confirmer (`confirmeRemiseAZero`, branche `claude/remise-a-zero`).
 - **🎉 HandSlam est sorti sur le Play Store (18 décembre)** : version de production acceptée par Google (envoyée le 11 décembre,
   7 jours d'examen) ; « HandSlam : temple du chifoumi » apparaît dans la recherche « handslam ». À faire maintenant (décisions
   déjà prises) : vérifier avec quelqu'un qui n'est pas testeur ; ajouter les pays francophones d'Afrique et Haïti ; Challenge de
@@ -50,7 +59,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   L'appli se construit sans `google-services.json`, mais sans notifications. Étapes 1 et 2 faites le 21 décembre : projet
   Firebase « HandSlam », **ID `handslam-fa173`** (un 2e projet créé en double par erreur, à supprimer quand tout marchera), les
   deux applis déclarées, `android/app/google-services.json` ajouté. **Reste** : la clé du compte de service dans les secrets de
-  Supabase (`FIREBASE_COMPTE_SERVICE`), l'étape SQL 100, redéployer « Notifier », essai avec « HandSlam essai ».
+  Supabase (`FIREBASE_COMPTE_SERVICE`), l'étape SQL 100, redéployer « Notifier » : **faits le 21 décembre au soir**. Reste :
+  essai avec « HandSlam essai » (le .apk d'essai ouvre la version de test, https://handslam.fr/preview/).
   **Fiche Play Store (18 décembre, accord du porteur du projet)** : nouvelle description courte avec « pierre-feuille-ciseaux » et
   « Hand Slam » en deux mots dans la description complète (`docs/play-store/fiche.md`), à envoyer avec la vidéo et les pays.
 - **Challenge de Noël décalé au 20 décembre (14 décembre, décision du porteur du projet)** : l'appli n'est pas encore sur le

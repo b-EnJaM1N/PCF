@@ -32,7 +32,7 @@ import { MARQUE } from "./marque.js";
 import { nouvellesStats, suivreCoup, statsDuMatch, suivreSmashs } from "./stats-match.js";
 import { estFiac } from "./profil.js";
 import { jouerRoutine } from "./routines.js";
-import { TITRES, FAMILLES, accorderTitres, compterMatchNoel, titresAnnee, titresEnLigne, normaliserProfil, enregistrerMatch, remettreAZero, verrouDe, typeObjet, estVerrouille, gantAttendPremierMatch, reserveAuTenant, nomAffiche, titresObtenus, dernierTitre, signeFavori, tauxSmash, jeuVide } from "./profil.js";
+import { TITRES, FAMILLES, accorderTitres, compterMatchNoel, titresAnnee, titresEnLigne, normaliserProfil, enregistrerMatch, remettreAZero, confirmeRemiseAZero, verrouDe, typeObjet, estVerrouille, gantAttendPremierMatch, reserveAuTenant, nomAffiche, titresObtenus, dernierTitre, signeFavori, tauxSmash, jeuVide } from "./profil.js";
 import { tourDe, nouveauTournoi, monMatch, enregistrerMonMatch, terminerTour } from "./tournoi.js";
 import { CIRCUITS, QUALIFIES, BARRAGISTE, FORMULE, deuxMontent, NOMS_TOURS, coupeApres, nouvelleCarriere, prochainMatch, enregistrerMonMatch as enregistrerCarriere, classement as classementCarriere, saisonSuivante, texteBilan, bilanCarriere, resumePalmares, resumeCoupe, vitrine, TOURS_COUPE, texteCoupe, coupesML, titresCarriere, coupCarriere, migrerCarriere } from "./carriere-logique.js";
 import { coupeSVG, bouclierSVG, coupeMLSVG } from "./coupes.js";
@@ -2965,7 +2965,12 @@ $("okNomFin").addEventListener("click", () => {
 });
 $("inNomFin").addEventListener("keydown", e => { if (e.key === "Enter") $("okNomFin").click(); });
 $("resetProfile").addEventListener("click", () => {
-  if (!confirm("Remettre ta fiche à zéro ? Tes statistiques et titres seront effacés.")) return;
+  // (21 décembre, fiche du porteur du projet remise à zéro sans le vouloir) Il faut écrire « ZÉRO » : un simple « OK » se touche
+  // trop facilement par erreur.
+  const nbTitres = Object.keys(P.titres || {}).length;
+  const reponse = prompt(`Remettre ta fiche à zéro ? ${P.matchs > 1 ? `Tes ${P.matchs} matchs` : P.matchs ? "Ton match" : "Ta fiche"}, tes statistiques${nbTitres > 1 ? ` et tes ${nbTitres} titres` : nbTitres ? " et ton titre" : ""} seront effacés.\n\nPour confirmer, écris ZÉRO :`);
+  if (reponse === null) return;
+  if (!confirmeRemiseAZero(reponse)) { alert("Ta fiche n'a pas été remise à zéro (il fallait écrire ZÉRO)."); return; }
   P = remettreAZero(P); C = null; sauverP(); renderFiche(); rafraichirAvatars(); afficherBilan();
 });
 

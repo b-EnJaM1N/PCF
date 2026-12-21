@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { profilParDefaut, normaliserProfil, enregistrerMatch, nouvelElo, remettreAZero, estVerrouille, dernierTitre } from "../app/js/profil.js";
+import { profilParDefaut, normaliserProfil, enregistrerMatch, nouvelElo, remettreAZero, confirmeRemiseAZero, estVerrouille, dernierTitre } from "../app/js/profil.js";
 import { nouvellesStats, suivreCoup } from "../app/js/stats-match.js";
 import { nouveauTournoi, monMatch, enregistrerMonMatch, terminerTour, simulerMatch, tourDe } from "../app/js/tournoi.js";
 import { nouveauMatch, jouerCoup, PIERRE, CISEAUX } from "../app/js/regles.js";
@@ -107,4 +107,9 @@ test("symbole de l'avatar : Pierre par défaut, ajouté aux anciennes fiches", (
   assert.equal(profilParDefaut().av.symbole, "pierre");
   assert.equal(normaliserProfil({ av: { gant: "vert" } }).av.symbole, "pierre");
   assert.equal(normaliserProfil({ av: { symbole: "ciseaux" } }).av.symbole, "ciseaux");
+});
+
+test("remise à zéro : il faut écrire ZÉRO (21 décembre)", () => {
+  for (const ok of ["ZÉRO", "zéro", " Zero ", "ZERO"]) assert.ok(confirmeRemiseAZero(ok), ok);
+  for (const non of ["", "oui", "OK", "zéro !", "0", null, undefined]) assert.ok(!confirmeRemiseAZero(non), String(non));
 });

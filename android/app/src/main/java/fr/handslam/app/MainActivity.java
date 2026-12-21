@@ -56,7 +56,8 @@ import java.util.Collections;
  */
 public class MainActivity extends ComponentActivity {
 
-    private static final String ACCUEIL = "https://handslam.fr/";
+    // (21 décembre) La version d'essai ouvre la version de test du site, pour essayer ce qui n'est pas encore en ligne.
+    private static final String ACCUEIL = BuildConfig.DEBUG ? "https://handslam.fr/preview/" : "https://handslam.fr/";
     private static final String HOTE = "handslam.fr";
     // Ajouté à la « carte d'identité » du navigateur : le site sait qu'il est dans l'appli (statistiques par origine).
     private static final String MARQUE_APPLI = " HandSlamApp/" + BuildConfig.VERSION_NAME;
