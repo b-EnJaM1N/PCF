@@ -172,3 +172,43 @@ test("les messages d'erreur du serveur ont tous leur anglais", async () => {
   assert.equal(traduction("Pas assez de jetons pour une mise de 50 (tu en as 20)", d), "Not enough chips for a 50 stake (you have 20)");
   assert.equal(traduction("Ce cercle est complet (30 membres)", d), "This circle is full (30 members)");
 });
+
+test("les voix anglaises : les voix d'audio-en, les bruits d'audio, le masculin pour un féminin identique", async () => {
+  const { LecteurVoix, vitesseDeEn } = await import("../app/js/voix/lecteur.js");
+  const listes = {
+    "audio-en/index.json": ["commentateur_craquage_01", "commentatrice_x_01"],
+    "audio/index.json": ["commentateur_craquage_01", "commentateur_craquage_01_f", "commentateur_perso_chiromancien_feu_01", "stade_chant_01"],
+  };
+  const avant = globalThis.fetch;
+  globalThis.fetch = async url => ({ ok: true, json: async () => listes[url] });
+  try {
+    const v = new LecteurVoix({ anglais: true });
+    await v.charger();
+    assert.equal(v.sources.get("commentateur_craquage_01"), "audio-en/commentateur_craquage_01.mp3");
+    assert.equal(v.sources.get("commentateur_craquage_01_f"), "audio-en/commentateur_craquage_01.mp3");
+    assert.equal(v.sources.get("stade_chant_01"), "audio/stade_chant_01.mp3");
+    assert.ok(!v.fichiers.has("commentateur_perso_chiromancien_feu_01"), "sans version anglaise : rien");
+  } finally { globalThis.fetch = avant; }
+  assert.equal(vitesseDeEn({ role: "commentateur" }), 1.2);
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const textes = JSON.parse(readFileSync(new URL("../app/audio-en/textes.json", import.meta.url), "utf8"));
+  const mp3 = readdirSync(new URL("../app/audio-en/", import.meta.url)).filter(f => f.endsWith(".mp3"));
+  assert.equal(Object.keys(textes).length, mp3.length);
+  for (const t of Object.values(textes)) assert.ok(!/[[\]]/.test(t), t);
+});
+
+test("lot 11 : Ma fiche avec des matchs (stats, dossier, vestiaire) et l'accueil", () => {
+  const d = preparerDictionnaire(EN);
+  const cas = [
+    ["✅ Victoire 7–0 · nouveau match demain", "✅ Win 7–0 · new match tomorrow"],
+    ["🔥 2 jours", "🔥 2 days"],
+    ["· encore 1 pour le poignet Braise", "· 1 more for the Embers wrist"],
+    ["🔒 Boutique · 🪙 800", "🔒 Shop · 🪙 800"],
+    ["1,5 coup", "1.5 throws"],
+    ["218 matchs contre des joueurs.", "218 matches against players."],
+    ["Elle joue beaucoup la Pierre (45 %) : la Feuille la bat.", "She plays a lot of Rock (45%): Paper beats it."],
+    ["Sur tes 10 derniers matchs, tu joues plus la Pierre : 40 % contre 30 % avant.", "Over your last 10 matches, you play more Rock: 40% against 30% before."],
+    ["Ton pseudo est définitif : il ne se change plus. (Ton pays et ta main, si.)", "Your username is final: it can't be changed. (Your country and your hand can.)"],
+  ];
+  for (const [fr, en] of cas) assert.equal(traduction(fr, d), en, fr);
+});

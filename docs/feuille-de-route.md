@@ -77,8 +77,20 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   Lot 10 (21 décembre) : les messages d'erreur du serveur (« Pas assez de jetons », « Ce cercle est complet »…), environ 180,
   traduits dans le dictionnaire ; un test vérifie que chaque `raise exception` des étapes SQL a son anglais (en ajouter un
   nouveau demande donc sa traduction). Le surnom de l'adversaire en duel : pas de souci, il est calculé par l'appli du joueur
-  à partir de la fiche de l'adversaire (donc déjà en anglais). Reste de l'étape 1 : rien ; puis les voix anglaises (étape 2),
-  la fiche Play Store en anglais, et l'anglais automatique selon la langue du téléphone (LANGUE_DU_TELEPHONE).
+  à partir de la fiche de l'adversaire (donc déjà en anglais).
+  **Voix anglaises branchées (21 décembre, demande du porteur du projet : « quitte à tester, qu'il y ait les commentaires »)** :
+  les 2 667 fichiers de la branche voix-anglaises copiés dans `app/audio-en/` (61 Mo) ; en anglais, le lecteur prend les voix
+  là (les bruits du stade restent dans `app/audio/`), une réplique sans version anglaise (Chiromancien, speaker des bots) se tait,
+  un féminin non enregistré (identique au masculin) joue le masculin ; texte anglais des répliques (`audio-en/textes.json`, fait
+  par `outils/liste-audio.js` à chaque mise en ligne) pour la règle des 55 caractères pendant l'échange. Vitesses anglaises
+  (`VITESSES_EN`) : Boomer 1,2, Eleanor 1,15 (déjà +22 % dans le fichier), arbitre 1, speaker 1,1 ; mesuré sur 220 répliques :
+  l'anglais à 1× dure 1,2 fois le français joué. À régler à l'écoute avec le testeur. La « phrase du match » de La Une reste
+  coupée en anglais (à rebrancher).
+  Lot 11 (21 décembre, captures du porteur du projet) : Ma fiche avec des matchs (Mon jeu, Mon dossier, failles et réflexes au
+  « tu », « il » et « elle »), le vestiaire (« 🔒 Shop », « 🔒 Calendar », « 🔒 Locked », décors de Noël), l'accueil (série du
+  match du jour). Leçon : mes vérifications se faisaient sans compte ni matchs ; un robot joue maintenant un match puis relève
+  le français restant dans Ma fiche. Puis : la fiche Play Store en anglais, et l'anglais automatique selon la langue du
+  téléphone (LANGUE_DU_TELEPHONE).
   **Pays ajoutés le 18 décembre (envoyés à l'examen de Google)** : Burkina Faso, Bénin, Cameroun, Congo-Brazzaville, Côte d'Ivoire,
   Djibouti, Gabon, Gambie, Guinée, Haïti, Mali, Maroc, Niger, Rwanda, Seychelles, Sénégal, Togo (23 pays en tout ; 27 installations
   ce jour-là). Pas encore ajoutés (à chercher avec l'ajout de la vidéo dans la fiche) : RD Congo, Tchad, Centrafrique, Algérie,
