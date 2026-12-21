@@ -7,9 +7,14 @@ l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie
 le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (20 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
-- **⚠️ Fiche du porteur du projet retombée à 4 matchs (21 décembre, version de test)** : trou dans la synchro (aussi sur la version
-  officielle), corrigé sur `claude/anglais` (PR #515), voir le paragraphe « Fiche retombée à 4 matchs » plus bas. Récupération en
-  cours : vérifier si l'appli officielle du téléphone garde encore la fiche complète.
+- **⚠️ Fiche du porteur du projet retombée à 4 matchs (21 décembre) — réglé le jour même** : après un rechargement de la version
+  de test, le téléphone était reparti d'une fiche à 0 (cause encore cherchée) ; quand la lecture de la fiche en ligne échouait,
+  l'appli restait connectée et envoyait ensuite la fiche du téléphone par-dessus celle en ligne, sans comparer. Correction
+  (`ecran-compte.js`, drapeau `comparee` : rien n'est envoyé avant la comparaison) **fusionnée sur la version officielle** (PR
+  #516). Plan gratuit Supabase : aucune sauvegarde. **Fiche reconstituée** : ses 303 duels exportés (une ligne `json_agg`, l'éditeur
+  coupe à 100 lignes), rejoués avec le moteur de l'appli (`enregistrerMatch`) et ajoutés à sa fiche du moment, remise en ligne par
+  une requête `update` : 297 matchs, 171 victoires, 19 titres (avec leur date). Perdus : ses anciens matchs contre les bots de
+  l'appli. Proposé ensuite (accord à demander) : une copie côté serveur quand une fiche perd beaucoup de matchs d'un coup.
 - **🎉 HandSlam est sorti sur le Play Store (18 décembre)** : version de production acceptée par Google (envoyée le 11 décembre,
   7 jours d'examen) ; « HandSlam : temple du chifoumi » apparaît dans la recherche « handslam ». À faire maintenant (décisions
   déjà prises) : vérifier avec quelqu'un qui n'est pas testeur ; ajouter les pays francophones d'Afrique et Haïti ; Challenge de
