@@ -2,6 +2,7 @@
 // 📊 ses stats (tous ses duels contre des joueurs, jamais contre un bot), 🤝 ses face-à-face, 📜 son historique.
 // Ici, seulement la mise en forme (testée) : les données viennent de fiche_joueur.
 import { ouvert } from "./nouveautes.js";
+import { t as tr } from "./langue.js";
 
 export const ficheVisible = loc => ouvert("fiche", loc);
 
@@ -36,14 +37,14 @@ const ligneAdvDe = avatar => (a, droite, detail = "") => `<div class="joueur"><s
 export function htmlFacesAutres(f, nom, avatar = () => "") {
   const ligneAdv = ligneAdvDe(avatar);
   return f?.cache ? `<p class="hint">${esc(nom)} a choisi de cacher ses adversaires.</p>` : (f?.face_a_face || []).length
-    ? f.face_a_face.map(x => ligneAdv(x.adversaire, `<b class="fiche-bilan">${x.v} – ${x.d}</b>`, `${x.joues} duel${x.joues > 1 ? "s" : ""} · dernier le ${dateCourte(x.dernier)}`)).join("")
+    ? f.face_a_face.map(x => ligneAdv(x.adversaire, `<b class="fiche-bilan">${x.v} – ${x.d}</b>`, `${tr(`${x.joues} duel${x.joues > 1 ? "s" : ""}`)} · ${tr("dernier le")} ${dateCourte(x.dernier)}`)).join("")
     : `<p class="hint">Pas encore de face-à-face.</p>`;
 }
 export function htmlHistorique(f, nom, avatar = () => "") {
   const ligneAdv = ligneAdvDe(avatar);
   return f?.cache ? `<p class="hint">${esc(nom)} a choisi de cacher ses adversaires.</p>` : (f?.historique || []).length
-    ? f.historique.map(h => ligneAdv(h.adversaire, `<b class="fiche-bilan ${h.gagne ? "gagne" : "perdu"}">${h.gagne ? "V" : "D"}</b>`,
-        `${(h.scores || []).map(([a, b]) => `${a}–${b}`).join(", ")}${h.fin === "abandon" ? " (abandon)" : h.fin === "forfait" ? " (forfait)" : ""} · ${dateCourte(h.quand)}${h.officiel ? " · officiel" : " · amical"}${h.tournoi ? " · tournoi" : ""}`)).join("")
+    ? f.historique.map(h => ligneAdv(h.adversaire, `<b class="fiche-bilan ${h.gagne ? "gagne" : "perdu"}">${tr(h.gagne ? "V" : "D")}</b>`,
+        `${(h.scores || []).map(([a, b]) => `${a}–${b}`).join(", ")}${h.fin === "abandon" ? ` (${tr("abandon")})` : h.fin === "forfait" ? ` (${tr("forfait")})` : ""} · ${dateCourte(h.quand)} · ${tr(h.officiel ? "officiel" : "amical")}${h.tournoi ? ` · ${tr("tournoi")}` : ""}`)).join("")
     : `<p class="hint">Pas encore de duel terminé.</p>`;
 }
 
@@ -58,11 +59,11 @@ export function htmlFiche(f, nom, x, avatar = () => "") {
   const ligneAdv = (a, droite, detail = "") => `<div class="joueur"><span class="mini">${avatar(a?.avatar || {})}</span>
     <div style="min-width:0"><div class="jn">${esc(a?.pseudo || "?")}<small>#${esc(a?.numero ?? "")}</small></div>${detail ? `<div class="jd">${detail}</div>` : ""}</div>${droite}</div>`;
   const faces = f?.cache ? cache : (f?.face_a_face || []).length
-    ? f.face_a_face.map(x => ligneAdv(x.adversaire, `<b class="fiche-bilan">${x.v} – ${x.d}</b>`, `${x.joues} duel${x.joues > 1 ? "s" : ""} · dernier le ${dateCourte(x.dernier)}`)).join("")
+    ? f.face_a_face.map(x => ligneAdv(x.adversaire, `<b class="fiche-bilan">${x.v} – ${x.d}</b>`, `${tr(`${x.joues} duel${x.joues > 1 ? "s" : ""}`)} · ${tr("dernier le")} ${dateCourte(x.dernier)}`)).join("")
     : `<p class="hint">Pas encore de face-à-face.</p>`;
   const histo = f?.cache ? cache : (f?.historique || []).length
-    ? f.historique.map(h => ligneAdv(h.adversaire, `<b class="fiche-bilan ${h.gagne ? "gagne" : "perdu"}">${h.gagne ? "V" : "D"}</b>`,
-        `${(h.scores || []).map(([a, b]) => `${a}–${b}`).join(", ")}${h.fin === "abandon" ? " (abandon)" : h.fin === "forfait" ? " (forfait)" : ""} · ${dateCourte(h.quand)}${h.officiel ? " · officiel" : " · amical"}${h.tournoi ? " · tournoi" : ""}`)).join("")
+    ? f.historique.map(h => ligneAdv(h.adversaire, `<b class="fiche-bilan ${h.gagne ? "gagne" : "perdu"}">${tr(h.gagne ? "V" : "D")}</b>`,
+        `${(h.scores || []).map(([a, b]) => `${a}–${b}`).join(", ")}${h.fin === "abandon" ? ` (${tr("abandon")})` : h.fin === "forfait" ? ` (${tr("forfait")})` : ""} · ${dateCourte(h.quand)} · ${tr(h.officiel ? "officiel" : "amical")}${h.tournoi ? ` · ${tr("tournoi")}` : ""}`)).join("")
     : `<p class="hint">Pas encore de duel terminé.</p>`;
   return `<h3 class="ff-titre">🧾 Sa fiche</h3><div class="ff-choix trois">`
     + `<input type="radio" name="fj${x}" id="fjS${x}" checked><label for="fjS${x}">📊 Stats</label>`

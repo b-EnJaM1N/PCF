@@ -5,10 +5,11 @@ import { avatarSVG } from "./avatar.js";
 import { texteJetons } from "./jetons-logique.js";
 import { resume } from "./tournoi-logique.js";
 import { texteDotations } from "./programmes-logique.js";
+import { enAnglais, ordinal } from "./langue.js";
 
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const dans = ms => { const m = Math.max(0, Math.round(ms / 60000)); return m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}` : `${m} min`; };
+const dans = ms => { const m = Math.max(0, Math.round(ms / 60000)); return m >= 60 ? (enAnglais ? `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`) : `${m} min`; };
 
 // ctx : { compte, ouvrirTournoi(id), chercherMatch(), signaler(cle, valeur), jetons() }
 export function installerFreeroll(ctx) {
@@ -87,7 +88,7 @@ export function installerFreeroll(ctx) {
         <span class="cl-rang">${j.rang}</span><span class="mini">${avatarSVG(j.avatar || {})}</span>
         <div style="min-width:0"><div class="jn">${esc(j.pseudo)}<small>#${j.numero}</small></div></div><b class="cl-points">${signe(j.benefice)}</b></li>`).join("")
       : `<p class="hint">Personne n'a encore joué de partie à mise ce mois-ci. À toi d'ouvrir le bal !</p>`;
-    $("classementMoi").textContent = c.moi ? `Toi : ${c.moi.rang}${c.moi.rang === 1 ? "er" : "e"} avec ${signe(c.moi.benefice)}.` : "Tu n'es pas encore classé ce mois-ci : joue un duel à mise, un Sit & Go à mise ou le freeroll.";
+    $("classementMoi").textContent = c.moi ? `Toi : ${ordinal(c.moi.rang)} avec ${signe(c.moi.benefice)}.` : "Tu n'es pas encore classé ce mois-ci : joue un duel à mise, un Sit & Go à mise ou le freeroll.";
   }
 
   surSession(ctx.compte.session());

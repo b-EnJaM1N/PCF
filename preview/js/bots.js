@@ -4,6 +4,8 @@
 import { contre, signeAuHasard, balle as balleDe, PIERRE, FEUILLE, CISEAUX } from "./regles.js";
 import { Lecteur } from "./analyse.js";
 import { coupFantome } from "./fantome.js";
+import { enAnglais } from "./langue.js";
+import { BOTS_EN } from "./textes-en.js";
 
 export const BOTS = [
   { id: "rocky", nom: "Rocky", style: "L'agressif", desc: "adore la Pierre. Beaucoup trop.", elo: 850, specialite: "La Pierre", imprevisibilite: 30, av: { symbole: "pierre", fond: "terre", gant: "rouge", poignet: "noir", motif: "uni" } },
@@ -262,3 +264,15 @@ export function selonNiveau(bot, hist, rng = Math.random) {
   }
   return rng() < biais ? bot.favori : signeAuHasard(rng);
 }
+
+// (21 décembre) En anglais : le nom, le style, la description et la spécialité de chaque bot (textes-en.js). Le nom et le style
+// français restent dans nomFr et styleFr (le féminin des bots se lit sur le style français, app.js ; le serveur connaît les
+// noms français).
+export function traduireBots(listes, dico = BOTS_EN) {
+  for (const b of listes.flat()) {
+    const en = dico[b.nomFr ?? b.nom];
+    if (!en || b.nomFr) continue;
+    Object.assign(b, { nomFr: b.nom, styleFr: b.style }, en);
+  }
+}
+if (enAnglais) traduireBots([BOTS, AUTRES_BOTS, BOTS_NOEL]);

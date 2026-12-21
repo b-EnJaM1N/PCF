@@ -4,6 +4,7 @@
 // le meilleur en couleur (or pour moi, corail pour l'autre). Les calculs sont dans carte-logique.js (comparer).
 import { comparer } from "./carte-logique.js";
 import { MARQUE } from "./marque.js";
+import { t as tr } from "./langue.js";
 
 const $ = id => document.getElementById(id);
 const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -82,8 +83,8 @@ export async function dessinerComparaison(canvas, moi, lui) {
     ecrire(String(l.b), L - 140, y + 66, `800 62px ${COND}`, l.mieux === 1 ? CORAIL : BLANC);
     barre(ba, l.a, l.mieux === 0 ? OR : "#5D7799", false);
     barre(bb, l.b, l.mieux === 1 ? CORAIL : "#5D7799", true);
-    ecrire(l.code, L / 2, y + 48, `700 40px ${COND}`, BLANC);
-    ecrire(l.nom, L / 2, y + 76, `500 22px ${TXT}`, GRIS);
+    ecrire(tr(l.code), L / 2, y + 48, `700 40px ${COND}`, BLANC);
+    ecrire(tr(l.nom), L / 2, y + 76, `500 22px ${TXT}`, GRIS);
     y += pas;
   });
   ecrire(MARQUE.nom.toLocaleUpperCase("fr-FR"), L / 2, H - 56, `800 34px ${COND}`, OR);
