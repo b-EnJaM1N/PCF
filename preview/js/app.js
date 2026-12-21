@@ -159,7 +159,12 @@ let panneauOuvert = null, faceAFaceOuvert = false;
 // ---------------------------------------------------------------- son
 // Les commentaires ne choisissent que des dialogues déjà enregistrés (voir dialogue() dans annonces.js).
 const avecAudible = etat => Object.assign(etat, { audible: id => !voix.fichiers.size || voix.fichiers.has(id) });
-const voix = new LecteurVoix();
+const voix = new LecteurVoix({ anglais: enAnglais });
+// (21 décembre) En anglais, les répliques prennent leur texte anglais (celui qui est dit : sa longueur décide si une réplique
+// a le temps de passer pendant l'échange).
+if (enAnglais) fetch("audio-en/textes.json").then(r => r.json()).then(textes => {
+  for (const [id, r] of CATALOGUE) { const t = textes[id] ?? (id.endsWith("_f") ? textes[id.slice(0, -2)] : undefined); if (t) r.texte = t; }
+}).catch(() => { /* les textes français restent */ });
 voix.surParole = on => ambiance.parole(on);   // la salle baisse sous la voix des commentateurs
 const ambiance = new Ambiance();
 // (1er décembre, remarque d'un testeur : au premier match, un petit silence avant les sons de la présentation) Les sons du court
@@ -2062,7 +2067,7 @@ async function ongletsJoueur(el, uid, nom, { encore = () => true, bot = false } 
 // toi : mon propre dossier (Ma fiche › Stats, 20 novembre) : au « tu », avec mes failles.
 function htmlDossierDetaille(d, elle, { toi = false } = {}) {
   if (!d) return `<p class="hint">Pas encore assez de matchs en ligne pour établir ${toi ? "ton" : "son"} dossier.</p>`;
-  const il = toi ? "tu" : elle ? "elle" : "il", s = (k, n) => `${EMOJIS[k]} ${NOMS_SIGNES[k]}${n === undefined ? "" : ` ${n} %`}`;
+  const il = toi ? "tu" : elle ? "elle" : "il", s = (k, n) => `${EMOJIS[k]} ${tr(NOMS_SIGNES[k])}${n === undefined ? "" : enAnglais ? ` ${n}%` : ` ${n} %`}`;
   const ses = toi ? "Tes" : "Ses", sa = toi ? "Ta" : "Sa", ses_ = toi ? "tes" : "ses";
   const point = { rouge: "🔴", jaune: "🟡", vert: "🟢" };
   const conseils = d.conseils.length ? `<ul class="dossier-conseils">${d.conseils.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`
@@ -2104,10 +2109,10 @@ function htmlDossierDetaille(d, elle, { toi = false } = {}) {
     + (d.decisifs && (d.decisifs[0][1] || d.decisifs[1][1]) ? `<div class="lines">${["Points décisifs pour le set", "Points décisifs pour le match"].map((t, k) => `<div class="ln"><span>${t}</span><span>${d.decisifs[k][1] ? pcR(d.decisifs[k][0], d.decisifs[k][1]) : "–"}</span></div>`).join("")}</div>`
       + `<p class="hint">À 14 partout (sets de 11) ou 9 partout (sets de 7), le point qui donne le set (ou le match) : gagné. Au hasard : 50 %.</p>` : "") : "";
   // (27 novembre, demande du porteur du projet) la ténacité (d'abord appelée entêtement) : combien de coups d'affilée sur le même signe, en moyenne
-  const en2 = d.entetement, virgule = x => x.toFixed(1).replace(".", ",");
+  const en2 = d.entetement, virgule = x => (enAnglais ? x.toFixed(1) : x.toFixed(1).replace(".", ","));
   const entete = en2 ? `<h3 class="ff-titre">🪨 ${toi ? "Ta" : "Sa"} ténacité</h3><div class="lines">`
     + `<div class="ln"><span>${toi ? "Tu restes" : elle ? "Elle reste" : "Il reste"} sur le même signe, en moyenne</span><span><b>${virgule(en2.moyenne)} coup${en2.moyenne >= 2 ? "s" : ""}</b></span></div>`
-    + `<div class="ln"><span>Plus longue série</span><span>${en2.record.n} × ${EMOJIS[en2.record.signe]} ${NOMS_SIGNES[en2.record.signe]}</span></div></div>`
+    + `<div class="ln"><span>Plus longue série</span><span>${en2.record.n} × ${EMOJIS[en2.record.signe]} ${tr(NOMS_SIGNES[en2.record.signe])}</span></div></div>`
     + `<p class="dossier-signes dossier-ouv">${en2.parSigne.map((x, k) => `<span>${EMOJIS[k]} ${x === null ? "–" : virgule(x)}</span>`).join("")}</p>`
     + `<p class="hint">Combien de coups d'affilée sur le même signe, en tout puis pour chaque signe. Au hasard : 1,5.</p>` : "";
   const f = d.forme;
