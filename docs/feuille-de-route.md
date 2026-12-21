@@ -89,7 +89,9 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   Lot 11 (21 décembre, captures du porteur du projet) : Ma fiche avec des matchs (Mon jeu, Mon dossier, failles et réflexes au
   « tu », « il » et « elle »), le vestiaire (« 🔒 Shop », « 🔒 Calendar », « 🔒 Locked », décors de Noël), l'accueil (série du
   match du jour). Leçon : mes vérifications se faisaient sans compte ni matchs ; un robot joue maintenant un match puis relève
-  le français restant dans Ma fiche. Puis : la fiche Play Store en anglais, et l'anglais automatique selon la langue du
+  le français restant dans Ma fiche. Lot 12 (même jour, capture du porteur du projet : « Mon compte ») : compte et connexion,
+  notifications, test du son, messages pendant le match, et les phrases complètes restées en français dans tout le code
+  (relevé automatique des textes, environ 170). Puis : la fiche Play Store en anglais, et l'anglais automatique selon la langue du
   téléphone (LANGUE_DU_TELEPHONE).
   **Pays ajoutés le 18 décembre (envoyés à l'examen de Google)** : Burkina Faso, Bénin, Cameroun, Congo-Brazzaville, Côte d'Ivoire,
   Djibouti, Gabon, Gambie, Guinée, Haïti, Mali, Maroc, Niger, Rwanda, Seychelles, Sénégal, Togo (23 pays en tout ; 27 installations

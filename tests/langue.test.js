@@ -212,3 +212,14 @@ test("lot 11 : Ma fiche avec des matchs (stats, dossier, vestiaire) et l'accueil
   ];
   for (const [fr, en] of cas) assert.equal(traduction(fr, d), en, fr);
 });
+
+test("lot 12 : compte, notifications et messages du match", () => {
+  const d = preparerDictionnaire(EN);
+  const cas = [
+    ["✅ Connecté : Benja-Main#3528", "✅ Signed in: Benja-Main#3528"],
+    ["☁️ Fiche sauvegardée en ligne à 15:40.", "☁️ Profile saved online at 15:40."],
+    ["Ce navigateur ne permet pas les notifications. Sur iPhone, ajoute d'abord l'appli à l'écran d'accueil (bouton Partager → « Sur l'écran d'accueil »).", "This browser doesn't allow notifications. On iPhone, first add the app to your home screen (Share button → “Add to Home Screen”)."],
+    ["❌ Point pour Boomerang.", "❌ Point to Boomerang."],
+  ];
+  for (const [fr, en] of cas) assert.equal(traduction(fr, d), en, fr);
+});
