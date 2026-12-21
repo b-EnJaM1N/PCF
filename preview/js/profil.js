@@ -6,7 +6,7 @@ import { possede, gesteValide, celebrationValide, cadreValide, routineChoisie } 
 import { additionner, compterMatch } from "./lecture-adversaire.js";
 import { ouverturesVides, compterOuvertures, ajouterOuvertures, RENCONTRES_OUVERTURES } from "./ouvertures.js";
 import { ARRACHES_CLES, SGF_CLES } from "./stats-match.js";
-import { enAnglais } from "./langue.js";
+import { enAnglais, t as tr } from "./langue.js";
 
 export const ELO_DEPART = 1200;
 export const K_ELO = 32;
@@ -225,7 +225,8 @@ export const jeuVide = () => ({ matchs: 0, victoires: 0, signes: [0, 0, 0], smas
 // Le pourcentage de smashs réussis (qui ont gagné le point), ou null si aucun smash joué.
 export const tauxSmash = P => (P.smashsTentes ? Math.round(100 * P.smashsReussis / P.smashsTentes) : null);
 export const titresObtenus = P => TITRES.filter(t => P.titres[t.id]).sort((a, b) => P.titres[b.id] - P.titres[a.id]);
-export const dernierTitre = P => (titresObtenus(P)[0] || { nom: "Espoir du circuit" }).nom;
+// (en anglais : le titre traduit, pour « 🇫🇷 First Win » sous le nom, où le dictionnaire ne voit pas le titre seul)
+export const dernierTitre = P => { const nom = (titresObtenus(P)[0] || { nom: "Espoir du circuit" }).nom; return enAnglais ? tr(nom) : nom; };
 export const signeFavori = c => (c.reduce((a, b) => a + b, 0) ? c.indexOf(Math.max(...c)) : null);
 
 // Met la fiche à jour à la fin d'un match. Renvoie les titres obtenus pendant ce match.

@@ -46,7 +46,7 @@ import { lire, ecrire } from "./stockage.js";
 import { noterMain, mainDuel, mainDossier, htmlMains, MAX_MAINS, memoireDuDernier, classeCoup, contenuCoup } from "./historique-mains.js";
 import { messagesPossibles, momentApres, texteMessage, erreurMessageLibre, nettoyerMessage, PREFIXE_LIBRE, MESSAGE_LIBRE_MAX } from "./messages-rapides.js";
 import { VERSION } from "./version.js";
-import { enAnglais, t as tr } from "./langue.js";
+import { enAnglais, t as tr, ordinal } from "./langue.js";
 import { installerCompte } from "./ecran-compte.js";
 import { clientSupabase } from "./compte.js";
 import { suivreEnLigne } from "./en-ligne.js";
@@ -936,7 +936,7 @@ function effetSmash(smash, gagnant, recup = null) {
     : issue === "bloque" ? (double ? `${tr("🧱 Double smash bloqué !")} ` : `${adv(smash[0] ? 0 : 1) ? tr("🧱 Smash de {nom} bloqué !", { nom }) : tr("🧱 Smash bloqué !")} `)
     : `${adv(smash[0] ? 0 : 1) ? tr("💨 Smash raté de {nom} !", { nom }) : tr("💨 Smash raté !")} `;
   const recupTexte = recup === 0 ? `${tr("🔄 Smash récupéré !")} ` : recup === 1 ? `${tr("🔄 {nom} récupère un smash !", { nom })} ` : "";
-  $("verdict").textContent = `${texte}${recupTexte}${$("verdict").textContent}`;
+  $("verdict").textContent = `${texte}${recupTexte}${tr($("verdict").textContent)}`;
   // La vibration seulement quand le smash marque le point (3 novembre, demande du porteur du projet ; plus rien pour un smash
   // raté ou bloqué), plus longue qu'avant.
   if (issue !== "gagne") return;
@@ -1428,15 +1428,15 @@ function finir() {
     const e = eliminationCarriere(phaseAvant), seance = S;
     if (e) setTimeout(() => { if (S === seance) ouvrirCeremonie({ ...e, triste: true }); }, 1400);
   }
-  if (enCarriere && S.carriere.coupe) $("news").textContent = `🏆 ${gagne ? texteCoupe(C) : `Éliminé de la Coupe Monique-Latour.`} ${$("news").textContent}`.trim();
-  else if (enCarriere && C.phase !== phaseAvant) $("news").textContent = `🏅 ${C.phase === "fin" ? `Fin de saison : ${texteBilan(C)}` : C.phase === "barrage" ? `Direction le barrage contre ${botParId(C.barrage.adv).nom} !` : C.phase === "petite" ? `Direction le match pour la 3e place contre ${botParId(C.petite.adv).nom} !` : phaseAvant === "saison" ? `Saison terminée à la ${C.place}${C.place === 1 ? "re" : "e"} place${C.poules ? " de ta poule" : ""} : ${C.phase === "playoffs" ? "qualifié pour les playoffs !" : C.phase === "maintien7" ? `le match pour le maintien contre ${botParId(C.duel.adv).nom}.` : "place au maintien."}` : ""} ${$("news").textContent}`.trim();
+  if (enCarriere && S.carriere.coupe) $("news").textContent = `${tr(`🏆 ${gagne ? texteCoupe(C) : `Éliminé de la Coupe Monique-Latour.`}`)} ${$("news").textContent}`.trim();
+  else if (enCarriere && C.phase !== phaseAvant) $("news").textContent = `${tr(`🏅 ${C.phase === "fin" ? `Fin de saison : ${texteBilan(C)}` : C.phase === "barrage" ? `Direction le barrage contre ${botParId(C.barrage.adv).nom} !` : C.phase === "petite" ? `Direction le match pour la 3e place contre ${botParId(C.petite.adv).nom} !` : phaseAvant === "saison" ? `Saison terminée à la ${placeCarriere(C.place)} place${C.poules ? " de ta poule" : ""} : ${C.phase === "playoffs" ? "qualifié pour les playoffs !" : C.phase === "maintien7" ? `le match pour le maintien contre ${botParId(C.duel.adv).nom}.` : "place au maintien."}` : ""}`)} ${$("news").textContent}`.trim();
   if (premierGant) $("news").textContent = `${tr("🧤 Fini le « A » du débutant : ton premier vrai gant t'est offert ! Change sa couleur (ou passe à la main nue) dans Ma fiche › Vestiaire.")} ${$("news").textContent}`.trim();
   // Défi avec enjeu (entre amis) : qui s'y colle, en grand.
   $("endEnjeu").hidden = !(S.duel && D?.duel?.enjeu);
   if (S.duel && D?.duel?.enjeu) $("endEnjeu").textContent = annonceEnjeu(D.duel.enjeu, gagne, OPP.nom);
   // Duel à mise : ce qu'on gagne ou perd (le serveur a déjà réglé les jetons).
   if (S.duel && D?.duel?.mise) {
-    $("news").textContent = `${gagne ? `🪙 +${gainDuel(D.duel.mise)} jetons` : `🪙 −${D.duel.mise} jetons`}. ${$("news").textContent}`.trim();
+    $("news").textContent = `${gagne ? tr("🪙 +{n} jetons.", { n: gainDuel(D.duel.mise) }) : tr("🪙 −{n} jetons.", { n: D.duel.mise })} ${$("news").textContent}`.trim();
     setTimeout(() => jetonsUI?.rafraichir(), 1500);
   }
   // Les jetons gagnés (enregistrerFin) : déjà versés, ou à afficher dès qu'ils le sont.
@@ -3223,7 +3223,7 @@ function enjeuCarriere(pm) {
 function eliminationCarriere(phaseAvant) {
   const k = C.ou, tour = S.carriere.etape.replace(/^Coupe Monique-Latour · /, ""), e = P.genre === "f" ? "e" : "";   // (Éliminée, Reléguée)
   if (S.carriere.coupe) return S.carriere.cle ? { sur: "Coupe Monique-Latour", titre: `Éliminé${e}`, sous: `Ton parcours en coupe s'arrête en ${tour.toLowerCase()}.`, coupe: coupeMLSVG(false) } : null;
-  if (phaseAvant === "saison") return C.bilan?.mouvement === -1 ? { sur: CIRCUITS[k], titre: `Relégué${e}`, sous: `${C.place}e ${C.poules ? "de ta poule" : "de la saison"} : direction le ${CIRCUITS[k - 1]}. On remonte plus fort !` } : null;
+  if (phaseAvant === "saison") return C.bilan?.mouvement === -1 ? { sur: CIRCUITS[k], titre: `Relégué${e}`, sous: `${placeCarriere(C.place)} ${C.poules ? "de ta poule" : "de la saison"} : direction le ${CIRCUITS[k - 1]}. On remonte plus fort !` } : null;
   if (phaseAvant === "playoffs") {
     if (C.bilan?.mouvement === 1) return null;   // (finaliste : promu quand même, la cérémonie le dit)
     if (C.phase === "petite") return { sur: `Playoffs · ${CIRCUITS[k]}`, titre: "Demi-finale perdue", sous: `Il reste une chance : le match pour la 3e place, puis un barrage pour monter en ${CIRCUITS[k + 1]} !`, coupe: coupeSVG(k, false) };
@@ -3259,6 +3259,8 @@ function ouvrirCeremonie({ sur = "", titre, sous = "", coupe = "", voix: ligne =
   const fermer = () => { if (fini) return; fini = true; ov.hidden = true; $("cerConfettis").innerHTML = ""; if (!enjeu && !triste) ambiance.arreterChant(); apres(); };
   $("cerOk").onclick = fermer;
 }
+// Une place au féminin (« 1re », « 2e ») ; en anglais « 1st », « 2nd ».
+const placeCarriere = n => (enAnglais ? ordinal(n) : `${n}${n === 1 ? "re" : "e"}`);
 // Le circuit d'un joueur de la carrière (pour la coupe, toutes divisions confondues).
 const circuitDe = id => { const k = C?.circuits.findIndex(c => c.includes(id)); return k >= 0 ? CIRCUITS[k].replace("Circuit ", "") : "invité"; };   // (les bots qui ne jouent pas en carrière)
 const ligneMatch = (m, gagnant = m.v, avecCircuit = false) => {
@@ -3304,7 +3306,7 @@ function renderCarriere() {
   }
   const k = C.ou, pm = prochainMatch(C), adv = pm ? botParId(pm.adv) : null;
   $("carEntete").textContent = `Saison ${C.saison} · ${CIRCUITS[k]} (${k + 1}/${CIRCUITS.length})`;
-  const place = C.place ? `${C.place}${C.place === 1 ? "re" : "e"} ${C.poules ? "de ta poule" : "de la saison"}. ` : "";
+  const place = C.place ? `${placeCarriere(C.place)} ${C.poules ? "de ta poule" : "de la saison"}. ` : "";
   const sets = pm?.format.setsGagnants === 1 ? `Un set de ${pm.format.pointsParSet} points.` : "2 sets gagnants.";
   $("carMsg").textContent = pm?.coupe ? `${pm.etape} contre ${adv.nom} (niveau ${adv.elo}, ${circuitDe(adv.id)}). ${sets}`
     : C.phase === "fin" ? texteBilan(C)
@@ -3316,7 +3318,7 @@ function renderCarriere() {
     : `${place}${pm.etape} contre ${adv.nom} (niveau ${adv.elo}). 2 sets gagnants.`;
   // En bref : ma place et ma coupe.
   const maPlace = C.phase === "saison" && C.journee > 0 ? classementCarriere(C).findIndex(l => l.id === "moi") + 1 : null, K0 = C.coupe;
-  $("carResume").textContent = [maPlace && `📊 ${maPlace}${maPlace === 1 ? "er" : "e"} ${C.poules ? "de ta poule" : "du classement"}`,
+  $("carResume").textContent = [maPlace && `📊 ${enAnglais ? ordinal(maPlace) : `${maPlace}${maPlace === 1 ? "er" : "e"}`} ${C.poules ? "de ta poule" : "du classement"}`,
     K0 && `🏆 Coupe : ${K0.vainqueur === "moi" ? "vainqueur !" : K0.elimine !== null ? "éliminé" : `en ${TOURS_COUPE[K0.tour].nom.toLowerCase()}`}`].filter(Boolean).join(" · ");
   $("carJouer").textContent = pm?.coupe ? `Jouer : ${TOURS_COUPE[C.coupe.tour].singulier.toLowerCase()} de la coupe` : C.phase === "fin" ? `Commencer la saison ${C.saison + 1}` : C.phase === "saison" ? `Jouer la journée ${C.journee + 1}` : `Jouer : ${pm.etape.charAt(0).toLowerCase()}${pm.etape.slice(1)}`;
   // Le tableau des playoffs (ou du maintien), et le barrage.
@@ -3332,7 +3334,7 @@ function renderCarriere() {
   $("carTableau").innerHTML = h;
   // La Coupe Monique-Latour : mon parcours et les tableaux, tour par tour.
   const K = C.coupe;
-  $("carCoupe").innerHTML = !K ? `<p class="hint">La Coupe Monique-Latour commence à la saison prochaine.</p>` : `<div class="rnd">🏆 Coupe Monique-Latour</div><p class="hint" style="margin:0 0 6px">${esc(texteCoupe(C))}${K.vainqueur && K.vainqueur !== "moi" ? ` Vainqueur : ${esc(infoJoueur(K.vainqueur).nom)}.` : ""}${!K.vainqueur && !pm?.coupe && K.elimine === null ? ` Prochain tour après la journée ${coupeApres(C, K.tour)}.` : ""}</p>`
+  $("carCoupe").innerHTML = !K ? `<p class="hint">La Coupe Monique-Latour commence à la saison prochaine.</p>` : `<div class="rnd">🏆 Coupe Monique-Latour</div><p class="hint" style="margin:0 0 6px">${esc(tr(texteCoupe(C)))}${K.vainqueur && K.vainqueur !== "moi" ? ` ${esc(tr("Vainqueur : {nom}.", { nom: infoJoueur(K.vainqueur).nom }))}` : ""}${!K.vainqueur && !pm?.coupe && K.elimine === null ? ` ${tr("Prochain tour après la journée {n}.", { n: coupeApres(C, K.tour) })}` : ""}</p>`
     + K.tours.map((R, i) => `<details class="regles car-coupe-tour"${i === K.tours.length - 1 ? " open" : ""}><summary>${TOURS_COUPE[i].nom}${R.some(m => m.v) ? "" : " · tirage"}</summary>`
       + [...R].sort((x, y) => (y.a === "moi" || y.b === "moi") - (x.a === "moi" || x.b === "moi")).map(m => ligneMatch(m, m.v, true)).join("") + `</details>`).join("");
   // Mon calendrier : mes 11 journées, jouées (avec le score) ou à venir, et les tours de la Coupe Monique-Latour glissés entre elles.
@@ -3352,13 +3354,13 @@ function renderCarriere() {
       const adv = j.find(p => p.includes("moi")).find(x => x !== "moi"), b = botParId(adv), r = C.resultats.find(x => x.a === "moi" && x.b === adv);
       const prochain = i === C.journee && C.phase === "saison" && !pm?.coupe;
       const etat = r ? resultat(r.v === "moi", r.scores.map(x => x.join("–")).join(", ")) : prochain ? "👉 Prochain match" : "À jouer";
-      return ligneCal(r ? "jouee" : prochain ? "prochain" : "", b, `J${i + 1} · ${nomTouchable(b.id, b.nom)} <small>(${b.elo})</small>`, etat)
+      return ligneCal(r ? "jouee" : prochain ? "prochain" : "", b, `${enAnglais ? "MD" : "J"}${i + 1} · ${nomTouchable(b.id, b.nom)} <small>(${b.elo})</small>`, etat)
         + (C.coupe ? TOURS_COUPE.map((T, t) => (coupeApres(C, t) === i + 1 ? ligneCoupe(t) : "")).join("") : "");
     }).join("") + `</ol></div>`;
   // Le classement de la saison (en Amateur : les 2 poules).
   const nouvelle = C.formule >= FORMULE, zones = k > 0, bas = C.poules ? 6 : nouvelle ? BARRAGISTE - 1 : 8, qualifies = C.poules ? 4 : nouvelle ? QUALIFIES : 8, nbJ = C.journees.length;
   const tableau = (lignes, titre) => (titre ? `<p class="car-poule">${titre}</p>` : "")
-    + `<table class="car-classement"><thead><tr><th>#</th><th>Joueur</th><th>J</th><th>V</th><th>D</th><th>+/−</th><th>Pts</th></tr></thead><tbody>`
+    + `<table class="car-classement"><thead><tr><th>#</th><th>Joueur</th><th>${enAnglais ? "P" : "J"}</th><th>V</th><th>D</th><th>+/−</th><th>Pts</th></tr></thead><tbody>`
     + lignes.map((l, i) => {
       const A = infoJoueur(l.id), d = l.pm - l.pc, cls = [l.id === "moi" ? "moi" : "", i < qualifies ? "zone-po" : zones && i >= bas ? "zone-bas" : ""].join(" ").trim();
       return `<tr class="${cls}"><td>${i + 1}</td><td><span class="mini">${avatarSVG(A.av)}</span>${l.id === "moi" ? `<span>${esc(A.nom)}</span>` : nomTouchable(l.id, A.nom)}</td><td>${l.j}</td><td>${l.v}</td><td>${l.d}</td><td>${d > 0 ? "+" : ""}${d}</td><td>${l.pts}</td></tr>`;
@@ -3379,7 +3381,7 @@ function renderCarriere() {
       // (7 novembre, demande du porteur du projet : un tableau simple, une ligne par saison)
       + `<table class="car-palmares-tab"><thead><tr><th>Saison</th><th>Circuit</th><th>Class.</th><th>Playoffs</th><th>Coupe</th></tr></thead><tbody>`
       + [...C.palmares].reverse().map(p => `<tr${resumePalmares(p).includes("Champion") ? ' class="titre"' : ""}><td>${p.saison}</td><td>${CIRCUITS[p.circuit].replace("Circuit ", "")}</td>`
-        + `<td>${p.place ? `${p.place}${p.place === 1 ? "er" : "e"}` : "–"}</td><td>${resumePalmares(p)}${p.mouvement === 1 ? " ⬆️" : p.mouvement === -1 ? " ⬇️" : ""}</td><td>${resumeCoupe(p)}</td></tr>`).join("")
+        + `<td>${p.place ? (enAnglais ? ordinal(p.place) : `${p.place}${p.place === 1 ? "er" : "e"}`) : "–"}</td><td>${resumePalmares(p)}${p.mouvement === 1 ? " ⬆️" : p.mouvement === -1 ? " ⬇️" : ""}</td><td>${resumeCoupe(p)}</td></tr>`).join("")
       + `</tbody></table><p class="hint" style="margin:6px 0 0">Class. : le classement de la saison régulière (dans ta poule en Amateur et en Future). ⬆️ promu, ⬇️ relégué. Coupe : le tour atteint en Coupe Monique-Latour.</p>`
       // Le palmarès de chaque saison : les champions, qui monte et qui descend, du haut vers le bas.
       + [...C.palmares].reverse().filter(p => p.circuits).map((p, i) => `<details class="regles car-saison"${i === 0 ? " open" : ""}><summary>🏆 Palmarès de la saison ${p.saison}</summary>`
