@@ -3,6 +3,7 @@
 import { titresObtenus, signeFavori, jeuVide } from "./profil.js";
 import { jeuMoins } from "./stats-passees.js";
 import { POIDS_DECISIF } from "./stats-match.js";
+import { t as tr } from "./langue.js";
 
 // (20 novembre, choix du porteur du projet) Six stats en vrais pourcentages, seulement contre de vrais joueurs (« Mon jeu » contre
 // les joueurs, P.parAdv.humains) : avant, six notes sur 99 (victoires, finition, mental, sets décisifs, imprévisibilité, expérience).
@@ -188,9 +189,10 @@ export function notesDe(P) {
   const detail = (pc, n, bareme, besoin, bonus = [], unite = " %") => {
     if (pc === null || pc === undefined || !n) return null;
     const base = noteBareme(pc, bareme), prouvee = avecPreuves(base, n, besoin), plus = bonus.filter(([, b]) => b);
-    let t = `${fmt(pc)}${unite} → ${base} au barème`;
-    if (prouvee !== base) t += ` · ramenée à ${prouvee} faute de preuves (${Math.round(n).toLocaleString("fr-FR")} sur les ${besoin.toLocaleString("fr-FR")} qu'il faut)`;
-    if (plus.length) t += plus.map(([nom, b]) => ` · ${nom} ${b > 0 ? "+" : "−"}${Math.abs(b)}`).join("") + ` = ${Math.max(NOTE_MIN, Math.min(99, prouvee + plus.reduce((s, [, b]) => s + b, 0)))}`;
+    // (21 décembre : chaque morceau passe par le dictionnaire anglais)
+    let t = unite === " %" ? tr("{x} % → {y} au barème", { x: fmt(pc), y: base }) : tr("{x} sur 100 (l'équilibre de tes signes) → {y} au barème", { x: fmt(pc), y: base });
+    if (prouvee !== base) t += " " + tr("· ramenée à {z} faute de preuves ({d} sur les {e} qu'il faut)", { z: prouvee, d: Math.round(n).toLocaleString("fr-FR"), e: besoin.toLocaleString("fr-FR") });
+    if (plus.length) t += plus.map(([nom, b]) => ` · ${tr(nom)} ${b > 0 ? "+" : "−"}${Math.abs(b)}`).join("") + ` = ${Math.max(NOTE_MIN, Math.min(99, prouvee + plus.reduce((s, [, b]) => s + b, 0)))}`;
     return t;
   };
   const dPc = ([a, b], bareme, besoin, bonus) => (b ? detail((100 * a) / b, b, bareme, besoin, bonus) : null);
@@ -270,7 +272,8 @@ export function rangDe(P, niveauOfficiel = null) {
 }
 // (4 décembre, demande du porteur du projet) en deux lignes (#carteRarete : white-space: pre-line), « officiel » en moins.
 export function texteRang({ rang, numero, suivant }) {
-  return `Carte ${rang.nom} · rang ${numero} sur ${RANGS.length}\n` + (suivant ? `Prochain : ${suivant.nom}, ${suivant.condition.replace("niveau officiel", "niveau").replace(", ou un tournoi gagné et 30 matchs", " ou 1 tournoi + 30 matchs")}` : "Tu es au sommet. Reste-y.");
+  return tr("Carte {rang} · rang {n} sur {m}", { rang: rang.nom, n: numero, m: RANGS.length }) + "\n"
+    + (suivant ? tr("Prochain : {rang}, {condition}", { rang: suivant.nom, condition: suivant.condition.replace("niveau officiel", "niveau").replace(", ou un tournoi gagné et 30 matchs", " ou 1 tournoi + 30 matchs") }) : tr("Tu es au sommet. Reste-y."));
 }
 
 // Tout ce que la carte affiche. niveauOfficiel : le niveau des duels entre humains, s'il est connu.

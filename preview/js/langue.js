@@ -39,7 +39,9 @@ export function preparerDictionnaire(dico, bots = {}) {
       noms.push(nom);
       return NUMERIQUES.test(nom) ? "([-+−]?\\d[\\d\\s.,–:/%−-]*?)" : "(.+?)";
     });
-    modeles.push({ re: new RegExp(`^${motif}$`, "s"), noms, en, precision: cle.replace(/\{\w+\}/g, "").length });
+    const precision = cle.replace(/\{\w+\}/g, "").length;
+    // (un modèle presque vide, « 🔒 {titre} », ne vaut que si son morceau est traduit : sinon il cacherait les textes manquants)
+    modeles.push({ re: new RegExp(`^${motif}$`, "s"), noms, en, precision, mince: precision <= 3 && noms.some(n => !NUMERIQUES.test(n)) });
   }
   // Les noms des bots (ceux des tournois en ligne viennent du serveur, en français).
   for (const [fr, b] of Object.entries(bots)) if (!exacts.has(fr)) exacts.set(fr, b.nom);
@@ -50,9 +52,12 @@ export function preparerDictionnaire(dico, bots = {}) {
 const DICO = preparerDictionnaire(EN, BOTS_EN);
 
 // Les trous : {nom} ; avec un pluriel anglais, {n|win|wins} → « 1 win », « 0 wins », « 3 wins ».
-const remplir = (modele, valeurs) => modele.replace(/\{(\w+)(?:\|([^|{}]*)\|([^|{}]*))?\}/g, (m, k, un, plusieurs) => {
+const remplir = (modele, valeurs, anglais = true) => modele.replace(/\{(\w+)(?:\|([^|{}]*)\|([^|{}]*))?\}/g, (m, k, un, plusieurs) => {
   if (!(k in valeurs)) return m;
-  const v = String(valeurs[k]);
+  let v = String(valeurs[k]);
+  // (en anglais, la virgule des nombres à virgule devient un point : 42,3 → 42.3 ;
+  // et l'espace des milliers, une virgule : 1 000 → 1,000)
+  if (anglais && NUMERIQUES.test(k) && /^[-+−]?\d/.test(v)) v = v.replace(/(\d),(\d)/g, "$1.$2").replace(/(\d)\s(?=\d{3}\b)/g, "$1,");
   return un === undefined ? v : `${v} ${Number(v.replace(/[\s,]/g, "")) === 1 ? un : plusieurs}`;
 });
 
@@ -65,20 +70,33 @@ export function traduction(texte, dico = DICO, profondeur = 0) {
   for (const m of dico.modeles) {
     const r = m.re.exec(cle);
     // (un morceau qui est lui-même dans le dictionnaire est traduit aussi : « Pierre bat Ciseaux » → « Rock beats Scissors »)
-    if (r) return remplir(m.en, Object.fromEntries(m.noms.map((n, i) => [n, (profondeur < 2 && traduction(r[i + 1], dico, profondeur + 1)) || r[i + 1]])));
+    if (!r) continue;
+    const morceaux = m.noms.map((n, i) => (profondeur < 2 ? traduction(r[i + 1], dico, profondeur + 1) : null));
+    if (m.mince && morceaux.every((x, i) => x === null || NUMERIQUES.test(m.noms[i]))) continue;
+    return remplir(m.en, Object.fromEntries(m.noms.map((n, i) => [n, morceaux[i] || r[i + 1]])));
+  }
+  // (un texte repris en milieu de phrase, avec sa première lettre en minuscule : « gagner un match. » → « win a match. »)
+  if (profondeur > 0 && /^[a-zà-ÿ]/.test(cle)) {
+    const maj = traduction(cle.charAt(0).toUpperCase() + cle.slice(1), dico, profondeur);
+    if (maj !== null) return maj.charAt(0).toLowerCase() + maj.slice(1);
+  }
+  // (ou sans son point final : « Gagner un match » → « Win a match »)
+  if (profondeur > 0 && !/[.!?…]$/.test(cle)) {
+    const point = traduction(cle + ".", dico, 2);
+    if (point !== null) return point.replace(/\.$/, "");
   }
   return null;
 }
 
 // Dans le code : t("Bonjour {nom}", { nom }) ; en français, le texte tel quel (avec ses trous remplis).
 export function t(fr, valeurs = {}, dico = DICO) {
-  if (!enAnglais) return remplir(fr, valeurs);
+  if (!enAnglais) return remplir(fr, valeurs, false);
   const cle = espaces(fr), exact = GABARITS_EN[cle] ?? dico.exacts.get(cle);
   if (exact !== undefined) return remplir(exact, valeurs);
-  const tr = traduction(remplir(fr, valeurs), dico);
+  const tr = traduction(remplir(fr, valeurs, false), dico);
   if (tr !== null) return tr;
   nonTraduits.add(cle);
-  return remplir(fr, valeurs);
+  return remplir(fr, valeurs, false);
 }
 
 // Les rangs : « 1er », « 2e » en français ; « 1st », « 2nd », « 3rd », « 11th » en anglais.
