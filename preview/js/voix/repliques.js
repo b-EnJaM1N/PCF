@@ -1148,7 +1148,7 @@ export const MOMENTS = {
     { r: "c", t: "Un coup magnifiquement ciselé !", seul: 1 },
     { r: "c", t: "C'est l'effet ciseaux !", seul: 1 },
     { r: "c", t: "Un coup de ciseaux chirurgical !", seul: 1 },
-    { r: "c", t: "Magnifique ciseau retourné !", seul: 1, clin: "sport", si: "ciseau_retourne" },   // (Ciseaux gagnants juste après les Ciseaux de l'adversaire)
+    { r: "c", t: "Magnifique ciseau retourné !", seul: 1, clin: "sport", si: "ciseau_retourne", fr: true },   // (fr : pas en anglais, « bicycle kick » retiré le 21 décembre)   // (Ciseaux gagnants juste après les Ciseaux de l'adversaire)
     { r: "c", t: "Une coupe parfaite ! Sanction immédiate !", seul: 1 },
     { r: "c", t: "Il vient de raccourcir les ambitions de son rival !", f: "Elle vient de raccourcir les ambitions de son rival !", seul: 1 },
     { r: "c", t: "La feuille est en deux, et les espoirs aussi !", seul: 1 },

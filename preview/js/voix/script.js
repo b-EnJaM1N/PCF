@@ -20,6 +20,7 @@ const maj = t => t.charAt(0).toUpperCase() + t.slice(1);
 export const ORDINAUX = ["premier", "deuxième", "troisième", "quatrième", "cinquième"];
 
 import { MOMENTS, DIALOGUES, SPEAKER, NOMS_BOTS, JOURNALISTE } from "./repliques.js";
+import { enAnglais } from "../langue.js";
 
 // ---------------------------------------------------------------- arbitre
 // Répliques fixes, écrites à la main.
@@ -126,6 +127,7 @@ for (const [moment, entrees] of Object.entries(MOMENTS)) {
   POOLS[moment] = entrees.map(e => {
     const role = ROLE[e.r], base = `${role}_${moment}_${num2(compte[e.r]++)}`;
     if (e.retiree) return null;   // réplique retirée : elle garde son numéro, pour ne pas décaler les enregistrements des suivantes
+    if (e.fr && enAnglais) return null;   // (21 décembre) seulement en français : retirée en anglais (demande du porteur du projet)
     declinaisons(base, role, e);
     return { ...e, role, base, parSigne: Array.isArray(e.t), fem: !!e.f };
   }).filter(Boolean);
