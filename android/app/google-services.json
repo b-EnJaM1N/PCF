@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "255746540135",
+    "project_id": "handslam-fa173",
+    "storage_bucket": "handslam-fa173.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:255746540135:android:acd8b473f0a28a6fa04ac2",
+        "android_client_info": {
+          "package_name": "fr.handslam.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBuhE--H7qNr18DWpdPWKHSExNKJbVqvx0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:255746540135:android:9b9315ee0dbb4fdaa04ac2",
+        "android_client_info": {
+          "package_name": "fr.handslam.app.essai"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBuhE--H7qNr18DWpdPWKHSExNKJbVqvx0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,3 +1,5 @@
 plugins {
     id "com.android.application" version "8.11.1" apply false
+    // (21 décembre) Les notifications par Firebase : lit app/google-services.json (voir LISEZMOI.md).
+    id "com.google.gms.google-services" version "4.4.2" apply false
 }

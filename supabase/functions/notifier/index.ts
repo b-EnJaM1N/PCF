@@ -9,6 +9,11 @@
 //                             et note le résultat (etape-12-test-notification.sql).
 // Les clés d'envoi sont créées ici au premier appel et gardées dans la base (table config_push) :
 // aucune clé secrète n'est écrite dans le code. Chaque notification n'est envoyée qu'une fois.
+//
+// L'appli Android (étape 100, 21 décembre) : ses abonnements sont des jetons Firebase (« fcm:<jeton> »), envoyés par
+// Firebase Cloud Messaging (API HTTP v1). La clé du compte de service Firebase (le fichier .json téléchargé dans la console
+// Firebase) est rangée par le porteur du projet dans les secrets de Supabase, sous le nom FIREBASE_COMPTE_SERVICE :
+// jamais dans le dépôt. Sans elle, les téléphones Android sont simplement comptés en erreur (« Firebase non configuré »).
 
 const ADRESSE_APPLI = "https://handslam.fr/";
 const CORS = {
@@ -159,6 +164,64 @@ export function message(evenement: string, duel: any, adv: { pseudo: string; num
   };
 }
 
+// ---------------------------------------------------------------- Firebase (l'appli Android, étape 100)
+export const estJetonAndroid = (endpoint: string) => endpoint.startsWith("fcm:");
+
+// Le message Firebase : seulement des données (titre, texte, adresse, étiquette) ; c'est l'appli qui affiche la notification
+// (android/…/Messagerie.java), comme le service worker sur le web. Priorité haute : sinon Android la retarde en veille.
+export const messageFirebase = (jeton: string, m: { titre: string; texte: string; url: string; tag: string }) => ({
+  message: {
+    token: jeton,
+    data: { titre: m.titre, texte: m.texte, url: m.url, tag: m.tag },
+    android: { priority: "HIGH", ttl: "600s" },
+  },
+});
+
+const base64Url = (octets: Uint8Array | string) =>
+  btoa(typeof octets === "string" ? octets : String.fromCharCode(...octets)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+
+// Le laissez-passer de Google (valable 1 heure) : un jeton signé avec la clé privée du compte de service, échangé contre
+// un « access token ». Gardé en mémoire tant que la fonction reste chaude.
+let passeFirebase: { jeton: string; fin: number } | null = null;
+async function laissezPasserFirebase(compte: { client_email: string; private_key: string; token_uri?: string }) {
+  if (passeFirebase && passeFirebase.fin > Date.now() + 60e3) return passeFirebase.jeton;
+  const maintenant = Math.floor(Date.now() / 1000), adresse = compte.token_uri || "https://oauth2.googleapis.com/token";
+  const tete = base64Url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
+  const corps = base64Url(JSON.stringify({
+    iss: compte.client_email, scope: "https://www.googleapis.com/auth/firebase.messaging", aud: adresse, iat: maintenant, exp: maintenant + 3600,
+  }));
+  const pem = compte.private_key.replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
+  const cle = await crypto.subtle.importKey("pkcs8", Uint8Array.from(atob(pem), c => c.charCodeAt(0)),
+    { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
+  const signature = new Uint8Array(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", cle, new TextEncoder().encode(`${tete}.${corps}`)));
+  const r = await fetch(adresse, {
+    method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: `${tete}.${corps}.${base64Url(signature)}` }),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.access_token) throw new Error(`Google refuse la clé Firebase (${r.status})`);
+  passeFirebase = { jeton: j.access_token, fin: Date.now() + (Number(j.expires_in) || 3600) * 1000 };
+  return passeFirebase.jeton;
+}
+
+// Envoie à un téléphone Android. Renvoie « oublier » si le jeton n'est plus valable (appli désinstallée…).
+async function envoyerFirebase(jeton: string, m: { titre: string; texte: string; url: string; tag: string }) {
+  // @ts-ignore : Deno est fourni par Supabase
+  const brut = Deno.env.get("FIREBASE_COMPTE_SERVICE");
+  if (!brut) throw new Error("Firebase non configuré");
+  const compte = JSON.parse(brut);
+  const r = await fetch(`https://fcm.googleapis.com/v1/projects/${compte.project_id}/messages:send`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${await laissezPasserFirebase(compte)}` },
+    body: JSON.stringify(messageFirebase(jeton, m)),
+  });
+  if (r.ok) return "envoye";
+  const erreur = await r.json().catch(() => ({}));
+  const code = erreur?.error?.details?.find?.((d: any) => d?.errorCode)?.errorCode || erreur?.error?.status || "";
+  if (r.status === 404 || code === "UNREGISTERED" || (r.status === 400 && code === "INVALID_ARGUMENT")) return "oublier";
+  throw Object.assign(new Error(`Firebase ${r.status}${code ? ` ${code}` : ""}`), { firebase: true });
+}
+
 // ---------------------------------------------------------------- le service
 const reponse = (corps: unknown, statut = 200) =>
   new Response(JSON.stringify(corps), { status: statut, headers: { ...CORS, "Content-Type": "application/json" } });
@@ -203,6 +266,15 @@ async function servir(req: Request) {
   const { data: abonnements } = await sb.from("abonnements_push").select("endpoint, p256dh, auth").eq("joueur", notif.joueur);
   let envoyees = 0; const erreurs: string[] = [];
   for (const a of abonnements || []) {
+    if (estJetonAndroid(a.endpoint)) {
+      try {
+        if (await envoyerFirebase(a.endpoint.slice(4), m) === "oublier") {
+          await sb.from("abonnements_push").delete().eq("endpoint", a.endpoint);
+          erreurs.push("appli Android désinstallée");
+        } else envoyees++;
+      } catch (e: any) { erreurs.push(String(e?.message || e).slice(0, 80)); }
+      continue;
+    }
     try {
       // urgency « high » : sinon Android met l'envoi en attente quand le téléphone est en veille (5 à 10 min de retard).
       await webpush.sendNotification({ endpoint: a.endpoint, keys: { p256dh: a.p256dh, auth: a.auth } }, JSON.stringify(m), { TTL: 600, urgency: "high" });
