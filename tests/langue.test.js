@@ -190,6 +190,8 @@ test("les voix anglaises : les voix d'audio-en, les bruits d'audio, le masculin 
     assert.ok(!v.fichiers.has("commentateur_perso_chiromancien_feu_01"), "sans version anglaise : rien");
   } finally { globalThis.fetch = avant; }
   assert.equal(vitesseDeEn({ role: "commentateur" }), 1.2);
+  const { VOLUMES_EN, VOLUMES } = await import("../app/js/voix/lecteur.js");
+  assert.ok(VOLUMES_EN.arbitre > VOLUMES.arbitre, "l'arbitre anglais plus fort");
   const { readFileSync, readdirSync } = await import("node:fs");
   const textes = JSON.parse(readFileSync(new URL("../app/audio-en/textes.json", import.meta.url), "utf8"));
   const mp3 = readdirSync(new URL("../app/audio-en/", import.meta.url)).filter(f => f.endsWith(".mp3"));

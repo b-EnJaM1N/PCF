@@ -87,7 +87,9 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   l'anglais à 1× dure 1,2 fois le français joué. À régler à l'écoute avec le testeur. La « phrase du match » de La Une reste
   coupée en anglais (à rebrancher).
   Correctif (même jour, test du porteur du projet : pas de commentaires en anglais) : une règle du lot 1 coupait toutes les voix
-  en anglais (en attendant les voix anglaises) ; retirée.
+  en anglais (en attendant les voix anglaises) ; retirée. L'arbitre anglais trop bas (porteur du projet) : enregistré 2 à 3 dB plus bas que le
+  français, son volume passe de 0,55 à 0,95 en anglais (`VOLUMES_EN`). Il suit la même règle qu'en français (débuts de set,
+  « Game, set and match », silence, forfait, abandon) : ses balles de set et de match n'ont pas été enregistrées en anglais.
   Lot 11 (21 décembre, captures du porteur du projet) : Ma fiche avec des matchs (Mon jeu, Mon dossier, failles et réflexes au
   « tu », « il » et « elle »), le vestiaire (« 🔒 Shop », « 🔒 Calendar », « 🔒 Locked », décors de Noël), l'accueil (série du
   match du jour). Leçon : mes vérifications se faisaient sans compte ni matchs ; un robot joue maintenant un match puis relève
