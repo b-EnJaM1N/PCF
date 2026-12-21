@@ -46,7 +46,7 @@ import { lire, ecrire } from "./stockage.js";
 import { noterMain, mainDuel, mainDossier, htmlMains, MAX_MAINS, memoireDuDernier, classeCoup, contenuCoup } from "./historique-mains.js";
 import { messagesPossibles, momentApres, texteMessage, erreurMessageLibre, nettoyerMessage, PREFIXE_LIBRE, MESSAGE_LIBRE_MAX } from "./messages-rapides.js";
 import { VERSION } from "./version.js";
-import { enAnglais } from "./langue.js";
+import { enAnglais, t as tr } from "./langue.js";
 import { installerCompte } from "./ecran-compte.js";
 import { clientSupabase } from "./compte.js";
 import { suivreEnLigne } from "./en-ligne.js";
@@ -929,12 +929,13 @@ function sonDuCoup(a, b, smash, m) {
 // Double smash gagné (11 novembre) : « 🔄 Smash récupéré ! » pour celui qui gagne le point, s'il reste du jeu dans le set.
 function effetSmash(smash, gagnant, recup = null) {
   const issue = issueSmash(smash, gagnant), double = smash[0] && smash[1];
-  const de = j => (j === 0 ? "" : ` de ${OPP.nom}`);
-  const sonneAdv = `${OPP.nom} est ${OPP.genre === "f" ? "sonnée" : "sonné"} ! `;
-  const texte = issue === "gagne" ? (double ? `💥 Double smash ! ${gagnant === 0 ? sonneAdv : ""}` : gagnant === 0 ? `💥 Smash ! ${sonneAdv}` : `💥 Smash${de(gagnant)} ! `)
-    : issue === "bloque" ? (double ? "🧱 Double smash bloqué ! " : `🧱 Smash${de(smash[0] ? 0 : 1)} bloqué ! `)
-    : `💨 Smash raté${de(smash[0] ? 0 : 1)} ! `;
-  const recupTexte = recup === 0 ? "🔄 Smash récupéré ! " : recup === 1 ? `🔄 ${OPP.nom} récupère un smash ! ` : "";
+  // (21 décembre : chaque morceau passe par le dictionnaire anglais, langue.js)
+  const nom = OPP.nom, adv = j => j !== 0;
+  const sonneAdv = `${tr(OPP.genre === "f" ? "{nom} est sonnée !" : "{nom} est sonné !", { nom })} `;
+  const texte = issue === "gagne" ? (double ? `${tr("💥 Double smash !")} ${gagnant === 0 ? sonneAdv : ""}` : gagnant === 0 ? `${tr("💥 Smash !")} ${sonneAdv}` : `${tr("💥 Smash de {nom} !", { nom })} `)
+    : issue === "bloque" ? (double ? `${tr("🧱 Double smash bloqué !")} ` : `${adv(smash[0] ? 0 : 1) ? tr("🧱 Smash de {nom} bloqué !", { nom }) : tr("🧱 Smash bloqué !")} `)
+    : `${adv(smash[0] ? 0 : 1) ? tr("💨 Smash raté de {nom} !", { nom }) : tr("💨 Smash raté !")} `;
+  const recupTexte = recup === 0 ? `${tr("🔄 Smash récupéré !")} ` : recup === 1 ? `${tr("🔄 {nom} récupère un smash !", { nom })} ` : "";
   $("verdict").textContent = `${texte}${recupTexte}${$("verdict").textContent}`;
   // La vibration seulement quand le smash marque le point (3 novembre, demande du porteur du projet ; plus rien pour un smash
   // raté ou bloqué), plus longue qu'avant.
@@ -1349,11 +1350,12 @@ function finir() {
   let habitude = "";
   if (apresV >= 3) {
     const p = Math.round(100 * meme / apresV);
-    habitude = p >= 50 ? ` Après une victoire, tu rejoues le même signe ${p} % du temps : c'est exploitable.`
-      : p <= 15 ? ` Après une victoire, tu changes presque toujours de signe (${100 - p} %) : c'est aussi un schéma.` : "";
+    habitude = p >= 50 ? ` ${tr("Après une victoire, tu rejoues le même signe {p} % du temps : c'est exploitable.", { p })}`
+      : p <= 15 ? ` ${tr("Après une victoire, tu changes presque toujours de signe ({p} %) : c'est aussi un schéma.", { p: 100 - p })}` : "";
   }
   const lues = lecturesReussies(c);
-  $("endRead").textContent = `Ton coup était prévisible ${Math.round(100 * (S.suivi.taux || 0))} % du temps.${habitude}${lues ? ` 🔎 Tu as lu ${OPP.nom} ${lues} fois : tu as joué la bonne piste et gagné le point.` : ""}`;
+  // (21 décembre : chaque phrase passe par le dictionnaire anglais, langue.js)
+  $("endRead").textContent = `${tr("Ton coup était prévisible {p} % du temps.", { p: Math.round(100 * (S.suivi.taux || 0)) })}${habitude}${lues ? ` 🔎 ${tr("Tu as lu {nom} {n} fois : tu as joué la bonne piste et gagné le point.", { nom: OPP.nom, n: lues })}` : ""}`;
   $("end").hidden = false;
   $("btnTempsForts").hidden = !(replayVisible() && (S.moments || []).length);   // le replay des temps forts (replay.js)
   $("nomFin").hidden = !!P.pseudo; $("inNomFin").value = "";   // pas encore de pseudo : on le propose ici
@@ -1403,10 +1405,10 @@ function finir() {
   if (!S.duel) $("endClassement").hidden = true;
   $("abandonDuelZone").hidden = true;
   if (enTournoi) $("tNext").textContent = gagne ? (tourDe(T, S.tour).finale ? "Voir le palmarès" : "Continuer le tournoi") : "Voir la suite du tournoi";
-  $("news").textContent = nouveaux.length ? "Nouveau titre : " + nouveaux.map(t => t.nom + (debloqueSansSurnom(t) ? ` (débloque ${debloqueSansSurnom(t)})` : "")).join(", ") + " !" : "";
-  if (serieFin > 1) $("news").textContent = `🔥 Série : ${serieFin} jours d'affilée ! ${$("news").textContent}`.trim();
+  $("news").textContent = nouveaux.length ? tr("Nouveau titre : {titres} !", { titres: nouveaux.map(x => tr(x.nom) + (debloqueSansSurnom(x) ? ` (${tr("débloque {quoi}", { quoi: tr(debloqueSansSurnom(x)) })})` : "")).join(", ") }) : "";
+  if (serieFin > 1) $("news").textContent = `${tr("🔥 Série : {n} jours d'affilée !", { n: serieFin })} ${$("news").textContent}`.trim();
   retenirRang();   // (les annonces de nouveaux surnoms ne sont plus montrées : surnoms cachés depuis le 11 décembre)
-  if (menusOuverts.length) $("news").textContent = `${S.premier ? "🎉 Ton premier match est joué ! " : ""}${menusOuverts.join(" ")} ${$("news").textContent}`.trim();
+  if (menusOuverts.length) $("news").textContent = `${S.premier ? `${tr("🎉 Ton premier match est joué !")} ` : ""}${menusOuverts.map(x => tr(x)).join(" ")} ${$("news").textContent}`.trim();
   // Un titre : la cérémonie de la coupe, peu après l'écran de fin.
   // La montée sans le titre : finaliste de l'Amateur, ou barrage d'accession gagné.
   if (enCarriere && !S.carriere.coupe && C.phase === "fin" && C.bilan?.mouvement === 1 && C.issues?.[C.ou]?.champion !== "moi") {
@@ -1428,7 +1430,7 @@ function finir() {
   }
   if (enCarriere && S.carriere.coupe) $("news").textContent = `🏆 ${gagne ? texteCoupe(C) : `Éliminé de la Coupe Monique-Latour.`} ${$("news").textContent}`.trim();
   else if (enCarriere && C.phase !== phaseAvant) $("news").textContent = `🏅 ${C.phase === "fin" ? `Fin de saison : ${texteBilan(C)}` : C.phase === "barrage" ? `Direction le barrage contre ${botParId(C.barrage.adv).nom} !` : C.phase === "petite" ? `Direction le match pour la 3e place contre ${botParId(C.petite.adv).nom} !` : phaseAvant === "saison" ? `Saison terminée à la ${C.place}${C.place === 1 ? "re" : "e"} place${C.poules ? " de ta poule" : ""} : ${C.phase === "playoffs" ? "qualifié pour les playoffs !" : C.phase === "maintien7" ? `le match pour le maintien contre ${botParId(C.duel.adv).nom}.` : "place au maintien."}` : ""} ${$("news").textContent}`.trim();
-  if (premierGant) $("news").textContent = `🧤 Fini le « A » du débutant : ton premier vrai gant t'est offert ! Change sa couleur (ou passe à la main nue) dans Ma fiche › Vestiaire. ${$("news").textContent}`.trim();
+  if (premierGant) $("news").textContent = `${tr("🧤 Fini le « A » du débutant : ton premier vrai gant t'est offert ! Change sa couleur (ou passe à la main nue) dans Ma fiche › Vestiaire.")} ${$("news").textContent}`.trim();
   // Défi avec enjeu (entre amis) : qui s'y colle, en grand.
   $("endEnjeu").hidden = !(S.duel && D?.duel?.enjeu);
   if (S.duel && D?.duel?.enjeu) $("endEnjeu").textContent = annonceEnjeu(D.duel.enjeu, gagne, OPP.nom);

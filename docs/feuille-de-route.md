@@ -32,7 +32,11 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   21 décembre) : directement sur la version de test**, il signale ce qu'il faut changer. Lot 1 : en-tête, onglets, menu Jouer,
   Options et fenêtres communes (défi, poignée de main, signalement…). Choix de mots à lui faire confirmer : jetons → « chips »,
   cercle → « circle », Ma fiche → « My profile », gage → « dare », Coupe Monique-Latour → « Eleanor Pendleton Cup », Les Cahiers
-  du HandSlam gardés en français (« The review (in French) »). Reste : le logo (image en français), les autres écrans par lots.
+  du HandSlam gardés en français (« The review (in French) ») : **mots validés par le porteur du projet le 21 décembre**. Lot 2
+  (21 décembre) : l'écran de match (préparation, match, analyse, fins de set, replay, fin de match, statistiques) ; coup →
+  « throw », Pierre / Feuille / Ciseaux → Rock / Paper / Scissors. Reste : le logo (image en français), les images à partager
+  (statistiques, la Une), les noms et descriptions des bots, les noms des titres, les autres écrans par lots (Ma fiche, Amis,
+  tournois, carrière…).
   **Pays ajoutés le 18 décembre (envoyés à l'examen de Google)** : Burkina Faso, Bénin, Cameroun, Congo-Brazzaville, Côte d'Ivoire,
   Djibouti, Gabon, Gambie, Guinée, Haïti, Mali, Maroc, Niger, Rwanda, Seychelles, Sénégal, Togo (23 pays en tout ; 27 installations
   ce jour-là). Pas encore ajoutés (à chercher avec l'ajout de la vidéo dans la fiche) : RD Congo, Tchad, Centrafrique, Algérie,

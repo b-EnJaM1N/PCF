@@ -26,30 +26,44 @@ export const enAnglais = langue === "en";
 
 // ---------------------------------------------------------------- le dictionnaire
 const espaces = s => s.replace(/\s+/g, " ").trim();
+const NUMERIQUES = /^[c-z]$/;   // une seule lettre, sauf a et b (deux signes, deux noms…)
 export function preparerDictionnaire(dico) {
   const exacts = new Map(), modeles = [];
   for (const [fr, en] of Object.entries(dico)) {
     const cle = espaces(fr);
     if (!/\{\w+\}/.test(cle)) { exacts.set(cle, en); continue; }
     const noms = [];
-    const motif = cle.replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace(/\{(\w+)\}/g, (_, nom) => { noms.push(nom); return "(.+?)"; });
-    modeles.push({ re: new RegExp(`^${motif}$`, "s"), noms, en });
+    // (les trous d'une seule lettre, {n}, {p}, {s}… ne prennent que des nombres et des scores : « {n} joueurs » ne doit pas
+    // attraper « Classement des joueurs » ; les autres, {nom}, {bot}, {a}, {b}…, prennent n'importe quel texte)
+    const motif = cle.replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace(/\{(\w+)\}/g, (_, nom) => {
+      noms.push(nom);
+      return NUMERIQUES.test(nom) ? "([-+−]?\\d[\\d\\s.,–:/%−-]*?)" : "(.+?)";
+    });
+    modeles.push({ re: new RegExp(`^${motif}$`, "s"), noms, en, precision: cle.replace(/\{\w+\}/g, "").length });
   }
+  // Les modèles les plus précis d'abord (« {n} fois sur {m} » avant « {n} sur {m} »).
+  modeles.sort((x, y) => y.precision - x.precision);
   return { exacts, modeles };
 }
 const DICO = preparerDictionnaire(EN);
 
-const remplir = (modele, valeurs) => modele.replace(/\{(\w+)\}/g, (m, k) => (k in valeurs ? String(valeurs[k]) : m));
+// Les trous : {nom} ; avec un pluriel anglais, {n|win|wins} → « 1 win », « 0 wins », « 3 wins ».
+const remplir = (modele, valeurs) => modele.replace(/\{(\w+)(?:\|([^|{}]*)\|([^|{}]*))?\}/g, (m, k, un, plusieurs) => {
+  if (!(k in valeurs)) return m;
+  const v = String(valeurs[k]);
+  return un === undefined ? v : `${v} ${Number(v.replace(/[\s,]/g, "")) === 1 ? un : plusieurs}`;
+});
 
 // La traduction d'un texte (sans toucher aux espaces autour), ou null s'il n'est pas dans le dictionnaire.
-export function traduction(texte, dico = DICO) {
+export function traduction(texte, dico = DICO, profondeur = 0) {
   const cle = espaces(texte);
   if (!cle) return null;
   const exact = dico.exacts.get(cle);
   if (exact !== undefined) return exact;
   for (const m of dico.modeles) {
     const r = m.re.exec(cle);
-    if (r) return remplir(m.en, Object.fromEntries(m.noms.map((n, i) => [n, r[i + 1]])));
+    // (un morceau qui est lui-même dans le dictionnaire est traduit aussi : « Pierre bat Ciseaux » → « Rock beats Scissors »)
+    if (r) return remplir(m.en, Object.fromEntries(m.noms.map((n, i) => [n, (profondeur < 2 && traduction(r[i + 1], dico, profondeur + 1)) || r[i + 1]])));
   }
   return null;
 }
@@ -79,12 +93,14 @@ const nonTraduits = new Set();   // pour repérer ce qui manque : window.__nonTr
 const ignore = el => !el || A_IGNORER.has(el.nodeName) || !!el.closest?.("[data-sans-traduction],[contenteditable]");
 const aDesLettres = s => /[A-Za-zÀ-ÿ]/.test(s);
 
+const dejaTraduits = new WeakMap();   // (pour ne pas reprendre nos propres traductions pour des textes manquants)
 function traduireNoeudTexte(n) {
   const v = n.data;
-  if (!aDesLettres(v) || ignore(n.parentElement)) return;
+  if (dejaTraduits.get(n) === v || !aDesLettres(v) || ignore(n.parentElement)) return;
   const tr = traduction(v);
   if (tr === null) { nonTraduits.add(espaces(v)); return; }
   const avant = v.match(/^\s*/)[0], apres = v.match(/\s*$/)[0], nouveau = avant + tr + apres;
+  dejaTraduits.set(n, nouveau);
   if (nouveau !== v) n.data = nouveau;
 }
 function traduireAttributs(el) {

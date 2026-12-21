@@ -18,11 +18,21 @@ test("le dictionnaire anglais : chaque entrée est utilisable", () => {
   const d = preparerDictionnaire(EN);
   for (const [fr, en] of Object.entries(EN)) {
     assert.ok(en.trim(), `traduction vide : ${fr}`);
-    const trousFr = [...fr.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort(), trousEn = [...en.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
+    const trousFr = [...fr.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort(), trousEn = [...en.matchAll(/\{(\w+)(?:\|[^}]*)?\}/g)].map(m => m[1]).sort();
     assert.deepEqual(trousEn, trousFr, `mêmes trous des deux côtés : ${fr}`);
     if (!trousFr.length) assert.equal(traduction(fr, d), en, `retrouvé : ${fr}`);
   }
   assert.equal(traduction("Sets de 11 points · 2 sets gagnants", d), "Sets of 11 points · first to 2 sets");
+});
+
+test("les phrases variables, imbriquées, et les pluriels anglais", () => {
+  const d = preparerDictionnaire(EN);
+  assert.equal(traduction("Pierre bat Ciseaux", d), "Rock beats Scissors");
+  assert.equal(traduction("Tic-Tac ne joue jamais deux fois de suite le même signe (3 fois sur 5)", d), "Tic-Tac never plays the same sign twice in a row (3 times out of 5)");
+  assert.equal(traduction("Ton bilan contre les bots : 0 victoire, 1 défaite", d), "Your record against the bots: 0 wins, 1 loss");
+  assert.equal(traduction("Ton bilan contre les bots : 2 victoires, 3 défaites", d), "Your record against the bots: 2 wins, 3 losses");
+  assert.equal(traduction("3 fois sur 7", d), "3 times out of 7");
+  assert.equal(traduction("4 sur 5", d), "4 out of 5", "le modèle le moins précis reste possible");
 });
 
 test("les rangs en français et en anglais", () => {
