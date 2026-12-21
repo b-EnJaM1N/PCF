@@ -6,7 +6,7 @@ Appli : https://handslam.fr/ · version de test : https://handslam.fr/preview/ �
 l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie inconnue restante : des groupes qui ne connaissent pas
 le porteur du projet jouent-ils entre eux dans la durée ?
 
-**Où on en est (20 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+**Où on en est (21 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
 - **🎉 HandSlam est sorti sur le Play Store (18 décembre)** : version de production acceptée par Google (envoyée le 11 décembre,
   7 jours d'examen) ; « HandSlam : temple du chifoumi » apparaît dans la recherche « handslam ». À faire maintenant (décisions
   déjà prises) : vérifier avec quelqu'un qui n'est pas testeur ; ajouter les pays francophones d'Afrique et Haïti ; Challenge de
@@ -44,6 +44,11 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   envoie aussi par FCM (API HTTP v1), avec la clé du compte de service Firebase rangée dans les secrets de Supabase par le porteur
   du projet (jamais dans le dépôt ni dans la conversation) ; 6. essai avec l'appli « HandSlam essai » (.apk), puis nouvelle
   version sur le Play Store.
+  **Notifications Android, étapes 3 à 5 codées (21 décembre, branche `claude/notifications-android`)** : appli 1.2.0
+  (versionCode 11) avec Firebase (`Messagerie.java`, `Notifs.java`, pont `HandSlamAndroid`), étape SQL 100 (jetons « fcm:… »
+  dans `abonnements_push`), fonction « Notifier » qui envoie aussi par Firebase (secret Supabase `FIREBASE_COMPTE_SERVICE`).
+  L'appli se construit sans `google-services.json`, mais sans notifications. **En attente du porteur du projet** : étapes 1 et 2
+  (projet Firebase, fichier `google-services.json`), puis la clé du compte de service dans les secrets de Supabase.
   **Fiche Play Store (18 décembre, accord du porteur du projet)** : nouvelle description courte avec « pierre-feuille-ciseaux » et
   « Hand Slam » en deux mots dans la description complète (`docs/play-store/fiche.md`), à envoyer avec la vidéo et les pays.
 - **Challenge de Noël décalé au 20 décembre (14 décembre, décision du porteur du projet)** : l'appli n'est pas encore sur le

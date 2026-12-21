@@ -98,3 +98,28 @@ test("le 1er décembre : le calendrier de l'Avent est ouvert (étape 90)", () =>
   assert.match(m.titre, /calendrier de l'Avent est ouvert/);
   assert.equal(m.url, "./?ouvrir=avent");
 });
+
+// (21 décembre, étape 100) L'appli Android : notifications par Firebase.
+test("le message envoyé à Firebase pour l'appli Android", async () => {
+  const { messageFirebase, estJetonAndroid } = await import("../supabase/functions/notifier/index.ts");
+  assert.equal(estJetonAndroid("fcm:abc"), true);
+  assert.equal(estJetonAndroid("https://fcm.googleapis.com/fcm/send/abc"), false, "un abonnement web de Chrome reste du web");
+  const m = message("defi", { id: "d1", points_par_set: 11, sets_gagnants: 2, classe: false }, { pseudo: "Bob", numero: 4821 });
+  assert.deepEqual(messageFirebase("abc", m), {
+    message: { token: "abc", data: { titre: m.titre, texte: m.texte, url: "./?ouvrir=duels", tag: "duel-d1" }, android: { priority: "HIGH", ttl: "600s" } },
+  });
+});
+
+test("dans l'appli Android, c'est l'appli qui donne l'état des notifications", async () => {
+  const { etatNotifications, notificationsPossibles, dansAppliAndroid } = await import("../app/js/notifications.js");
+  const avant = globalThis.window;
+  try {
+    globalThis.window = { HandSlamAndroid: { etatNotifications: () => "actif" } };
+    assert.equal(dansAppliAndroid(), true);
+    assert.equal(notificationsPossibles(), true);
+    assert.equal(await etatNotifications(), "actif");
+    globalThis.window = { HandSlamAndroid: { vibrer() {} } };   // appli 1.1.4 : pas encore de notifications
+    assert.equal(notificationsPossibles(), false);
+    assert.equal(await etatNotifications(), "a-mettre-a-jour");
+  } finally { globalThis.window = avant; }
+});

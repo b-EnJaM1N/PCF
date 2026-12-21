@@ -4,6 +4,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- (21 décembre) Les notifications (« Bob te défie ! ») : depuis Android 13, il faut la permission du joueur. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:label="${nomAppli}"
@@ -32,6 +34,18 @@
                 <data android:scheme="https" android:host="handslam.fr" />
             </intent-filter>
         </activity>
+
+        <!-- (21 décembre) Les notifications de HandSlam, reçues par Firebase et affichées par Messagerie.java. -->
+        <service
+            android:name=".Messagerie"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="handslam" />
 
         <!-- Pour partager les images (statistiques, cartes, La Une) avec les autres applis. -->
         <provider

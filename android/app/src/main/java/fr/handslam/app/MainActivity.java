@@ -1,5 +1,6 @@
 package fr.handslam.app;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
 import android.content.ContentValues;
@@ -28,6 +29,8 @@ import android.widget.Toast;
 
 import androidx.activity.ComponentActivity;
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.core.content.FileProvider;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -36,6 +39,10 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
+
+import com.google.firebase.messaging.FirebaseMessaging;
+
+import org.json.JSONObject;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -72,6 +79,14 @@ public class MainActivity extends ComponentActivity {
         ".catch(function(){})},true)})();";
 
     private WebView vue;
+
+    // (21 décembre) La fenêtre d'Android « Autoriser HandSlam à envoyer des notifications ? » (Android 13 et plus).
+    private final ActivityResultLauncher<String> demandeNotifications = registerForActivityResult(
+        new ActivityResultContracts.RequestPermission(),
+        accorde -> {
+            if (accorde) recupererJeton();
+            else repondreNotifications(etatNotifications(), "");
+        });
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
@@ -155,6 +170,11 @@ public class MainActivity extends ComponentActivity {
             }
         });
 
+        // (21 décembre) Le jeton Firebase peut changer : on garde le dernier, que le site redonne à Supabase à la connexion.
+        if (Notifs.firebasePret(this) && Notifs.actives(this)) {
+            FirebaseMessaging.getInstance().getToken().addOnSuccessListener(j -> Notifs.retenirJeton(this, j));
+        }
+
         if (etat != null) vue.restoreState(etat);
         else vue.loadUrl(adresseDe(getIntent()));
     }
@@ -192,6 +212,35 @@ public class MainActivity extends ComponentActivity {
         }
     }
 
+    // ---------------------------------------------------------------- les notifications (21 décembre)
+    // « indisponible » (Firebase pas configuré), « refuse » (refusées dans Android), « actif » ou « inactif » : comme sur le web.
+    private String etatNotifications() {
+        if (!Notifs.firebasePret(this)) return "indisponible";
+        if (Notifs.permises(this)) return Notifs.actives(this) && !Notifs.jeton(this).isEmpty() ? "actif" : "inactif";
+        if (Build.VERSION.SDK_INT >= 33) {
+            // Pas encore demandé, ou refusé une seule fois : Android accepte de redemander.
+            if (!Notifs.dejaDemande(this) || shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)) return "inactif";
+        }
+        return "refuse";
+    }
+
+    private void recupererJeton() {
+        Notifs.creerCanal(this);
+        FirebaseMessaging.getInstance().getToken().addOnCompleteListener(t -> {
+            String j = t.isSuccessful() ? t.getResult() : null;
+            if (j == null || j.isEmpty()) { repondreNotifications("actif", ""); return; }   // le site dira que ça n'a pas marché
+            Notifs.retenirJeton(this, j);
+            Notifs.activer(this, true);
+            repondreNotifications("actif", j);
+        });
+    }
+
+    // La réponse au site (app/js/notifications.js attend window.__handslamNotifs).
+    private void repondreNotifications(String etat, String jeton) {
+        runOnUiThread(() -> vue.evaluateJavascript("window.__handslamNotifs&&window.__handslamNotifs(" +
+            JSONObject.quote(etat) + "," + JSONObject.quote(jeton) + ")", null));
+    }
+
     private File ecrireFichier(String base64, String nom) throws Exception {
         File dossier = new File(getCacheDir(), "partages");
         //noinspection ResultOfMethodCallIgnored
@@ -205,6 +254,30 @@ public class MainActivity extends ComponentActivity {
 
     /** Ce que la page peut demander à Android (appelé depuis le JavaScript du site, voir PONT_JS). */
     private class Pont {
+        // (21 décembre) Les notifications, pour app/js/notifications.js.
+        @JavascriptInterface
+        public String etatNotifications() { return MainActivity.this.etatNotifications(); }
+
+        @JavascriptInterface
+        public String jetonNotifications() { return Notifs.jeton(MainActivity.this); }
+
+        // Répond plus tard par window.__handslamNotifs(etat, jeton).
+        @JavascriptInterface
+        public void activerNotifications() {
+            runOnUiThread(() -> {
+                if (!Notifs.firebasePret(MainActivity.this)) { repondreNotifications("indisponible", ""); return; }
+                if (Notifs.permises(MainActivity.this)) { recupererJeton(); return; }
+                String etat = MainActivity.this.etatNotifications();
+                if (Build.VERSION.SDK_INT >= 33 && !"refuse".equals(etat)) {
+                    Notifs.noterDemande(MainActivity.this);
+                    demandeNotifications.launch(Manifest.permission.POST_NOTIFICATIONS);
+                } else repondreNotifications("refuse", "");   // coupées dans les réglages d'Android
+            });
+        }
+
+        @JavascriptInterface
+        public void desactiverNotifications() { Notifs.activer(MainActivity.this, false); }
+
         // (27 novembre : un testeur ne sentait aucune vibration) La vibration du téléphone, pour l'appli (effets.js, vibrer) :
         // motif « vibre,pause,vibre… » en millisecondes.
         @JavascriptInterface

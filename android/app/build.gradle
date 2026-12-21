@@ -1,6 +1,11 @@
 plugins {
     id "com.android.application"
 }
+// (21 décembre) Les notifications : le fichier google-services.json de Firebase (pas secret : il dit seulement à quel projet
+// Firebase l'appli appartient). Tant qu'il n'est pas là, l'appli se construit quand même, sans notifications.
+if (file("google-services.json").exists()) {
+    apply plugin: "com.google.gms.google-services"
+}
 
 // La clé de signature n'est jamais dans le dépôt : GitHub la reconstitue à partir de ses secrets (voir android/LISEZMOI.md).
 def cle = System.getenv("CLE_FICHIER")
@@ -13,8 +18,8 @@ android {
         applicationId "fr.handslam.app"   // le même nom de paquet que l'appli PWABuilder : une simple mise à jour pour les testeurs
         minSdk 24
         targetSdk 36
-        versionCode 10                     // (le paquet 5 (1.0.0.4) était le dernier de PWABuilder ; 7 : l'icône recentrée ; 8 : la vibration ; 9 : le bouton retour, retours des testeurs ; 10 : 1.1.4, Noël et la carte de joueur)
-        versionName "1.1.4"
+        versionCode 11                     // (le paquet 5 (1.0.0.4) était le dernier de PWABuilder ; 7 : l'icône recentrée ; 8 : la vibration ; 9 : le bouton retour, retours des testeurs ; 10 : 1.1.4, Noël et la carte de joueur ; 11 : 1.2.0, les notifications)
+        versionName "1.2.0"
         manifestPlaceholders = [nomAppli: "HandSlam"]
     }
 
@@ -58,4 +63,7 @@ dependencies {
     implementation "androidx.activity:activity:1.9.3"
     implementation "androidx.core:core:1.13.1"
     implementation "androidx.webkit:webkit:1.12.1"
+    // (21 décembre) Les notifications : Firebase Cloud Messaging (gratuit).
+    implementation platform("com.google.firebase:firebase-bom:33.7.0")
+    implementation "com.google.firebase:firebase-messaging"
 }
