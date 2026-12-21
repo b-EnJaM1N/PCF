@@ -57,7 +57,12 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   « Lunchtime », L'Apéro → « Happy Hour », Le Nocturne → « The Night Owl », 2 sets gagnants → « Best of 3 ». Une ligne
   « A · B · C » inconnue en entier est traduite morceau par morceau. Écrans en ligne : vérifiés par les tests, à regarder avec
   le testeur.
-  Reste : le logo (image en français), les images à partager (statistiques, la Une), les autres écrans par lots (carrière, boutique, calendrier de l'Avent…), le surnom de l'adversaire en duel (écrit par son appli, en français), les messages
+  Lot 7 (21 décembre, demande du porteur du projet) : la carrière solo (écran, classement, calendrier, coupe, palmarès, enjeux et
+  cérémonies, bilans de saison), les petits tutos, et des oublis des lots précédents (« Choisis ton premier coup », l'égalité
+  en fin de set, quelques mots seuls). Vocabulaire : circuit → « Tour » (« Amateur Tour »), Coupe Monique-Latour →
+  « Monique-Latour Cup », journée → « matchday » (J3 → MD3), barrage → « play-off », 16e de finale → « Round of 32 », palmarès
+  → « Honours ». Vérifié dans un navigateur (une saison commencée, un match joué, les onglets).
+  Reste : le logo (image en français), les images à partager (statistiques, la Une), les autres écrans par lots ( boutique, calendrier de l'Avent…), le surnom de l'adversaire en duel (écrit par son appli, en français), les messages
   d'erreur venus du serveur.
   **Pays ajoutés le 18 décembre (envoyés à l'examen de Google)** : Burkina Faso, Bénin, Cameroun, Congo-Brazzaville, Côte d'Ivoire,
   Djibouti, Gabon, Gambie, Guinée, Haïti, Mali, Maroc, Niger, Rwanda, Seychelles, Sénégal, Togo (23 pays en tout ; 27 installations
