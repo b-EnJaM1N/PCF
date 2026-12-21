@@ -161,9 +161,9 @@ let panneauOuvert = null, faceAFaceOuvert = false;
 const avecAudible = etat => Object.assign(etat, { audible: id => !voix.fichiers.size || voix.fichiers.has(id) });
 const voix = new LecteurVoix({ anglais: enAnglais });
 // (21 décembre) En anglais, les répliques prennent leur texte anglais (celui qui est dit : sa longueur décide si une réplique
-// a le temps de passer pendant l'échange).
+// a le temps de passer pendant l'échange). « en » : la réplique a son texte anglais (La Une ne cite que celles-là).
 if (enAnglais) fetch("audio-en/textes.json").then(r => r.json()).then(textes => {
-  for (const [id, r] of CATALOGUE) { const t = textes[id] ?? (id.endsWith("_f") ? textes[id.slice(0, -2)] : undefined); if (t) r.texte = t; }
+  for (const [id, r] of CATALOGUE) { const t = textes[id] ?? (id.endsWith("_f") ? textes[id.slice(0, -2)] : undefined); if (t) { r.texte = t; r.en = true; } }
 }).catch(() => { /* les textes français restent */ });
 voix.surParole = on => ambiance.parole(on);   // la salle baisse sous la voix des commentateurs
 const ambiance = new Ambiance();

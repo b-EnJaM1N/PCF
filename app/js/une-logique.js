@@ -59,8 +59,8 @@ export function histoireDuMatch(m, stats, moi, adv, { etape = "Match amical", fi
   const gage = enjeu ? ` L'enjeu était « ${enjeu.replace(/[.!?\s]+$/, "")} » : c'est ${gagne ? adv.nom : moi.nom} qui s'y colle !` : "";
 
   if (enAnglais) {
-    // (lot 9 de l'anglais) le chapô et les légendes en anglais ; pas de « phrase du match » tant que les commentateurs parlent
-    // français (les voix anglaises viendront à l'étape 2)
+    // (lot 9 de l'anglais) le chapô et les légendes en anglais ; (21 décembre, demande du porteur du projet) la phrase du match
+    // revient, parmi les répliques qui ont leur texte anglais (« en », app.js)
     const s = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
     const toi = moi.nom === "You", verbe = gagne ? (toi ? "beat" : "beats") : (toi ? "lose to" : "loses to");   // (sans pseudo : « You »)
     const chapoEn = unSet ? `${moi.nom} ${verbe} ${adv.nom} ${detail}.`
@@ -68,7 +68,7 @@ export function histoireDuMatch(m, stats, moi, adv, { etape = "Match amical", fi
     const gageEn = enjeu ? ` The dare was “${enjeu.replace(/[.!?\s]+$/, "")}”: ${gagne ? `${adv.nom} has` : toi ? "you have" : `${moi.nom} has`} to do it!` : "";
     const ch = chiffreDuMatch(m, stats), cl = cleDuMatch(m);
     return { etape, titre, chapo: chapoEn + gageEn, chiffre: { ...ch, legende: legendeEn(ch.legende) }, cle: cl && { ...cl, legende: legendeEn(cl.legende) },
-      citation: null, gagne, situation };
+      citation: citationDuMatch(citations.filter(l => l.en)), gagne, situation };
   }
   return { etape, titre, chapo: chapo + gage, chiffre: chiffreDuMatch(m, stats), cle: cleDuMatch(m), citation: citationDuMatch(citations), gagne, situation };
 }

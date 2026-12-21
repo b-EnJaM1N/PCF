@@ -231,3 +231,15 @@ test("en anglais, les commentaires ne sont plus coupés (voix anglaises branché
   const app = readFileSync(new URL("../app/js/app.js", import.meta.url), "utf8");
   assert.ok(!/enAnglais \? \{ has: \(\) => true \}/.test(app), "les voix sont coupées en anglais");
 });
+
+test("La Une en anglais : la phrase du match revient, seulement parmi les répliques en anglais (21 décembre)", async () => {
+  const fs = await import("node:fs");
+  const une = fs.readFileSync(new URL("../app/js/une-logique.js", import.meta.url), "utf8");
+  const app = fs.readFileSync(new URL("../app/js/app.js", import.meta.url), "utf8");
+  assert.ok(une.includes("citation: citationDuMatch(citations.filter(l => l.en))"), "la citation anglaise");
+  assert.ok(!/citation: null/.test(une), "plus de citation coupée en anglais");
+  assert.ok(app.includes("r.texte = t; r.en = true;"), "les répliques traduites sont marquées");
+  const { citationDuMatch } = await import("../app/js/une-logique.js");
+  const lignes = [{ role: "commentateur", texte: "Balle de match !" }, { role: "commentateur", texte: "Match point!", en: true }];
+  assert.equal(citationDuMatch(lignes.filter(l => l.en)).texte, "Match point!");
+});

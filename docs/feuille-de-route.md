@@ -103,6 +103,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   (`VITESSES_EN`) : Boomer 1,2, Eleanor 1,15 (déjà +22 % dans le fichier), arbitre 1, speaker 1,1 ; mesuré sur 220 répliques :
   l'anglais à 1× dure 1,2 fois le français joué. À régler à l'écoute avec le testeur. La « phrase du match » de La Une reste
   coupée en anglais (à rebrancher).
+  La Une en anglais (21 décembre, demande du porteur du projet) : la phrase du match revient, choisie parmi les répliques qui ont
+  leur texte anglais (`r.en`, posé par app.js ; sinon une phrase française aurait pu être citée).
   Correctif (même jour, test du porteur du projet : pas de commentaires en anglais) : une règle du lot 1 coupait toutes les voix
   en anglais (en attendant les voix anglaises) ; retirée. L'arbitre anglais trop bas (porteur du projet) : enregistré 2 à 3 dB plus bas que le
   français, son volume passe de 0,55 à 0,95 en anglais (`VOLUMES_EN`). Il suit la même règle qu'en français (débuts de set,
