@@ -1,7 +1,6 @@
 // Dessine la carte de joueur (1080 × 1512, le format d'une carte à collectionner).
 // Les valeurs viennent de carte-logique.js ; ici, seulement la mise en page.
 import { MARQUE } from "./marque.js";
-import { enAnglais, t as tr } from "./langue.js";
 
 const L = 1080, H = 1512;
 const MAJ = t => String(t).toLocaleUpperCase("fr-FR");
@@ -125,14 +124,14 @@ export async function dessinerCarte(canvas, c, j) {
   // En haut à gauche : le niveau, le signe favori, le drapeau
   ctx.fillStyle = T.encre; ctx.textAlign = "center";
   ctx.font = `800 170px ${COND}`; ctx.fillText(String(c.niveau), 215, 250);
-  ctx.font = `700 34px ${COND}`; ctx.fillText(tr(c.typeNiveau), 215, 296);
+  ctx.font = `700 34px ${COND}`; ctx.fillText(c.typeNiveau, 215, 296);
   ctx.fillRect(135, 322, 160, 4);
-  ctx.font = `800 46px ${COND}`; ctx.fillText(c.signe === null ? "—" : tr(SIGNES[c.signe]), 215, 384);
-  ctx.font = `500 26px ${COND}`; ctx.fillText(tr("SIGNE FAVORI"), 215, 416);
+  ctx.font = `800 46px ${COND}`; ctx.fillText(c.signe === null ? "—" : SIGNES[c.signe], 215, 384);
+  ctx.font = `500 26px ${COND}`; ctx.fillText("SIGNE FAVORI", 215, 416);
   // (21 novembre, choix du porteur du projet) La note générale : la moyenne des six notes, avec leurs coefficients
   ctx.fillRect(175, 446, 80, 4);
   ctx.font = `800 110px ${COND}`; ctx.fillText(c.generale === null || c.generale === undefined ? "–" : String(c.generale), 215, 552);
-  ctx.font = `700 30px ${COND}`; ctx.fillText(tr("GÉNÉRAL"), 215, 590);
+  ctx.font = `700 30px ${COND}`; ctx.fillText("GÉNÉRAL", 215, 590);
   if (j.drapeau) { ctx.font = `64px ${TEXTE}`; ctx.fillText(j.drapeau, 215, 672); }
 
   // L'avatar
@@ -155,17 +154,16 @@ export async function dessinerCarte(canvas, c, j) {
     const x = cols[i % 2], yy = y + 104 + Math.floor(i / 2) * pas;
     // (20 novembre : de vrais pourcentages, plus larges que les notes sur 99)
     ctx.textAlign = "right"; ctx.font = `800 ${tailles[0]}px ${COND}`; ctx.fillText(String(n.valeur), x + 70, yy);
-    ctx.textAlign = "left"; ctx.font = `700 ${tailles[1]}px ${COND}`; ctx.fillText(tr(n.code), x + 96, yy);
+    ctx.textAlign = "left"; ctx.font = `700 ${tailles[1]}px ${COND}`; ctx.fillText(n.code, x + 96, yy);
   });
   ctx.fillRect(L / 2 - 2, y + 30, 4, c.notes.length > 6 ? 400 : 330);
 
   // Le pied de carte : rareté, titres, marque
   ctx.textAlign = "center"; ctx.font = `700 34px ${COND}`;
-  const rang = MAJ(tr(c.rang ? c.rang.rang.nom : c.rarete));
-  const pied = (enAnglais ? [`${rang} CARD`, `${c.titres} TITLE${c.titres === 1 ? "" : "S"}`, `${c.matchs} MATCH${c.matchs === 1 ? "" : "ES"}`, ...(c.serie > 1 ? [`🔥 ${c.serie} DAYS`] : [])]
-    : [`CARTE ${rang}`, `${c.titres} TITRE${c.titres > 1 ? "S" : ""}`, `${c.matchs} MATCH${c.matchs > 1 ? "S" : ""}`, ...(c.serie > 1 ? [`🔥 ${c.serie} JOURS`] : [])]).join("  ·  ");
+  const pied = [`CARTE ${MAJ(c.rang ? c.rang.rang.nom : c.rarete)}`,
+    `${c.titres} TITRE${c.titres > 1 ? "S" : ""}`, `${c.matchs} MATCH${c.matchs > 1 ? "S" : ""}`, ...(c.serie > 1 ? [`🔥 ${c.serie} JOURS`] : [])].join("  ·  ");
   ctx.fillText(pied, L / 2, H - 140);
-  if (c.titre) { ctx.font = `italic 400 30px ${TEXTE}`; ctx.fillText(tr(c.titre), L / 2, H - 96); }
+  if (c.titre) { ctx.font = `italic 400 30px ${TEXTE}`; ctx.fillText(c.titre, L / 2, H - 96); }
   ctx.font = `800 30px ${COND}`; ctx.globalAlpha = 0.7; ctx.fillText(MAJ(MARQUE.nom), L / 2, H - 56); ctx.globalAlpha = 1;
   return canvas;
 }

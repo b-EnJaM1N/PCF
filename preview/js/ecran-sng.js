@@ -5,7 +5,6 @@ import { TAILLES_SNG, dureeSng, resume } from "./tournoi-logique.js";
 import { gainsSng, gainDuel, MISES } from "./jetons-logique.js";
 import { misesVisibles, taillesVisibles } from "./lancement.js";
 import { lire, ecrire } from "./stockage.js";
-import { enAnglais } from "./langue.js";
 
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -46,9 +45,9 @@ export function installerSng(ctx) {
   const salle = (taille, mise) => mise ? (etat?.salles_mises || []).find(x => x.taille === taille && x.mise === mise)
     : taille === 2 ? (etat?.heads_up || []).find(x => x.mise === 0) : (etat?.salles || []).find(x => x.taille === taille);
   // Ce qu'on gagne dans une salle à mise : tout au gagnant à 2 ; sinon les places payées, comme au poker.
-  const NOMS = enAnglais ? ["1st", "2nd", "3rd-4th", "5th-8th"] : ["1er", "2e", "3e-4e", "5e-8e"];
+  const NOMS = ["1er", "2e", "3e-4e", "5e-8e"];
   const gainsSalle = (taille, mise) => (taille === 2 ? `le gagnant remporte ${gainDuel(mise)}`
-    : gainsSng(mise, taille).map((g, i) => (enAnglais ? `${NOMS[i]}: ${g.toLocaleString("en-GB")}` : `${NOMS[i]} : ${g}`)).join(", "));
+    : gainsSng(mise, taille).map((g, i) => `${NOMS[i]} : ${g}`).join(", "));
 
   function render() {
     const mien = etat?.mien;
