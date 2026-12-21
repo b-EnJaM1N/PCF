@@ -47,11 +47,17 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   Lot 5 (21 décembre, demande du porteur du projet, propositions du lot 4 validées) : Amis et cercles (défier un ami, salle
   d'attente, défis programmés et leurs créneaux, page d'un ami, face-à-face, sa fiche, classement des divisions, page d'un cercle,
   fil, records, invitations, défis du jour). Vocabulaire : niveau officiel → « official level » partout (match « official » /
-  « friendly »), enjeu → « forfeit », Dossard 1 → « Bib 1 », responsable du cercle → « manager ». En anglais, les heures
+  « friendly »), enjeu → « dare » (corrigé au lot 6 : « forfeit » est le forfait), Dossard 1 → « Bib 1 », responsable du cercle → « manager ». En anglais, les heures
   s'écrivent 20:00, les dates « 21 Dec ». Ces écrans demandent un compte et le serveur : vérifiés par les tests, pas encore à
   l'œil ; à regarder avec le testeur.
-  Reste : le logo (image en français), les images à partager (statistiques, la Une), les autres écrans par lots (tournois,
-  carrière, boutique, calendrier de l'Avent…), le surnom de l'adversaire en duel (écrit par son appli, en français), les messages
+  Lot 6 (21 décembre, demande du porteur du projet) : les tournois (partie rapide, Sit & Go, freeroll, tournois programmés,
+  mes tournois, créer un tournoi ou un championnat, page d'un tournoi : infos, état, mon match, rendez-vous, tableau, poules,
+  résultat, enjeu, série, invitations). Vocabulaire : championnat → « league », poule → « group », tableau → « bracket »,
+  tête de série → « seed », entrée → « buy-in », cagnotte → « prize pool », Grand Chelem → « Grand Slam », Le Midi →
+  « Lunchtime », L'Apéro → « Happy Hour », Le Nocturne → « The Night Owl », 2 sets gagnants → « Best of 3 ». Une ligne
+  « A · B · C » inconnue en entier est traduite morceau par morceau. Écrans en ligne : vérifiés par les tests, à regarder avec
+  le testeur.
+  Reste : le logo (image en français), les images à partager (statistiques, la Une), les autres écrans par lots (carrière, boutique, calendrier de l'Avent…), le surnom de l'adversaire en duel (écrit par son appli, en français), les messages
   d'erreur venus du serveur.
   **Pays ajoutés le 18 décembre (envoyés à l'examen de Google)** : Burkina Faso, Bénin, Cameroun, Congo-Brazzaville, Côte d'Ivoire,
   Djibouti, Gabon, Gambie, Guinée, Haïti, Mali, Maroc, Niger, Rwanda, Seychelles, Sénégal, Togo (23 pays en tout ; 27 installations

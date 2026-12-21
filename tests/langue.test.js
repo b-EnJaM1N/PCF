@@ -101,3 +101,19 @@ test("Amis et cercles en anglais : les phrases assemblées", () => {
   assert.equal(traduction("En ligne · Niveau 1234 · 12 duels officiels", d), "Online · Level 1234 · 12 official duels");
   assert.equal(traduction("✅ Accepté · encore 12 min pour vous retrouver", d), "✅ Accepted · 12 min left to meet up");
 });
+
+test("les tournois en anglais : les lignes coupées aux « · »", () => {
+  const d = preparerDictionnaire(EN);
+  const cas = [
+    ["Cercle « Les Potes » · Sets de 11 points · 2 sets gagnants · officiel · tours de 24 hours", "Circle “Les Potes” · Sets of 11 points · Best of 3 · official · rounds of 24 hours"],
+    ["Championnat du cercle « Les Potes » · 2 poules · avec playoffs · Sets de 11 points · match en 1 set · amical · élimination directe : Sets de 11 points · 2 sets gagnants · finale : Sets de 11 points · 3 sets gagnants · poules : 1 week · playoffs : 3 days",
+      "Circle league “Les Potes” · 2 groups · with playoffs · Sets of 11 points · one-set match · friendly · knockout: Sets of 11 points · Best of 3 · final: Sets of 11 points · Best of 5 · groups: 1 week · playoffs: 3 days"],
+    ["Inscriptions ouvertes · 5 joueurs (de 3 à 10) · départ Monday 28 December at 12:00", "Registration open · 5 players (from 3 to 10) · starts Monday 28 December at 12:00"],
+    ["Quarts de finale · date limite dans 3h05", "Quarter-finals · deadline in 3h05"],
+    ["Saison en cours · fin 21 Dec at 20:00 (dans 2d 4h) · des matchs à jouer", "Season in progress · ends 21 Dec at 20:00 (in 2d 4h) · matches to play"],
+    ["· départ dans 3h05 · 12 inscrits", "· starts in 3h05 · 12 registered"],
+    ["🎯 « Ramener les croissants » — C'est Benji qui s'y colle !", "🎯 “Ramener les croissants” — Benji has to do it!"],
+    ["Toi : 2nd avec +1 000 jetons.", "You: 2nd with +1,000 chips."],
+  ];
+  for (const [fr, en] of cas) assert.equal(traduction(fr, d), en, fr);
+});
