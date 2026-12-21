@@ -6,7 +6,12 @@ Appli : https://handslam.fr/ · version de test : https://handslam.fr/preview/ �
 l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie inconnue restante : des groupes qui ne connaissent pas
 le porteur du projet jouent-ils entre eux dans la durée ?
 
-**Où on en est (20 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+**Où on en est (21 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **🔔 Notifications dans l'appli Android (21 décembre)** : secret `FIREBASE_COMPTE_SERVICE`, étape SQL 100 et « Notifier » faits
+  par le porteur du projet ; notification de test reçue sur « HandSlam essai » ; PR #514 fusionnée (le site a le pont) ;
+  **version 1.2.0 (versionCode 11) envoyée à l'examen de Google le 21 décembre vers 21 h 40** (notes de version validées :
+  notifications, Challenge du 20 décembre au 6 janvier, fiche mieux protégée). Une fois acceptée : vérifier qu'une notification
+  arrive sur l'appli du Play Store, supprimer « HandSlam essai » et le 2e projet Firebase créé en double.
 - **⚠️ Fiche du porteur du projet retombée à 4 matchs (21 décembre) — réglé le jour même** : après un rechargement de la version
   de test, le téléphone était reparti d'une fiche à 0 (cause encore cherchée) ; quand la lecture de la fiche en ligne échouait,
   l'appli restait connectée et envoyait ensuite la fiche du téléphone par-dessus celle en ligne, sans comparer. Correction
@@ -18,7 +23,7 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   **Cause probable du retour à 0** : le bouton « Remettre ma fiche à zéro » (« Reset my profile ») : la fiche à 4 matchs gardait
   ses 55 achats, sa tenue, son cri et sa routine (ce que garde `remettreAZero`, pas une fiche neuve), et elle a été envoyée à
   15 h 40, avant le premier match (15 h 47). Accord du porteur du projet : il faut maintenant écrire « ZÉRO » pour confirmer
-  (`confirmeRemiseAZero`, PR #518).
+  (`confirmeRemiseAZero`, PR #518, fusionnée).
 - **🎉 HandSlam est sorti sur le Play Store (18 décembre)** : version de production acceptée par Google (envoyée le 11 décembre,
   7 jours d'examen) ; « HandSlam : temple du chifoumi » apparaît dans la recherche « handslam ». À faire maintenant (décisions
   déjà prises) : vérifier avec quelqu'un qui n'est pas testeur ; ajouter les pays francophones d'Afrique et Haïti ; Challenge de
@@ -137,6 +142,16 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   envoie aussi par FCM (API HTTP v1), avec la clé du compte de service Firebase rangée dans les secrets de Supabase par le porteur
   du projet (jamais dans le dépôt ni dans la conversation) ; 6. essai avec l'appli « HandSlam essai » (.apk), puis nouvelle
   version sur le Play Store.
+  **Notifications Android, étapes 3 à 5 codées (21 décembre, branche `claude/notifications-android`)** : appli 1.2.0
+  (versionCode 11) avec Firebase (`Messagerie.java`, `Notifs.java`, pont `HandSlamAndroid`), étape SQL 100 (jetons « fcm:… »
+  dans `abonnements_push`), fonction « Notifier » qui envoie aussi par Firebase (secret Supabase `FIREBASE_COMPTE_SERVICE`).
+  L'appli se construit sans `google-services.json`, mais sans notifications. Étapes 1 et 2 faites le 21 décembre : projet
+  Firebase « HandSlam », **ID `handslam-fa173`** (un 2e projet créé en double par erreur, à supprimer quand tout marchera), les
+  deux applis déclarées, `android/app/google-services.json` ajouté. **Reste** : la clé du compte de service dans les secrets de
+  Supabase (`FIREBASE_COMPTE_SERVICE`), l'étape SQL 100, redéployer « Notifier » : **faits le 21 décembre au soir**. Reste :
+  essai avec « HandSlam essai » (le .apk d'essai ouvre la version de test, https://handslam.fr/preview/) : **notification de test
+  reçue le 21 décembre au soir**. Reste : fusionner la PR #514 (le site doit avoir le pont avant l'appli du Play Store), puis
+  envoyer le .aab 1.2.0 (versionCode 11, « handslam-play-store ») dans la Play Console.
   **Fiche Play Store (18 décembre, accord du porteur du projet)** : nouvelle description courte avec « pierre-feuille-ciseaux » et
   « Hand Slam » en deux mots dans la description complète (`docs/play-store/fiche.md`), à envoyer avec la vidéo et les pays.
 - **Challenge de Noël décalé au 20 décembre (14 décembre, décision du porteur du projet)** : l'appli n'est pas encore sur le

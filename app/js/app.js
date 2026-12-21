@@ -26,7 +26,7 @@ import { installerChallenge } from "./ecran-challenge.js";
 import { challengeOuvert } from "./challenge-logique.js";
 import { FORMAT_GARDIEN } from "./avent-logique.js";
 import { installerSignalement } from "./ecran-signaler.js";
-import { etatNotifications, activerNotifications, desactiverNotifications, rattacherAbonnement, testerNotification, texteTest } from "./notifications.js";
+import { etatNotifications, dansAppliAndroid, activerNotifications, desactiverNotifications, rattacherAbonnement, testerNotification, texteTest } from "./notifications.js";
 import { FORMATS_RAPIDES, botProche } from "./rapide-logique.js";
 import { MARQUE } from "./marque.js";
 import { nouvellesStats, suivreCoup, statsDuMatch, suivreSmashs } from "./stats-match.js";
@@ -4100,14 +4100,16 @@ $("presenceVisible").addEventListener("change", async e => {
 async function renderNotifs(message = "") {
   const connecte = !!compteUI.session()?.user, etat = await etatNotifications().catch(() => "indisponible");
   const b = $("btnNotifs"), m = $("notifsMsg");
-  b.hidden = !connecte || etat === "indisponible" || etat === "refuse";
+  b.hidden = !connecte || etat === "indisponible" || etat === "refuse" || etat === "a-mettre-a-jour";
   b.textContent = etat === "actif" ? "Désactiver les notifications" : "Activer les notifications";
   b.classList.toggle("alt", etat === "actif");
   $("btnTestNotif").hidden = !connecte || etat !== "actif";
   m.classList.remove("erreur");
   m.textContent = message || (!connecte ? "Les notifications demandent un compte : connecte-toi dans « Ma fiche »."
     : etat === "indisponible" ? "Ce navigateur ne permet pas les notifications. Sur iPhone, ajoute d'abord l'appli à l'écran d'accueil (bouton Partager → « Sur l'écran d'accueil »)."
-    : etat === "refuse" ? "Tu as refusé les notifications. Pour les réactiver : touche le cadenas à côté de l'adresse → Autorisations → Notifications."
+    : etat === "a-mettre-a-jour" ? "Pour recevoir les notifications, mets à jour l'appli HandSlam sur le Play Store."
+    : etat === "refuse" ? (dansAppliAndroid() ? "Tu as refusé les notifications. Pour les réactiver : Réglages du téléphone → Applis → HandSlam → Notifications."
+      : "Tu as refusé les notifications. Pour les réactiver : touche le cadenas à côté de l'adresse → Autorisations → Notifications.")
     : etat === "actif" ? "✅ Notifications activées sur ce téléphone." : "");
 }
 $("btnNotifs").addEventListener("click", async () => {

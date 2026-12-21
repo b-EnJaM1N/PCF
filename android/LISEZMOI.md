@@ -11,8 +11,13 @@ Ici, l'appli affiche https://handslam.fr/ dans sa propre fenêtre (WebView) : le
 - Partage (`navigator.share`) et « Enregistrer l'image » branchés sur Android (le pont `HandSlamAndroid` dans `MainActivity.java`).
 - Ajoute « HandSlamApp/1.1.0 » à la carte d'identité du navigateur : le site compte ces visites comme « android »
   (`app/js/visites.js`).
-- Pas de notifications (une WebView n'a pas les notifications du web) : elles restent sur le site et l'appli installée depuis
-  le navigateur.
+- **Notifications (21 décembre, version 1.2.0)** : une WebView n'a pas les notifications du web, alors l'appli reçoit les siennes
+  par Firebase Cloud Messaging (Google, gratuit). Le site (`app/js/notifications.js`) les active par le pont `HandSlamAndroid`
+  (permission d'Android 13 et plus, jeton Firebase rangé dans Supabase sous la forme « fcm:<jeton> », étape SQL 100) ; la fonction
+  « Notifier » les envoie par Firebase ; `Messagerie.java` les reçoit et `Notifs.java` les affiche (toucher ouvre la bonne page).
+  Il faut le fichier `app/google-services.json` du projet Firebase « HandSlam » (avec les deux paquets, `fr.handslam.app` et
+  `fr.handslam.app.essai`). Il n'est pas secret (il dit seulement à quel projet l'appli appartient). Sans lui, l'appli se construit
+  quand même, mais sans notifications (le site dit alors « indisponible »).
 - Les données du jeu ne sont pas partagées avec Chrome : il faut se reconnecter une fois (e-mail et code).
 
 ## Construction (GitHub, `.github/workflows/android.yml`)
@@ -33,4 +38,4 @@ New repository secret :
 
 ## Nouvelle version
 Augmenter `versionCode` (et `versionName`) dans `android/app/build.gradle` : 6 = 1.1.0 (première version WebView ; le
-paquet 5, 1.0.0.4, était le dernier de PWABuilder).
+paquet 5, 1.0.0.4, était le dernier de PWABuilder) ; 11 = 1.2.0 (les notifications).
