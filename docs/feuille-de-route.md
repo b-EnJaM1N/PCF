@@ -12,7 +12,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   connectée et envoyait ensuite la fiche du téléphone par-dessus celle en ligne, sans comparer. Fiche perdue (plan gratuit
   Supabase : aucune sauvegarde) ; restent sur le serveur les duels contre des joueurs, le niveau officiel, les défis et le
   Challenge. Correction seule sur `claude/synchro-fiche` (`ecran-compte.js`, drapeau `comparee` : rien n'est envoyé avant la
-  comparaison). Proposé ensuite (accord à demander) : une copie côté serveur quand une fiche perd beaucoup de matchs d'un coup.
+  comparaison). Fiche ensuite reconstituée à partir de ses 303 duels (297 matchs, 19 titres). **Copie de secours côté serveur**
+  (accord du porteur du projet) : étape SQL 101, `fiches_copies`, sur `claude/copie-fiches` (à coller dans Supabase).
 - **🎉 HandSlam est sorti sur le Play Store (18 décembre)** : version de production acceptée par Google (envoyée le 11 décembre,
   7 jours d'examen) ; « HandSlam : temple du chifoumi » apparaît dans la recherche « handslam ». À faire maintenant (décisions
   déjà prises) : vérifier avec quelqu'un qui n'est pas testeur ; ajouter les pays francophones d'Afrique et Haïti ; Challenge de
