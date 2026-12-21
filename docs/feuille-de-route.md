@@ -60,8 +60,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   Lot 7 (21 décembre, demande du porteur du projet) : la carrière solo (écran, classement, calendrier, coupe, palmarès, enjeux et
   cérémonies, bilans de saison), les petits tutos, et des oublis des lots précédents (« Choisis ton premier coup », l'égalité
   en fin de set, quelques mots seuls). Vocabulaire : circuit → « Tour » (« Amateur Tour »), Coupe Monique-Latour →
-  « Monique-Latour Cup », journée → « matchday » (J3 → MD3), barrage → « play-off », 16e de finale → « Round of 32 », palmarès
-  → « Honours ». Vérifié dans un navigateur (une saison commencée, un match joué, les onglets).
+  « Eleanor Pendleton Cup », journée → « matchday » (J3 → MD3), barrage → « play-off », 16e de finale → « Round of 32 », palmarès
+  → « Honours », Espoir du circuit → « Rookie » (choix du porteur du projet). Vérifié dans un navigateur (une saison commencée, un match joué, les onglets).
   Reste : le logo (image en français), les images à partager (statistiques, la Une), les autres écrans par lots ( boutique, calendrier de l'Avent…), le surnom de l'adversaire en duel (écrit par son appli, en français), les messages
   d'erreur venus du serveur.
   **Pays ajoutés le 18 décembre (envoyés à l'examen de Google)** : Burkina Faso, Bénin, Cameroun, Congo-Brazzaville, Côte d'Ivoire,

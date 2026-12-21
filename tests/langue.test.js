@@ -123,7 +123,7 @@ test("la carrière solo en anglais : circuits, enjeux et bilans", () => {
   const cas = [
     ["Saison 2 · Circuit Future (2/5)", "Season 2 · Future Tour (2/5)"],
     ["Journée 3 sur 11 : contre Rocky (niveau 850), the aggressive one. Un set de 11 points.", "Matchday 3 of 11: against Rocky (level 850), the aggressive one. One set of 11 points."],
-    ["Coupe Monique-Latour · 16e de finale contre Rocky (niveau 850, Pro). 2 sets gagnants.", "Monique-Latour Cup · Round of 32 against Rocky (level 850, Pro). Best of 3."],
+    ["Coupe Monique-Latour · 16e de finale contre Rocky (niveau 850, Pro). 2 sets gagnants.", "Eleanor Pendleton Cup · Round of 32 against Rocky (level 850, Pro). Best of 3."],
     ["Gagne, et tu montes en Circuit Challenger !", "Win, and you move up to the Challenger Tour!"],
     ["Éliminé en demi-finale des playoffs : tu restes en Circuit Pro.", "Knocked out in the playoff semi-final: you stay in the Pro Tour."],
     ["🏅 Saison terminée à la 3rd place de ta poule : qualifié pour les playoffs !", "🏅 Season over in 3rd place in your group: through to the playoffs!"],
