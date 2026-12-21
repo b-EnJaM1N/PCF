@@ -131,3 +131,15 @@ test("la carrière solo en anglais : circuits, enjeux et bilans", () => {
   ];
   for (const [fr, en] of cas) assert.equal(traduction(fr, d), en, fr);
 });
+
+test("le calendrier de l'Avent, le Challenge et les jetons en anglais", () => {
+  const d = preparerDictionnaire(EN);
+  const cas = [
+    ["Case 21 à ouvrir aujourd'hui · 2 à rattraper", "Box 21 to open today · 2 to catch up"],
+    ["3 cases ouvertes sur 24 · Rattrapages aujourd'hui : 2 sur 2 · 🏅 Calendrier complet !", "3 boxes opened out of 24 · Catch-ups today: 2 of 2 · 🏅 Calendar complete!"],
+    ["Affronter le Bonhomme de neige", "Face the Snowman"],
+    ["+75 jetons ! Série : 2 jours d'affilée · demain : +100", "+75 chips! Streak: 2 days in a row · tomorrow: +100"],
+    ["gagné +3, perdu +1.", "won +3, lost +1."],
+  ];
+  for (const [fr, en] of cas) assert.equal(traduction(fr, d), en, fr);
+});

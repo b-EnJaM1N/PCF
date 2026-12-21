@@ -62,8 +62,12 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   en fin de set, quelques mots seuls). Vocabulaire : circuit → « Tour » (« Amateur Tour »), Coupe Monique-Latour →
   « Eleanor Pendleton Cup », journée → « matchday » (J3 → MD3), barrage → « play-off », 16e de finale → « Round of 32 », palmarès
   → « Honours », Espoir du circuit → « Rookie » (choix du porteur du projet). Vérifié dans un navigateur (une saison commencée, un match joué, les onglets).
-  Reste : le logo (image en français), les images à partager (statistiques, la Une), les autres écrans par lots ( boutique, calendrier de l'Avent…), le surnom de l'adversaire en duel (écrit par son appli, en français), les messages
-  d'erreur venus du serveur.
+  Lot 8 (21 décembre, demande du porteur du projet) : la boutique, les jetons, le calendrier de l'Avent (cases, défis,
+  cadeaux, rattrapages, pouvoirs des bots de Noël) et le Challenge de Noël. Vocabulaire : case → « box », rattrapage →
+  « catch-up », jetons → « chips » (« play money »), vitrine du jour → « Today's showcase ». Vérifié dans un navigateur (sans
+  compte : calendrier, Challenge, boutique).
+  Reste : le logo (image en français), les images à partager (statistiques, la Une), le surnom de l'adversaire en duel (écrit par
+  son appli, en français), les messages d'erreur venus du serveur.
   **Pays ajoutés le 18 décembre (envoyés à l'examen de Google)** : Burkina Faso, Bénin, Cameroun, Congo-Brazzaville, Côte d'Ivoire,
   Djibouti, Gabon, Gambie, Guinée, Haïti, Mali, Maroc, Niger, Rwanda, Seychelles, Sénégal, Togo (23 pays en tout ; 27 installations
   ce jour-là). Pas encore ajoutés (à chercher avec l'ajout de la vidéo dans la fiche) : RD Congo, Tchad, Centrafrique, Algérie,
