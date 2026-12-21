@@ -26,7 +26,7 @@ import { installerChallenge } from "./ecran-challenge.js";
 import { challengeOuvert } from "./challenge-logique.js";
 import { FORMAT_GARDIEN } from "./avent-logique.js";
 import { installerSignalement } from "./ecran-signaler.js";
-import { etatNotifications, dansAppliAndroid, activerNotifications, desactiverNotifications, rattacherAbonnement, testerNotification, texteTest } from "./notifications.js";
+import { etatNotifications, activerNotifications, desactiverNotifications, rattacherAbonnement, testerNotification, texteTest } from "./notifications.js";
 import { FORMATS_RAPIDES, botProche } from "./rapide-logique.js";
 import { MARQUE } from "./marque.js";
 import { nouvellesStats, suivreCoup, statsDuMatch, suivreSmashs } from "./stats-match.js";
@@ -46,6 +46,7 @@ import { lire, ecrire } from "./stockage.js";
 import { noterMain, mainDuel, mainDossier, htmlMains, MAX_MAINS, memoireDuDernier, classeCoup, contenuCoup } from "./historique-mains.js";
 import { messagesPossibles, momentApres, texteMessage, erreurMessageLibre, nettoyerMessage, PREFIXE_LIBRE, MESSAGE_LIBRE_MAX } from "./messages-rapides.js";
 import { VERSION } from "./version.js";
+import { enAnglais } from "./langue.js";
 import { installerCompte } from "./ecran-compte.js";
 import { clientSupabase } from "./compte.js";
 import { suivreEnLigne } from "./en-ligne.js";
@@ -173,12 +174,14 @@ let sonActif = lire("son", true) !== false;
 // (raquette, public) ; le bouton 🔊 en haut coupe tout. L'arbitre reste tant que le son est allumé.
 let commentairesActifs = lire("sonCommentaires", true) !== false, bruitagesActifs = lire("sonBruitages", true) !== false;
 const ROLES_COMMENTAIRES = ["commentateur", "commentatrice", "journaliste"];
+// (21 décembre) En anglais, les voix françaises (commentateurs et arbitre) se taisent, en attendant les voix anglaises.
+const rolesCoupes = () => (enAnglais ? { has: () => true } : new Set(commentairesActifs ? [] : ROLES_COMMENTAIRES));
 const appliquerReglagesSon = () => {
-  voix.rolesCoupes = new Set(commentairesActifs ? [] : ROLES_COMMENTAIRES);
+  voix.rolesCoupes = rolesCoupes();
   ambiance.activer(sonActif && bruitagesActifs);
 };
 voix.actif = sonActif; ambiance.actif = sonActif && bruitagesActifs;
-voix.rolesCoupes = new Set(commentairesActifs ? [] : ROLES_COMMENTAIRES);
+voix.rolesCoupes = rolesCoupes();
 // L'introduction instrumentale de l'hymne à l'ouverture (8 novembre, demande du porteur du projet ; 4 s à 20 s de « La Main
 // sacrée ») : au premier toucher (un téléphone n'accepte pas de son avant), une fois par jour, si le son et les bruitages sont
 // allumés ; elle s'éteint dès qu'un match commence. Sur la version de test, et partout une fois ouvert (ouvert("hymne")).
@@ -4083,16 +4086,14 @@ $("presenceVisible").addEventListener("change", async e => {
 async function renderNotifs(message = "") {
   const connecte = !!compteUI.session()?.user, etat = await etatNotifications().catch(() => "indisponible");
   const b = $("btnNotifs"), m = $("notifsMsg");
-  b.hidden = !connecte || etat === "indisponible" || etat === "refuse" || etat === "a-mettre-a-jour";
+  b.hidden = !connecte || etat === "indisponible" || etat === "refuse";
   b.textContent = etat === "actif" ? "Désactiver les notifications" : "Activer les notifications";
   b.classList.toggle("alt", etat === "actif");
   $("btnTestNotif").hidden = !connecte || etat !== "actif";
   m.classList.remove("erreur");
   m.textContent = message || (!connecte ? "Les notifications demandent un compte : connecte-toi dans « Ma fiche »."
     : etat === "indisponible" ? "Ce navigateur ne permet pas les notifications. Sur iPhone, ajoute d'abord l'appli à l'écran d'accueil (bouton Partager → « Sur l'écran d'accueil »)."
-    : etat === "a-mettre-a-jour" ? "Pour recevoir les notifications, mets à jour l'appli HandSlam sur le Play Store."
-    : etat === "refuse" ? (dansAppliAndroid() ? "Tu as refusé les notifications. Pour les réactiver : Réglages du téléphone → Applis → HandSlam → Notifications."
-      : "Tu as refusé les notifications. Pour les réactiver : touche le cadenas à côté de l'adresse → Autorisations → Notifications.")
+    : etat === "refuse" ? "Tu as refusé les notifications. Pour les réactiver : touche le cadenas à côté de l'adresse → Autorisations → Notifications."
     : etat === "actif" ? "✅ Notifications activées sur ce téléphone." : "");
 }
 $("btnNotifs").addEventListener("click", async () => {

@@ -26,6 +26,8 @@ const FICHIERS = [
   "manifest.webmanifest",
   "css/style.css",
   "js/app.js",
+  "js/langue.js",
+  "js/textes-en.js",
   "js/regles.js",
   "js/bots.js",
   "js/carriere-logique.js",

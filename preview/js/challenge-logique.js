@@ -1,5 +1,6 @@
 // Le Challenge de Noël (28 novembre, idée et barème du porteur du projet ; construit le 4 décembre). Les points sont comptés par
 // le serveur (supabase/etape-96-challenge-noel.sql) ; ici, les dates, le barème affiché et le détail de mes points.
+import { ordinal } from "./langue.js";
 
 // Du 20 décembre au 6 janvier (le 15 jusqu'au 14 décembre : décalé tant que l'appli n'est pas sur le Play Store) (dates de Paris). jour : « AAAA-MM-JJ ». En dehors, les dates du dernier challenge.
 export function datesChallenge(jour) {
@@ -40,7 +41,7 @@ export const totalDetail = m => m.pts_duels + m.cases * POINTS.caseAvent + m.jou
   + m.mdj_perdus * POINTS.mdjPerdu + m.completes * POINTS.journeeComplete;
 
 // Le rang en toutes lettres : « 1er », « 2e »…
-export const rangTexte = r => (r === 1 ? "1er" : `${r}e`);
+export const rangTexte = r => ordinal(r);   // « 1er », « 2e » (en anglais : « 1st », « 2nd », langue.js)
 
 // Un classement d'exemple, pour la version de test avant le 20 décembre (des noms de bots, rien de vrai).
 export const EXEMPLE = {
