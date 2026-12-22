@@ -311,7 +311,8 @@ export const EN = {
   "Jeu, set et main !": "Game, set and hand!",
   "Trop facile.": "Too easy.",
   "C'est le métier qui rentre !": "That's experience talking!",
-  "Et ça fait mal !": "And that hurts!",
+  "Et ça fait mal !": "That's gotta hurt!",
+  "Boum !": "Boom!",
   "Le patron, c'est moi.": "I'm the boss.",
   "C'est qui le patron ?!": "Who's the boss?!",
   // ---------------------------------------------------------------- Écran de match : entre les sets et replay
@@ -890,7 +891,7 @@ export const EN = {
   "« Boum ! »": "“Boom!”",
   "« C'est le métier qui rentre ! »": "“That's how you learn!”",
   "« Sayonara ! »": "“Sayonara!”",
-  "« Et ça fait mal ! »": "“And that hurts!”",
+  "« Et ça fait mal ! »": "“That's gotta hurt!”",
   "« Le patron, c'est moi. »": "“I'm the boss.”",
   "« C'est qui le patron ?! »": "“Who's the boss?!”",
   "Le poing qui tremble": "The shaking fist",

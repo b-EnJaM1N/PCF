@@ -7,6 +7,12 @@ l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie
 le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (22 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Cris de victoire en anglais (22 décembre, idées du porteur du projet)** : 11 cris proposés seulement en anglais (Yippee ki yay!,
+  No, no, no!, Get back, baby!, Cry, baby, cry!, Boomshakalaka!, Piece of cake!, In your face!, You shall not pass!, Hail to the
+  Hand King!, No pain, no gain!, Winner takes all!) ; « Next » existait déjà (Suivant.). Retirés en anglais car trop littéraux :
+  Je suis là, Allez allez allez, La main est chaude (toujours proposés en français ; un cri déjà choisi reste valable). Cris de
+  boutique retraduits : « That's gotta hurt! », « Boom! ». Bots en anglais : Cyclo → No pain, no gain!, Titan → Hail to the Hand King!.
+  Branche claude/anglais, à vérifier sur l'aperçu.
 - **Challenge de Noël : bonus de +5 seulement contre un adversaire nettement plus fort (22 décembre, demande du porteur du projet)** :
   il fallait 1 point de niveau officiel de plus (Coco Punch l'a eu contre Le Chirurgien, de niveau presque égal) ; maintenant au
   moins 100 points de plus avant le match (`POINTS.ecartMeilleur`), aussi pour les duels déjà joués. Étape SQL 102 (PR #519, fusionnée et collée dans Supabase le 22 décembre).
