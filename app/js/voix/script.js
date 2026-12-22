@@ -123,9 +123,12 @@ function declinaisons(base, role, e) {
 // Les moments du commentaire : pour chacun, la liste des répliques possibles (avec leur id de base).
 export const POOLS = {};
 for (const [moment, entrees] of Object.entries(MOMENTS)) {
-  const compte = { c: 0, d: 0 };
+  const compte = { c: 0, d: 0 }, compteEn = { c: 0, d: 0 };
   POOLS[moment] = entrees.map(e => {
-    const role = ROLE[e.r], base = `${role}_${moment}_${num2(compte[e.r]++)}`;
+    // (22 décembre) une réplique propre à l'anglais (« en ») : son texte est déjà en anglais, elle a sa propre numérotation
+    // (commentateur_smash_reussi_en_01…), pour ne pas décaler les enregistrements français ; jamais dite en français.
+    const role = ROLE[e.r], base = e.en ? `${role}_${moment}_en_${num2(compteEn[e.r]++)}` : `${role}_${moment}_${num2(compte[e.r]++)}`;
+    if (e.en && !enAnglais) return null;
     if (e.retiree) return null;   // réplique retirée : elle garde son numéro, pour ne pas décaler les enregistrements des suivantes
     if (e.fr && enAnglais) return null;   // (21 décembre) seulement en français : retirée en anglais (demande du porteur du projet)
     declinaisons(base, role, e);

@@ -256,3 +256,21 @@ test("« Magnifique ciseau retourné » (bicycle kick) : seulement en français 
   assert.equal(EN["✋ La main"], "✋ Hand");
   assert.equal(EN["🖼️ Le fond"], "🖼️ Background");
 });
+
+test("Les répliques propres à l'anglais (22 décembre) : numérotées à part, jamais en français, toutes à enregistrer", async () => {
+  const fs = await import("node:fs");
+  const rep = fs.readFileSync(new URL("../app/js/voix/repliques.js", import.meta.url), "utf8");
+  const script = fs.readFileSync(new URL("../app/js/voix/script.js", import.meta.url), "utf8");
+  assert.ok(script.includes("if (e.en && !enAnglais) return null;"));
+  const { CATALOGUE, POOLS } = await import("../app/js/voix/script.js");
+  // (les tests tournent en français : les répliques anglaises n'y sont pas, et les françaises gardent leurs numéros)
+  assert.ok(![...CATALOGUE.keys()].some(id => /_en_\d/.test(id)));
+  assert.ok(!POOLS.smash_reussi.some(e => e.en));
+  assert.equal(CATALOGUE.get("commentateur_beau_coup_07")?.texte, "Magnifique ciseau retourné !");
+  const config = JSON.parse(fs.readFileSync(new URL("../outils/voix-anglaises.json", import.meta.url), "utf8")).repliques;
+  for (const id of ["commentateur_smash_reussi_en_01", "commentateur_smash_reussi_en_06", "commentateur_balle_sauvee_en_01_ciseaux_f",
+    "commentatrice_obstination_en_02", "commentateur_serie_contre_en_01_f"]) assert.ok(config[id], id);
+  assert.match(config.commentateur_smash_reussi_en_06.texte, /Boomshakalaka!/);
+  assert.equal((rep.match(/en: true/g) || []).length, 45);
+  assert.ok(!/Black Mamba/.test(rep), "retirée à la demande du porteur du projet");
+});

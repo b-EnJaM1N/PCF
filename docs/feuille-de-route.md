@@ -6,7 +6,16 @@ Appli : https://handslam.fr/ · version de test : https://handslam.fr/preview/ �
 l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie inconnue restante : des groupes qui ne connaissent pas
 le porteur du projet jouent-ils entre eux dans la durée ?
 
-**Où on en est (21 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+**Où on en est (22 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **🎙️ Répliques propres à l'anglais (22 décembre, liste du porteur du projet)** : 45 phrases de commentaire à l'américaine
+  (« From downtown! », « Boomshakalaka! », « Not in my house! »…), triées par moment du match avec lui (« roshambo » au lieu de
+  « chifoumi », « Black Mamba » retirée). Dans `repliques.js` avec `en: true` (texte déjà anglais, numérotation à part
+  `…_en_01`, jamais dites en français ; `adv: true` = seulement sur un smash de l'adversaire) ; « What a banger! » et « He's
+  running on fumes! », enregistrées le 16 décembre mais jamais branchées, le sont maintenant. Enregistrement : lot 6 de
+  `outils/voix-anglaises.json` (61 fichiers, environ 3 000 crédits, accord du porteur du projet). Pas fait : le dialogue
+  « banger » avec la réponse d'Eleanor (aucun dialogue de smash n'existe) ; « Nice move, bad result » / « Bad move, nice result »
+  sont deux répliques séparées d'Eleanor (faille ratée, point contre le cours du jeu) plutôt qu'un dialogue.
+  **Traductions des Cahiers (22 décembre)** : proposées dans un document partagé (article 1 validé), en attente de sa validation.
 - **🔔 Notifications dans l'appli Android (21 décembre)** : secret `FIREBASE_COMPTE_SERVICE`, étape SQL 100 et « Notifier » faits
   par le porteur du projet ; notification de test reçue sur « HandSlam essai » ; PR #514 fusionnée (le site a le pont) ;
   **version 1.2.0 (versionCode 11) envoyée à l'examen de Google le 21 décembre vers 21 h 40** (notes de version validées :
