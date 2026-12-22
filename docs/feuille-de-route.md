@@ -43,7 +43,9 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   Ton validé par le porteur du projet ; le même jour, **toutes les répliques traduites à l'écrit** (2 662 lignes, paquets 1 à 5 =
   lots 1 à 5 anglais ; le lot 6, propre à l'anglais, n'est pas traduit), tableur complet envoyé pour relecture. **Pas d'enregistrement
   pour l'instant** (demande du porteur du projet). Retirées de l'espagnol : les 6 répliques « como dicen los jóvenes » ;
-  « damas y damas » devient « damas y caballeros ».
+  « damas y damas » devient « damas y caballeros ». Répliques propres à l'espagnol choisies : ¡Manazo!, ¡Puntooo, puntooo, puntooo!,
+  ¡Lo dejó sentado!, « Juego bonito. Para variar. », et « la manita » à 5-0 dans le set (condition à créer quand l'espagnol
+  entrera dans l'appli). Dans `nouvelles` du brouillon.
   Brouillon : `outils/voix-espagnoles-brouillon.json` (id → fr, es ; rien dans l'appli).
 - **🔔 Notifications dans l'appli Android (21 décembre)** : secret `FIREBASE_COMPTE_SERVICE`, étape SQL 100 et « Notifier » faits
   par le porteur du projet ; notification de test reçue sur « HandSlam essai » ; PR #514 fusionnée (le site a le pont) ;

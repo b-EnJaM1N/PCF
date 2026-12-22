@@ -15979,5 +15979,58 @@
 "fr": "Quel baptême du feu ! Elle a battu Boomerang dès son premier match !",
 "es": "¡Qué bautismo de fuego! ¡Le ganó a Boomerang en su primer partido!"
 }
+},
+"nouvelles": {
+"_explication": "Répliques propres à l'espagnol (22 décembre, choisies par le porteur du projet). « cinq_zero » : condition à créer quand l'espagnol entrera dans l'appli (score de 5-0 dans le set).",
+"lignes": [
+{
+"r": "c",
+"moment": "smash_reussi",
+"es": "¡Manazo!"
+},
+{
+"r": "c",
+"moment": "beau_coup",
+"es": "¡MANAZOOOO! ¡Qué manazo!"
+},
+{
+"r": "c",
+"moment": "balle_match_convertie",
+"es": "¡Puntooo, puntooo, puntooo! ¡Se terminó!"
+},
+{
+"r": "c",
+"moment": "point_decisif",
+"si": "gagne",
+"es": "¡Puntooo, puntooo, puntooo!"
+},
+{
+"r": "c",
+"moment": "lecture_reussie",
+"es": "¡Lo dejó sentado!"
+},
+{
+"r": "c",
+"moment": "lecture_reussie",
+"es": "¡Lo dejó sentado! ¡Ni lo vio venir!"
+},
+{
+"r": "d",
+"moment": "beau_coup",
+"es": "Juego bonito. Para variar."
+},
+{
+"r": "c",
+"moment": "serie_pour",
+"si": "cinq_zero",
+"es": "¡La manita! ¡Cinco a cero!"
+},
+{
+"r": "d",
+"moment": "serie_pour",
+"si": "cinq_zero",
+"es": "Cinco a cero. La manita. Con los cinco dedos, como corresponde."
+}
+]
 }
 }
