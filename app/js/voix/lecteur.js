@@ -66,6 +66,8 @@ export const vitesseDeEn = r => VITESSES_EN[r.role] ?? 1;
 // plus bas que le français, monte presque au maximum.
 // (22 décembre, porteur du projet : Eleanor étouffée par les chants) ses enregistrements anglais, 3,4 dB plus bas que ceux de
 // Monique, ont été remis à son niveau (loudnorm, -17,9 LUFS) ; et un peu plus fort que Monique.
+// (22 décembre, porteur du projet : toujours couverte par les chants) sa voix, aussi forte mais plus sourde que celle de Monique
+// (2,2 dB de moins entre 1 et 4 kHz), éclaircie dans les fichiers : égaliseur +5 dB à 2,5 kHz, puis loudnorm à -17,9 LUFS.
 export const VOLUMES_EN = { ...VOLUMES, arbitre: 0.95, commentatrice: 0.95 };
 // Les fichiers de voix (les autres, comme les bruits du stade, restent dans app/audio/ en anglais aussi).
 export const estUneVoix = id => /^(commentateur|commentatrice|arbitre|speaker|journaliste)_/.test(id);

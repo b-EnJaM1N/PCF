@@ -19,6 +19,11 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   les vidéos (1 nouveau, 3 visites le 22) ; priorité : améliorer la fiche. À faire avec lui devant l'ordinateur : 1. envoyer la mise à
   jour de fiche du 18 décembre (description courte, vidéo, pays ; vérifier si elle est partie) ; 2. proposer un nom avec
   « pierre-feuille-ciseaux » ; 3. avis de proches ; 4. fiche en anglais.
+- **Eleanor éclaircie (22 décembre, demande du porteur du projet)** : en anglais, les chants couvraient encore sa voix. Mesures :
+  réglages de la salle identiques en français et en anglais ; Boomer et l'arbitre aussi forts ou plus que Roland et l'arbitre
+  français ; Eleanor aussi forte que Monique mais plus sourde (2,2 dB de moins entre 1 et 4 kHz). Ses 1 213 fichiers anglais
+  passés à l'égaliseur (+5 dB à 2,5 kHz, puis loudnorm -17,9 LUFS) : un peu plus nette que Monique. À refaire (même réglage)
+  sur toute nouvelle réplique anglaise d'Eleanor. **En test** : avis du porteur du projet attendu.
   **Traductions des Cahiers (22 décembre)** : proposées dans un document partagé (article 1 validé), en attente de sa validation.
 - **🔔 Notifications dans l'appli Android (21 décembre)** : secret `FIREBASE_COMPTE_SERVICE`, étape SQL 100 et « Notifier » faits
   par le porteur du projet ; notification de test reçue sur « HandSlam essai » ; PR #514 fusionnée (le site a le pont) ;
