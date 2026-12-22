@@ -23,7 +23,7 @@ le porteur du projet jouent-ils entre eux dans la durée ?
 - **🔔 Notifications dans l'appli Android (21 décembre)** : secret `FIREBASE_COMPTE_SERVICE`, étape SQL 100 et « Notifier » faits
   par le porteur du projet ; notification de test reçue sur « HandSlam essai » ; PR #514 fusionnée (le site a le pont) ;
   **version 1.2.0 (versionCode 11) envoyée à l'examen de Google le 21 décembre vers 21 h 40** (notes de version validées :
-  notifications, Challenge du 20 décembre au 6 janvier, fiche mieux protégée). **Testées avec un ami le 21 décembre au soir : elles marchent.** Une fois acceptée : vérifier qu'une notification
+  notifications, Challenge du 20 décembre au 6 janvier, fiche mieux protégée). **Testées avec un ami le 21 décembre au soir : elles marchent.** **Version 1.2.0 acceptée par Google le 22 décembre** (la mise à jour de fiche du 18 décembre n'est pas encore envoyée). Une fois acceptée : vérifier qu'une notification
   arrive sur l'appli du Play Store, supprimer « HandSlam essai » et le 2e projet Firebase créé en double.
 - **⚠️ Fiche du porteur du projet retombée à 4 matchs (21 décembre) — réglé le jour même** : après un rechargement de la version
   de test, le téléphone était reparti d'une fiche à 0 (cause encore cherchée) ; quand la lecture de la fiche en ligne échouait,
