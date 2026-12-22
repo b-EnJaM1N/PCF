@@ -23,7 +23,7 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   réglages de la salle identiques en français et en anglais ; Boomer et l'arbitre aussi forts ou plus que Roland et l'arbitre
   français ; Eleanor aussi forte que Monique mais plus sourde (2,2 dB de moins entre 1 et 4 kHz). Ses 1 213 fichiers anglais
   passés à l'égaliseur (+5 dB à 2,5 kHz, puis loudnorm -17,9 LUFS) : un peu plus nette que Monique. À refaire (même réglage)
-  sur toute nouvelle réplique anglaise d'Eleanor. **En test** : avis du porteur du projet attendu.
+  sur toute nouvelle réplique anglaise d'Eleanor. **Validé par le porteur du projet** (« beaucoup mieux »).
   **Traductions des Cahiers (22 décembre)** : proposées dans un document partagé (article 1 validé), en attente de sa validation.
 - **🔔 Notifications dans l'appli Android (21 décembre)** : secret `FIREBASE_COMPTE_SERVICE`, étape SQL 100 et « Notifier » faits
   par le porteur du projet ; notification de test reçue sur « HandSlam essai » ; PR #514 fusionnée (le site a le pont) ;
