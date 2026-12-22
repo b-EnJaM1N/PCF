@@ -60,10 +60,10 @@ insert into avent (joueur, annee, num, via, jour) values (pg_temp.j(1), 2026, 20
 insert into avent (joueur, annee, num, via, jour) values (pg_temp.j(1), 2026, 19, 'jour', '2026-12-19');
 -- un rattrapage pendant le challenge ne compte pas non plus (étape 99), ni pour le jour joué du 21
 insert into avent (joueur, annee, num, via, jour) values (pg_temp.j(1), 2026, 5, 'rattrapage', '2026-12-21');
-select pg_temp.duel(1, 2, 1, 1200, 1300, '2026-12-20 10:00');   -- J1 bat un meilleur : +15 ; J2 −5
+select pg_temp.duel(1, 2, 1, 1200, 1300, '2026-12-20 10:00');   -- J1 bat un meilleur (100 points de plus, le minimum depuis l'étape 102) : +15 ; J2 −5
 select pg_temp.duel(1, 2, 1, 1215, 1285, '2026-12-20 10:30');   -- même adversaire le même jour : ne compte pas
 select pg_temp.duel(1, 3, 3, 1215, 1100, '2026-12-20 11:00');   -- J1 perd : −5 ; J3 bat un meilleur : +15
-select pg_temp.duel(1, 4, 1, 1215, 1250, '2026-12-20 12:00');   -- +15
+select pg_temp.duel(1, 4, 1, 1215, 1250, '2026-12-20 12:00');   -- +10 : 35 points de plus seulement, pas de bonus (étape 102)
 select pg_temp.duel(1, 5, 1, 1230, 1200, '2026-12-20 13:00');   -- 4e duel du jour : ne compte pas (J5 : −5, jour joué)
 select pg_temp.duel(1, 5, 1, 1230, 1200, '2026-12-19 13:00');   -- avant le challenge : ne compte pas
 select pg_temp.duel(1, 3, 1, 1230, 1200, '2026-12-21 09:00', false);   -- pas officiel : ne compte pas
@@ -74,10 +74,10 @@ select pg_temp.duel(6, 1, 1, 1200, 1230, '2026-12-20 09:00');   -- (ni dans les 
 select pg_temp.le('2026-12-21');
 do $$ declare m jsonb := pg_temp.moi(1)->'moi'; begin
   perform pg_temp.verifier((m->>'duels')::int = 3 and (m->>'victoires')::int = 2, 'J1 : 3 duels comptés, 2 victoires (ni le 4e du jour, ni le bot)');
-  perform pg_temp.verifier((m->>'pts_duels')::int = 15 - 5 + 15, 'J1 : duels 15 − 5 + 15');
+  perform pg_temp.verifier((m->>'pts_duels')::int = 15 - 5 + 10, 'J1 : duels 15 − 5 + 10');
   perform pg_temp.verifier((m->>'cases')::int = 1 and (m->>'jours')::int = 1 and (m->>'completes')::int = 1 and (m->>'mdj_gagnes')::int = 1,
     'J1 : une case, un jour joué, une journée complète, un match du jour gagné');
-  perform pg_temp.verifier((m->>'points')::int = 25 + 4 + 2 + 3 + 5, 'J1 : 25 + 4 + 2 + 3 + 5 = 39 points');
+  perform pg_temp.verifier((m->>'points')::int = 20 + 4 + 2 + 3 + 5, 'J1 : 20 + 4 + 2 + 3 + 5 = 34 points');
   perform pg_temp.verifier((m->>'rang')::int = 1, 'J1 : 1er');
 end $$;
 do $$ declare m jsonb := pg_temp.moi(2)->'moi'; begin
@@ -87,7 +87,7 @@ do $$ declare r jsonb := pg_temp.moi(3); begin
   perform pg_temp.verifier((r->'moi'->>'points')::int = 15 + 2, 'J3 : une victoire contre un meilleur, un jour joué : 17');
   perform pg_temp.verifier((r->>'joueurs')::int = 5, 'cinq joueurs classés (pour J5, ce duel est son 1er du jour : il compte ; le bot n''y est pas)');
   perform pg_temp.verifier(not exists (select 1 from jsonb_array_elements(r->'top') e where (e->'joueur'->>'id')::uuid = pg_temp.j(6)), 'le bot n''est pas dans le classement');
-  perform pg_temp.verifier((r->'top'->0->'joueur'->>'pseudo') = 'J1' and (r->'top'->1->'joueur'->>'pseudo') = 'J3', 'J1 (39) puis J3 (17)');
+  perform pg_temp.verifier((r->'top'->0->'joueur'->>'pseudo') = 'J1' and (r->'top'->1->'joueur'->>'pseudo') = 'J3', 'J1 (34) puis J3 (17)');
   perform pg_temp.verifier(r->'champion' = 'null'::jsonb and r->'a_departager' = 'null'::jsonb, 'pas de champion pendant le challenge');
 end $$;
 do $$ declare r jsonb := pg_temp.moi(4); begin

@@ -2426,7 +2426,7 @@ export const EN = {
   "Gelé": "Frozen",
   "💫 {a} ! Encore un instant…": "💫 {a}! Just a moment…",
   // ---------------------------------------------------------------- Challenge de Noël
-  "contre d'autres joueurs (pas les bots) : victoire +{n} (+{m} contre un meilleur niveau officiel), défaite {d}. Les {e} premiers duels du jour comptent, un seul contre le même adversaire. Tes points de duels ne descendent jamais sous 0.": "against other players (not bots): win +{n} (+{m} against a higher official level), loss {d}. The first {e} duels of the day count, only one against the same opponent. Your duel points never go below 0.",
+  "contre d'autres joueurs (pas les bots) : victoire +{n} (+{m} contre un niveau officiel supérieur d'au moins {x} points), défaite {d}. Les {e} premiers duels du jour comptent, un seul contre le même adversaire. Tes points de duels ne descendent jamais sous 0.": "against other players (not bots): win +{n} (+{m} against an official level at least {x} points higher), loss {d}. The first {e} duels of the day count, only one against the same opponent. Your duel points never go below 0.",
   "case du jour de l'Avent, ouverte le jour même +{n} (pas les rattrapages), jour joué +{m}.": "the day's Advent box, opened on the day +{n} (not catch-ups), day played +{m}.",
   "gagné +{n}, perdu +{m}.": "won +{n}, lost +{m}.",
   "le match du jour, une case et un duel le même jour : +{n}.": "the match of the day, a box and a duel on the same day: +{n}.",
