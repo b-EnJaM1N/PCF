@@ -41,7 +41,7 @@ import { avatarSVG, SYMBOLES, FONDS, GANTS, GANTS_DESSINES, POIGNET_ASSORTI, POI
 import { LecteurVoix } from "./voix/lecteur.js";
 import { CATALOGUE, ligneDialogue, nbDialogues, DIALOGUES_IDS, POOLS, ligneMoment } from "./voix/script.js";
 import { Ambiance, reactionsPublic, egalitesAvantDernier, reactionPoint, intensiteMatch, series } from "./ambiance.js";
-import { CRIS, libelleCri, criValide, criDuBot, celebration, commenterCri, couleursConfettis } from "./celebrations.js";
+import { crisProposes, libelleCri, criValide, criDuBot, celebration, commenterCri, couleursConfettis } from "./celebrations.js";
 import { lire, ecrire } from "./stockage.js";
 import { noterMain, mainDuel, mainDossier, htmlMains, MAX_MAINS, memoireDuDernier, classeCoup, contenuCoup } from "./historique-mains.js";
 import { messagesPossibles, momentApres, texteMessage, erreurMessageLibre, nettoyerMessage, PREFIXE_LIBRE, MESSAGE_LIBRE_MAX } from "./messages-rapides.js";
@@ -2766,7 +2766,7 @@ let celebOuvert = null, arretsCeleb = [];
 const nomCeleb = (type, k) => (type === "cri" ? libelleCri(k) : { routine: ROUTINES, geste: GESTES, celebration: CELEBRATIONS, cadre: CADRES }[type][k]?.nom || k);
 // Les choix qu'on montre : ceux qu'on a, et ceux qu'on peut obtenir maintenant (en vente, ou avec un trophée qu'on peut gagner).
 function choixCeleb(type) {
-  const cles = type === "cri" ? CRIS.map(c => c.id) : Object.keys({ routine: ROUTINES, geste: GESTES, celebration: CELEBRATIONS, cadre: CADRES }[type]);
+  const cles = type === "cri" ? [...new Set([P.cri, ...crisProposes().map(c => c.id)])] : Object.keys({ routine: ROUTINES, geste: GESTES, celebration: CELEBRATIONS, cadre: CADRES }[type]);
   return cles.filter(k => {
     if (P[type] === k || !estVerrouille(P, type, k)) return true;
     const x = articleDe(type, k), t = verrouDe(type, k);
