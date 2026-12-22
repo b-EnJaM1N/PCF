@@ -15,6 +15,10 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   `outils/voix-anglaises.json` (61 fichiers, environ 3 000 crédits, accord du porteur du projet). Pas fait : le dialogue
   « banger » avec la réponse d'Eleanor (aucun dialogue de smash n'existe) ; « Nice move, bad result » / « Bad move, nice result »
   sont deux répliques séparées d'Eleanor (faille ratée, point contre le cours du jeu) plutôt qu'un dialogue.
+- **Visibilité sur le Play Store (22 décembre, décision du porteur du projet)** : personne ne vient encore par le Play Store ni par
+  les vidéos (1 nouveau, 3 visites le 22) ; priorité : améliorer la fiche. À faire avec lui devant l'ordinateur : 1. envoyer la mise à
+  jour de fiche du 18 décembre (description courte, vidéo, pays ; vérifier si elle est partie) ; 2. proposer un nom avec
+  « pierre-feuille-ciseaux » ; 3. avis de proches ; 4. fiche en anglais.
   **Traductions des Cahiers (22 décembre)** : proposées dans un document partagé (article 1 validé), en attente de sa validation.
 - **🔔 Notifications dans l'appli Android (21 décembre)** : secret `FIREBASE_COMPTE_SERVICE`, étape SQL 100 et « Notifier » faits
   par le porteur du projet ; notification de test reçue sur « HandSlam essai » ; PR #514 fusionnée (le site a le pont) ;
