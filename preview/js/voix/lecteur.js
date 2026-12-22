@@ -64,7 +64,9 @@ export const VITESSES_EN = { arbitre: 1, commentateur: 1.2, commentatrice: 1.15,
 export const vitesseDeEn = r => VITESSES_EN[r.role] ?? 1;
 // (21 décembre, demande du porteur du projet : « la voix de l'arbitre est trop basse ») L'arbitre anglais, enregistré 2 à 3 dB
 // plus bas que le français, monte presque au maximum.
-export const VOLUMES_EN = { ...VOLUMES, arbitre: 0.95 };
+// (22 décembre, porteur du projet : Eleanor étouffée par les chants) ses enregistrements anglais, 3,4 dB plus bas que ceux de
+// Monique, ont été remis à son niveau (loudnorm, -17,9 LUFS) ; et un peu plus fort que Monique.
+export const VOLUMES_EN = { ...VOLUMES, arbitre: 0.95, commentatrice: 0.95 };
 // Les fichiers de voix (les autres, comme les bruits du stade, restent dans app/audio/ en anglais aussi).
 export const estUneVoix = id => /^(commentateur|commentatrice|arbitre|speaker|journaliste)_/.test(id);
 
