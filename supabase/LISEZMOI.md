@@ -543,6 +543,13 @@ en ligne compte toujours les siens.
    accepte le défi, gardé jusqu'à une heure après l'heure prévue (pas de forfait : ensuite, annulé sans vainqueur).
 2. **Mettre à jour la fonction « Notifier »** (même manipulation) : une notification de défi programmé ouvre « Défis »
 
+## 1 centies alter. Challenge de Noël : le bonus contre un adversaire nettement plus fort (étape 102)
+
+1. Même manipulation que d'habitude avec [`etape-102-challenge-bonus-ecart.sql`](etape-102-challenge-bonus-ecart.sql), **après**
+   l'étape 99 (version brute : https://raw.githubusercontent.com/b-EnJaM1N/PCF/main/supabase/etape-102-challenge-bonus-ecart.sql).
+   Le +5 d'une victoire en duel ne vaut que contre un adversaire qui avait au moins 100 points de niveau officiel de plus avant
+   le match (au lieu de 1) ; aussi pour les duels déjà joués (22 décembre, demande du porteur du projet).
+
 ## 1 centies primus. Copie de secours des fiches (étape 101)
 
 1. Même manipulation que d'habitude avec [`etape-101-copie-des-fiches.sql`](etape-101-copie-des-fiches.sql), **après** l'étape 99
