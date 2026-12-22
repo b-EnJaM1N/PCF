@@ -103,6 +103,9 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   (`VITESSES_EN`) : Boomer 1,2, Eleanor 1,15 (déjà +22 % dans le fichier), arbitre 1, speaker 1,1 ; mesuré sur 220 répliques :
   l'anglais à 1× dure 1,2 fois le français joué. À régler à l'écoute avec le testeur. La « phrase du match » de La Une reste
   coupée en anglais (à rebrancher).
+  Eleanor trop faible (22 décembre, porteur du projet : étouffée par les chants) : ses 1 205 enregistrements anglais étaient
+  3,4 dB plus bas que ceux de Monique (-21,3 contre -17,9 LUFS) ; remis à -17,9 LUFS (ffmpeg loudnorm, crête -1,5 dB, mp3 64k
+  mono) et volume 0,95 en anglais (`VOLUMES_EN`). **À refaire sur toute nouvelle réplique anglaise d'Eleanor.**
   Vestiaire en anglais (21 décembre, porteur du projet) : « ✋ Hand » et « 🖼️ Background » (sans « The »). « Magnifique ciseau
   retourné ! » (« bicycle kick ») retirée en anglais seulement (`fr: true` dans repliques.js).
   La Une en anglais (21 décembre, demande du porteur du projet) : la phrase du match revient, choisie parmi les répliques qui ont
