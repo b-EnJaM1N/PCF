@@ -30,6 +30,13 @@ test("le barème de l'appli est celui du serveur (étape 96)", () => {
   const sql98 = readFileSync(new URL("../supabase/etape-98-challenge-20-decembre.sql", import.meta.url), "utf8");
   assert.ok(sql98.includes("interval '17 days'") && sql98.includes("12, 20)"), "du 20 décembre au 6 janvier (étape 98)");
   assert.equal(BAREME.length, 5);
+  // (22 décembre, étape 102) le bonus : au moins 100 points de niveau officiel de plus que moi avant le match
+  const sql102 = readFileSync(new URL("../supabase/etape-102-challenge-bonus-ecart.sql", import.meta.url), "utf8");
+  assert.ok(sql102.includes(`du.classement_avant[2] >= du.classement_avant[1] + ${POINTS.ecartMeilleur}`));
+  assert.ok(sql102.includes(`du.classement_avant[1] >= du.classement_avant[2] + ${POINTS.ecartMeilleur}`));
+  assert.ok(sql102.includes(`then ${POINTS.victoire} + case when bonus then ${POINTS.meilleur} else 0 end else ${POINTS.defaite} end`));
+  assert.ok(sql102.includes("a.via = 'jour'"), "la case du jour seulement (étape 99) reste");
+  assert.match(BAREME[0][1], /supérieur d'au moins 100 points/);
 });
 
 test("le détail de mes points : une ligne par famille, et leur total fait mes points", () => {
