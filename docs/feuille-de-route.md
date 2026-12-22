@@ -27,7 +27,13 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   français ; Eleanor aussi forte que Monique mais plus sourde (2,2 dB de moins entre 1 et 4 kHz). Ses 1 213 fichiers anglais
   passés à l'égaliseur (+5 dB à 2,5 kHz, puis loudnorm -17,9 LUFS) : un peu plus nette que Monique. À refaire (même réglage)
   sur toute nouvelle réplique anglaise d'Eleanor. **Validé par le porteur du projet** (« beaucoup mieux »).
-  **Traductions des Cahiers (22 décembre)** : proposées dans un document partagé (article 1 validé), en attente de sa validation.
+  **Traductions des Cahiers (22 décembre)** : proposées dans un document partagé (article 1 validé) ; le porteur du projet prend
+  son temps et les fait aussi relire par un testeur anglophone. Il hésite à les montrer dans la version anglaise : à défaut, les
+  cacher en anglais à la mise en ligne.
+- **Idée pour plus tard : l'espagnol (22 décembre, idée du porteur du projet, rien de commencé)** : environ 500 millions
+  d'hispanophones. À reconsidérer après la sortie de l'anglais, selon les joueurs qu'il amène. Voix : environ 170 000 caractères
+  pour tout (comme l'anglais), il reste environ 85 000 crédits ElevenLabs (les répliques fréquentes d'abord) ; il faudra un
+  relecteur hispanophone.
 - **🔔 Notifications dans l'appli Android (21 décembre)** : secret `FIREBASE_COMPTE_SERVICE`, étape SQL 100 et « Notifier » faits
   par le porteur du projet ; notification de test reçue sur « HandSlam essai » ; PR #514 fusionnée (le site a le pont) ;
   **version 1.2.0 (versionCode 11) envoyée à l'examen de Google le 21 décembre vers 21 h 40** (notes de version validées :
