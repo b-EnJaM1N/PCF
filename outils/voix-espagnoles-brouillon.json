@@ -1,5 +1,5 @@
 {
-"_explication": "Brouillon de la traduction espagnole des commentaires (22 décembre), à faire relire par un hispanophone ; rien dans l'appli. Paquets = lots des voix anglaises (outils/voix-anglaises.json), sans le lot 6 (propre à l'anglais). Noms proposés : Rodrigo Fuentes (Roland), Mercedes Altamira (Monique).",
+"_explication": "Brouillon de la traduction espagnole des commentaires (22 décembre), à faire relire par un hispanophone ; rien dans l'appli. Paquets = lots des voix anglaises (outils/voix-anglaises.json), sans le lot 6 (propre à l'anglais). Noms proposés : Rodrigo Fuentes (Roland), Mercedes Altamira (Monique). Une réplique avec \"es\": null et \"retiree\" ne sera pas dite en espagnol.",
 "repliques": {
 "commentateur_craquage_01": {
 "role": "commentateur",
@@ -203,7 +203,7 @@
 "role": "commentateur",
 "paquet": 2,
 "fr": "Mesdames et mesdames… quelle main !",
-"es": "Damas y damas… ¡qué mano!"
+"es": "Damas y caballeros… ¡qué mano!"
 },
 "commentateur_main_legendaire_08": {
 "role": "commentateur",
@@ -221,13 +221,15 @@
 "role": "commentatrice",
 "paquet": 2,
 "fr": "Dinguerie ! Comme disent les jeunes.",
-"es": "¡Una locura! Como dicen los jóvenes."
+"es": null,
+"retiree": "pas en espagnol (« comme disent les jeunes »), 22 décembre"
 },
 "commentatrice_main_legendaire_03": {
 "role": "commentatrice",
 "paquet": 2,
 "fr": "C'est un vrai banger. Comme disent les jeunes.",
-"es": "Es un verdadero temazo. Como dicen los jóvenes."
+"es": null,
+"retiree": "pas en espagnol (« comme disent les jeunes »), 22 décembre"
 },
 "commentateur_main_legendaire_09": {
 "role": "commentateur",
@@ -407,7 +409,7 @@
 "role": "commentateur",
 "paquet": 2,
 "fr": "Le vent a tourné, mesdames et mesdames !",
-"es": "¡El viento cambió, damas y damas!"
+"es": "¡El viento cambió, damas y caballeros!"
 },
 "commentateur_remontee_04": {
 "role": "commentateur",
@@ -881,7 +883,8 @@
 "role": "commentatrice",
 "paquet": 2,
 "fr": "Il est en PLS. Comme disent les jeunes.",
-"es": "Está en modo crisis. Como dicen los jóvenes."
+"es": null,
+"retiree": "pas en espagnol (« comme disent les jeunes »), 22 décembre"
 },
 "commentateur_serie_contre_07": {
 "role": "commentateur",
@@ -2141,7 +2144,7 @@
 "role": "commentateur",
 "paquet": 2,
 "fr": "Quatorze partout en finale ! Mesdames et mesdames, levez-vous !",
-"es": "¡Catorce iguales en la final! ¡Damas y damas, de pie!"
+"es": "¡Catorce iguales en la final! ¡Damas y caballeros, de pie!"
 },
 "commentateur_point_decisif_10": {
 "role": "commentateur",
@@ -3275,7 +3278,8 @@
 "role": "commentatrice",
 "paquet": 2,
 "fr": "Il a le seum. Comme disent les jeunes.",
-"es": "Está re ardido. Como dicen los jóvenes."
+"es": null,
+"retiree": "pas en espagnol (« comme disent les jeunes »), 22 décembre"
 },
 "commentatrice_defaite_09": {
 "role": "commentatrice",
@@ -5951,7 +5955,7 @@
 "role": "commentateur",
 "paquet": 2,
 "fr": "Mesdames et mesdames, bonsoir ! On m'annonce un duel de très haute volée !",
-"es": "¡Damas y damas, buenas noches! ¡Me anuncian un duelo de altísimo vuelo!"
+"es": "¡Damas y caballeros, buenas noches! ¡Me anuncian un duelo de altísimo vuelo!"
 },
 "commentateur_avant_ouverture_23": {
 "role": "commentateur",
@@ -6971,7 +6975,8 @@
 "role": "commentatrice",
 "paquet": 2,
 "fr": "Elle est en PLS. Comme disent les jeunes.",
-"es": "Está en modo crisis. Como dicen los jóvenes."
+"es": null,
+"retiree": "pas en espagnol (« comme disent les jeunes »), 22 décembre"
 },
 "commentateur_serie_contre_07_f": {
 "role": "commentateur",
@@ -7619,7 +7624,8 @@
 "role": "commentatrice",
 "paquet": 2,
 "fr": "Elle a le seum. Comme disent les jeunes.",
-"es": "Está re ardida. Como dicen los jóvenes."
+"es": null,
+"retiree": "pas en espagnol (« comme disent les jeunes »), 22 décembre"
 },
 "commentateur_defaite_05_f": {
 "role": "commentateur",

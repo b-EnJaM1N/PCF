@@ -42,7 +42,8 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   traduites du français, références françaises adaptées) envoyé en tableur au porteur du projet pour son relecteur hispanophone.
   Ton validé par le porteur du projet ; le même jour, **toutes les répliques traduites à l'écrit** (2 662 lignes, paquets 1 à 5 =
   lots 1 à 5 anglais ; le lot 6, propre à l'anglais, n'est pas traduit), tableur complet envoyé pour relecture. **Pas d'enregistrement
-  pour l'instant** (demande du porteur du projet).
+  pour l'instant** (demande du porteur du projet). Retirées de l'espagnol : les 6 répliques « como dicen los jóvenes » ;
+  « damas y damas » devient « damas y caballeros ».
   Brouillon : `outils/voix-espagnoles-brouillon.json` (id → fr, es ; rien dans l'appli).
 - **🔔 Notifications dans l'appli Android (21 décembre)** : secret `FIREBASE_COMPTE_SERVICE`, étape SQL 100 et « Notifier » faits
   par le porteur du projet ; notification de test reçue sur « HandSlam essai » ; PR #514 fusionnée (le site a le pont) ;
