@@ -120,7 +120,7 @@ function choisir(etat, moment, ctx = {}, rng = Math.random) {
   let valides = pool.filter(e => !etat.dits.has(e.base) && (!e.si || CONDITIONS[e.si]?.(ctx, etat)) && (e.seul === undefined || e.seul === ctx.signe) && (!e.quand || e.quand === ctx.quand) && (e.clin !== "cine" || !etat.cine)
     // (une série : les répliques écrites pour sa longueur, 8 voulant dire « 8 ou plus » ; un set gagné de 5 points : seulement « net »)
     && (e.long === undefined || e.long === ctx.longueur || (e.long === 8 && ctx.longueur >= 8)) && (!ctx.net5 || e.net)
-    && (!ctx.smashAdv || !e.deMoi) && (!e.adv || ctx.smashAdv)   // (« adv » : seulement quand le smash venait de l'adversaire, 22 décembre)   // (le smash de l'adversaire : pas les phrases qui parlent du smasheur comme de moi)
+    && (!ctx.smashAdv || !e.deMoi)   // (le smash de l'adversaire : pas les phrases qui parlent du smasheur comme de moi)
     && (!e.huit || ctx.huitPartout)   // (« Huit partout » : seulement à 8-8, pas à 5-5 dans un set de 7 ; 24 novembre)
     && (!e.point || (e.point === "gagne") === !!ctx.pointGagne));   // (5 décembre : une réplique pour un point gagné, ou perdu)   // (« Huit partout » : seulement à 8-8, pas à 5-5 dans un set de 7 ; 24 novembre)
   // Seulement ce qu'on peut entendre : une réplique enregistrée (etat.audible) et, pendant l'échange (ctx.court), assez courte
@@ -328,7 +328,7 @@ export function annoncerCoup(match, evt, etat, { recents = [], auto = false, sma
         // (une fois sur trois, le dialogue du dégagement : « Il casse enfin la série ! » / « Oui. Dégagement très propre. »)
         if (rng() < 0.35) { const d = dialogue(etat, "changement", rng); if (d) { dialogueFin = d; moment = null; etat.dernierCom = n; } }
       } else if (obstination && !etat.dejaSet.has("obstination") && peutCommenter(3) && rng() < 0.6) {   // (une fois par set au plus)
-        moment = "obstination"; etat.obstine = true; ctx.pointGagne = g === 0; etat.dejaSet.add("obstination");
+        moment = "obstination"; etat.obstine = true; etat.dejaSet.add("obstination");
       } else if (g === 1 && recents.length >= 8 && recents.filter(Boolean).length >= 6 && peutCommenter(6) && rng() < 0.7) {
         moment = "lecture_subie";
       } else if (lectureReussie(c) && peutCommenter(5) && rng() < 0.3) {   // (peu de répliques : qu'elles ne reviennent pas trop)

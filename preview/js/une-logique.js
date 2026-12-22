@@ -3,7 +3,6 @@
 // Le dessin de l'image est dans une.js.
 
 import { MARQUE } from "./marque.js";
-import { enAnglais } from "./langue.js";
 import { nouveauMatch, jouerCoup } from "./regles.js";
 import { nouvellesStats, suivreCoup, statsDuMatch } from "./stats-match.js";
 const MAJ = t => t.toLocaleUpperCase("fr-FR");
@@ -43,10 +42,10 @@ export function histoireDuMatch(m, stats, moi, adv, { etape = "Match amical", fi
       : premierSetGagne && (!decisif || rng() < 0.5) ? "eteint" : decisif ? "presque" : ecarts.every(e => e <= -5) ? "lecon" : "defaite";
   }
   const X = A, Y = B, e = mot => (f ? `${mot}E` : mot);
-  let titre = enAnglais ? au(titresEn(situation, X, Y, gagne)) : au(TITRES[situation]({ X, Y, e, de: n => devant("DE", n), a: n => devant("À", n) }));
+  let titre = au(TITRES[situation]({ X, Y, e, de: n => devant("DE", n), a: n => devant("À", n) }));
 
   // Un défi avec enjeu (10 novembre, demande du porteur du projet) : le gros titre, c'est l'enjeu (« BENJA-MAIN SORT LES POUBELLES »).
-  const te = enjeu ? (enAnglais ? titreEnjeuEn : titreEnjeu)(enjeu, gagne ? B : A, gagne ? A : B) : null;
+  const te = enjeu ? titreEnjeu(enjeu, gagne ? B : A, gagne ? A : B) : null;
   if (te) titre = te;
 
   const detail = sets.map(([a, b]) => `${a}–${b}`).join(", ");
@@ -58,68 +57,7 @@ export function histoireDuMatch(m, stats, moi, adv, { etape = "Match amical", fi
   // L'enjeu du défi (25 octobre) : le journal dit qui s'y colle.
   const gage = enjeu ? ` L'enjeu était « ${enjeu.replace(/[.!?\s]+$/, "")} » : c'est ${gagne ? adv.nom : moi.nom} qui s'y colle !` : "";
 
-  if (enAnglais) {
-    // (lot 9 de l'anglais) le chapô et les légendes en anglais ; (21 décembre, demande du porteur du projet) la phrase du match
-    // revient, parmi les répliques qui ont leur texte anglais (« en », app.js)
-    const s = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
-    const toi = moi.nom === "You", verbe = gagne ? (toi ? "beat" : "beats") : (toi ? "lose to" : "loses to");   // (sans pseudo : « You »)
-    const chapoEn = unSet ? `${moi.nom} ${verbe} ${adv.nom} ${detail}.`
-      : `${moi.nom} ${verbe} ${adv.nom} ${s(m.sets[0], "set")} to ${m.sets[1]} (${detail}).`;
-    const gageEn = enjeu ? ` The dare was “${enjeu.replace(/[.!?\s]+$/, "")}”: ${gagne ? `${adv.nom} has` : toi ? "you have" : `${moi.nom} has`} to do it!` : "";
-    const ch = chiffreDuMatch(m, stats), cl = cleDuMatch(m);
-    return { etape, titre, chapo: chapoEn + gageEn, chiffre: { ...ch, legende: legendeEn(ch.legende) }, cle: cl && { ...cl, legende: legendeEn(cl.legende) },
-      citation: citationDuMatch(citations.filter(l => l.en)), gagne, situation };
-  }
   return { etape, titre, chapo: chapo + gage, chiffre: chiffreDuMatch(m, stats), cle: cleDuMatch(m), citation: citationDuMatch(citations), gagne, situation };
-}
-
-// (lot 9 de l'anglais) les légendes du chiffre et de la clé du match
-const LEGENDES_EN = {
-  "balles de match sauvées": "match points saved", "balle de match sauvée": "match point saved", "points d'affilée": "points in a row",
-  "balles de set sauvées": "set points saved", "réflexes adverses lus et punis": "opponent's reflexes read and punished",
-  "égalités : les esprits se sont croisés": "ties: great minds think alike", "coups joués": "throws played", "coup joué": "throw played",
-  "smashs gagnants": "winning smashes", "balles de set et de match sauvées": "set and match points saved",
-  "points gagnés juste après une égalité": "points won right after a tie", "points d'affilée au plus fort du match": "points in a row at the peak of the match",
-};
-export const legendeEn = l => LEGENDES_EN[l] ?? l.replace(/^points gagnés à (\d+) partout et plus$/, "points won at $1-all and beyond");
-
-// Les titres en anglais (lot 9 de l'anglais, 21 décembre), dans l'esprit des titres français validés. X : moi, Y : l'adversaire.
-export const TITRES_EN = {
-  titre: ({ X }) => [`${X} CROWNED!`, "FOREVER", "ON TOP OF THE HANDSLAM WORLD", "A LEGEND IS BORN", `${X} MAKES HISTORY`],
-  sauvees: ({ X, Y }) => [`${X} BACK FROM THE DEAD`, "MIRACLE ON CENTRE COURT", `${X} PULLS OFF THE GREAT ESCAPE`, `${Y} HAD IT IN THE BAG`],
-  remontada: ({ X, Y }) => [`THE GREAT COMEBACK OF ${X}`, `${X} TURNS THE TABLES ON ${Y}`, `${X} NEVER GIVES UP`, `${X} RISES AGAIN`],
-  combat: ({ X }) => [`${X} WINS THE THRILLER`, "ABSOLUTE GIANTS", "TITANIC", "OUT OF THIS WORLD", "MONUMENTAL", "HIGH-ALTITUDE DUEL", "BREATHTAKING", "DOWN TO A SINGLE SIGN"],
-  decisif: ({ X, Y }) => [`${X} KEEPS A COOL HEAD`, `${X} STRONGEST AT THE FINISH`, `ONE SET TOO MANY FOR ${Y}`],
-  fanny: ({ Y }) => [`${Y} GETS BAGELLED`, `A BIG FAT ZERO FOR ${Y}`, "WHITEWASH ON CENTRE COURT"],
-  large: ({ X, Y }) => [`${X} CRUSHES ${Y}`, "HANDS IN POCKETS", "CLEAN AND CLINICAL", "WON AT A CANTER", "MIGHT IS RIGHT", "IN A DIFFERENT CLASS", "NO MERCY", "MASTERCLASS"],
-  serree: ({ X }) => ["NERVES OF STEEL", `${X} SQUEAKS THROUGH`, "A HARD-FOUGHT WIN", `${X} SNATCHES IT`],
-  exploit: ({ X }) => [`${X} TOPPLES A GIANT`, `GIANT-KILLING BY ${X}`, "DAVID BEATS GOLIATH"],
-  victoire: ({ X, Y }) => [`${X} DOWNS ${Y}`, `${X} TAMES ${Y}`, `${X} BEATS ${Y}`, `${X} GETS THE JOB DONE`, `${X} LIVES UP TO THE BILLING`],
-  finale_perdue: ({ X }) => [`${X} FALLS IN THE FINAL`, "SO CLOSE TO GLORY", `GLORY SLIPS AWAY FROM ${X}`],
-  douche: ({ X }) => ["COLD SHOWER", `${X} LETS IT SLIP`, "IT WAS RIGHT THERE"],
-  fanny_subie: ({ X }) => [`${X} GETS BAGELLED`],
-  presque: ({ X }) => [`${X} SO NEARLY DID IT`, "SO CLOSE, YET SO FAR", "CRUEL", "SO NEAR"],
-  eteint: ({ X }) => [`${X} FADES AWAY`, "THE MATCH TURNED"],
-  lecon: ({ X }) => [`DARK NIGHT FOR ${X}`, "A STEP TOO FAR", "OUTCLASSED", `${X} LEARNS A LESSON`],
-  defaite: ({ X, Y }) => [`${Y} BRINGS DOWN ${X}`, `${X} BEATEN BY ${Y}`, `${X} STUMBLES AGAINST ${Y}`],
-};
-// Les titres possibles ; sans pseudo (« YOU »), seulement ceux qui ne le nomment pas (« YOU BEATEN BY… » ne va pas).
-export function titresEn(situation, X, Y, gagne) {
-  const l = TITRES_EN[situation]({ X, Y });
-  if (X !== "YOU") return l;
-  const sans = l.filter(t => !t.includes(X));
-  return sans.length ? sans : [gagne ? "WHAT A WIN!" : `${Y} TAKES IT`];
-}
-// Le titre d'un enjeu en anglais : « Who takes out the bins? » → BENJI TAKES OUT THE BINS ; « Loser buys coffee » → BENJI BUYS COFFEE ;
-// « Winner picks the film » → CHIRO PICKS THE FILM ; sinon BENJI HAS TO DO IT: “THE BINS”.
-export function titreEnjeuEn(enjeu, PERDANT, GAGNANT) {
-  const t = String(enjeu || "").replace(/\s+/g, " ").trim().replace(/[\s.!?…]+$/, "");
-  if (!t) return null;
-  const x = re => { const y = t.match(re); return y ? MAJ(y[1].trim()) : null; };
-  let r;
-  if ((r = x(/^(?:who|whoever loses)\s+(.+)$/i)) || (r = x(/^(?:the\s+)?loser\s+(.+)$/i))) return `${PERDANT} ${r}`;
-  if ((r = x(/^(?:the\s+)?winner\s+(.+)$/i))) return `${GAGNANT} ${r}`;
-  return `${PERDANT} ${PERDANT === "YOU" ? "HAVE" : "HAS"} TO DO IT: “${MAJ(t)}”`;
 }
 
 // Les titres par situation (5 décembre, liste validée par le porteur du projet ; ★ les siens et ceux d'Antho). X : moi (le gagnant
@@ -231,10 +169,6 @@ export function citationDuMatch(citations) {
 export function texteDureeUne(m, duree) {
   const points = (m.scoresSets || []).reduce((t, [a, b]) => t + a + b, 0);
   const s = Math.round((duree || 0) / 1000);
-  if (enAnglais) {
-    const tEn = !duree || s < 1 ? null : s < 60 ? `${s}s` : s < 3600 ? `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, "0")}s` : `${Math.floor(s / 3600)}h ${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}m`;
-    return `(${points} point${points > 1 ? "s" : ""}${tEn ? ` · ${tEn}` : ""})`;
-  }
   const temps = !duree || s < 1 ? null : s < 60 ? `${s} s` : s < 3600 ? `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, "0")}`
     : `${Math.floor(s / 3600)} h ${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}`;
   return `(${points} point${points > 1 ? "s" : ""}${temps ? ` · ${temps}` : ""})`;

@@ -17,7 +17,6 @@ import { lire, ecrire } from "./stockage.js";
 import { estFiac } from "./profil.js";
 import { MODES, changerMode, finDe, ouvrirPanneau } from "./creneaux-ui.js";
 import { jour as jourRdv, textePlage, texteRdv, joursPossibles, HEURES, texteHeure, plage, plagesRapides, heuresDansPlage, etatRdv, forfaitPossible } from "./creneaux.js";
-import { enAnglais, t as tr } from "./langue.js";
 
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -78,24 +77,6 @@ export function installerTournois(ctx) {
   const segLen = (v) => POINTS_PAR_SET.map(x => `<button data-v="${x}" aria-pressed="${x === v}">${x}</button>`).join("");
   const segWin = (v) => SETS.map(([x, l]) => `<button data-v="${x}" aria-pressed="${x === v}">${l}</button>`).join("");
   const champ = () => !!cercleForm && form.type === "championnat";
-  // (21 décembre, anglais) l'aide sous le formulaire, écrite directement en anglais (une longue phrase assemblée)
-  function aideEnAnglais(ch, pl, hebdo) {
-    const d = m => tr(texteDureeChampionnat(m));
-    const format = `${tr(texteFormat({ pointsParSet: form.len, setsGagnants: form.win }))}. `
-      + (formatCourt(form.len, form.win) ? "Short format: the matches will be friendly (no effect on the official level). " : "The matches will count for the official level. ");
-    if (!ch) return format + `Each round lasts ${tr(texteDuree(form.duree))}: both players play their match whenever they like during that time.` + (form.duree <= 15 ? " Ideal when everyone is around." : "");
-    return format + `Everyone plays everyone${form.ar ? " twice (home and away)" : ""}, whenever they like ${hebdo
-        ? "from Monday 12:00 to Sunday 22:00. Each week, a new edition starts again with the same players (anyone can drop out until Monday noon): "
-        : `over ${pl ? `the ${d(form.jours * 1440)} of the group stage` : d(form.jours * 1440)}: `}`
-      + (pl && form.poules > 1 ? `in ${form.poules} groups (everyone plays everyone in their group), made up by level. From ${3 * form.poules} to ${MAX_CHAMPIONNAT * form.poules} players. `
-        : `with 6 players, ${matchsParJoueur(6, form.ar)} matches each. From 3 to ${MAX_CHAMPIONNAT} players. `) + "Win: 2 points. "
-      + "A match not played by the end goes to whoever tried to play it, and is lost for both if nobody tried."
-      + (pl ? ` Playoffs ${hebdo ? "(the last third of the time)" : `right after, over ${d(form.joursPo * 1440)} split between the rounds (at least 12 h each); total length: ${d((form.jours + form.joursPo) * 1440)}`}: ${form.poules > 1 ? tr(textePlayoffs(form.poules * 4, form.poules))
-          + (form.poules === 2 ? " (the top 4 go to quarter-finals from 5 players per group)" : "")
-          : "a final with 3 players, semi-finals with 4 or 5, Top 14 style from 6"}. An unplayed playoff match: whoever tried to play goes through, otherwise the better-ranked player of the season. `
-          + (hebdo ? "With quarter-finals or play-off rounds: every 2 weeks. " : "") + "The champion: the winner of the final."
-          + ($("tnEnjeuOn").checked ? " With a dare: the bottom players play the last-place play-off, and the loser has to do it." : "") : "");
-  }
   function renderForm() {
     const ch = champ();
     $("tnTypeBox").hidden = !cercleForm; $("tnFormuleBox").hidden = !ch; $("tnEnjeuZone").hidden = !ch;
@@ -136,7 +117,7 @@ export function installerTournois(ctx) {
     $("tnNomLbl").textContent = ch ? "Nom du championnat" : "Nom du tournoi";
     const format = `${texteFormat({ pointsParSet: form.len, setsGagnants: form.win })}. `
       + (formatCourt(form.len, form.win) ? "Format court : les matchs seront amicaux (sans effet sur le niveau officiel). " : "Les matchs compteront pour le niveau officiel. ");
-    $("tnHint").textContent = enAnglais ? aideEnAnglais(ch, pl, hebdo) : ch
+    $("tnHint").textContent = ch
       ? format + `Chacun joue contre tous${form.ar ? " deux fois (aller-retour)" : ""}, quand il veut ${hebdo
           ? "du lundi 12 h au dimanche 22 h. Chaque semaine, une nouvelle édition repart avec les mêmes joueurs (chacun peut se désinscrire jusqu'au lundi midi) : "
           : `pendant ${pl ? `les ${texteDureeChampionnat(form.jours * 1440)} de la phase de poules` : texteDureeChampionnat(form.jours * 1440)} : `}`
@@ -363,12 +344,11 @@ export function installerTournois(ctx) {
       const v = att.voisin, d = v?.duel;
       const joueurs = v && v.j0 && v.j1 ? `<b>${nomComplet(v.j0)}</b> contre <b>${nomComplet(v.j1)}</b>` : null;
       const score = d && ["jeu", "entre_sets"].includes(d.phase)
-        ? `${(d.sets || [0, 0]).join("–")} ${enAnglais ? "in sets" : "en sets"}${d.phase === "jeu" ? ` · ${(d.points || [0, 0]).join("–")} ${enAnglais ? "in the set" : "dans le set"}` : ""}` : null;
+        ? `${(d.sets || [0, 0]).join("–")} en sets${d.phase === "jeu" ? ` · ${(d.points || [0, 0]).join("–")} dans le set` : ""}` : null;
       $("tMonMatchTitre").textContent = `⏳ Bravo ! En attente de ${monTour(att.tour, t.nb_tours)}`;
       $("tMonMatchCorps").innerHTML = joueurs
         ? `<p class="hint">Ton prochain adversaire sortira du match ${joueurs}.</p>
-           <p class="sndnote">${enAnglais ? `${score ? `Live: ${score}.` : d ? "The match is starting." : "The match is about to start."} Estimated wait: about ${att.minutes} min.`
-             : `${score ? `En direct : ${score}.` : d ? "Le match commence." : "Le match va se lancer."} Attente estimée : environ ${att.minutes} min.`}</p>
+           <p class="sndnote">${score ? `En direct : ${score}.` : d ? "Le match commence." : "Le match va se lancer."} Attente estimée : environ ${att.minutes} min.</p>
            <p class="hint">Reste dans l'appli : ton match se lance tout seul dès que le vainqueur est connu (60 secondes pour le rejoindre).</p>`
         : `<p class="hint">Ton prochain adversaire sortira d'un match qui n'a pas encore commencé : le tableau avance. Reste dans l'appli, ton match se lancera tout seul.</p>`;
     }
@@ -422,10 +402,10 @@ export function installerTournois(ctx) {
     $("tRegleAbsence").textContent = direct
       ? "Chaque match se lance dès que les deux joueurs sont libres. Un joueur absent au bout de 60 secondes perd par forfait ; si aucun des deux ne vient, le mieux classé passe."
       : "Un match non joué à la date limite revient à la personne qui a essayé de le jouer ; si personne ne s'est manifesté, au mieux classé.";
-    if (ch) $("tRegleAbsence").textContent = tr("Un match pas joué à la fin du championnat est gagné par celui qui a essayé de le jouer ; si personne n'a essayé, il est perdu pour les deux.")
-      + (t.playoffs ? " " + tr("Playoffs : {a}. Un match de playoffs pas joué à sa date limite : celui qui a essayé passe, sinon le mieux classé de la saison.", { a: textePlayoffs(t.inscrits || t.joueurs.length, t.nb_poules || 1) })
-        + (t.enjeu ? " " + tr("Les derniers jouent les playouts : le perdant s'y colle (match pas joué : le meilleur bilan est sauvé).") : "") : "");
-    else $("tRegleAbsence").textContent = tr($("tRegleAbsence").textContent) + " " + tr("Le tableau est tiré au sort, comme au tennis : les meilleurs niveaux sont têtes de série (la moitié du tableau, 32 au plus) et ne peuvent pas se croiser trop tôt ; tous les autres joueurs sont placés au hasard.");
+    if (ch) $("tRegleAbsence").textContent = "Un match pas joué à la fin du championnat est gagné par celui qui a essayé de le jouer ; si personne n'a essayé, il est perdu pour les deux."
+      + (t.playoffs ? ` Playoffs : ${textePlayoffs(t.inscrits || t.joueurs.length, t.nb_poules || 1)}. Un match de playoffs pas joué à sa date limite : celui qui a essayé passe, sinon le mieux classé de la saison.`
+        + (t.enjeu ? " Les derniers jouent les playouts : le perdant s'y colle (match pas joué : le meilleur bilan est sauvé)." : "") : "");
+    else $("tRegleAbsence").textContent += " Le tableau est tiré au sort, comme au tennis : les meilleurs niveaux sont têtes de série (la moitié du tableau, 32 au plus) et ne peuvent pas se croiser trop tôt ; tous les autres joueurs sont placés au hasard.";
 
     // Inscriptions
     const insc = t.phase === "inscriptions";
@@ -576,7 +556,7 @@ export function installerTournois(ctx) {
   async function partager() {
     const url = lienTournoi(base(), detail.code);
     const texte = `Inscris-toi au ${detail.mode === "championnat" ? "championnat" : "tournoi"} « ${detail.nom} » sur HandSlam, le Pierre-Feuille-Ciseaux en sets de 11 :`;
-    try { if (navigator.share) { await navigator.share({ title: tr("Tournoi {a}", { a: detail.nom }), text: tr(texte), url }); return; } }
+    try { if (navigator.share) { await navigator.share({ title: `Tournoi ${detail.nom}`, text: texte, url }); return; } }
     catch (e) { if (e && e.name === "AbortError") return; }
     try { await navigator.clipboard.writeText(url); dire("Lien copié ! Colle-le dans WhatsApp ou un SMS."); } catch { dire(""); }
     $("tourMsg").insertAdjacentHTML("beforeend", `<span class="lien-partage">${esc(url)}</span>`);
