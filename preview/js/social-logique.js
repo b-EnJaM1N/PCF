@@ -2,6 +2,7 @@
 // Aucune connexion réseau ici : ces fonctions sont testées automatiquement.
 import { FONDS } from "./avatar.js";
 import { K_ELO } from "./profil.js";
+import { ordinal } from "./langue.js";
 
 export const CLASSEMENT_DEPART = 1200;
 
@@ -86,7 +87,7 @@ export const codeCercleDepuisAdresse = recherche => {
 };
 
 // « 1er », « 2e », « 3e »…
-export const rang = n => (n === 1 ? "1er" : `${n}e`);
+export const rang = n => ordinal(n);   // (« 1er », « 3e » ; en anglais « 1st », « 3rd »)
 
 // ---------------------------------------------------------------- qui est en ligne (étape 39)
 // presence (dans la carte d'un ami ou d'un membre de cercle) : 'ligne', 'match' ou null.
