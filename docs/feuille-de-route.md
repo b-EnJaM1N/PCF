@@ -40,7 +40,7 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   (nom proposé : Rodrigo Fuentes), commentatrice ancienne championne de 1997 (Mercedes Altamira, « Doña Mercedes ») : noms à
   valider ; signes Piedra, Papel, Tijera. Voix d'abord, textes de l'appli ensuite. Paquet 1 (les 679 répliques du lot 1 anglais,
   traduites du français, références françaises adaptées) envoyé en tableur au porteur du projet pour son relecteur hispanophone.
-  Brouillons de traduction : dossier temporaire de la session (pas dans le dépôt tant que ce n'est pas relu).
+  Brouillon : `outils/voix-espagnoles-brouillon.json` (id → fr, es ; rien dans l'appli).
 - **🔔 Notifications dans l'appli Android (21 décembre)** : secret `FIREBASE_COMPTE_SERVICE`, étape SQL 100 et « Notifier » faits
   par le porteur du projet ; notification de test reçue sur « HandSlam essai » ; PR #514 fusionnée (le site a le pont) ;
   **version 1.2.0 (versionCode 11) envoyée à l'examen de Google le 21 décembre vers 21 h 40** (notes de version validées :

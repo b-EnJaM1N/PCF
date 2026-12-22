@@ -1,0 +1,4079 @@
+{
+"_explication": "Brouillon de la traduction espagnole des commentaires (22 décembre), à faire relire par un hispanophone ; rien dans l'appli. Paquet 1 = lot 1 des voix anglaises (outils/voix-anglaises.json). Noms proposés : Rodrigo Fuentes (Roland), Mercedes Altamira (Monique).",
+"repliques": {
+"commentateur_craquage_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il est en train de craquer sous la pression !",
+"es": "¡Se está quebrando bajo la presión!"
+},
+"commentateur_craquage_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il avait le set au bout des doigts… et il l'a laissé filer !",
+"es": "Tenía el set en la punta de los dedos… ¡y lo dejó escapar!"
+},
+"commentateur_craquage_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Chute à l'avant ! Il avait le set en poche !",
+"es": "¡Se cae en la recta final! ¡Tenía el set en el bolsillo!"
+},
+"commentateur_craquage_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Coiffé sur le poteau !",
+"es": "¡Lo alcanzan sobre la línea!"
+},
+"commentateur_craquage_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il enfourche la dernière porte !",
+"es": "¡Se lleva puesta la última puerta!"
+},
+"commentatrice_craquage_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Oh… la main a tremblé.",
+"es": "Oh… la mano tembló."
+},
+"commentatrice_craquage_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Elle était là, cette balle. Juste là.",
+"es": "Estaba ahí, esa bola. Justo ahí."
+},
+"commentatrice_craquage_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "La tête a dit Pierre. Le cœur a dit Feuille. Le cœur a tort, en général.",
+"es": "La cabeza dijo Piedra. El corazón dijo Papel. El corazón suele equivocarse."
+},
+"commentatrice_craquage_04": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Quand l'enjeu monte, la lucidité s'en va. Chez certains.",
+"es": "Cuando sube la presión, la lucidez se va. En algunos."
+},
+"commentatrice_craquage_05": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Quel mental de chips.",
+"es": "Qué mentalidad de cristal."
+},
+"commentatrice_craquage_06": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il a vu la ligne d'arrivée. Et il a freiné. Fascinant.",
+"es": "Vio la línea de meta. Y frenó. Fascinante."
+},
+"commentatrice_craquage_07": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il ne faut jamais vendre la Feuille avant de l'avoir jouée.",
+"es": "Nunca hay que vender el Papel antes de jugarlo."
+},
+"commentateur_craquage_07": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il avait le match au bout des doigts… et il l'a laissé filer !",
+"es": "Tenía el partido en la punta de los dedos… ¡y lo dejó escapar!"
+},
+"commentateur_craquage_08": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Chute à l'avant ! Il avait le match en poche !",
+"es": "¡Se cae en la recta final! ¡Tenía el partido en el bolsillo!"
+},
+"commentateur_craquage_09": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oh non, pas ça ! Pas aujourd'hui ! Pas comme ça ! Pas après tout ce que tu as fait…",
+"es": "¡Ay no, eso no! ¡Hoy no! ¡Así no! ¡No después de todo lo que hiciste…!"
+},
+"commentateur_craquage_10": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Attaque audacieuse… et riposte de maître !",
+"es": "¡Ataque audaz… y contraataque de maestro!"
+},
+"commentateur_craquage_11": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Erreur tactique ! Il a perdu la main !",
+"es": "¡Error táctico! ¡Perdió la mano!"
+},
+"commentatrice_craquage_08": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "L'estocade ? Non : cueilli sur la riposte.",
+"es": "¿La estocada? No: lo cazaron en la respuesta."
+},
+"commentateur_craquage_12": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oh non… Il a tremblé au pire moment !",
+"es": "¡Ay no… tembló en el peor momento!"
+},
+"commentatrice_craquage_09": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "La main a tremblé.",
+"es": "La mano tembló."
+},
+"commentateur_craquage_13": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Aïe ! Il se prend les pieds dans le tapis, là !",
+"es": "¡Uy! ¡Se enreda solito con los pies!"
+},
+"commentatrice_craquage_10": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "L'enjeu le paralyse. Ça se voit d'ici.",
+"es": "La presión lo paraliza. Se nota desde aquí."
+},
+"commentatrice_craquage_11": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Tout était bien… sauf le dernier geste.",
+"es": "Todo estaba bien… salvo el último gesto."
+},
+"commentatrice_craquage_12": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Le bras a tremblé au moment de conclure.",
+"es": "El brazo tembló a la hora de definir."
+},
+"commentateur_craquage_14": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oula, il avait le set dans les mains !",
+"es": "¡Uy, tenía el set en las manos!"
+},
+"commentateur_craquage_15": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il vendange une deuxième occasion de conclure !",
+"es": "¡Desperdicia una segunda oportunidad de cerrarlo!"
+},
+"commentatrice_craquage_13": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Encore une occasion vendangée.",
+"es": "Otra oportunidad desperdiciada."
+},
+"commentateur_main_legendaire_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "La main du siècle !",
+"es": "¡La mano del siglo!"
+},
+"commentateur_main_legendaire_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Une main pour l'histoire !",
+"es": "¡Una mano para la historia!"
+},
+"commentateur_main_legendaire_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "La main du destin !",
+"es": "¡La mano del destino!"
+},
+"commentateur_main_legendaire_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Une main qui entre dans la légende !",
+"es": "¡Una mano que entra en la leyenda!"
+},
+"commentateur_main_legendaire_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Arrêtez tout ! Nous venons d'assister à un moment d'histoire !",
+"es": "¡Paren todo! ¡Acabamos de vivir un momento histórico!"
+},
+"commentateur_main_legendaire_06": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "On pourra parler de cette main pendant des années !",
+"es": "¡De esta mano se va a hablar durante años!"
+},
+"commentateur_main_legendaire_08": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Dans cinquante ans, on racontera encore cette main !",
+"es": "¡Dentro de cincuenta años todavía se contará esta mano!"
+},
+"commentatrice_main_legendaire_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Je note l'heure. Pour les archives.",
+"es": "Anoto la hora. Para los archivos."
+},
+"commentateur_main_legendaire_09": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "On a assisté à quelque chose d'unique !",
+"es": "¡Hemos visto algo único!"
+},
+"commentateur_main_legendaire_10": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oh, la main du siècle, peut-être même du millénaire !",
+"es": "¡Oh, la mano del siglo, quizás hasta del milenio!"
+},
+"commentateur_balle_sauvee_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Sauvée ! Quel sang-froid !",
+"es": "¡Salvada! ¡Qué sangre fría!"
+},
+"commentateur_balle_sauvee_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il refuse de mourir ! Encore en vie ! Toujours en vie !",
+"es": "¡Se niega a morir! ¡Sigue vivo! ¡Siempre vivo!"
+},
+"commentateur_balle_sauvee_04_pierre": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Sauvé par le gong ! Enfin… par la Pierre !",
+"es": "¡Salvado por la campana! Bueno… ¡por la Piedra!"
+},
+"commentateur_balle_sauvee_04_ciseaux": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Sauvé par le gong ! Enfin… par les Ciseaux !",
+"es": "¡Salvado por la campana! Bueno… ¡por la Tijera!"
+},
+"commentateur_balle_sauvee_04_feuille": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Sauvé par le gong ! Enfin… par la Feuille !",
+"es": "¡Salvado por la campana! Bueno… ¡por el Papel!"
+},
+"commentateur_balle_sauvee_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il était dans les cordes, et il en sort !",
+"es": "¡Estaba contra las cuerdas, y sale!"
+},
+"commentateur_balle_sauvee_06_pierre": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Parade réflexe ! Il a vu la Pierre arriver !",
+"es": "¡Atajada de reflejo! ¡Vio venir la Piedra!"
+},
+"commentateur_balle_sauvee_06_ciseaux": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Parade réflexe ! Il a vu les Ciseaux arriver !",
+"es": "¡Atajada de reflejo! ¡Vio venir la Tijera!"
+},
+"commentateur_balle_sauvee_06_feuille": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Parade réflexe ! Il a vu la Feuille arriver !",
+"es": "¡Atajada de reflejo! ¡Vio venir el Papel!"
+},
+"commentatrice_balle_sauvee_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Glacial. Absolument glacial. J'approuve.",
+"es": "Glacial. Absolutamente glacial. Lo apruebo."
+},
+"commentatrice_balle_sauvee_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Tout le monde la voyait perdue. Sauf lui. C'est touchant.",
+"es": "Todos la daban por perdida. Menos él. Es conmovedor."
+},
+"commentatrice_balle_sauvee_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Des nerfs d'acier. Ou aucune conscience du danger. On ne saura jamais.",
+"es": "Nervios de acero. O ninguna conciencia del peligro. Nunca lo sabremos."
+},
+"commentateur_balle_sauvee_07": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Madame, vous n'auriez pas fait mieux ! Enfin… sauf en 1997 !",
+"es": "¡Doña Mercedes, usted no lo habría hecho mejor! Bueno… ¡salvo en el 97!"
+},
+"commentateur_balle_sauvee_08": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Vous ne passerez pas !",
+"es": "¡No pasarás!"
+},
+"commentateur_balle_sauvee_09": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Une riposte fulgurante, aucune chance pour son adversaire !",
+"es": "¡Una respuesta fulminante, ninguna chance para su rival!"
+},
+"commentateur_balle_sauvee_10": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oh, il n'est pas mort ! Il n'est pas mort !",
+"es": "¡Oh, no está muerto! ¡No está muerto!"
+},
+"commentateur_balle_sauvee_11": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ah ! Il ressuscite ! Le public n'en revient pas !",
+"es": "¡Ah! ¡Resucita! ¡El público no lo puede creer!"
+},
+"commentatrice_balle_sauvee_04": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Tiens. Il aime vivre dangereusement.",
+"es": "Vaya. Le gusta vivir peligrosamente."
+},
+"commentateur_balle_sauvee_12": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ouf ! Le danger est écarté !",
+"es": "¡Uf! ¡Peligro superado!"
+},
+"commentateur_balle_sauvee_13": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Sauvée sur la ligne !",
+"es": "¡Salvada sobre la línea!"
+},
+"commentatrice_balle_sauvee_05": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Le dos rond… et c'est passé.",
+"es": "Aguantó… y pasó."
+},
+"commentateur_balle_sauvee_14": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Et coup de tonnerre avec ce point, qui lui permet de rester dans la course !",
+"es": "¡Y golpe de efecto con este punto, que lo mantiene en carrera!"
+},
+"commentateur_balle_sauvee_15": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Attention, il ne baisse pas la garde !",
+"es": "¡Atención, que no baja la guardia!"
+},
+"commentateur_balle_sauvee_16": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Sauvée ! Le public est debout !",
+"es": "¡Salvada! ¡El público está de pie!"
+},
+"commentatrice_balle_sauvee_06": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il refuse de partir. Têtu, en plus d'être doué.",
+"es": "Se niega a irse. Terco, además de talentoso."
+},
+"commentateur_remontee_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Quelle remontée extraordinaire !",
+"es": "¡Qué remontada extraordinaria!"
+},
+"commentateur_remontee_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "On l'avait enterré un peu trop vite !",
+"es": "¡Lo enterramos demasiado rápido!"
+},
+"commentateur_remontee_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "De l'enfer au paradis en quelques coups !",
+"es": "¡Del infierno al paraíso en unas pocas jugadas!"
+},
+"commentateur_remontee_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "La cabane est tombée sur le chien !",
+"es": "¡Se dio vuelta la tortilla!"
+},
+"commentateur_remontee_06": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il a fait l'élastique, et le revoilà dans la roue !",
+"es": "¡Se había quedado atrás, y ya está otra vez en el pelotón!"
+},
+"commentateur_remontee_07": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "C'est dingue ! C'est dingue !",
+"es": "¡Es una locura! ¡Es una locura!"
+},
+"commentatrice_remontee_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Personne n'y croyait. Lui, si. C'est bien le seul.",
+"es": "Nadie creía. Él sí. Es el único."
+},
+"commentatrice_remontee_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Ne jamais enterrer un joueur de Pierre. Jamais.",
+"es": "Nunca hay que enterrar a un jugador de Piedra. Nunca."
+},
+"commentatrice_remontee_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Son adversaire a avalé la trompette.",
+"es": "Su rival se quedó mudo."
+},
+"commentatrice_remontee_04": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Un match n'est jamais fini. Surtout quand on joue mal.",
+"es": "Un partido nunca termina. Sobre todo cuando se juega mal."
+},
+"commentatrice_remontee_05": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "C'est abracadabrantesque.",
+"es": "Es surrealista."
+},
+"commentateur_remontee_08": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il était au fond du trou, le revoilà à la surface !",
+"es": "¡Estaba en el fondo del pozo, y ya está de vuelta en la superficie!"
+},
+"commentateur_remontee_09": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Magnifique remontada !",
+"es": "¡Magnífica remontada!"
+},
+"commentateur_remontee_10": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Encore un point ! Le doute change de camp !",
+"es": "¡Un punto más! ¡La duda cambia de bando!"
+},
+"commentateur_remontee_11": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il est revenu du diable Vauvert !",
+"es": "¡Volvió desde el fin del mundo!"
+},
+"commentateur_remontee_12": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il revient de nulle part !",
+"es": "¡Vuelve de la nada!"
+},
+"commentateur_remontee_13": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Nous assistons à une véritable remontada !",
+"es": "¡Estamos viendo una verdadera remontada!"
+},
+"commentateur_remontee_14": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "C'est un retour d'entre les morts !",
+"es": "¡Es un regreso de entre los muertos!"
+},
+"commentateur_remontee_15": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Et voilà, il recolle au score !",
+"es": "¡Y ahí está, se pega en el marcador!"
+},
+"commentateur_remontee_16": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il revient de nulle part !",
+"es": "¡Vuelve de la nada!"
+},
+"commentatrice_remontee_06": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Tiens, tiens. Le match est relancé.",
+"es": "Vaya, vaya. El partido está abierto otra vez."
+},
+"commentateur_serie_pour_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Plus rien ne l'arrête !",
+"es": "¡Ya nada lo detiene!"
+},
+"commentateur_serie_pour_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Quatre à la suite !",
+"es": "¡Cuatro seguidos!"
+},
+"commentateur_serie_pour_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ça déroule, ça déroule !",
+"es": "¡Esto fluye, esto fluye!"
+},
+"commentateur_serie_pour_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il a mis une mine, ça explose derrière !",
+"es": "¡Puso una mina, y explota detrás!"
+},
+"commentateur_serie_pour_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "C'est du Pierre-Feuille-Ciseaux champagne !",
+"es": "¡Esto es piedra, papel o tijera de lujo!"
+},
+"commentatrice_serie_pour_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il a trouvé la faille. Il appuie dessus. Enfin quelqu'un de sérieux.",
+"es": "Encontró la falla. Y aprieta ahí. Por fin alguien serio."
+},
+"commentatrice_serie_pour_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il gagne dans un fauteuil.",
+"es": "Gana caminando."
+},
+"commentatrice_serie_pour_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Une démonstration. Je note.",
+"es": "Una exhibición. Tomo nota."
+},
+"commentateur_serie_pour_08": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il marche sur son adversaire !",
+"es": "¡Le está pasando por encima a su rival!"
+},
+"commentateur_serie_pour_09": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Qui va réussir à l'arrêter ?",
+"es": "¿Quién lo va a poder parar?"
+},
+"commentateur_serie_pour_10": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "La main est chaude ! Très chaude !",
+"es": "¡La mano está caliente! ¡Muy caliente!"
+},
+"commentatrice_serie_pour_04": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il ne joue plus. Il distribue des corrections.",
+"es": "Ya no juega. Reparte lecciones."
+},
+"commentatrice_serie_pour_05": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Six points d'affilée. Ça devient indécent.",
+"es": "Seis puntos seguidos. Ya es indecente."
+},
+"commentateur_serie_pour_11": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il est lancé !",
+"es": "¡Está lanzado!"
+},
+"commentateur_serie_pour_12": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il est en train de prendre le contrôle de ce match !",
+"es": "¡Está tomando el control de este partido!"
+},
+"commentateur_serie_pour_13": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Rien ne semble pouvoir l'arrêter !",
+"es": "¡Nada parece poder detenerlo!"
+},
+"commentateur_serie_pour_14": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il commence sérieusement à donner une leçon !",
+"es": "¡Empieza a dar una verdadera lección!"
+},
+"commentatrice_serie_pour_06": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il lui fait la musique.",
+"es": "Lo tiene bailando."
+},
+"commentateur_serie_pour_15": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "C'est un récital !",
+"es": "¡Es un recital!"
+},
+"commentateur_serie_pour_16": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Mais qui va pouvoir l'arrêter ?!",
+"es": "¡¿Pero quién lo va a poder parar?!"
+},
+"commentateur_serie_pour_17": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il est en état de grâce !",
+"es": "¡Está en estado de gracia!"
+},
+"commentateur_serie_pour_18": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "C'est une démonstration !",
+"es": "¡Es una exhibición!"
+},
+"commentateur_serie_pour_19": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il est en train de ridiculiser son adversaire !",
+"es": "¡Está dejando en ridículo a su rival!"
+},
+"commentateur_serie_pour_20": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "C'est le Mozart du chifoumi !",
+"es": "¡Es el Mozart del piedra, papel o tijera!"
+},
+"commentateur_serie_pour_21": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ce n'est plus un match, c'est une légende !",
+"es": "¡Esto ya no es un partido, es una leyenda!"
+},
+"commentateur_serie_pour_22": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il est en feu !",
+"es": "¡Está on fire!"
+},
+"commentateur_serie_pour_23": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il martyrise son adversaire !",
+"es": "¡Está martirizando a su rival!"
+},
+"commentateur_serie_pour_24": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il est en train de produire son effort !",
+"es": "¡Está haciendo su gran esfuerzo!"
+},
+"commentateur_serie_pour_25": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il est en jambes !",
+"es": "¡Está con piernas!"
+},
+"commentateur_serie_pour_26": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il est en train de nous faire un sacré numéro !",
+"es": "¡Nos está dando un espectáculo tremendo!"
+},
+"commentateur_serie_pour_27": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il creuse l'écart !",
+"es": "¡Amplía la diferencia!"
+},
+"commentateur_serie_pour_28": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il dicte le tempo !",
+"es": "¡Marca el ritmo!"
+},
+"commentateur_serie_pour_29": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ça déroule !",
+"es": "¡Esto fluye!"
+},
+"commentateur_serie_pour_30": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oh, il est sur un nuage !",
+"es": "¡Oh, está en una nube!"
+},
+"commentateur_serie_pour_31": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Rien ne lui résiste ce soir !",
+"es": "¡Nada se le resiste esta noche!"
+},
+"commentatrice_serie_pour_07": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Dans sa bulle. Personne ne le dérange.",
+"es": "En su burbuja. Nadie lo molesta."
+},
+"commentateur_serie_pour_32": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il garde la main !",
+"es": "¡Mantiene la mano!"
+},
+"commentateur_serie_pour_33": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ah, il travaille au corps son adversaire !",
+"es": "¡Ah, está trabajando el cuerpo de su rival!"
+},
+"commentateur_serie_pour_34": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Et là, il passe à la vitesse supérieure !",
+"es": "¡Y ahora mete otro cambio!"
+},
+"commentateur_serie_pour_35": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il s'est mis en danseuse et a déposé son adversaire !",
+"es": "¡Se paró en los pedales y dejó atrás a su rival!"
+},
+"commentateur_serie_pour_36": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Course en tête pour lui !",
+"es": "¡Va en punta!"
+},
+"commentateur_serie_pour_37": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Pas le moindre espace pour son adversaire !",
+"es": "¡Ni un centímetro de espacio para su rival!"
+},
+"commentateur_serie_pour_38": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oh, il est inarrêtable !",
+"es": "¡Oh, es imparable!"
+},
+"commentatrice_serie_pour_08": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Tout lui sourit. Même ses erreurs.",
+"es": "Todo le sonríe. Hasta sus errores."
+},
+"commentateur_serie_pour_39": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il enchaîne, il enchaîne !",
+"es": "¡Encadena, encadena!"
+},
+"commentatrice_serie_pour_09": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Une série comme ça, on la garde en mémoire. Et en vidéo.",
+"es": "Una racha así se guarda en la memoria. Y en video."
+},
+"commentateur_serie_pour_40": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il a trouvé la clé !",
+"es": "¡Encontró la llave!"
+},
+"commentateur_serie_contre_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Quelqu'un peut arrêter ça ?!",
+"es": "¡¿Alguien puede parar esto?!"
+},
+"commentateur_serie_contre_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il est dans les cordes ! Il faut réagir !",
+"es": "¡Está contra las cuerdas! ¡Tiene que reaccionar!"
+},
+"commentatrice_serie_contre_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Ça commence à ressembler à une correction.",
+"es": "Esto empieza a parecer una paliza."
+},
+"commentatrice_serie_contre_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Muscle ton jeu, Robert. Muscle ton jeu.",
+"es": "Ponle más garra, muchacho. Más garra."
+},
+"commentatrice_serie_contre_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Jusqu'ici, tout va bien… jusqu'ici.",
+"es": "Hasta ahora, todo bien… hasta ahora."
+},
+"commentatrice_serie_contre_04": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Sur un malentendu, ça peut marcher.",
+"es": "Con un poco de suerte, puede salir."
+},
+"commentatrice_serie_contre_05": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "La main adverse brûle, et il regarde ailleurs.",
+"es": "La mano rival arde, y él mira para otro lado."
+},
+"commentatrice_serie_contre_06": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il faudrait peut-être arrêter pour aujourd'hui.",
+"es": "Quizás habría que dejarlo por hoy."
+},
+"commentatrice_serie_contre_07": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Son adversaire connaît maintenant son jeu par cœur.",
+"es": "Su rival ya se sabe su juego de memoria."
+},
+"commentatrice_serie_contre_08": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Une série noire. Absolument magnifique.",
+"es": "Una racha negra. Absolutamente magnífica."
+},
+"commentatrice_serie_contre_09": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il faudrait peut-être essayer… autre chose.",
+"es": "Quizás habría que probar… otra cosa."
+},
+"commentatrice_serie_contre_10": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Fidèle à lui-même : toujours du mauvais côté.",
+"es": "Fiel a sí mismo: siempre del lado equivocado."
+},
+"commentateur_serie_contre_07": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il est en train de perdre le fil !",
+"es": "¡Está perdiendo el hilo!"
+},
+"commentatrice_serie_contre_13": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Le doute commence sérieusement à s'installer.",
+"es": "La duda empieza a instalarse en serio."
+},
+"commentateur_serie_contre_08": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Attention, il se fait acculer !",
+"es": "¡Atención, lo están arrinconando!"
+},
+"commentateur_serie_contre_09": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ça tourne au cauchemar !",
+"es": "¡Esto se convierte en una pesadilla!"
+},
+"commentateur_serie_contre_10": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il n'y arrive plus !",
+"es": "¡Ya no le sale nada!"
+},
+"commentatrice_serie_contre_14": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "La main ferme. Le cerveau en bouillie.",
+"es": "La mano firme. El cerebro hecho puré."
+},
+"commentateur_serie_contre_11": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Arrêtez le massacre !",
+"es": "¡Paren la masacre!"
+},
+"commentatrice_serie_contre_15": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il va falloir appeler du renfort.",
+"es": "Habrá que llamar refuerzos."
+},
+"commentateur_serie_contre_12": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "C'est une boucherie !",
+"es": "¡Es una carnicería!"
+},
+"commentatrice_serie_contre_16": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Ce n'est plus un match, c'est une exécution.",
+"es": "Esto ya no es un partido, es una ejecución."
+},
+"commentateur_serie_contre_13": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Appelez les secours, il ne répond plus !",
+"es": "¡Llamen a una ambulancia, no responde!"
+},
+"commentateur_serie_contre_14": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il pédale avec les oreilles !",
+"es": "¡Está pedaleando en el aire!"
+},
+"commentateur_serie_contre_15": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "C'est terrible !",
+"es": "¡Es terrible!"
+},
+"commentateur_serie_contre_16": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "C'est un long chemin de croix !",
+"es": "¡Es un largo vía crucis!"
+},
+"commentateur_serie_contre_17": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Le calvaire se poursuit !",
+"es": "¡El calvario continúa!"
+},
+"commentateur_serie_contre_18": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il est à la peine !",
+"es": "¡Está sufriendo!"
+},
+"commentatrice_serie_contre_17": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il doit avoir le moral dans les chaussettes.",
+"es": "Debe tener el ánimo por el piso."
+},
+"commentatrice_serie_contre_18": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il tend le bâton pour se faire battre.",
+"es": "Le está dando el palo a su rival para que le pegue."
+},
+"commentateur_serie_contre_19": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Et un vieux ciseau rouillé pour finir : attention au tétanos !",
+"es": "Y una vieja tijera oxidada para terminar: ¡cuidado con el tétanos!"
+},
+"commentatrice_serie_contre_19": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Ciseaux mal affûtés, échec assuré.",
+"es": "Tijera sin filo, derrota segura."
+},
+"commentateur_serie_contre_20": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oula… il prend l'eau !",
+"es": "Uy… ¡se está hundiendo!"
+},
+"commentateur_serie_contre_21": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il subit, il subit !",
+"es": "¡Aguanta, aguanta!"
+},
+"commentatrice_serie_contre_20": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il faut arrêter l'hémorragie.",
+"es": "Hay que parar la hemorragia."
+},
+"commentatrice_serie_contre_21": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il a besoin d'un temps mort. Il n'y en a pas.",
+"es": "Necesita un tiempo muerto. No hay."
+},
+"commentateur_serie_contre_22": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Aïe, il a perdu la main !",
+"es": "¡Ay, perdió la mano!"
+},
+"commentatrice_serie_contre_22": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il cherche sa main. Elle est partie sans lui.",
+"es": "Busca su mano. Se fue sin él."
+},
+"commentateur_serie_contre_23": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oula, il est en train de prendre le bouillon !",
+"es": "¡Uy, se está ahogando!"
+},
+"commentatrice_serie_contre_23": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "C'est le moment d'arrêter les frais.",
+"es": "Es momento de cortar las pérdidas."
+},
+"commentatrice_serie_contre_24": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Pour le moment, sa stratégie ne paie pas.",
+"es": "Por ahora, su estrategia no paga."
+},
+"commentatrice_serie_contre_25": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "La ligne d'arrivée est encore loin, mais attention à ne pas se laisser distancer.",
+"es": "La meta todavía está lejos, pero cuidado con quedarse atrás."
+},
+"commentatrice_serie_contre_26": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Hmm. Il est en train de déjouer.",
+"es": "Mmm. Está jugando por debajo de su nivel."
+},
+"commentatrice_serie_contre_27": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il est en difficulté, son jeu est trop stéréotypé.",
+"es": "Está en problemas, su juego es demasiado previsible."
+},
+"commentateur_serie_contre_24": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oula, rien ne va plus pour lui !",
+"es": "¡Uy, nada le sale!"
+},
+"commentatrice_serie_contre_28": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il cherche des solutions. Il n'en trouve pas.",
+"es": "Busca soluciones. No encuentra ninguna."
+},
+"commentateur_serie_contre_25": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "L'adversaire déroule, et lui subit !",
+"es": "¡El rival juega suelto, y él sufre!"
+},
+"commentatrice_serie_contre_29": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il va falloir sortir de ce trou. Vite.",
+"es": "Hay que salir de este pozo. Rápido."
+},
+"commentateur_serie_contre_26": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Aïe, la série noire continue !",
+"es": "¡Ay, la racha negra continúa!"
+},
+"commentateur_serie_contre_27": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il y a des jours où la main ne répond plus.",
+"es": "Hay días en que la mano no responde."
+},
+"commentateur_serie_contre_28": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il n'y arrive plus ! Il pédale dans la semoule depuis plusieurs coups !",
+"es": "¡Ya no le sale nada! ¡Hace varias jugadas que pedalea en el barro!"
+},
+"commentateur_serie_contre_29": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oh là là, il a le capot qui fume !",
+"es": "¡Ay, ay, ay, le sale humo del motor!"
+},
+"commentatrice_serie_contre_30": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Allez, à dégager, voie 12. Bonsoir tout le monde.",
+"es": "Bueno, a las duchas. Buenas noches a todos."
+},
+"commentatrice_serie_contre_31": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il est en train de manger la feuille de match, là.",
+"es": "Se está comiendo la planilla del partido."
+},
+"commentatrice_serie_contre_32": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Encore une occasion vendangée.",
+"es": "Otra oportunidad desperdiciada."
+},
+"commentateur_serie_contre_30": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il est dans le dur ! Il souffre, il souffre !",
+"es": "¡Está en el barro! ¡Sufre, sufre!"
+},
+"commentatrice_serie_contre_33": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il est complètement aux fraises.",
+"es": "Está completamente perdido."
+},
+"commentatrice_serie_contre_34": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Encore une sortie très hasardeuse. Il accumule les bourdes.",
+"es": "Otra salida muy arriesgada. Acumula errores."
+},
+"commentateur_obstination_01_pierre": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Troisième Pierre d'affilée ! C'est audacieux !",
+"es": "¡Tercera Piedra seguida! ¡Qué audacia!"
+},
+"commentateur_obstination_01_ciseaux": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Troisièmes Ciseaux d'affilée ! C'est audacieux !",
+"es": "¡Tercera Tijera seguida! ¡Qué audacia!"
+},
+"commentateur_obstination_01_feuille": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Troisième Feuille d'affilée ! C'est audacieux !",
+"es": "¡Tercer Papel seguido! ¡Qué audacia!"
+},
+"commentateur_obstination_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Soit c'est du génie, soit c'est de l'entêtement !",
+"es": "¡O es genialidad, o es terquedad!"
+},
+"commentateur_obstination_03_pierre": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Sa Pierre… son précieux…",
+"es": "Su Piedra… su tesoro…"
+},
+"commentateur_obstination_03_ciseaux": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ses Ciseaux… son précieux…",
+"es": "Su Tijera… su tesoro…"
+},
+"commentateur_obstination_03_feuille": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Sa Feuille… son précieux…",
+"es": "Su Papel… su tesoro…"
+},
+"commentatrice_obstination_01_pierre": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Encore Pierre. C'est de la provocation.",
+"es": "Otra vez Piedra. Es una provocación."
+},
+"commentatrice_obstination_01_ciseaux": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Encore Ciseaux. C'est de la provocation.",
+"es": "Otra vez Tijera. Es una provocación."
+},
+"commentatrice_obstination_01_feuille": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Encore Feuille. C'est de la provocation.",
+"es": "Otra vez Papel. Es una provocación."
+},
+"commentatrice_obstination_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Culot ou manque d'imagination ? Je penche pour l'imagination.",
+"es": "¿Audacia o falta de imaginación? Me inclino por la imaginación."
+},
+"commentatrice_obstination_03_pierre": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il gare le bus devant sa Pierre.",
+"es": "Estaciona el autobús delante de su Piedra."
+},
+"commentatrice_obstination_03_ciseaux": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il gare le bus devant ses Ciseaux.",
+"es": "Estaciona el autobús delante de su Tijera."
+},
+"commentatrice_obstination_03_feuille": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il gare le bus devant sa Feuille.",
+"es": "Estaciona el autobús delante de su Papel."
+},
+"commentatrice_obstination_04_pierre": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "La Pierre, ça ose tout. C'est même à ça qu'on la reconnaît.",
+"es": "La Piedra se atreve a todo. Por eso se la reconoce."
+},
+"commentatrice_obstination_04_ciseaux": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Les Ciseaux, ça ose tout. C'est même à ça qu'on les reconnaît.",
+"es": "La Tijera se atreve a todo. Por eso se la reconoce."
+},
+"commentatrice_obstination_04_feuille": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "La Feuille, ça ose tout. C'est même à ça qu'on la reconnaît.",
+"es": "El Papel se atreve a todo. Por eso se lo reconoce."
+},
+"commentatrice_obstination_05_pierre": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "C'est une bonne situation, ça, Pierre ?",
+"es": "¿Y esa Piedra le da de comer?"
+},
+"commentatrice_obstination_05_ciseaux": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "C'est une bonne situation, ça, Ciseaux ?",
+"es": "¿Y esa Tijera le da de comer?"
+},
+"commentatrice_obstination_05_feuille": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "C'est une bonne situation, ça, Feuille ?",
+"es": "¿Y ese Papel le da de comer?"
+},
+"commentatrice_obstination_06": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Le Mur de Clermont aurait approuvé. Moi, non.",
+"es": "El catenaccio lo habría aprobado. Yo no."
+},
+"commentatrice_obstination_07": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "C'est de la poudre de perlimpinpin.",
+"es": "Puro humo."
+},
+"commentateur_obstination_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Tous les chemins mènent à la Pierre !",
+"es": "¡Todos los caminos llevan a la Piedra!"
+},
+"commentatrice_obstination_08": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Quand on veut, on peut. Quand on peut, on choisit Pierre, apparemment.",
+"es": "Querer es poder. Y poder es elegir Piedra, aparentemente."
+},
+"commentatrice_obstination_09": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Mieux vaut une Feuille en main que deux Ciseaux dans le pot. C'est sa philosophie.",
+"es": "Más vale Papel en mano que Tijera volando. Es su filosofía."
+},
+"commentatrice_obstination_11": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Bon. Il est décidé à mourir avec ses idées.",
+"es": "Bueno. Está decidido a morir con sus ideas."
+},
+"commentatrice_obstination_12": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il faut savoir varier ses sorties.",
+"es": "Hay que saber variar las salidas."
+},
+"commentateur_changement_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Le changement, c'est maintenant !",
+"es": "¡El cambio es ahora!"
+},
+"commentateur_changement_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il change enfin de signe !",
+"es": "¡Por fin cambia de signo!"
+},
+"commentateur_changement_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Magnifique dégagement !",
+"es": "¡Magnífica salida!"
+},
+"commentatrice_changement_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il a changé. Il était temps.",
+"es": "Cambió. Ya era hora."
+},
+"commentatrice_changement_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Une autre idée. Enfin.",
+"es": "Otra idea. Por fin."
+},
+"commentateur_changement_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il renverse complètement le jeu !",
+"es": "¡Da vuelta el juego por completo!"
+},
+"commentateur_changement_05_pierre": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Belle transition vers la Pierre !",
+"es": "¡Linda transición hacia la Piedra!"
+},
+"commentateur_changement_05_ciseaux": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Belle transition vers les Ciseaux !",
+"es": "¡Linda transición hacia la Tijera!"
+},
+"commentateur_changement_05_feuille": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Belle transition vers la Feuille !",
+"es": "¡Linda transición hacia el Papel!"
+},
+"commentateur_changement_06": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ah ! Il a enfin trouvé les autres boutons !",
+"es": "¡Ah! ¡Por fin encontró los otros botones!"
+},
+"commentatrice_changement_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Tiens, il découvre qu'il existe trois signes. Bonne nouvelle.",
+"es": "Vaya, descubre que existen tres signos. Buena noticia."
+},
+"commentateur_changement_07_pierre": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Contre toute attente, il revient Pierre !",
+"es": "¡Contra todo pronóstico, vuelve a la Piedra!"
+},
+"commentateur_changement_07_ciseaux": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Contre toute attente, il revient Ciseaux !",
+"es": "¡Contra todo pronóstico, vuelve a la Tijera!"
+},
+"commentateur_changement_07_feuille": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Contre toute attente, il revient Feuille !",
+"es": "¡Contra todo pronóstico, vuelve al Papel!"
+},
+"commentatrice_changement_04": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Le joueur a manifestement voulu surprendre son adversaire.",
+"es": "Está claro que el jugador quiso sorprender a su rival."
+},
+"commentateur_duel_esprits_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ils se lisent dans les pensées !",
+"es": "¡Se leen la mente!"
+},
+"commentateur_duel_esprits_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Surplace sur la piste ! Personne ne veut lancer le sprint !",
+"es": "¡Parados en la pista! ¡Nadie quiere lanzar el sprint!"
+},
+"commentateur_duel_esprits_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Coude à coude ! Impossible de les séparer !",
+"es": "¡Codo a codo! ¡Imposible separarlos!"
+},
+"commentateur_duel_esprits_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Cinq égalités ! On n'avait pas vu ça depuis le schisme de la Feuille !",
+"es": "¡Cinco empates! ¡No se veía algo así desde el cisma del Papel!"
+},
+"commentatrice_duel_esprits_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Deux esprits. Une seule idée. Jamais la bonne.",
+"es": "Dos mentes. Una sola idea. Nunca la buena."
+},
+"commentatrice_duel_esprits_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "On pourrait rester là toute la nuit. Je préférerais éviter.",
+"es": "Podríamos quedarnos aquí toda la noche. Preferiría evitarlo."
+},
+"commentatrice_duel_esprits_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Une partie d'échecs à trois pièces. Sans les échecs.",
+"es": "Una partida de ajedrez con tres piezas. Sin el ajedrez."
+},
+"commentatrice_duel_esprits_05_pierre": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il n'a pas le monopole de la Pierre.",
+"es": "No tiene el monopolio de la Piedra."
+},
+"commentatrice_duel_esprits_05_ciseaux": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il n'a pas le monopole des Ciseaux.",
+"es": "No tiene el monopolio de la Tijera."
+},
+"commentatrice_duel_esprits_05_feuille": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il n'a pas le monopole de la Feuille.",
+"es": "No tiene el monopolio del Papel."
+},
+"commentatrice_duel_esprits_07": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Ennuyeux.",
+"es": "Aburrido."
+},
+"commentateur_duel_esprits_06": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Deux mains, zéro vainqueur !",
+"es": "¡Dos manos, cero ganadores!"
+},
+"commentateur_duel_esprits_07": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Égalité ! Les cerveaux sont connectés !",
+"es": "¡Empate! ¡Los cerebros están conectados!"
+},
+"commentateur_duel_esprits_08": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ils se regardent… et ils recommencent !",
+"es": "Se miran… ¡y vuelven a empezar!"
+},
+"commentateur_duel_esprits_09": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Égalité parfaite ! La tension monte !",
+"es": "¡Empate perfecto! ¡Sube la tensión!"
+},
+"commentatrice_duel_esprits_08": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Ils ont exactement la même idée. Inquiétant.",
+"es": "Tienen exactamente la misma idea. Inquietante."
+},
+"commentatrice_duel_esprits_09": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Personne ne veut prendre de risque aujourd'hui.",
+"es": "Nadie quiere arriesgar hoy."
+},
+"commentatrice_duel_esprits_10": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Encore la même chose. Ça sent le duel interminable.",
+"es": "Otra vez lo mismo. Huele a duelo interminable."
+},
+"commentateur_duel_esprits_10": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ils se rendent coup pour coup !",
+"es": "¡Golpe por golpe!"
+},
+"commentateur_duel_esprits_11": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Une nouvelle égalité sur le central !",
+"es": "¡Otro empate en la cancha central!"
+},
+"commentateur_duel_esprits_12": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ils se regardent, ils se jaugent… Qui va craquer ?",
+"es": "Se miran, se miden… ¿Quién va a quebrarse?"
+},
+"commentatrice_duel_esprits_11": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Même signe. Une prolongation que personne n'a demandée.",
+"es": "Mismo signo. Una prórroga que nadie pidió."
+},
+"commentatrice_duel_esprits_12_pierre": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Deux Pierres, égalité. Trois semaines d'étude pour ça…",
+"es": "Dos Piedras, empate. Tres semanas de estudio para esto…"
+},
+"commentatrice_duel_esprits_12_ciseaux": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Deux Ciseaux, égalité. Trois semaines d'étude pour ça…",
+"es": "Dos Tijeras, empate. Tres semanas de estudio para esto…"
+},
+"commentatrice_duel_esprits_12_feuille": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Deux Feuilles, égalité. Trois semaines d'étude pour ça…",
+"es": "Dos Papeles, empate. Tres semanas de estudio para esto…"
+},
+"commentateur_duel_esprits_13": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Les adversaires se jaugent !",
+"es": "¡Los rivales se miden!"
+},
+"commentateur_duel_esprits_14": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ils se regardent en chiens de faïence !",
+"es": "¡Se miran como perro y gato!"
+},
+"commentateur_duel_esprits_15": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "On assiste à une rencontre très fermée !",
+"es": "¡Estamos viendo un partido muy cerrado!"
+},
+"commentateur_duel_esprits_16": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Une véritable partie de poker menteur !",
+"es": "¡Una verdadera partida de póker!"
+},
+"commentateur_duel_esprits_17": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il y a du KO dans l'air !",
+"es": "¡Hay olor a nocaut en el aire!"
+},
+"commentatrice_duel_esprits_13": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Les supporters s'impatientent.",
+"es": "La hinchada se impacienta."
+},
+"commentateur_duel_esprits_18": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Personne ne lâche rien !",
+"es": "¡Nadie afloja!"
+},
+"commentateur_duel_esprits_19": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ça bataille au milieu du terrain !",
+"es": "¡Se pelea en el medio de la cancha!"
+},
+"commentatrice_duel_esprits_14": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Deux murs face à face.",
+"es": "Dos paredes frente a frente."
+},
+"commentateur_duel_esprits_20": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ils avancent main dans la main !",
+"es": "¡Avanzan mano a mano!"
+},
+"commentateur_duel_esprits_21": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Les deux adversaires sont sur le fil, ils se regardent droit dans les yeux !",
+"es": "¡Los dos rivales están en la cuerda floja, se miran fijo a los ojos!"
+},
+"commentateur_duel_esprits_22": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ils se neutralisent encore !",
+"es": "¡Se neutralizan otra vez!"
+},
+"commentatrice_duel_esprits_15": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Deux esprits qui se lisent. Ou deux esprits qui ne lisent rien.",
+"es": "Dos mentes que se leen. O dos mentes que no leen nada."
+},
+"commentateur_duel_esprits_23": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oula, personne ne passe !",
+"es": "¡Uy, no pasa nadie!"
+},
+"commentatrice_duel_esprits_16": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "On pourrait jouer comme ça toute la nuit. Je préférerais pas.",
+"es": "Podríamos jugar así toda la noche. Prefiero que no."
+},
+"commentatrice_duel_esprits_17": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Les deux mains jouent la possession.",
+"es": "Las dos manos juegan a la posesión."
+},
+"commentateur_duel_esprits_24": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Les deux mains s'efforcent d'occuper le terrain !",
+"es": "¡Las dos manos se esfuerzan por ocupar el terreno!"
+},
+"commentatrice_duel_esprits_18": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Aucune des deux mains ne veut se livrer.",
+"es": "Ninguna de las dos manos quiere mostrarse."
+},
+"commentatrice_lecture_subie_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Lu comme un livre ouvert.",
+"es": "Leído como un libro abierto."
+},
+"commentatrice_lecture_subie_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Trop prévisible.",
+"es": "Demasiado previsible."
+},
+"commentatrice_lecture_subie_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Ses tics sont en train de le trahir.",
+"es": "Sus manías lo están traicionando."
+},
+"commentatrice_lecture_subie_04": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "C'était écrit. En gros caractères.",
+"es": "Estaba escrito. Con letras grandes."
+},
+"commentatrice_lecture_subie_05": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Défense sicilienne, un classique. Mais ça ne lui réussit pas.",
+"es": "Defensa siciliana, un clásico. Pero no le funciona."
+},
+"commentatrice_lecture_subie_06": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Trois coups d'avance. Sauf celui de l'adversaire.",
+"es": "Tres jugadas de ventaja. Salvo la del rival."
+},
+"commentatrice_lecture_subie_07": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il avait tout anticipé. Sauf ça.",
+"es": "Lo había anticipado todo. Menos eso."
+},
+"commentatrice_lecture_subie_08": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "C'était téléphoné. Mais il était en mode avion.",
+"es": "Estaba cantado. Pero él estaba en modo avión."
+},
+"commentatrice_lecture_subie_09": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il veut lire le jeu adverse. Qu'il commence par le sien.",
+"es": "Quiere leer el juego del rival. Que empiece por el suyo."
+},
+"commentateur_lecture_subie_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Le bluff du siècle ! L'autre n'a pas cillé !",
+"es": "¡El farol del siglo! ¡El otro ni pestañeó!"
+},
+"commentatrice_lecture_subie_10": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Les mêmes causes produisent les mêmes effets.",
+"es": "Las mismas causas producen los mismos efectos."
+},
+"commentatrice_lecture_subie_11": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Complètement à côté de son sujet.",
+"es": "Completamente fuera de tema."
+},
+"commentatrice_lecture_subie_12": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Son jeu manque de variation, il est encore sur les vieux schémas de la veille.",
+"es": "A su juego le falta variedad, sigue con los viejos esquemas de ayer."
+},
+"commentatrice_lecture_subie_13": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "C'est une erreur tactique assez élémentaire.",
+"es": "Es un error táctico bastante elemental."
+},
+"commentatrice_lecture_subie_14": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "La pierre est souvent surestimée dans les milieux amateurs.",
+"es": "La piedra suele estar sobrevalorada en el ambiente amateur."
+},
+"commentatrice_lecture_subie_15": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il existe une école japonaise qui aurait désapprouvé ce geste.",
+"es": "Hay una escuela japonesa que habría desaprobado este gesto."
+},
+"commentatrice_lecture_subie_16": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Ce joueur manque cruellement de culture tactique.",
+"es": "A este jugador le falta muchísima cultura táctica."
+},
+"commentateur_lecture_reussie_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il l'attendait ! Il l'attendait !",
+"es": "¡Lo estaba esperando! ¡Lo estaba esperando!"
+},
+"commentateur_lecture_reussie_03_pierre": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Second poteau, la Pierre !",
+"es": "¡Al segundo palo, la Piedra!"
+},
+"commentateur_lecture_reussie_03_ciseaux": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Second poteau, les Ciseaux !",
+"es": "¡Al segundo palo, la Tijera!"
+},
+"commentateur_lecture_reussie_03_feuille": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Second poteau, la Feuille !",
+"es": "¡Al segundo palo, el Papel!"
+},
+"commentateur_lecture_reussie_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il vous a compris !",
+"es": "¡Los ha entendido!"
+},
+"commentateur_lecture_reussie_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il est entré dans son cerveau !",
+"es": "¡Se le metió en el cerebro!"
+},
+"commentatrice_lecture_reussie_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Coup de maître.",
+"es": "Jugada de maestro."
+},
+"commentatrice_lecture_reussie_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Bien vu l'aveugle.",
+"es": "Bien visto."
+},
+"commentateur_lecture_reussie_06": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il l'attendait dans le zig, il lui a mis dans le zag !",
+"es": "¡Lo esperaba por la izquierda, y se la metió por la derecha!"
+},
+"commentateur_lecture_reussie_07": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Mais quelle lecture ! Il a vu le coup venir avant même l'adversaire !",
+"es": "¡Pero qué lectura! ¡Vio venir la jugada antes que el propio rival!"
+},
+"commentatrice_lecture_reussie_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il joue aux échecs. L'autre joue aux dames.",
+"es": "Él juega al ajedrez. El otro, a las damas."
+},
+"commentateur_lecture_reussie_08": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Pris la main dans le sac !",
+"es": "¡Atrapado con las manos en la masa!"
+},
+"commentatrice_lecture_reussie_04": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il y a une vraie lecture du jeu.",
+"es": "Hay una verdadera lectura del juego."
+},
+"commentateur_temps_ecoule_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il a oublié de jouer !",
+"es": "¡Se olvidó de jugar!"
+},
+"commentateur_temps_ecoule_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Calé sur la grille de départ !",
+"es": "¡Se quedó clavado en la largada!"
+},
+"commentateur_temps_ecoule_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Faux départ… enfin, pas de départ du tout !",
+"es": "Salida en falso… bueno, ¡ni siquiera salió!"
+},
+"commentatrice_temps_ecoule_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Le chrono ne pardonne pas. Moi non plus.",
+"es": "El reloj no perdona. Yo tampoco."
+},
+"commentatrice_temps_ecoule_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Trop de réflexion tue la réflexion.",
+"es": "Pensar demasiado mata el pensamiento."
+},
+"commentatrice_temps_ecoule_04": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "L'affaire du chronomètre. On n'en parle pas.",
+"es": "El asunto del cronómetro. Mejor no hablar."
+},
+"commentatrice_temps_ecoule_05": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Le ridicule ne tue pas. Heureusement pour lui.",
+"es": "El ridículo no mata. Por suerte para él."
+},
+"commentateur_temps_ecoule_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oula ! Il est resté sur le banc de touche !",
+"es": "¡Uy! ¡Se quedó en el banco de suplentes!"
+},
+"commentatrice_temps_ecoule_06": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il réfléchit encore. On lui enverra le résultat par courrier.",
+"es": "Todavía está pensando. Le mandaremos el resultado por correo."
+},
+"commentateur_temps_ecoule_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Carton jaune pour la lenteur !",
+"es": "¡Tarjeta amarilla por lentitud!"
+},
+"commentatrice_temps_ecoule_07": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "L'horloge, elle, ne s'arrête jamais.",
+"es": "El reloj, en cambio, nunca se detiene."
+},
+"commentatrice_temps_ecoule_08": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il réfléchissait encore. Le chrono, lui, a décidé.",
+"es": "Él seguía pensando. El reloj ya decidió."
+},
+"commentateur_temps_ecoule_06": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oh, il a laissé filer le temps !",
+"es": "¡Oh, dejó correr el tiempo!"
+},
+"commentatrice_temps_ecoule_09": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "La montre a joué pour lui. Pas sûr qu'elle joue bien.",
+"es": "El reloj jugó por él. No estoy segura de que juegue bien."
+},
+"commentateur_tension_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Silence dans la salle…",
+"es": "Silencio en la sala…"
+},
+"commentateur_tension_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Tout un match… pour un seul signe.",
+"es": "Todo un partido… para un solo signo."
+},
+"commentatrice_tension_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "C'est maintenant que les champions se révèlent. Et les autres aussi.",
+"es": "Es ahora cuando aparecen los campeones. Y los demás también."
+},
+"commentatrice_tension_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Pas de Pierre ici. Tout le monde attend la Pierre.",
+"es": "Nada de Piedra aquí. Todo el mundo espera la Piedra."
+},
+"commentatrice_tension_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Pas d'enflammade, pas d'enflammade.",
+"es": "Calma. Mucha calma."
+},
+"commentateur_tension_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Le côté jaune a peur.",
+"es": "El lado amarillo tiene miedo."
+},
+"commentateur_tension_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Un point pour l'Éternité…",
+"es": "Un punto para la eternidad…"
+},
+"commentateur_tension_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Le titre est au bout de ce point…",
+"es": "El título está al final de este punto…"
+},
+"commentatrice_tension_04": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Toute une carrière pour ce point. Aucune pression.",
+"es": "Toda una carrera por este punto. Ninguna presión."
+},
+"commentateur_tension_06": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "C'est irrespirable !",
+"es": "¡No se puede ni respirar!"
+},
+"commentatrice_tension_05": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il a la victoire au bout des doigts. Littéralement.",
+"es": "Tiene la victoria en la punta de los dedos. Literalmente."
+},
+"commentateur_tension_07": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Et le voilà à un signe du paradis !",
+"es": "¡Y ahí está, a un signo del paraíso!"
+},
+"commentatrice_tension_06": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Que la force soit avec lui. Il va en avoir besoin.",
+"es": "Que la fuerza lo acompañe. La va a necesitar."
+},
+"commentatrice_tension_07": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "C'est le moment de ne pas jouer Pierre. Ou de jouer Pierre. Je ne sais plus.",
+"es": "Es el momento de no jugar Piedra. O de jugar Piedra. Ya no sé."
+},
+"commentateur_tension_08": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Balle de match ! Le stade retient son souffle !",
+"es": "¡Pelota de partido! ¡El estadio contiene la respiración!"
+},
+"commentateur_tension_09": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "C'est maintenant ou jamais !",
+"es": "¡Es ahora o nunca!"
+},
+"commentateur_tension_10": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Allez ! Il a le match en main !",
+"es": "¡Vamos! ¡Tiene el partido en la mano!"
+},
+"commentatrice_tension_08": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Les mains sont moites.",
+"es": "Las manos sudan."
+},
+"commentateur_tension_11": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Attention : plus le choix, il faut marquer pour rester en vie !",
+"es": "Atención: ¡ya no hay opción, tiene que ganar para seguir vivo!"
+},
+"commentatrice_tension_09": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Maintenant, il faut marquer pour continuer à espérer.",
+"es": "Ahora tiene que ganar para seguir soñando."
+},
+"commentateur_tension_12": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Le moment de vérité !",
+"es": "¡La hora de la verdad!"
+},
+"commentateur_point_decisif_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Un point. Un seul. Pour tout !",
+"es": "Un punto. Uno solo. ¡Por todo!"
+},
+"commentatrice_point_decisif_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Ici, pas de deuxième chance. Comme dans la vie.",
+"es": "Aquí no hay segunda oportunidad. Como en la vida."
+},
+"commentateur_point_decisif_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Un point pour entrer dans l'Histoire !",
+"es": "¡Un punto para entrar en la historia!"
+},
+"commentateur_point_decisif_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il ne peut en rester qu'un !",
+"es": "¡Solo puede quedar uno!"
+},
+"commentateur_point_decisif_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Quatorze partout ! Le prochain point écrit l'histoire !",
+"es": "¡Catorce iguales! ¡El próximo punto escribe la historia!"
+},
+"commentatrice_point_decisif_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Celui qui cligne des yeux a perdu.",
+"es": "El que parpadea, pierde."
+},
+"commentatrice_point_decisif_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Respirez. Moi, j'ai arrêté il y a trois points.",
+"es": "Respiren. Yo dejé de hacerlo hace tres puntos."
+},
+"commentatrice_point_decisif_04": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "J'entends mon cœur. Ou le sien. Peut-être les deux.",
+"es": "Oigo mi corazón. O el suyo. Quizás los dos."
+},
+"commentateur_point_decisif_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Mort subite !",
+"es": "¡Muerte súbita!"
+},
+"commentateur_point_decisif_06": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Celui qui marque gagne !",
+"es": "¡El que gana el punto se lleva todo!"
+},
+"commentateur_point_decisif_07": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Tout le match tient dans cette main !",
+"es": "¡Todo el partido está en esta mano!"
+},
+"commentateur_point_decisif_08": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "On n'a jamais été aussi près… des deux côtés !",
+"es": "¡Nunca estuvimos tan cerca… de los dos lados!"
+},
+"commentatrice_point_decisif_05": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Le prochain qui bouge a perdu. Ou gagné.",
+"es": "El próximo que se mueve pierde. O gana."
+},
+"commentateur_point_decisif_10": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Un point pour un titre ! Un point pour l'éternité !",
+"es": "¡Un punto por un título! ¡Un punto para la eternidad!"
+},
+"commentateur_point_decisif_11": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "La main du sacre est peut-être dans ce point !",
+"es": "¡La mano de la consagración puede estar en este punto!"
+},
+"commentateur_point_decisif_12": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Je n'ai jamais vu ça ! Jamais ! En trente ans de carrière !",
+"es": "¡Nunca vi algo así! ¡Nunca! ¡En treinta años de carrera!"
+},
+"commentateur_point_decisif_13": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Les livres d'histoire attendent ce point !",
+"es": "¡Los libros de historia esperan este punto!"
+},
+"commentatrice_point_decisif_06": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Respirez. Non, ne respirez pas. C'est irrespirable.",
+"es": "Respiren. No, no respiren. No se puede respirar."
+},
+"commentateur_point_decisif_14": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Quatorze partout : c'est désormais la mort subite !",
+"es": "¡Catorce iguales: ahora es muerte súbita!"
+},
+"commentateur_set_ecrasant_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Une leçon ! Une démonstration de force !",
+"es": "¡Una lección! ¡Una demostración de fuerza!"
+},
+"commentateur_set_ecrasant_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Au tapis ! L'arbitre peut compter jusqu'à dix !",
+"es": "¡A la lona! ¡El árbitro puede contar hasta diez!"
+},
+"commentateur_set_ecrasant_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Fanny ! Onze à zéro, il va falloir embrasser Fanny !",
+"es": "¡Once a cero! ¡Un baile, un verdadero baile!"
+},
+"commentatrice_set_ecrasant_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Sèche correction.",
+"es": "Paliza seca."
+},
+"commentatrice_set_ecrasant_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il n'y a pas eu de match dans ce set.",
+"es": "En este set no hubo partido."
+},
+"commentatrice_set_ecrasant_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il aurait dû rester au vestiaire.",
+"es": "Debería haberse quedado en el vestuario."
+},
+"commentatrice_set_ecrasant_05": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Un set à oublier. Je l'ai déjà oublié.",
+"es": "Un set para olvidar. Ya lo olvidé."
+},
+"commentatrice_set_ecrasant_06": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Qu'on m'apporte un café. Et un autre match.",
+"es": "Que me traigan un café. Y otro partido."
+},
+"commentatrice_set_ecrasant_07": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Bref. Il a perdu le set.",
+"es": "En fin. Perdió el set."
+},
+"commentatrice_set_ecrasant_08": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Un set vite expédié, pas de chichifoumi.",
+"es": "Un set despachado rápido, sin vueltas."
+},
+"commentatrice_set_ecrasant_09": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Le coup du berger. Plié en quelques coups.",
+"es": "Jaque pastor. Resuelto en pocas jugadas."
+},
+"commentateur_set_ecrasant_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Une démonstration !",
+"es": "¡Una exhibición!"
+},
+"commentateur_set_ecrasant_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Sans appel !",
+"es": "¡Sin apelación!"
+},
+"commentatrice_set_ecrasant_10": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Rien à redire. Ou si peu.",
+"es": "Nada que objetar. O casi nada."
+},
+"commentateur_set_ecrasant_06": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Haut la main !",
+"es": "¡Con total autoridad!"
+},
+"commentatrice_set_ecrasant_11": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "C'est une parodie de chifoumi à laquelle nous assistons.",
+"es": "Estamos viendo una parodia de piedra, papel o tijera."
+},
+"commentateur_set_ecrasant_07": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oh, il est passé complètement à travers !",
+"es": "¡Oh, se le pasó el partido por completo!"
+},
+"commentateur_set_couteau_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Irrespirable !",
+"es": "¡No se puede ni respirar!"
+},
+"commentateur_set_couteau_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Quel set, mesdames et messieurs !",
+"es": "¡Qué set, damas y caballeros!"
+},
+"commentateur_set_couteau_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Photo-finish ! Il faut la photo pour les départager !",
+"es": "¡Foto finish! ¡Hace falta la foto para separarlos!"
+},
+"commentateur_set_couteau_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Arrivée au sprint, et ça passe d'un boyau !",
+"es": "¡Llegada al sprint, y gana por un pelo!"
+},
+"commentatrice_set_couteau_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Arraché. Mérité, on en reparlera.",
+"es": "Arrancado. Lo de merecido, lo hablamos después."
+},
+"commentatrice_set_couteau_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il fallait des nerfs solides pour conclure celui-là. Il y en avait. Juste assez.",
+"es": "Hacían falta nervios sólidos para cerrar este. Los hubo. Justo los necesarios."
+},
+"commentatrice_set_couteau_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Personne ne méritait de le perdre. L'un des deux l'a quand même perdu.",
+"es": "Nadie merecía perderlo. Uno de los dos lo perdió igual."
+},
+"commentatrice_set_couteau_04": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "La goutte d'eau qui fait déborder la Feuille.",
+"es": "La gota que colma el Papel."
+},
+"commentateur_set_couteau_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oula, ça s'est joué à un souffle !",
+"es": "¡Uy, se definió por un suspiro!"
+},
+"commentateur_set_couteau_06": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ça passe… et de justesse !",
+"es": "Pasa… ¡y por muy poco!"
+},
+"commentatrice_set_couteau_05": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Les deux méritaient. Un seul l'emporte. C'est le sport.",
+"es": "Los dos lo merecían. Solo uno gana. Es el deporte."
+},
+"commentateur_set_couteau_07": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Le suspense est insoutenable, même pour ceux qui ne comprennent pas les règles !",
+"es": "¡El suspenso es insoportable, incluso para los que no entienden las reglas!"
+},
+"commentateur_un_set_partout_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Nous sommes désormais à un set partout. Il a su rectifier le tir pour rester dans la course.",
+"es": "Ahora vamos un set por lado. Supo corregir el rumbo para seguir en carrera."
+},
+"commentatrice_un_set_partout_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Bien malin qui pourra prédire maintenant l'issue de cette rencontre.",
+"es": "Muy listo tendría que ser quien prediga ahora el final de este partido."
+},
+"commentateur_un_set_partout_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ce second set s'achève sur un score de parité. C'est le moment d'inventer la séquence qui surprendra l'adversaire, pour prendre une option sur la victoire.",
+"es": "Este segundo set termina con el marcador igualado. Es el momento de inventar la secuencia que sorprenda al rival, para tomar ventaja hacia la victoria."
+},
+"commentatrice_un_set_partout_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Le début de la troisième manche sera crucial.",
+"es": "El comienzo del tercer set será crucial."
+},
+"commentateur_un_set_partout_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Les deux mains rentrent aux vestiaires sans un regard. Il faut rester concentré, et ne rien montrer que l'adversaire puisse exploiter pour sa prochaine ouverture.",
+"es": "Las dos manos vuelven al vestuario sin mirarse. Hay que mantener la concentración, y no mostrar nada que el rival pueda aprovechar en su próxima apertura."
+},
+"commentateur_un_set_partout_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Un retour qui fait du bien au moral, et un troisième set qui s'annonce très disputé. On se retrouve dans un instant sur HandSlam TV pour le dénouement de ce duel.",
+"es": "Una vuelta que le hace bien a la moral, y un tercer set que promete ser muy disputado. Nos vemos en un instante en HandSlam TV para el desenlace de este duelo."
+},
+"commentatrice_un_set_partout_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Un deuxième set très bien négocié pour continuer d'y croire. À l'aube de ce troisième set, c'est l'heure d'ajuster ses séquences et d'affirmer son caractère, en évitant tout péché d'orgueil.",
+"es": "Un segundo set muy bien manejado para seguir creyendo. A las puertas de este tercer set, es la hora de ajustar las secuencias y mostrar carácter, sin caer en el pecado de orgullo."
+},
+"commentateur_un_set_partout_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il a su produire son effort pour revenir à hauteur de la main adverse. Il faut à présent supporter la pression, et donner son meilleur chifoumi, sans oublier les fondamentaux.",
+"es": "Supo hacer el esfuerzo para alcanzar a la mano rival. Ahora tiene que soportar la presión y dar su mejor piedra, papel o tijera, sin olvidar los fundamentos."
+},
+"commentateur_premier_set_net_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Un set bien maîtrisé. Son adversaire doit maintenant réagir.",
+"es": "Un set bien controlado. Ahora su rival tiene que reaccionar."
+},
+"commentateur_premier_set_net_02_pierre": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ce premier set prend fin sur une Pierre bien sentie. La main adverse n'a pas su réellement l'inquiéter.",
+"es": "Este primer set termina con una Piedra bien puesta. La mano rival nunca llegó a inquietarlo de verdad."
+},
+"commentateur_premier_set_net_02_ciseaux": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ce premier set prend fin sur des Ciseaux bien sentis. La main adverse n'a pas su réellement l'inquiéter.",
+"es": "Este primer set termina con una Tijera bien puesta. La mano rival nunca llegó a inquietarlo de verdad."
+},
+"commentateur_premier_set_net_02_feuille": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ce premier set prend fin sur une Feuille bien sentie. La main adverse n'a pas su réellement l'inquiéter.",
+"es": "Este primer set termina con un Papel bien puesto. La mano rival nunca llegó a inquietarlo de verdad."
+},
+"commentatrice_premier_set_net_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Patiemment, il a assis sa victoire, sans laisser à son adversaire le temps d'installer sa riposte.",
+"es": "Con paciencia, construyó su victoria, sin darle tiempo a su rival de armar la respuesta."
+},
+"commentateur_premier_set_large_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Une victoire sans bavure, et une piètre prestation de la main adverse. Il faut se remobiliser, sans quoi la messe est dite.",
+"es": "Una victoria impecable, y una pobre actuación de la mano rival. Hay que reaccionar, si no, la suerte está echada."
+},
+"commentatrice_premier_set_large_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Au terme de ce set, une classe d'écart semble séparer les deux mains. Il doit repenser complètement ses séquences et se montrer plus agressif dans les duels.",
+"es": "Al final de este set, las dos manos parecen estar en categorías distintas. Tiene que repensar por completo sus secuencias y mostrarse más agresivo en los duelos."
+},
+"commentateur_premier_set_large_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Entame de match parfaite. S'il reste en rythme pour le second set, la victoire ne lui échappera pas.",
+"es": "Comienzo de partido perfecto. Si mantiene el ritmo en el segundo set, la victoria no se le escapará."
+},
+"commentateur_premier_set_large_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Large sourire d'un côté et soupe à la grimace de l'autre. Il faudra montrer un autre visage pour rester au contact et renverser la vapeur.",
+"es": "Una gran sonrisa de un lado y cara larga del otro. Habrá que mostrar otra cara para seguir en contacto y dar vuelta la historia."
+},
+"commentateur_premier_set_ecrase_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Une victoire en mode rouleau compresseur. Il n'a laissé que des miettes à un adversaire dépassé par l'enjeu.",
+"es": "Una victoria en modo aplanadora. Solo le dejó migajas a un rival superado por el momento."
+},
+"commentateur_premier_set_ecrase_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Chifoumi champagne ce soir sur le central. Les séquences se sont enchaînées comme à l'entraînement, face à une main fantomatique.",
+"es": "Piedra, papel o tijera de lujo esta noche en la cancha central. Las secuencias salieron como en el entrenamiento, frente a una mano fantasma."
+},
+"commentatrice_premier_set_ecrase_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Un premier set dominé de la tête et des épaules. Aucun répit pour son adversaire, qui doit à présent se ressaisir s'il veut exister à nouveau dans cette rencontre.",
+"es": "Un primer set dominado de punta a punta. Ningún respiro para su rival, que ahora tiene que reaccionar si quiere volver a existir en este partido."
+},
+"commentateur_resume_set_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Set bouclé, et quelle bataille !",
+"es": "¡Set cerrado, y qué batalla!"
+},
+"commentateur_resume_set_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Un set maîtrisé de bout en bout !",
+"es": "¡Un set controlado de principio a fin!"
+},
+"commentateur_resume_set_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Un set partout, tout se jouera maintenant !",
+"es": "¡Un set por lado, ahora se decide todo!"
+},
+"commentateur_resume_set_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Le public retient son souffle avant la suite !",
+"es": "¡El público contiene la respiración antes de lo que viene!"
+},
+"commentatrice_resume_set_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "L'un a pris les commandes. À l'autre de réagir. S'il sait comment.",
+"es": "Uno tomó el mando. Al otro le toca reaccionar. Si sabe cómo."
+},
+"commentatrice_resume_set_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il faudra changer de plan. Ou en avoir un.",
+"es": "Habrá que cambiar de plan. O tener uno."
+},
+"commentatrice_resume_set_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Le rapport de force est clair. Pour l'instant.",
+"es": "La relación de fuerzas es clara. Por ahora."
+},
+"commentateur_resume_set_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Attention, je crois qu'il s'est foulé le poignet… non, rien de grave a priori.",
+"es": "Atención, creo que se torció la muñeca… no, nada grave en principio."
+},
+"commentatrice_resume_set_04": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il revient bien depuis la tendinite qui l'a éloigné du central pendant plusieurs mois.",
+"es": "Vuelve bien de la tendinitis que lo alejó de la cancha central durante varios meses."
+},
+"commentateur_resume_set_06": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Un set plein, bien construit, de bout en bout !",
+"es": "¡Un set completo, bien construido, de principio a fin!"
+},
+"commentatrice_resume_set_05": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Un set propre. Pas spectaculaire, mais propre.",
+"es": "Un set prolijo. Nada espectacular, pero prolijo."
+},
+"commentateur_resume_set_07": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ah, quel set ! On a vu de tout !",
+"es": "¡Ah, qué set! ¡Vimos de todo!"
+},
+"commentateur_resume_set_08": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il a su accélérer au bon moment !",
+"es": "¡Supo acelerar en el momento justo!"
+},
+"commentatrice_resume_set_06": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Le vainqueur a fait moins d'erreurs. C'est souvent comme ça que ça marche.",
+"es": "El ganador cometió menos errores. Suele funcionar así."
+},
+"commentatrice_resume_set_07": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Dans ce genre de situation, l'expérience fait toute la différence.",
+"es": "En este tipo de situación, la experiencia marca toda la diferencia."
+},
+"commentatrice_resume_set_08": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "C'est typiquement le genre de point qu'on travaille à l'entraînement.",
+"es": "Es justo el tipo de punto que se trabaja en el entrenamiento."
+},
+"commentatrice_resume_set_09": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "C'est précisément pour ce genre de situation que la préparation mentale existe.",
+"es": "Para este tipo de situación existe la preparación mental."
+},
+"commentateur_resume_set_09": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Je me souviens d'une finale en 1997 où vous aviez réalisé le même geste, Madame !",
+"es": "¡Me acuerdo de una final en el 97 en la que usted hizo el mismo gesto, Doña Mercedes!"
+},
+"commentateur_set_decisif_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Set décisif ! Tout se joue maintenant !",
+"es": "¡Set decisivo! ¡Ahora se decide todo!"
+},
+"commentatrice_set_decisif_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Les statistiques ne servent plus à rien. C'est le caractère qui parle. Quand il y en a.",
+"es": "Las estadísticas ya no sirven. Habla el carácter. Cuando lo hay."
+},
+"commentateur_set_decisif_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "C'est la der des ders !",
+"es": "¡Es la última, la definitiva!"
+},
+"commentateur_set_decisif_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Set décisif, et une place dans l'Histoire en jeu !",
+"es": "¡Set decisivo, y un lugar en la historia en juego!"
+},
+"commentatrice_set_decisif_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Un set pour un titre. Je reste calme. Pour deux.",
+"es": "Un set por un título. Yo mantengo la calma. Por los dos."
+},
+"commentateur_set_decisif_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Un set ! Un seul ! Tout ce qu'ils ont, c'est maintenant !",
+"es": "¡Un set! ¡Uno solo! ¡Todo lo que tienen, es ahora!"
+},
+"commentateur_set_decisif_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Les compteurs sont remis à zéro !",
+"es": "¡Los contadores vuelven a cero!"
+},
+"commentatrice_set_decisif_04": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Rien ne va plus. Faites vos jeux.",
+"es": "No va más. Hagan sus apuestas."
+},
+"commentatrice_set_decisif_05": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Deux sets pour s'échauffer. Le vrai match commence.",
+"es": "Dos sets para calentar. Ahora empieza el verdadero partido."
+},
+"commentatrice_set_decisif_06": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "La fatigue va parler. Et la tête aussi.",
+"es": "El cansancio va a hablar. Y la cabeza también."
+},
+"commentateur_set_decisif_06": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Tout se jouera dans ce dernier set !",
+"es": "¡Todo se decide en este último set!"
+},
+"commentatrice_set_decisif_07": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "On efface tout. Il ne reste que l'essentiel.",
+"es": "Borrón y cuenta nueva. Solo queda lo esencial."
+},
+"commentateur_set_decisif_07": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oh, le parfum des grands soirs ! Un set pour tout décider !",
+"es": "¡Oh, el perfume de las grandes noches! ¡Un set para decidirlo todo!"
+},
+"commentatrice_set_decisif_08": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Maintenant, on va voir qui a le plus envie.",
+"es": "Ahora vamos a ver quién tiene más ganas."
+},
+"commentateur_renversement_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Mené un set à zéro, il renverse tout !",
+"es": "¡Perdía un set a cero, y lo da vuelta todo!"
+},
+"commentateur_renversement_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Le retour du siècle !",
+"es": "¡La remontada del siglo!"
+},
+"commentateur_renversement_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il était dans les cordes, c'est l'autre qui finit au tapis !",
+"es": "¡Estaba contra las cuerdas, y el que termina en la lona es el otro!"
+},
+"commentateur_renversement_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Tête-à-queue complet dans ce match !",
+"es": "¡Trompo completo en este partido!"
+},
+"commentatrice_renversement_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il a perdu une bataille. Il gagne la guerre. Classique.",
+"es": "Perdió una batalla. Gana la guerra. Clásico."
+},
+"commentateur_renversement_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "C'est la remontada !",
+"es": "¡Es la remontada!"
+},
+"commentateur_renversement_06": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Personne n'y croyait, sauf lui !",
+"es": "¡Nadie creía, salvo él!"
+},
+"commentateur_renversement_07": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Mené, et pourtant il a tout retourné !",
+"es": "¡Iba perdiendo, y aun así lo dio vuelta todo!"
+},
+"commentatrice_renversement_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Comme quoi, un match n'est jamais fini.",
+"es": "Como ven, un partido nunca termina."
+},
+"commentateur_renversement_08": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Quel retournement de situation !",
+"es": "¡Qué vuelco de la situación!"
+},
+"commentatrice_renversement_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il était parti pour perdre. Il a changé d'avis.",
+"es": "Iba camino a perder. Cambió de opinión."
+},
+"commentateur_renversement_09": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oh, la remontée fantastique !",
+"es": "¡Oh, qué remontada fantástica!"
+},
+"commentateur_balle_match_convertie_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il franchit la ligne les bras levés !",
+"es": "¡Cruza la línea con los brazos en alto!"
+},
+"commentateur_balle_match_convertie_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Après avoir vu ça, on peut dormir tranquille !",
+"es": "¡Después de ver esto, podemos dormir tranquilos!"
+},
+"commentatrice_balle_match_convertie_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Échec et mat.",
+"es": "Jaque mate."
+},
+"commentatrice_balle_match_convertie_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Hasta la vista, baby.",
+"es": "Hasta la vista, baby."
+},
+"commentatrice_balle_match_convertie_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "C'est tout.",
+"es": "Eso es todo."
+},
+"commentateur_balle_match_convertie_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Et un, et deux, et trois sets à zéro !",
+"es": "¡Uno, dos y tres sets a cero!"
+},
+"commentateur_balle_match_convertie_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Une victoire gravée dans la Pierre !",
+"es": "¡Una victoria grabada en Piedra!"
+},
+"commentateur_balle_match_convertie_06": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Un coup de Pierre, un coup de maître !",
+"es": "¡Un golpe de Piedra, un golpe de maestro!"
+},
+"commentateur_balle_match_convertie_07": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Pierre de taille, victoire de taille !",
+"es": "¡Piedra de las grandes, victoria de las grandes!"
+},
+"commentateur_balle_match_convertie_08": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il a jeté la Pierre… et elle a fait mouche !",
+"es": "¡Tiró la Piedra… y dio en el blanco!"
+},
+"commentateur_balle_match_convertie_09": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "C'est du solide !",
+"es": "¡Esto es sólido!"
+},
+"commentatrice_balle_match_convertie_04": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "La Pierre a parlé. Elle n'a demandé l'avis de personne.",
+"es": "La Piedra habló. No le pidió permiso a nadie."
+},
+"commentatrice_balle_match_convertie_05": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "La Pierre angulaire de la victoire. Évidemment.",
+"es": "La Piedra angular de la victoria. Evidentemente."
+},
+"commentatrice_balle_match_convertie_06": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "On ne fait pas d'omelette sans casser des Ciseaux.",
+"es": "No se hace una tortilla sin romper Tijeras."
+},
+"commentateur_balle_match_convertie_10": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il a tourné la page de son adversaire !",
+"es": "¡Le dio vuelta la página a su rival!"
+},
+"commentateur_balle_match_convertie_11": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il a écrit l'histoire… sur une belle Feuille !",
+"es": "¡Escribió la historia… en un lindo Papel!"
+},
+"commentateur_balle_match_convertie_12": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il vient de découper son adversaire en deux !",
+"es": "¡Acaba de cortar a su rival en dos!"
+},
+"commentateur_balle_match_convertie_13": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il a taillé son adversaire en pièces !",
+"es": "¡Hizo pedazos a su rival!"
+},
+"commentateur_balle_match_convertie_14": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il a coupé l'herbe sous le pied de son adversaire !",
+"es": "¡Le cortó las alas a su rival!"
+},
+"commentateur_balle_match_convertie_15": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il vient de couper les ponts avec la défaite !",
+"es": "¡Acaba de cortar todo lazo con la derrota!"
+},
+"commentateur_balle_match_convertie_16": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il a pris les choses en main… et les Ciseaux aussi !",
+"es": "¡Tomó las cosas en sus manos… y la Tijera también!"
+},
+"commentatrice_balle_match_convertie_07": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il a tranché la question.",
+"es": "Zanjó la cuestión."
+},
+"commentatrice_balle_match_convertie_08": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il a coupé court au suspense. Merci.",
+"es": "Cortó por lo sano el suspenso. Gracias."
+},
+"commentatrice_balle_match_convertie_09": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Une victoire taillée sur mesure.",
+"es": "Una victoria hecha a medida."
+},
+"commentatrice_balle_match_convertie_10": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Une victoire au scalpel.",
+"es": "Una victoria con bisturí."
+},
+"commentatrice_balle_match_convertie_11": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Quelle violence… pour une Feuille.",
+"es": "Cuánta violencia… para un Papel."
+},
+"commentateur_balle_match_convertie_17_pierre": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "La lumière est venue de la Pierre !",
+"es": "¡La luz vino de la Piedra!"
+},
+"commentateur_balle_match_convertie_17_ciseaux": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "La lumière est venue des Ciseaux !",
+"es": "¡La luz vino de la Tijera!"
+},
+"commentateur_balle_match_convertie_17_feuille": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "La lumière est venue de la Feuille !",
+"es": "¡La luz vino del Papel!"
+},
+"commentateur_balle_match_convertie_18": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il entre dans la légende !",
+"es": "¡Entra en la leyenda!"
+},
+"commentateur_balle_match_convertie_19": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Qualifié ! Le tableau tremble !",
+"es": "¡Clasificado! ¡El cuadro tiembla!"
+},
+"commentatrice_balle_match_convertie_12": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Un tour de plus. Ne nous emballons pas.",
+"es": "Una ronda más. No nos entusiasmemos."
+},
+"commentatrice_balle_match_convertie_13": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Un titre. Enfin quelque chose à accrocher au frigo.",
+"es": "Un título. Por fin algo para pegar en la heladera."
+},
+"commentateur_balle_match_convertie_20": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Jeu, set et match !",
+"es": "¡Juego, set y partido!"
+},
+"commentateur_balle_match_convertie_21": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "C'est terminé ! Il l'a fait !",
+"es": "¡Se terminó! ¡Lo logró!"
+},
+"commentateur_balle_match_convertie_22": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Victoire haut la main !",
+"es": "¡Victoria con autoridad!"
+},
+"commentateur_balle_match_convertie_23": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Et c'est fini ! Il conclut avec autorité !",
+"es": "¡Y se terminó! ¡Cierra con autoridad!"
+},
+"commentatrice_balle_match_convertie_14": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Une balle de match, une seule. Efficace.",
+"es": "Una pelota de partido, una sola. Eficaz."
+},
+"commentateur_balle_match_convertie_24": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oh, la balle de match est transformée !",
+"es": "¡Oh, convierte la pelota de partido!"
+},
+"commentatrice_victoire_deux_zero_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Une victoire sans trembler. Il n'a jamais réellement été mis en difficulté et a su maintenir son avance tout au long de la rencontre. Pour son adversaire, il faudra un sursaut lors du prochain rendez-vous.",
+"es": "Una victoria sin temblar. Nunca estuvo realmente en apuros y supo mantener su ventaja a lo largo de todo el partido. Su rival necesitará reaccionar en la próxima cita."
+},
+"commentatrice_victoire_deux_zero_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Victoire logique, contre une main qui n'a pas su contrarier ses offensives. Il a pris le contrôle du match et joué une partition bien rodée.",
+"es": "Victoria lógica, frente a una mano que no supo frenar sus ataques. Tomó el control del partido y tocó una partitura bien ensayada."
+},
+"commentatrice_victoire_deux_zero_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Un set qui conclut une rencontre à sens unique. Il a su prendre l'initiative dès le premier set, sans laisser son opposant revenir dans le rythme de la rencontre.",
+"es": "Un set que cierra un partido de un solo lado. Supo tomar la iniciativa desde el primer set, sin dejar que su rival entrara en el ritmo del partido."
+},
+"commentatrice_victoire_deux_zero_04": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Une victoire et beaucoup de confiance après une prestation impeccable. Pour son adversaire, le manque d'engagement et l'attentisme ont rendu l'issue prévisible.",
+"es": "Una victoria y mucha confianza tras una actuación impecable. Para su rival, la falta de compromiso y la espera hicieron previsible el final."
+},
+"commentateur_victoire_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "C'est fini ! Quel combat !",
+"es": "¡Se terminó! ¡Qué combate!"
+},
+"commentateur_victoire_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il l'a fait !",
+"es": "¡Lo logró!"
+},
+"commentateur_victoire_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Et c'est la délivrance !",
+"es": "¡Y llega la liberación!"
+},
+"commentateur_victoire_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Un match qui fera date !",
+"es": "¡Un partido que hará historia!"
+},
+"commentateur_victoire_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Bravo aux deux joueurs, quel spectacle !",
+"es": "¡Bravo a los dos jugadores, qué espectáculo!"
+},
+"commentatrice_victoire_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Rideau.",
+"es": "Telón."
+},
+"commentatrice_victoire_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Mission accomplie. Sans éclat, mais accomplie.",
+"es": "Misión cumplida. Sin brillo, pero cumplida."
+},
+"commentatrice_victoire_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Rien à dire. Et je trouve toujours quelque chose à dire.",
+"es": "Nada que decir. Y yo siempre encuentro algo que decir."
+},
+"commentateur_victoire_06": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Et c'est gagné ! Quelle démonstration de maîtrise !",
+"es": "¡Y está ganado! ¡Qué demostración de control!"
+},
+"commentateur_victoire_07": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il l'a vu venir à trois kilomètres !",
+"es": "¡Lo vio venir a tres kilómetros!"
+},
+"commentateur_victoire_08": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Quel match ! Quelle audace ! Quel poignet !",
+"es": "¡Qué partido! ¡Qué audacia! ¡Qué muñeca!"
+},
+"commentateur_victoire_09": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Une victoire qui ne souffre d'aucune contestation !",
+"es": "¡Una victoria indiscutible!"
+},
+"commentateur_victoire_10": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il avait la bonne main au bon moment !",
+"es": "¡Tenía la mano justa en el momento justo!"
+},
+"commentateur_victoire_11": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Masterclass !",
+"es": "¡Clase magistral!"
+},
+"commentateur_victoire_12": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ça, c'est du Pierre-Feuille-Ciseaux de très haut niveau !",
+"es": "¡Esto es piedra, papel o tijera de altísimo nivel!"
+},
+"commentateur_victoire_13": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Mesdames et messieurs, quel duel !",
+"es": "Damas y caballeros, ¡qué duelo!"
+},
+"commentateur_victoire_14": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ce duel va rester dans les mémoires !",
+"es": "¡Este duelo quedará en la memoria!"
+},
+"commentateur_victoire_15": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Une main en or, une victoire en béton !",
+"es": "¡Una mano de oro, una victoria de hormigón!"
+},
+"commentateur_victoire_16": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Une victoire en trois actes : Pierre. Feuille. Ciseaux. Légende.",
+"es": "Una victoria en tres actos: Piedra. Papel. Tijera. Leyenda."
+},
+"commentateur_victoire_17": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ce n'était pas un simple duel. C'était une bataille pour l'éternité !",
+"es": "No fue un simple duelo. ¡Fue una batalla por la eternidad!"
+},
+"commentateur_victoire_18": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il vient peut-être de changer l'histoire du Pierre-Feuille-Ciseaux !",
+"es": "¡Quizás acaba de cambiar la historia del piedra, papel o tijera!"
+},
+"commentatrice_victoire_04": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Propre. Net. Sans bavure.",
+"es": "Prolijo. Limpio. Impecable."
+},
+"commentatrice_victoire_05": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "On ne reverra peut-être jamais ça. Tant mieux, j'ai eu mon compte.",
+"es": "Quizás nunca volvamos a ver esto. Mejor, ya tuve suficiente."
+},
+"commentateur_victoire_19": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Et il lève les mains au ciel !",
+"es": "¡Y levanta las manos al cielo!"
+},
+"commentatrice_victoire_06": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Une victoire construite point par point.",
+"es": "Una victoria construida punto por punto."
+},
+"commentateur_victoire_20": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Victoire ! Et quelle victoire !",
+"es": "¡Victoria! ¡Y qué victoria!"
+},
+"commentatrice_victoire_07": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il l'a voulue, il l'a eue.",
+"es": "La quiso, la tuvo."
+},
+"commentateur_victoire_21": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Le travail paie ! Bravo !",
+"es": "¡El trabajo da frutos! ¡Bravo!"
+},
+"commentatrice_victoire_08": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Une victoire méritée. Je le dis rarement, profitez-en.",
+"es": "Una victoria merecida. Lo digo pocas veces, aprovechen."
+},
+"commentateur_victoire_22": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oh, la joie du vainqueur !",
+"es": "¡Oh, la alegría del ganador!"
+},
+"commentateur_victoire_23": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Victoire ! C'est historique !",
+"es": "¡Victoria! ¡Es histórico!"
+},
+"commentateur_victoire_24": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il l'a fait ! Il l'a vraiment fait !",
+"es": "¡Lo logró! ¡De verdad lo logró!"
+},
+"commentateur_victoire_25": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Quel champion ! Quel mental ! Quelle main !",
+"es": "¡Qué campeón! ¡Qué cabeza! ¡Qué mano!"
+},
+"commentateur_victoire_26": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il entre dans la légende du chifoumi !",
+"es": "¡Entra en la leyenda del piedra, papel o tijera!"
+},
+"commentateur_victoire_27": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "On ne joue pas avec le destin, on le prend à pleine main !",
+"es": "¡Con el destino no se juega, se lo toma con las dos manos!"
+},
+"commentateur_victoire_28": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "C'est une victoire qui va laisser des traces dans les annales du sport !",
+"es": "¡Es una victoria que dejará huella en los anales del deporte!"
+},
+"commentatrice_victoire_09": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "La victoire est méritée, même si le déroulement reste discutable.",
+"es": "La victoria es merecida, aunque el desarrollo sea discutible."
+},
+"commentatrice_victoire_10": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Une bonne décision au bon moment.",
+"es": "Una buena decisión en el momento justo."
+},
+"commentatrice_victoire_11": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il a su exploiter la faiblesse adverse.",
+"es": "Supo aprovechar la debilidad del rival."
+},
+"commentatrice_victoire_12": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "C'est une victoire qui récompense une certaine discipline.",
+"es": "Es una victoria que premia cierta disciplina."
+},
+"commentateur_defaite_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Battu, mais pas abattu !",
+"es": "¡Derrotado, pero no vencido!"
+},
+"commentatrice_defaite_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il faudra revoir ce match. Ou l'oublier. Je conseille l'oubli.",
+"es": "Habrá que volver a ver este partido. U olvidarlo. Recomiendo el olvido."
+},
+"commentatrice_defaite_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "On apprend plus d'une défaite. Il a beaucoup appris, ce soir.",
+"es": "De una derrota se aprende más. Esta noche aprendió mucho."
+},
+"commentatrice_defaite_04": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Quelqu'un peut lui expliquer les règles ?",
+"es": "¿Alguien le puede explicar las reglas?"
+},
+"commentatrice_defaite_06": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il va falloir se remettre en question. Ou changer de main.",
+"es": "Va a tener que replantearse cosas. O cambiar de mano."
+},
+"commentatrice_defaite_07": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "La sentence est irrévocable.",
+"es": "La sentencia es irrevocable."
+},
+"commentatrice_defaite_09": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Le vainqueur repart avec la gloire. Le vaincu repart avec une remise en question existentielle.",
+"es": "El ganador se va con la gloria. El perdedor, con una crisis existencial."
+},
+"commentatrice_defaite_10": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Vous êtes le maillon faible. Au revoir !",
+"es": "Usted es el eslabón más débil. ¡Adiós!"
+},
+"commentateur_defaite_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Défaite, oui, mais avec les honneurs !",
+"es": "¡Derrota, sí, pero con honores!"
+},
+"commentatrice_defaite_11": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Le résultat est sévère. Mais juste. Surtout juste.",
+"es": "El resultado es duro. Pero justo. Sobre todo justo."
+},
+"commentateur_defaite_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il s'incline, mais la tête haute !",
+"es": "¡Cae, pero con la frente en alto!"
+},
+"commentatrice_defaite_12": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Ce n'était pas son jour.",
+"es": "No era su día."
+},
+"commentatrice_defaite_13": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il y a eu match. Mais pas assez longtemps.",
+"es": "Hubo partido. Pero no el tiempo suficiente."
+},
+"commentatrice_defaite_14": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Une défaite, ce n'est pas une fin. C'est une leçon. Coûteuse.",
+"es": "Una derrota no es un final. Es una lección. Cara."
+},
+"commentateur_defaite_06": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il n'a pas à rougir ! Il s'est battu jusqu'au bout !",
+"es": "¡No tiene de qué avergonzarse! ¡Peleó hasta el final!"
+},
+"commentatrice_defaite_15": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il rentrera chez lui en refaisant le match. Plusieurs fois.",
+"es": "Volverá a su casa repitiendo el partido en la cabeza. Varias veces."
+},
+"commentateur_defaite_07": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oula, la soirée a été difficile…",
+"es": "Uy, la noche fue difícil…"
+},
+"commentatrice_defaite_16": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il y a des jours où rien ne veut sortir. C'était celui-là.",
+"es": "Hay días en que no sale nada. Era uno de esos."
+},
+"commentateur_defaite_08": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Aïe aïe aïe ! Le couperet est tombé !",
+"es": "¡Ay, ay, ay! ¡Cayó la guillotina!"
+},
+"commentateur_defaite_09": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Quelle désillusion ! On y croyait pourtant !",
+"es": "¡Qué desilusión! ¡Y eso que creíamos!"
+},
+"commentateur_defaite_10": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "C'est terrible ! Il était si près du bonheur !",
+"es": "¡Es terrible! ¡Estaba tan cerca de la gloria!"
+},
+"commentateur_defaite_11": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Un silence assourdissant dans le camp des perdants !",
+"es": "¡Un silencio ensordecedor en el bando de los perdedores!"
+},
+"commentatrice_defaite_17": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Une défaite qui était malheureusement prévisible.",
+"es": "Una derrota lamentablemente previsible."
+},
+"commentatrice_defaite_18": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il a manqué de lucidité.",
+"es": "Le faltó lucidez."
+},
+"commentatrice_defaite_19": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Ce choix était une faute technique.",
+"es": "Esa elección fue un error técnico."
+},
+"commentatrice_defaite_20": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il faudra revoir les fondamentaux.",
+"es": "Habrá que repasar los fundamentos."
+},
+"commentatrice_defaite_21": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il n'a pas su lire le jeu adverse.",
+"es": "No supo leer el juego del rival."
+},
+"commentatrice_defaite_22": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "C'est le genre de défaite qui doit faire réfléchir.",
+"es": "Es el tipo de derrota que tiene que hacer reflexionar."
+},
+"commentateur_avant_ambiance_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Écoutez-moi cette ambiance ! Les supporters sont déchaînés ce soir !",
+"es": "¡Escuchen este ambiente! ¡La hinchada está desatada esta noche!"
+},
+"commentateur_avant_ambiance_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Vous entendez ça, Madame ? Le public est déjà chaud bouillant !",
+"es": "¿Oye eso, Doña Mercedes? ¡El público ya está que arde!"
+},
+"commentatrice_avant_ambiance_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "On ne s'entend plus. C'est presque agréable.",
+"es": "Ya no se oye nada. Es casi agradable."
+},
+"commentatrice_avant_ambiance_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Autant de bruit pour trois signes. J'adore ce sport.",
+"es": "Tanto ruido por tres signos. Me encanta este deporte."
+},
+"commentateur_avant_ambiance_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Quelle ferveur ! On se croirait en finale de Coupe du monde !",
+"es": "¡Qué fervor! ¡Parece una final del Mundial!"
+},
+"commentateur_avant_ambiance_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Les supporters sont chauds bouillants aujourd'hui !",
+"es": "¡La hinchada está que arde hoy!"
+},
+"commentateur_avant_ambiance_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Les supporters se sont déplacés en masse, et ça s'entend !",
+"es": "¡La hinchada vino en masa, y se nota!"
+},
+"commentateur_avant_ambiance_06": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Chaude ambiance ce soir dans les gradins !",
+"es": "¡Ambiente caliente esta noche en las tribunas!"
+},
+"commentateur_avant_ambiance_07": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Les tribunes sont pleines à craquer ! Quel accueil pour les joueurs !",
+"es": "¡Las tribunas están repletas! ¡Qué recibimiento para los jugadores!"
+},
+"commentateur_avant_ambiance_08": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ça chante dans tous les coins du stade ! Les joueurs vont avoir des frissons !",
+"es": "¡Se canta en todos los rincones del estadio! ¡A los jugadores se les va a poner la piel de gallina!"
+},
+"commentateur_avant_ambiance_09": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Le virage est en feu, et on n'a pas encore joué un seul point !",
+"es": "¡La popular está prendida fuego, y todavía no se jugó ni un punto!"
+},
+"commentateur_avant_ambiance_10": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Les supporters donnent de la voix avant même le premier signe !",
+"es": "¡La hinchada alza la voz antes del primer signo!"
+},
+"commentatrice_avant_ambiance_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Beaucoup d'énergie dans les tribunes. Espérons qu'il en reste sur le court.",
+"es": "Mucha energía en las tribunas. Ojalá quede algo en la cancha."
+},
+"commentatrice_avant_ambiance_04": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Ils ont plus de souffle que certains joueurs.",
+"es": "Tienen más aliento que algunos jugadores."
+},
+"commentatrice_avant_ambiance_05": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Le public est prêt. Les joueurs, on verra.",
+"es": "El público está listo. Los jugadores, ya veremos."
+},
+"commentatrice_avant_ambiance_06": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Ça chante faux, mais avec conviction.",
+"es": "Desafinan, pero con convicción."
+},
+"commentatrice_avant_ambiance_07": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Tout ce monde pour trois signes. J'en suis presque émue.",
+"es": "Toda esta gente por tres signos. Casi me emociona."
+},
+"commentateur_beau_coup_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il l'a pétrifié !",
+"es": "¡Lo dejó petrificado!"
+},
+"commentatrice_beau_coup_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Sur cette pierre, il bâtit son église.",
+"es": "Sobre esta piedra, construye su iglesia."
+},
+"commentateur_beau_coup_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Pierre après pierre, il bâtit sa légende !",
+"es": "¡Piedra a piedra, construye su leyenda!"
+},
+"commentatrice_beau_coup_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Un roc. Et un adversaire en miettes.",
+"es": "Una roca. Y un rival hecho migas."
+},
+"commentateur_beau_coup_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il lui jette la pierre, Pierre !",
+"es": "¡Le tira la piedra… y no esconde la mano!"
+},
+"commentateur_beau_coup_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Un coup magnifiquement ciselé !",
+"es": "¡Un golpe magníficamente cincelado!"
+},
+"commentateur_beau_coup_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "C'est l'effet ciseaux !",
+"es": "¡Es el efecto tijera!"
+},
+"commentateur_beau_coup_06": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Un coup de ciseaux chirurgical !",
+"es": "¡Un tijeretazo quirúrgico!"
+},
+"commentateur_beau_coup_07": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Magnifique ciseau retourné !",
+"es": "¡Qué tijera! ¡Magnífica chilena!"
+},
+"commentateur_beau_coup_08": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Une coupe parfaite ! Sanction immédiate !",
+"es": "¡Un corte perfecto! ¡Sanción inmediata!"
+},
+"commentateur_beau_coup_09": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il vient de raccourcir les ambitions de son rival !",
+"es": "¡Acaba de recortarle las ambiciones a su rival!"
+},
+"commentateur_beau_coup_10": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "La feuille est en deux, et les espoirs aussi !",
+"es": "¡El papel está partido en dos, y las esperanzas también!"
+},
+"commentatrice_beau_coup_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il a sorti les lames. Et pas pour couper le gâteau.",
+"es": "Sacó las cuchillas. Y no para cortar la torta."
+},
+"commentatrice_beau_coup_04": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il taille dans le vif et découpe les espoirs adverses.",
+"es": "Corta por lo sano y recorta las esperanzas del rival."
+},
+"commentatrice_beau_coup_05": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il lui coupe l'herbe sous le pied !",
+"es": "¡Le corta las alas!"
+},
+"commentatrice_beau_coup_06": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Certains écrivent l'histoire, lui la découpe aux ciseaux.",
+"es": "Algunos escriben la historia. Él la recorta con tijera."
+},
+"commentateur_beau_coup_11": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Et c'est le coup du millefeuille !",
+"es": "¡Y es el golpe del milhojas!"
+},
+"commentatrice_beau_coup_07": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il vient de mettre son adversaire sous pli.",
+"es": "Acaba de meter a su rival en un sobre."
+},
+"commentateur_beau_coup_12": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "La Feuille enveloppe tout !",
+"es": "¡El Papel lo envuelve todo!"
+},
+"commentateur_beau_coup_13": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Un coup tout en douceur ! La Feuille a parlé !",
+"es": "¡Un golpe con toda suavidad! ¡El Papel habló!"
+},
+"commentatrice_beau_coup_08": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Une feuille. Et la pierre n'y peut rien.",
+"es": "Un papel. Y la piedra no puede hacer nada."
+},
+"commentateur_beau_coup_14": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il reste solide sur ses appuis !",
+"es": "¡Se mantiene firme sobre sus apoyos!"
+},
+"commentateur_beau_coup_15": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oh, quel geste !",
+"es": "¡Oh, qué gesto!"
+},
+"commentateur_beau_coup_16": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Du grand art !",
+"es": "¡Arte del bueno!"
+},
+"commentateur_beau_coup_17": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Somptueux !",
+"es": "¡Suntuoso!"
+},
+"commentatrice_beau_coup_10": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Propre. Net. Sans bavure.",
+"es": "Prolijo. Limpio. Impecable."
+},
+"commentateur_beau_coup_18": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Une main de fer dans un gant de velours !",
+"es": "¡Una mano de hierro en guante de seda!"
+},
+"commentateur_beau_coup_19": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "De main de maître !",
+"es": "¡De mano maestra!"
+},
+"commentateur_beau_coup_20": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ah, la main heureuse !",
+"es": "¡Ah, la mano afortunada!"
+},
+"commentatrice_beau_coup_11": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "On connaît ses qualités chifoumistiques.",
+"es": "Ya conocemos sus cualidades piedrapapeleras."
+},
+"commentatrice_beau_coup_12": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Une belle séquence, à enseigner dans les écoles de chifoumi.",
+"es": "Una linda secuencia, para enseñar en las escuelas de piedra, papel o tijera."
+},
+"commentatrice_beau_coup_13": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Un geste peu académique, mais ça passe.",
+"es": "Un gesto poco académico, pero pasa."
+},
+"commentateur_beau_coup_21": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Un geste de grande classe !",
+"es": "¡Un gesto de gran categoría!"
+},
+"commentatrice_beau_coup_14": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Joli. Je n'ai rien d'autre à ajouter.",
+"es": "Bonito. No tengo nada más que agregar."
+},
+"commentateur_beau_coup_22": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ah, la belle inspiration !",
+"es": "¡Ah, qué linda inspiración!"
+},
+"commentatrice_beau_coup_15": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Celui-là, on le mettra dans le résumé.",
+"es": "Esta la vamos a poner en el resumen."
+},
+"commentatrice_beau_coup_16": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Classique, mais efficace.",
+"es": "Clásico, pero eficaz."
+},
+"commentateur_beau_coup_23": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il a sorti une pierre ! Une pierre de caractère !",
+"es": "¡Sacó una piedra! ¡Una piedra con carácter!"
+},
+"commentatrice_trois_pierres_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Pierre qui roule n'amasse pas mousse.",
+"es": "Piedra que rueda no cría musgo."
+},
+"commentateur_trois_pierres_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il opte pour une défense en catenaccio !",
+"es": "¡Opta por una defensa catenaccio!"
+},
+"commentateur_trois_pierres_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Trois Pierres, trois points ! Du béton armé !",
+"es": "¡Tres Piedras, tres puntos! ¡Hormigón armado!"
+},
+"commentatrice_trois_pierres_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "La Pierre, encore et toujours. Ça a le mérite d'être solide.",
+"es": "La Piedra, una y otra vez. Al menos es sólida."
+},
+"commentatrice_trois_ciseaux_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Trois Ciseaux, trois points. Le coiffeur est en forme.",
+"es": "Tres Tijeras, tres puntos. El peluquero está inspirado."
+},
+"commentateur_trois_ciseaux_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Trois fois les Ciseaux ! Ça coupe, ça coupe, ça coupe !",
+"es": "¡Tres veces la Tijera! ¡Corta, corta, corta!"
+},
+"commentatrice_trois_ciseaux_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Trois Ciseaux gagnants. On sent le travail de précision.",
+"es": "Tres Tijeras ganadoras. Se nota el trabajo de precisión."
+},
+"commentateur_trois_ciseaux_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oh, trois Ciseaux d'affilée ! Coupe nette !",
+"es": "¡Oh, tres Tijeras seguidas! ¡Corte limpio!"
+},
+"commentateur_trois_feuilles_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Trois Feuilles gagnantes ! Il écrit son roman !",
+"es": "¡Tres Papeles ganadores! ¡Está escribiendo su novela!"
+},
+"commentatrice_trois_feuilles_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Trois Feuilles, trois points. On tourne la page.",
+"es": "Tres Papeles, tres puntos. Pasemos la página."
+},
+"commentateur_trois_feuilles_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Trois Feuilles gagnantes ! Il enveloppe tout !",
+"es": "¡Tres Papeles ganadores! ¡Lo envuelve todo!"
+},
+"commentatrice_trois_feuilles_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Trois Feuilles. Il a dû recevoir une ramette pour son anniversaire.",
+"es": "Tres Papeles. Le habrán regalado una resma para su cumpleaños."
+},
+"commentateur_premiere_egalite_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Premier coup… même signe ! Ils se neutralisent !",
+"es": "Primera jugada… ¡mismo signo! ¡Se neutralizan!"
+},
+"commentateur_premiere_egalite_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Même idée dès le premier coup ! Ça promet !",
+"es": "¡La misma idea desde la primera jugada! ¡Esto promete!"
+},
+"commentatrice_premiere_egalite_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Ça commence bien. Enfin, ça ne commence pas.",
+"es": "Empieza bien. Bueno, no empieza."
+},
+"commentatrice_premiere_egalite_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Premier coup, premier match nul.",
+"es": "Primera jugada, primer empate."
+},
+"commentateur_premiere_egalite_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ah, ils pensent pareil ! Ça va être long !",
+"es": "¡Ah, piensan igual! ¡Esto va para largo!"
+},
+"commentatrice_premiere_egalite_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Deux esprits, une seule idée. C'est rare. Surtout ici.",
+"es": "Dos mentes, una sola idea. Es raro. Sobre todo aquí."
+},
+"commentateur_premiere_egalite_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oh, même idée dès le départ !",
+"es": "¡Oh, la misma idea desde el arranque!"
+},
+"commentatrice_premiere_egalite_04": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Le premier coup ne dit rien. Sauf qu'ils pensent pareil.",
+"es": "La primera jugada no dice nada. Salvo que piensan igual."
+},
+"commentateur_premiere_egalite_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ils se sont lus avant même de commencer !",
+"es": "¡Se leyeron antes de empezar!"
+},
+"commentateur_apres_egalites_gagne_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Une feinte, une parade, une riposte ! Quel échange !",
+"es": "¡Una finta, una atajada, una respuesta! ¡Qué intercambio!"
+},
+"commentateur_apres_egalites_gagne_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il a fini par trouver la faille !",
+"es": "¡Al final encontró la falla!"
+},
+"commentateur_apres_egalites_gagne_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Enfin ! Le duel d'esprits a un vainqueur !",
+"es": "¡Por fin! ¡El duelo de mentes tiene un ganador!"
+},
+"commentateur_apres_egalites_gagne_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il a lu dans ses pensées !",
+"es": "¡Le leyó el pensamiento!"
+},
+"commentatrice_apres_egalites_gagne_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il fallait bien que quelqu'un se décide.",
+"es": "Alguien tenía que decidirse."
+},
+"commentatrice_apres_egalites_gagne_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "La patience a payé. Pour une fois.",
+"es": "La paciencia dio frutos. Por una vez."
+},
+"commentateur_apres_egalites_gagne_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ah, enfin ! Le verrou saute !",
+"es": "¡Ah, por fin! ¡Salta el candado!"
+},
+"commentatrice_apres_egalites_gagne_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il fallait bien que quelqu'un change d'avis. Ce fut lui.",
+"es": "Alguien tenía que cambiar de idea. Fue él."
+},
+"commentateur_apres_egalites_gagne_06": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Après la guerre des nerfs, la délivrance !",
+"es": "¡Después de la guerra de nervios, la liberación!"
+},
+"commentatrice_apres_egalites_gagne_04": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "La patience paie. Parfois. Là, oui.",
+"es": "La paciencia paga. A veces. Esta vez, sí."
+},
+"commentateur_apres_egalites_gagne_07": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Un pari ! Un pur pari ! Et ça passe !",
+"es": "¡Una apuesta! ¡Una apuesta pura! ¡Y sale!"
+},
+"commentateur_apres_egalites_gagne_08": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Rien à lire, tout à risquer ! Et il ose !",
+"es": "¡Nada que leer, todo que arriesgar! ¡Y se atreve!"
+},
+"commentateur_apres_egalites_gagne_09": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ah, à pile ou face, et il tombe du bon côté !",
+"es": "¡Ah, a cara o cruz, y le sale del lado bueno!"
+},
+"commentatrice_apres_egalites_gagne_05": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Un pari. Réussi, mais un pari.",
+"es": "Una apuesta. Acertada, pero una apuesta."
+},
+"commentatrice_apres_egalites_gagne_06": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il n'y avait rien à voir. Il a joué quand même.",
+"es": "No había nada que ver. Jugó igual."
+},
+"commentatrice_apres_egalites_gagne_07": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Honnêtement ? Il n'y avait rien à lire. Il a eu raison d'oser.",
+"es": "¿Sinceramente? No había nada que leer. Hizo bien en atreverse."
+},
+"commentateur_apres_egalites_perdu_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oh, la feinte de la feinte de la feinte… ça a failli passer !",
+"es": "¡Oh, la finta de la finta de la finta… casi sale!"
+},
+"commentateur_apres_egalites_perdu_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Le duel d'esprits a tourné court !",
+"es": "¡El duelo de mentes terminó rápido!"
+},
+"commentatrice_apres_egalites_perdu_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il a cligné le premier.",
+"es": "Parpadeó primero."
+},
+"commentatrice_apres_egalites_perdu_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "À force d'attendre, il s'est fait prendre.",
+"es": "De tanto esperar, lo atraparon."
+},
+"commentatrice_apres_egalites_perdu_03": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "L'autre a tenu un coup de plus.",
+"es": "El otro aguantó una jugada más."
+},
+"commentateur_apres_egalites_perdu_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oula, il a craqué le premier !",
+"es": "¡Uy, se quebró primero!"
+},
+"commentatrice_apres_egalites_perdu_04": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il a changé d'idée une seconde trop tôt.",
+"es": "Cambió de idea un segundo demasiado pronto."
+},
+"commentateur_apres_egalites_perdu_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Le duel d'esprits a choisi son camp, et ce n'est pas le sien !",
+"es": "¡El duelo de mentes eligió su bando, y no es el suyo!"
+},
+"commentateur_cueilli_a_froid_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il a cueilli à froid son adversaire !",
+"es": "¡Agarró en frío a su rival!"
+},
+"commentateur_cueilli_a_froid_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il vient de climatiser l'arène !",
+"es": "¡Acaba de congelar el estadio!"
+},
+"commentateur_cueilli_a_froid_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Une ouverture magistrale : ça fait trois à zéro !",
+"es": "Una apertura magistral: ¡tres a cero!"
+},
+"commentateur_cueilli_a_froid_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Quelle entame ! Il part pied au plancher !",
+"es": "¡Qué comienzo! ¡Sale a fondo!"
+},
+"commentatrice_cueilli_a_froid_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Il est entré dans le match avant l'autre. C'est un avantage.",
+"es": "Entró en el partido antes que el otro. Es una ventaja."
+},
+"commentateur_cueilli_a_froid_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Oh, le départ canon !",
+"es": "¡Oh, qué arranque!"
+},
+"commentateur_ouverture_egalites_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "On est en plein round d'observation !",
+"es": "¡Estamos en pleno round de estudio!"
+},
+"commentateur_ouverture_egalites_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Duel à haute intensité !",
+"es": "¡Duelo de alta intensidad!"
+},
+"commentateur_ouverture_egalites_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Personne ne recule !",
+"es": "¡Nadie retrocede!"
+},
+"commentateur_ouverture_egalites_04": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ça se jauge, ça se renifle !",
+"es": "¡Se miden, se huelen!"
+},
+"commentatrice_ouverture_egalites_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Personne ne veut se dévoiler. Ça pourrait durer.",
+"es": "Nadie quiere mostrar sus cartas. Esto puede durar."
+},
+"commentateur_ouverture_egalites_05": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Prudence de part et d'autre !",
+"es": "¡Prudencia de los dos lados!"
+},
+"commentatrice_ouverture_egalites_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Deux joueurs qui se regardent en chiens de faïence.",
+"es": "Dos jugadores que se miran como perro y gato."
+},
+"commentateur_contre_cours_01": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Il marque contre le cours du jeu !",
+"es": "¡Marca contra la corriente del juego!"
+},
+"commentateur_contre_cours_02": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ah, il reprend la main !",
+"es": "¡Ah, retoma la mano!"
+},
+"commentatrice_contre_cours_01": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Les mouches ont changé d'âne.",
+"es": "Se dieron vuelta las cosas."
+},
+"commentateur_contre_cours_03": {
+"role": "commentateur",
+"paquet": 1,
+"fr": "Ah ! Le point qui casse la série adverse !",
+"es": "¡Ah! ¡El punto que corta la racha del rival!"
+},
+"commentatrice_contre_cours_02": {
+"role": "commentatrice",
+"paquet": 1,
+"fr": "Enfin un point. Il commençait à oublier la sensation.",
+"es": "Por fin un punto. Ya se estaba olvidando de la sensación."
+}
+}
+}
