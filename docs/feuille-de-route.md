@@ -33,7 +33,9 @@ le porteur du projet jouent-ils entre eux dans la durée ?
 - **Idée pour plus tard : l'espagnol (22 décembre, idée du porteur du projet, rien de commencé)** : environ 500 millions
   d'hispanophones. À reconsidérer après la sortie de l'anglais, selon les joueurs qu'il amène. Voix : environ 170 000 caractères
   pour tout (comme l'anglais), il reste environ 85 000 crédits ElevenLabs (les répliques fréquentes d'abord) ; il faudra un
-  relecteur hispanophone.
+  relecteur hispanophone. **Date limite : 18 janvier** (22 décembre) : les crédits ElevenLabs disponibles ne passeront pas ce
+  renouvellement (choix d'abonnement du porteur du projet, détails gardés de son côté) ; si on fait l'espagnol, enregistrer avant.
+  Ordre : textes traduits et relus d'abord, puis les voix (crédits non utilisés perdus : les enregistrer ne coûte rien de plus).
 - **🔔 Notifications dans l'appli Android (21 décembre)** : secret `FIREBASE_COMPTE_SERVICE`, étape SQL 100 et « Notifier » faits
   par le porteur du projet ; notification de test reçue sur « HandSlam essai » ; PR #514 fusionnée (le site a le pont) ;
   **version 1.2.0 (versionCode 11) envoyée à l'examen de Google le 21 décembre vers 21 h 40** (notes de version validées :
