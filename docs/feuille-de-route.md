@@ -6,20 +6,75 @@ Appli : https://handslam.fr/ · version de test : https://handslam.fr/preview/ �
 l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie inconnue restante : des groupes qui ne connaissent pas
 le porteur du projet jouent-ils entre eux dans la durée ?
 
-**Où on en est (21 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+**Où on en est (23 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Eleanor (anglais), 23 décembre** : trouvée « étouffée, elle marmonne » par le porteur du projet ; elle parlait 40 % plus vite que sa voix d'origine (accélérée dans le fichier puis à la lecture). Version choisie à l'écoute : plus lente (plus d'accélération à la lecture) et plus claire (égaliseur et compression sur ses 1 213 fichiers).
+- **Classement dans les recherches du Play Store (relevé par le porteur du projet)** : « chifoumi » : 35ᵉ le 22 décembre, 14ᵉ le 23 ; « pierre-feuille-ciseaux » : absent le 22, très loin le 23. À suivre. Le nom reste « HandSlam » (décision du 23 décembre). Nouvelle description courte choisie : « Le temple du chifoumi : Pierre-Feuille-Ciseaux en duel, en ligne et entre amis » (78 caractères), à envoyer avec la mise à jour de la fiche du 18 décembre, devant l'ordinateur. Pour l'anglais : une fiche anglaise dans la Play Console (traduction de la fiche, montrée selon la langue du téléphone), et à la sortie, passer `LANGUE_DU_TELEPHONE` à true dans `app/js/langue.js`.
+- **Fiche anglaise du Play Store (23 décembre)** : nom « HandSlam: Rock Paper Scissors », description courte et complète validées par le porteur du projet, et 7 captures en anglais : tout est dans `docs/play-store/en/` (à coller dans la Play Console à la sortie de l'anglais). En faisant les captures : la devise du bot entre guillemets anglais, l'image de comparaison des cartes et deux phrases du dossier (« Based on your 3 matches… », « Head-to-head no. 3. ») traduites.
+- **Relecture des textes anglais (23 décembre)** : tous les menus et textes relus ; corrections validées par le porteur du projet : les tournures trop littérales (« Meeting » → « Match time » pour les rendez-vous, « Mind games » pour les annonces, « Out of time… », « Consistency » pour l'assiduité…) et l'harmonisation (« wristband » pour le poignet, « court decor » pour le décor de camp, « circle manager », orthographe britannique « Organise », « playoffs », heures en 20:00). On garde « their » (« See their card ») : la forme normale en anglais quand on ne sait pas si c'est un joueur ou une joueuse.
 - **Gant « Pull moche HandSlam » (23 décembre, case du jour du calendrier de l'Avent)** : le bonnet de Noël retiré du logo, à la demande du porteur du projet (le logo reste).
+- **Cris de victoire en anglais (22 décembre, idées du porteur du projet)** : 11 cris proposés seulement en anglais (Yippee ki yay!,
+  No, no, no!, Get back, baby!, Cry, baby, cry!, Boomshakalaka!, Piece of cake!, In your face!, You shall not pass!, Hail to the
+  Hand King!, No pain, no gain!, Winner takes all!) ; « Next » existait déjà (Suivant.). Retirés en anglais car trop littéraux :
+  Je suis là, Allez allez allez, La main est chaude (toujours proposés en français ; un cri déjà choisi reste valable). Cris de
+  boutique retraduits : « That's gotta hurt! », « Boom! ». Bots en anglais : Cyclo → No pain, no gain!, Titan → Hail to the Hand King!.
+  Branche claude/anglais, à vérifier sur l'aperçu.
 - **Challenge de Noël : bonus de +5 seulement contre un adversaire nettement plus fort (22 décembre, demande du porteur du projet)** :
   il fallait 1 point de niveau officiel de plus (Coco Punch l'a eu contre Le Chirurgien, de niveau presque égal) ; maintenant au
-  moins 100 points de plus avant le match (`POINTS.ecartMeilleur`), aussi pour les duels déjà joués. Étape SQL 102 à coller.
-- **⚠️ Fiche du porteur du projet retombée à 4 matchs (21 décembre)** : après un rechargement de la version de test, le téléphone
-  était reparti d'une fiche à 0 (cause encore cherchée) ; quand la lecture de la fiche en ligne échouait, l'appli restait
-  connectée et envoyait ensuite la fiche du téléphone par-dessus celle en ligne, sans comparer. Fiche perdue (plan gratuit
-  Supabase : aucune sauvegarde) ; restent sur le serveur les duels contre des joueurs, le niveau officiel, les défis et le
-  Challenge. Correction seule sur `claude/synchro-fiche` (`ecran-compte.js`, drapeau `comparee` : rien n'est envoyé avant la
-  comparaison). Fiche ensuite reconstituée à partir de ses 303 duels (297 matchs, 19 titres). Copie de secours côté serveur :
-  étape SQL 101 (PR #517, fusionnée), collée dans Supabase le 21 décembre. Cause probable du retour à 0 : le bouton « Remettre ma fiche à
-  zéro » (la fiche gardait achats, tenue, cri et routine, comme `remettreAZero`). Accord du porteur du projet : il faut
-  maintenant écrire « ZÉRO » pour confirmer (`confirmeRemiseAZero`, branche `claude/remise-a-zero`).
+  moins 100 points de plus avant le match (`POINTS.ecartMeilleur`), aussi pour les duels déjà joués. Étape SQL 102 (PR #519, fusionnée et collée dans Supabase le 22 décembre).
+- **🎙️ Répliques propres à l'anglais (22 décembre, liste du porteur du projet)** : 45 phrases de commentaire à l'américaine
+  (« From downtown! », « Boomshakalaka! », « Not in my house! »…), triées par moment du match avec lui (« roshambo » au lieu de
+  « chifoumi », « Black Mamba » retirée). Dans `repliques.js` avec `en: true` (texte déjà anglais, numérotation à part
+  `…_en_01`, jamais dites en français ; `adv: true` = seulement sur un smash de l'adversaire) ; « What a banger! » et « He's
+  running on fumes! », enregistrées le 16 décembre mais jamais branchées, le sont maintenant. Enregistrement : lot 6 de
+  `outils/voix-anglaises.json` (61 fichiers, environ 3 000 crédits, accord du porteur du projet). Pas fait : le dialogue
+  « banger » avec la réponse d'Eleanor (aucun dialogue de smash n'existe) ; « Nice move, bad result » / « Bad move, nice result »
+  sont deux répliques séparées d'Eleanor (faille ratée, point contre le cours du jeu) plutôt qu'un dialogue.
+- **Visibilité sur le Play Store (22 décembre, décision du porteur du projet)** : personne ne vient encore par le Play Store ni par
+  les vidéos (1 nouveau, 3 visites le 22) ; priorité : améliorer la fiche. À faire avec lui devant l'ordinateur : 1. envoyer la mise à
+  jour de fiche du 18 décembre (description courte, vidéo, pays ; vérifier si elle est partie) ; 2. proposer un nom avec
+  « pierre-feuille-ciseaux » ; 3. avis de proches ; 4. fiche en anglais.
+- **Eleanor éclaircie (22 décembre, demande du porteur du projet)** : en anglais, les chants couvraient encore sa voix. Mesures :
+  réglages de la salle identiques en français et en anglais ; Boomer et l'arbitre aussi forts ou plus que Roland et l'arbitre
+  français ; Eleanor aussi forte que Monique mais plus sourde (2,2 dB de moins entre 1 et 4 kHz). Ses 1 213 fichiers anglais
+  passés à l'égaliseur (+5 dB à 2,5 kHz, puis loudnorm -17,9 LUFS) : un peu plus nette que Monique. À refaire (même réglage)
+  sur toute nouvelle réplique anglaise d'Eleanor. **Validé par le porteur du projet** (« beaucoup mieux »).
+  **Traductions des Cahiers (22 décembre)** : proposées dans un document partagé (article 1 validé) ; le porteur du projet prend
+  son temps et les fait aussi relire par un testeur anglophone. Il hésite à les montrer dans la version anglaise : à défaut, les
+  cacher en anglais à la mise en ligne.
+- **Idée pour plus tard : l'espagnol (22 décembre, idée du porteur du projet, rien de commencé)** : environ 500 millions
+  d'hispanophones. À reconsidérer après la sortie de l'anglais, selon les joueurs qu'il amène. Voix : environ 170 000 caractères
+  pour tout (comme l'anglais), il reste environ 85 000 crédits ElevenLabs (les répliques fréquentes d'abord) ; il faudra un
+  relecteur hispanophone. **Date limite : 18 janvier** (22 décembre) : les crédits ElevenLabs disponibles ne passeront pas ce
+  renouvellement (choix d'abonnement du porteur du projet, détails gardés de son côté) ; si on fait l'espagnol, enregistrer avant.
+  Ordre : textes traduits et relus d'abord, puis les voix (crédits non utilisés perdus : les enregistrer ne coûte rien de plus).
+  **Lancé le 22 décembre (choix du porteur du projet)** : espagnol latino neutre, tutoiement ; commentateur façon foot latino
+  (nom proposé : Rodrigo Fuentes), commentatrice ancienne championne de 1997 (Mercedes Altamira, « Doña Mercedes ») : noms à
+  valider ; signes Piedra, Papel, Tijera. Voix d'abord, textes de l'appli ensuite. Paquet 1 (les 679 répliques du lot 1 anglais,
+  traduites du français, références françaises adaptées) envoyé en tableur au porteur du projet pour son relecteur hispanophone.
+  Ton validé par le porteur du projet ; le même jour, **toutes les répliques traduites à l'écrit** (2 662 lignes, paquets 1 à 5 =
+  lots 1 à 5 anglais ; le lot 6, propre à l'anglais, n'est pas traduit), tableur complet envoyé pour relecture. **Pas d'enregistrement
+  pour l'instant** (demande du porteur du projet). Retirées de l'espagnol : les 6 répliques « como dicen los jóvenes » ;
+  « damas y damas » devient « damas y caballeros ». Répliques propres à l'espagnol choisies : ¡Manazo!, ¡Puntooo, puntooo, puntooo!,
+  ¡Lo dejó sentado!, « Juego bonito. Para variar. », et « la manita » à 5-0 dans le set (condition à créer quand l'espagnol
+  entrera dans l'appli). Dans `nouvelles` du brouillon.
+  Brouillon : `outils/voix-espagnoles-brouillon.json` (id → fr, es ; rien dans l'appli).
+- **🔔 Notifications dans l'appli Android (21 décembre)** : secret `FIREBASE_COMPTE_SERVICE`, étape SQL 100 et « Notifier » faits
+  par le porteur du projet ; notification de test reçue sur « HandSlam essai » ; PR #514 fusionnée (le site a le pont) ;
+  **version 1.2.0 (versionCode 11) envoyée à l'examen de Google le 21 décembre vers 21 h 40** (notes de version validées :
+  notifications, Challenge du 20 décembre au 6 janvier, fiche mieux protégée). **Testées avec un ami le 21 décembre au soir : elles marchent.** **Version 1.2.0 acceptée par Google le 22 décembre** (la mise à jour de fiche du 18 décembre n'est pas encore envoyée). **Notification vérifiée sur l'appli du Play Store** (porteur du projet, 21 décembre au soir). **Ménage (22 décembre)** : un seul projet Firebase visible, le bon (`handslam-fa173`) : plus rien à supprimer. Une fois acceptée : vérifier qu'une notification
+  arrive sur l'appli du Play Store, supprimer « HandSlam essai » et le 2e projet Firebase créé en double.
+- **⚠️ Fiche du porteur du projet retombée à 4 matchs (21 décembre) — réglé le jour même** : après un rechargement de la version
+  de test, le téléphone était reparti d'une fiche à 0 (cause encore cherchée) ; quand la lecture de la fiche en ligne échouait,
+  l'appli restait connectée et envoyait ensuite la fiche du téléphone par-dessus celle en ligne, sans comparer. Correction
+  (`ecran-compte.js`, drapeau `comparee` : rien n'est envoyé avant la comparaison) **fusionnée sur la version officielle** (PR
+  #516). Plan gratuit Supabase : aucune sauvegarde. **Fiche reconstituée** : ses 303 duels exportés (une ligne `json_agg`, l'éditeur
+  coupe à 100 lignes), rejoués avec le moteur de l'appli (`enregistrerMatch`) et ajoutés à sa fiche du moment, remise en ligne par
+  une requête `update` : 297 matchs, 171 victoires, 19 titres (avec leur date). Perdus : ses anciens matchs contre les bots de
+  l'appli. **Copie de secours côté serveur** : étape SQL 101 (`fiches_copies`, PR #517), **collée dans Supabase le 21 décembre**.
+  **Cause probable du retour à 0** : le bouton « Remettre ma fiche à zéro » (« Reset my profile ») : la fiche à 4 matchs gardait
+  ses 55 achats, sa tenue, son cri et sa routine (ce que garde `remettreAZero`, pas une fiche neuve), et elle a été envoyée à
+  15 h 40, avant le premier match (15 h 47). Accord du porteur du projet : il faut maintenant écrire « ZÉRO » pour confirmer
+  (`confirmeRemiseAZero`, PR #518, fusionnée).
 - **🎉 HandSlam est sorti sur le Play Store (18 décembre)** : version de production acceptée par Google (envoyée le 11 décembre,
   7 jours d'examen) ; « HandSlam : temple du chifoumi » apparaît dans la recherche « handslam ». À faire maintenant (décisions
   déjà prises) : vérifier avec quelqu'un qui n'est pas testeur ; ajouter les pays francophones d'Afrique et Haïti ; Challenge de
@@ -37,6 +92,94 @@ le porteur du projet jouent-ils entre eux dans la durée ?
   son propre commentaire n'est pas proposé). **Anglais : on commence le 21 décembre** (décision du porteur du projet, 18 décembre),
   par étapes passées par la version de test : 1. textes de l'appli et langue choisie selon le téléphone ; 2. branchement des
   commentaires et des voix anglaises (branche voix-anglaises) ; 3. fiche Play Store en anglais. Mise en ligne visée début janvier.
+  **Anglais, étape 1 commencée le 21 décembre (branche `claude/anglais`)** : système de langue (`app/js/langue.js`) : chaque texte
+  affiché qui est dans le dictionnaire `app/js/textes-en.js` est remplacé à l'affichage (page et changements faits par le code,
+  trous `{nom}` pour les morceaux variables, `t("…")` dans le code pour le reste) ; **caché : seulement avec
+  https://handslam.fr/preview/?langue=en** (retour : `?langue=fr`), la langue du téléphone plus tard (`LANGUE_DU_TELEPHONE`) ;
+  en anglais, voix françaises coupées (commentateurs et arbitre) jusqu'à l'étape 2. **Validation (choix du porteur du projet,
+  21 décembre) : directement sur la version de test**, il signale ce qu'il faut changer. Lot 1 : en-tête, onglets, menu Jouer,
+  Options et fenêtres communes (défi, poignée de main, signalement…). Choix de mots à lui faire confirmer : jetons → « chips »,
+  cercle → « circle », Ma fiche → « My profile », gage → « dare », Coupe Monique-Latour → « Eleanor Pendleton Cup », Les Cahiers
+  du HandSlam gardés en français (« The review (in French) ») : **mots validés par le porteur du projet le 21 décembre**. Lot 2
+  (21 décembre) : l'écran de match (préparation, match, analyse, fins de set, replay, fin de match, statistiques) ; coup →
+  « throw », Pierre / Feuille / Ciseaux → Rock / Paper / Scissors. Lot 3 (21 décembre, demande du porteur du projet) : les noms,
+  styles, descriptions et spécialités des 68 bots (`BOTS_EN` dans textes-en.js, appliqué dans bots.js ; noms gardés quand ils
+  marchent en anglais, « Santa Claus » et « Boomerang » comme dans les voix anglaises ; Tic-Tac → Tick-Tock, Miroir → Mirror,
+  Rancune → Grudge, Petit Scarabée → Grasshopper…), à faire valider par le porteur du projet et son testeur sur la version de
+  test. Lot 4 (21 décembre, demande du porteur du projet) : Ma fiche (compte, carte de joueur dessinée et ses notes, détail du
+  calcul, tables, vestiaire, célébrations, stats, records, vitrine, palmarès), les 52 titres, les objets du vestiaire et de la
+  boutique, les pays, les surnoms (`SURNOMS_EN` dans surnoms.js ; en anglais l'adjectif passe avant le nom : « The Relentless
+  Cobra », sinon « The Quiche of Steel »). Notes : Imprévisibilité → Unpredictability (UNP), Polyvalence → Versatility (VER),
+  Sang-froid → Composure (COM), Victoires → Wins (WIN), GÉNÉRAL → OVERALL ; rangs de carte Bois → Wood… ; Fanny → « Bagel ».
+  Le système écrit les nombres à l'anglaise (42,3 → 42.3 ; 1 000 → 1,000). Le tout reste à faire valider sur la version de test.
+  Lot 5 (21 décembre, demande du porteur du projet, propositions du lot 4 validées) : Amis et cercles (défier un ami, salle
+  d'attente, défis programmés et leurs créneaux, page d'un ami, face-à-face, sa fiche, classement des divisions, page d'un cercle,
+  fil, records, invitations, défis du jour). Vocabulaire : niveau officiel → « official level » partout (match « official » /
+  « friendly »), enjeu → « dare » (corrigé au lot 6 : « forfeit » est le forfait), Dossard 1 → « Bib 1 », responsable du cercle → « manager ». En anglais, les heures
+  s'écrivent 20:00, les dates « 21 Dec ». Ces écrans demandent un compte et le serveur : vérifiés par les tests, pas encore à
+  l'œil ; à regarder avec le testeur.
+  Lot 6 (21 décembre, demande du porteur du projet) : les tournois (partie rapide, Sit & Go, freeroll, tournois programmés,
+  mes tournois, créer un tournoi ou un championnat, page d'un tournoi : infos, état, mon match, rendez-vous, tableau, poules,
+  résultat, enjeu, série, invitations). Vocabulaire : championnat → « league », poule → « group », tableau → « bracket »,
+  tête de série → « seed », entrée → « buy-in », cagnotte → « prize pool », Grand Chelem → « Grand Slam », Le Midi →
+  « Lunchtime », L'Apéro → « Happy Hour », Le Nocturne → « The Night Owl », 2 sets gagnants → « Best of 3 », playouts → « last-place play-off » (choix du porteur du projet). Une ligne
+  « A · B · C » inconnue en entier est traduite morceau par morceau. Écrans en ligne : vérifiés par les tests, à regarder avec
+  le testeur.
+  Lot 7 (21 décembre, demande du porteur du projet) : la carrière solo (écran, classement, calendrier, coupe, palmarès, enjeux et
+  cérémonies, bilans de saison), les petits tutos, et des oublis des lots précédents (« Choisis ton premier coup », l'égalité
+  en fin de set, quelques mots seuls). Vocabulaire : circuit → « Tour » (« Amateur Tour »), Coupe Monique-Latour →
+  « Eleanor Pendleton Cup », journée → « matchday » (J3 → MD3), barrage → « play-off », 16e de finale → « Round of 32 », palmarès
+  → « Honours », Espoir du circuit → « Rookie » (choix du porteur du projet). Vérifié dans un navigateur (une saison commencée, un match joué, les onglets).
+  Lot 8 (21 décembre, demande du porteur du projet) : la boutique, les jetons, le calendrier de l'Avent (cases, défis,
+  cadeaux, rattrapages, pouvoirs des bots de Noël) et le Challenge de Noël. Vocabulaire : case → « box », rattrapage →
+  « catch-up », jetons → « chips » (« play money »), vitrine du jour → « Today's showcase ». Vérifié dans un navigateur (sans
+  compte : calendrier, Challenge, boutique).
+  Lot 9 (21 décembre, demande du porteur du projet) : les images à partager. La Une : « The HandSlam Echo » (devenu « The HandSlam Herald » le 21 décembre, choix du porteur du projet), titres anglais écrits
+  dans l'esprit des titres français validés (TITRES_EN dans une-logique.js, à relire avec le testeur ; « Fanny » devient
+  « bagelled » / « whitewash »), chapô, chiffre et clé du match ; sans pseudo (« You »), seulement des titres qui ne le nomment
+  pas. Pas de « phrase du match » en anglais tant que les commentateurs parlent français (« The commentators were left
+  speechless. ») : à rebrancher avec les voix anglaises (étape 2). L'image des statistiques : traduite.
+  Logo (21 décembre, validé par le porteur du projet sur image) : `app/icons/logo-en.svg`, même dessin, texte en cercle
+  « ROCK · PAPER · SCISSORS CLUB » et « EST. 2026 » (police d'origine retrouvée : Cormorant Garamond 700, taille 24 en haut,
+  22 en bas). Affiché seulement en anglais (langue.js remplace l'image) ; le logo français ne change pas, l'icône non plus.
+  Lot 10 (21 décembre) : les messages d'erreur du serveur (« Pas assez de jetons », « Ce cercle est complet »…), environ 180,
+  traduits dans le dictionnaire ; un test vérifie que chaque `raise exception` des étapes SQL a son anglais (en ajouter un
+  nouveau demande donc sa traduction). Le surnom de l'adversaire en duel : pas de souci, il est calculé par l'appli du joueur
+  à partir de la fiche de l'adversaire (donc déjà en anglais).
+  **Voix anglaises branchées (21 décembre, demande du porteur du projet : « quitte à tester, qu'il y ait les commentaires »)** :
+  les 2 667 fichiers de la branche voix-anglaises copiés dans `app/audio-en/` (61 Mo) ; en anglais, le lecteur prend les voix
+  là (les bruits du stade restent dans `app/audio/`), une réplique sans version anglaise (Chiromancien, speaker des bots) se tait,
+  un féminin non enregistré (identique au masculin) joue le masculin ; texte anglais des répliques (`audio-en/textes.json`, fait
+  par `outils/liste-audio.js` à chaque mise en ligne) pour la règle des 55 caractères pendant l'échange. Vitesses anglaises
+  (`VITESSES_EN`) : Boomer 1,2, Eleanor 1,15 (déjà +22 % dans le fichier), arbitre 1, speaker 1,1 ; mesuré sur 220 répliques :
+  l'anglais à 1× dure 1,2 fois le français joué. À régler à l'écoute avec le testeur. La « phrase du match » de La Une reste
+  coupée en anglais (à rebrancher).
+  Eleanor trop faible (22 décembre, porteur du projet : étouffée par les chants) : ses 1 205 enregistrements anglais étaient
+  3,4 dB plus bas que ceux de Monique (-21,3 contre -17,9 LUFS) ; remis à -17,9 LUFS (ffmpeg loudnorm, crête -1,5 dB, mp3 64k
+  mono) et volume 0,95 en anglais (`VOLUMES_EN`). **À refaire sur toute nouvelle réplique anglaise d'Eleanor.**
+  Vestiaire en anglais (21 décembre, porteur du projet) : « ✋ Hand » et « 🖼️ Background » (sans « The »). « Magnifique ciseau
+  retourné ! » (« bicycle kick ») retirée en anglais seulement (`fr: true` dans repliques.js).
+  La Une en anglais (21 décembre, demande du porteur du projet) : la phrase du match revient, choisie parmi les répliques qui ont
+  leur texte anglais (`r.en`, posé par app.js ; sinon une phrase française aurait pu être citée).
+  Correctif (même jour, test du porteur du projet : pas de commentaires en anglais) : une règle du lot 1 coupait toutes les voix
+  en anglais (en attendant les voix anglaises) ; retirée. L'arbitre anglais trop bas (porteur du projet) : enregistré 2 à 3 dB plus bas que le
+  français, son volume passe de 0,55 à 0,95 en anglais (`VOLUMES_EN`). Il suit la même règle qu'en français (débuts de set,
+  « Game, set and match », silence, forfait, abandon) : ses balles de set et de match n'ont pas été enregistrées en anglais.
+  **Fiche retombée à 4 matchs (21 décembre, porteur du projet, version de test)** : Ma fiche affichait 4 matchs alors que les
+  face-à-face (218 matchs contre des joueurs) étaient justes. Trou trouvé dans la synchro, **aussi présent sur la version
+  officielle** : si la lecture de la fiche en ligne échoue au démarrage (réseau), la session restait ouverte et, après le match
+  suivant, le téléphone envoyait sa fiche (presque vide) par-dessus celle en ligne, sans comparer. Corrigé sur `claude/anglais`
+  (`ecran-compte.js`, drapeau `comparee`) : rien n'est envoyé avant la comparaison ; si elle a échoué, on la refait d'abord.
+  Pas de copie de secours des fiches côté serveur. Piste pour récupérer : une autre installation (appli officielle) qui aurait
+  gardé la fiche complète la renvoie en ligne à l'ouverture (la fiche qui a le plus de matchs gagne). Aussi traduits :
+  « Niveau officiel : … » et « provisoire, encore N duels de calibrage ».
+  Lot 11 (21 décembre, captures du porteur du projet) : Ma fiche avec des matchs (Mon jeu, Mon dossier, failles et réflexes au
+  « tu », « il » et « elle »), le vestiaire (« 🔒 Shop », « 🔒 Calendar », « 🔒 Locked », décors de Noël), l'accueil (série du
+  match du jour). Leçon : mes vérifications se faisaient sans compte ni matchs ; un robot joue maintenant un match puis relève
+  le français restant dans Ma fiche. Lot 12 (même jour, capture du porteur du projet : « Mon compte ») : compte et connexion,
+  notifications, test du son, messages pendant le match, et les phrases complètes restées en français dans tout le code
+  (relevé automatique des textes, environ 170). Puis : la fiche Play Store en anglais, et l'anglais automatique selon la langue du
+  téléphone (LANGUE_DU_TELEPHONE).
   **Pays ajoutés le 18 décembre (envoyés à l'examen de Google)** : Burkina Faso, Bénin, Cameroun, Congo-Brazzaville, Côte d'Ivoire,
   Djibouti, Gabon, Gambie, Guinée, Haïti, Mali, Maroc, Niger, Rwanda, Seychelles, Sénégal, Togo (23 pays en tout ; 27 installations
   ce jour-là). Pas encore ajoutés (à chercher avec l'ajout de la vidéo dans la fiche) : RD Congo, Tchad, Centrafrique, Algérie,

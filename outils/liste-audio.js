@@ -20,3 +20,14 @@ const ecoute = [...CATALOGUE.values()].filter(r => presents.has(r.id) && ditAVoi
 writeFileSync(fichierNumeros, JSON.stringify(numeros) + "\n");
 writeFileSync(new URL("ecoute.json", dossier), JSON.stringify(ecoute) + "\n");
 console.log(`${ids.length} fichier(s) audio, ${ecoute.length} réplique(s) sur la page d'écoute`);
+
+// (21 décembre) Les voix anglaises (app/audio-en/) : leur liste, et leur texte sans les indications de ton (« [excited] »).
+const dossierEn = new URL("../app/audio-en/", import.meta.url);
+if (existsSync(dossierEn)) {
+  const idsEn = readdirSync(dossierEn).filter(f => f.endsWith(".mp3")).map(f => f.slice(0, -4)).sort();
+  writeFileSync(new URL("index.json", dossierEn), JSON.stringify(idsEn) + "\n");
+  const repliques = JSON.parse(readFileSync(new URL("../outils/voix-anglaises.json", import.meta.url), "utf8")).repliques;
+  const textes = Object.fromEntries(idsEn.filter(id => repliques[id]).map(id => [id, repliques[id].texte.replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim()]));
+  writeFileSync(new URL("textes.json", dossierEn), JSON.stringify(textes) + "\n");
+  console.log(`${idsEn.length} voix anglaise(s)`);
+}

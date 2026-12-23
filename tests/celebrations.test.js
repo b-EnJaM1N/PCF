@@ -8,7 +8,7 @@ import { ligneDialogue } from "../app/js/voix/script.js";
 import { rngFixe } from "./outils.js";
 
 test("les 24 cris validés, dont le poing serré en silence", () => {
-  assert.equal(CRIS.filter(c => !c.boutique).length, 24);
+  assert.equal(CRIS.filter(c => !c.boutique && !c.en).length, 24);
   assert.equal(new Set(CRIS.map(c => c.id)).size, CRIS.length);
   assert.equal(texteCri("vamos"), "Vamos !");
   assert.equal(texteCri("silence"), "");
@@ -61,4 +61,16 @@ test("passer la présentation en duel : il faut les deux joueurs", () => {
   assert.equal(etatPasser([true, false], 1), "adversaire");
   assert.equal(etatPasser([true, true], 1), "go");
   assert.equal(etatPasser(undefined, 0), "aucun");
+});
+
+test("Les cris propres à l'anglais (22 décembre) : proposés seulement en anglais ; les trop littéraux, seulement en français", async () => {
+  const { crisProposes } = await import("../app/js/celebrations.js");
+  const fr = crisProposes(false).map(c => c.id), en = crisProposes(true).map(c => c.id);
+  assert.ok(en.includes("yippee") && en.includes("hand_king") && !fr.includes("yippee"));
+  for (const id of ["je_suis_la", "allez_allez", "main_chaude"]) assert.ok(fr.includes(id) && !en.includes(id), id);
+  assert.equal(CRIS.filter(c => c.en).length, 11);
+  assert.equal(criValide("yippee"), "yippee");   // un cri choisi reste valable dans les deux langues
+  assert.equal(criDuBot("titan", "allez", Math.random, true), "hand_king");
+  assert.equal(criDuBot("titan", "allez", Math.random, false), "je_suis_la");
+  for (let i = 0; i < 30; i++) assert.ok(en.includes(criDuBot("chaos", "yes", () => i / 30, true)));
 });
