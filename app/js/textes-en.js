@@ -3189,6 +3189,9 @@ export const EN = {
   "D'après tes {n} matchs contre {nom} ({m} coups).": "Based on your {n} matches against {nom} ({m} throws).",
   "D'après tes {n} match contre {nom} ({m} coups).": "Based on your {n} match against {nom} ({m} throws).",
   "{n}ᵉ face-à-face.": "Head-to-head no. {n}.",
+  "📅 Duels programmés": "📅 Scheduled duels",
+  "📅 Duel programmé {quand}": "📅 Scheduled duel {quand}",
+  "Entre dans la salle d'attente quand tu veux : si vous y êtes tous les deux, le match démarre, même avant l'heure.": "Enter the waiting room whenever you like: if you're both there, the match starts, even before the scheduled time.",
   // ---------------------------------------------------------------- Options
   "💬 Ton avis sur HandSlam": "💬 Your feedback on HandSlam",
   "Une idée, un bug, un coup de cœur : dis-nous tout": "An idea, a bug, something you love: tell us everything",

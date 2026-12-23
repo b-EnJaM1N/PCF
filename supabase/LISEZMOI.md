@@ -543,6 +543,15 @@ en ligne compte toujours les siens.
    accepte le défi, gardé jusqu'à une heure après l'heure prévue (pas de forfait : ensuite, annulé sans vainqueur).
 2. **Mettre à jour la fonction « Notifier »** (même manipulation) : une notification de défi programmé ouvre « Défis »
 
+## 1 centies tertius. La salle d'attente d'un défi programmé ouvre dès qu'il est accepté (étape 103)
+
+1. Même manipulation que d'habitude avec [`etape-103-salle-avant-l-heure.sql`](etape-103-salle-avant-l-heure.sql), **après**
+   l'étape 86 (version brute : https://raw.githubusercontent.com/b-EnJaM1N/PCF/main/supabase/etape-103-salle-avant-l-heure.sql).
+   On peut entrer dans la salle d'attente d'un défi programmé avant l'heure (avant : 5 minutes avant seulement) ; si les deux
+   joueurs y sont, le match démarre, même avant l'heure ; être tous les deux dans l'appli sans être dans la salle ne le démarre
+   pas (23 décembre, demande du porteur du projet). Sans danger pour la version officielle d'avant (elle n'ouvre la salle que
+   5 minutes avant).
+
 ## 1 centies alter. Challenge de Noël : le bonus contre un adversaire nettement plus fort (étape 102)
 
 1. Même manipulation que d'habitude avec [`etape-102-challenge-bonus-ecart.sql`](etape-102-challenge-bonus-ecart.sql), **après**
