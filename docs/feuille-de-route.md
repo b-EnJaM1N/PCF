@@ -7,6 +7,7 @@ l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie
 le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (21 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Gant « Pull moche HandSlam » (23 décembre, case du jour du calendrier de l'Avent)** : le bonnet de Noël retiré du logo, à la demande du porteur du projet (le logo reste).
 - **Challenge de Noël : bonus de +5 seulement contre un adversaire nettement plus fort (22 décembre, demande du porteur du projet)** :
   il fallait 1 point de niveau officiel de plus (Coco Punch l'a eu contre Le Chirurgien, de niveau presque égal) ; maintenant au
   moins 100 points de plus avant le match (`POINTS.ecartMeilleur`), aussi pour les duels déjà joués. Étape SQL 102 à coller.
