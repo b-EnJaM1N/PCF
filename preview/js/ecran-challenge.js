@@ -1,6 +1,7 @@
 // La page du Challenge de Noël (28 novembre, choix du porteur du projet : le classement en direct ; 4 décembre : sa page à elle,
 // ouverte par son bouton dans la guirlande de l'écran Jouer ; challenge-logique.js, supabase/etape-96-challenge-noel.sql).
 import * as social from "./social-serveur.js";
+import { enAnglais, t as tr } from "./langue.js";
 import { avatarSVG } from "./avatar.js";
 import { chatonPereNoel, METAUX } from "./bijoux.js";
 import { versionDeTest } from "./nouveautes.js";
@@ -39,7 +40,7 @@ export function installerChallenge(ctx) {
   }
 
   // (l'exemple : les avatars des bots, le mien pour « Toi »)
-  const avatarExemple = j => j.moi ? ctx.monAvatar?.() : TOUS_LES_BOTS.find(b => b.nom === j.pseudo)?.av;
+  const avatarExemple = j => j.moi ? ctx.monAvatar?.() : TOUS_LES_BOTS.find(b => (b.nomFr ?? b.nom) === j.pseudo)?.av;
   function render() {
     const el = $("challengeNoel"); if (!el) return;
     const etat = donnees?.etat || etatChallenge(jourParis());
@@ -66,17 +67,17 @@ export function installerChallenge(ctx) {
       + `<div class="challenge-prix"><span class="challenge-bague">${bagueGrande(datesChallenge(jourParis()).debut.slice(0, 4))}</span><p class="challenge-accroche">Une seule bague. Un seul Champion de Noël. Ce sera toi ?</p></div>`
       + `<details class="challenge-recompenses"><summary>🎁 Les autres récompenses</summary><p class="hint">Pour le 1er, à garder toute l'année :</p><ul><li>Le décor de camp <b>Nuit étoilée</b></li><li>Le trophée <b>Champion de Noël</b></li><li>Le <b>poignet brodé à ton pseudo</b></li><li>Un <b>chant de supporters à ton nom</b></li></ul><p class="hint">Et pour tout le podium : son article dans les Cahiers.</p></details>`
       + corps
-      + `<details class="challenge-bareme"><summary>Comment gagner des points ?</summary><ul>${BAREME.map(([t, x]) => `<li><b>${t}</b> : ${esc(x)}</li>`).join("")}</ul></details>`;
+      + `<details class="challenge-bareme"><summary>Comment gagner des points ?</summary><ul>${BAREME.map(([t, x]) => `<li><b>${t}</b>${enAnglais ? ":" : " :"} ${esc(tr(x))}</li>`).join("")}</ul></details>`;
   }
   // (4 décembre, demande du porteur du projet) la ligne du Challenge, dans la guirlande du calendrier (écran Jouer)
   let ligneChargee = false;
   function texteLigne() {
-    const etat = donnees?.etat || etatChallenge(jourParis()), t = "🏆 Challenge de Noël";
-    if (etat === "avant") return `${t}\nDès le 20 décembre`;
-    if (etat === "fini") return donnees?.champion ? `${t}\n🎅 ${donnees.champion.pseudo} champion !` : t;
+    const etat = donnees?.etat || etatChallenge(jourParis()), t = tr("🏆 Challenge de Noël");
+    if (etat === "avant") return `${t}\n${tr("Dès le 20 décembre")}`;
+    if (etat === "fini") return donnees?.champion ? `${t}\n${tr("🎅 {nom} champion !", { nom: donnees.champion.pseudo })}` : t;
     if (uid && !donnees && !ligneChargee) { ligneChargee = true; charger(); }
     const m = donnees?.moi;
-    return m ? `${t}\nTu es ${rangTexte(m.rang)} (${m.points} pts)` : `${t}\nJusqu'au 6 janvier`;
+    return m ? `${t}\n${tr("Tu es {a} ({n} pts)", { a: rangTexte(m.rang), n: m.points })}` : `${t}\n${tr("Jusqu'au 6 janvier")}`;
   }
   return { rafraichir: charger, render, texteLigne };
 }
