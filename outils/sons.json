@@ -405,8 +405,14 @@
       "vrai": true
     },
     "stade_chant_en_05": {
-      "texte": "Chant de supporters de la version anglaise « We'll carry you home » (aussi l'hymne en anglais) (Suno, porteur du projet, 23 décembre) : ne pas régénérer.",
+      "texte": "Chant de supporters de la version anglaise « We'll carry you home » (Suno, porteur du projet, 23 décembre) : ne pas régénérer.",
       "duree": 30,
+      "salle": false,
+      "vrai": true
+    },
+    "stade_chant_en_06": {
+      "texte": "Hymne de la version anglaise « Fists to the Sky » (« Long live our heroes… » ; Suno, porteur du projet, 23 décembre) : ne pas régénérer.",
+      "duree": 22.3,
       "salle": false,
       "vrai": true
     }

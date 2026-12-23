@@ -95,18 +95,20 @@ export const FICHIERS_STADE = {
   // et ses tambours (entre deux points), les clappements en rythme (une série), l'explosion (la balle de match), la ola (entre les sets).
   entree: "stade_entree_01", kop: "stade_kop_01", clappements: "stade_clappements_01", explosion: "stade_explosion_01", ola: "stade_ola_01",
   // Les chants de la version anglaise (Suno, porteur du projet, 23 décembre) : « Let's go Scissors », « We want Rock », « MVP »,
-  // « Big bad Rock » (coupé avant les rires de la fin), « We'll carry you home » (lent : aussi l'hymne en anglais).
+  // « Big bad Rock » (coupé avant les rires de la fin), « We'll carry you home » ; « Fists to the Sky », l'hymne anglais
+  // (« Long live our heroes… », l'adaptation de « Que vivent nos héros »).
   chantEn1: "stade_chant_en_01", chantEn2: "stade_chant_en_02", chantEn3: "stade_chant_en_03", chantEn4: "stade_chant_en_04", chantEn5: "stade_chant_en_05",
+  chantEn6: "stade_chant_en_06",
 };
 // (23 décembre, demande du porteur du projet) En anglais : plus de chants avec des paroles en français (« Pierre, feuille,
 // ciseaux… », les extraits courts, l'hymne « Que vivent nos héros », « Défense ! »…) ; on garde les sons sans paroles (le chœur et
 // la clameur du début, le kop, la ola, le « Olé », la trompette…), « Let's go, Hand-Slam » (chant3, déjà en anglais) et
 // « Hand-Slam ! » (chant10, le seul nom du jeu) ; les chants anglais prennent la place des autres.
-// « We'll carry you home » sert d'hymne (avant une finale, à la cérémonie du champion).
+// « Fists to the Sky » sert d'hymne (avant une finale, à la cérémonie du champion).
 const PAROLES_FR = ["hymne", "defense", "chantCourt1", "chantCourt2", "chantCourt3", ...Array.from({ length: 14 }, (_, i) => `chant${i + 1}`).filter(k => k !== "chant3" && k !== "chant10")];
 export const SANS_PAROLES_FR = new Set(PAROLES_FR.map(k => FICHIERS_STADE[k]));
-const HYMNE = enAnglais ? "chantEn5" : "hymne";
-const CHANTS_EN = ["chantEn1", "chantEn2", "chantEn3", "chantEn4", "chantEn5"];
+const HYMNE = enAnglais ? "chantEn6" : "hymne";
+const CHANTS_EN = ["chantEn1", "chantEn2", "chantEn3", "chantEn4", "chantEn5", "chantEn6"];
 
 // Ceux qui sont joués : la trompette (« charge ») et le « Olé », avant une balle de set ou de match (et le « Olé » après une série) ;
 // « Défense ! » quand je dois sauver une balle de set ou de match.
@@ -118,9 +120,13 @@ export const STADE_A_LA_DEMANDE = new Set([...CHANTS_EN, "hymne", "chant1", "cha
 const TOUR_PAUSE_FR = ["chant10", "chant12", "chant5", "chant6", "chant4", "chant13", "chant1", "chant11", "chant7", "chant14", "chant2", "chant8", "chant3", "chant9"];
 const TOUR_EXTRAITS_FR = ["chant10", "chant12", "chant6", "chant5", "chant11", "chant13", "chant7", "debut1", "chant8", "chant14", "chant1", "chant9", "chant4", "debut2", "chant2", "chant3"];
 const TOUR_DEBUT_FR = ["debut1", "chant10", "debut2", "chant11"];   // (le stade pendant la présentation d'un match ordinaire)
-const TOUR_PAUSE = enAnglais ? ["chantEn1", "chant10", "chantEn4", "chantEn2", "chant3", "chantEn5", "chantEn3"] : TOUR_PAUSE_FR;
-const TOUR_EXTRAITS = enAnglais ? ["chantEn1", "chant10", "chantEn2", "debut1", "chantEn4", "chant3", "chantEn3", "debut2", "chantEn5"] : TOUR_EXTRAITS_FR;
-const TOUR_DEBUT = enAnglais ? ["debut1", "chantEn1", "debut2", "chant10", "chantEn2"] : TOUR_DEBUT_FR;
+// (23 décembre, demande du porteur du projet) En anglais, « Let's go Scissors », « We want Rock », « MVP » et « Big bad Rock »
+// seulement pendant le match (les extraits) ; « We'll carry you home » partout (présentation, match, pause entre les sets) ;
+// « Fists to the Sky » à la présentation et entre les sets. D'autres chants pour la présentation et la pause viendront (le
+// porteur du projet les prépare).
+const TOUR_PAUSE = enAnglais ? ["chantEn6", "chant10", "chantEn5", "chant3"] : TOUR_PAUSE_FR;
+const TOUR_EXTRAITS = enAnglais ? ["chantEn1", "chantEn2", "debut1", "chantEn4", "chant3", "chantEn3", "debut2", "chantEn5", "chant10"] : TOUR_EXTRAITS_FR;
+const TOUR_DEBUT = enAnglais ? ["debut1", "chantEn6", "debut2", "chantEn5", "chant10"] : TOUR_DEBUT_FR;
 export const STADE_JOUES = [...CHANTS_EN, "charge", "ole", "defense", "hymne", "chant1", "chant2", "chant3", "chant4", "chant5", "chant6", "chant7", "chant8", "chant9", "chant10", "chant11", "chant12", "chant13", "chant14", "debut1", "debut2", "chantCourt1", "chantCourt2", "chantCourt3", "entree", "kop", "clappements", "explosion", "ola"];
 
 // Volume du murmure de fond : entre les points, et pendant l'échange (le public baisse la voix, sans se taire tout à fait :
