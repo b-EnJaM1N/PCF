@@ -7,6 +7,7 @@ l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie
 le porteur du projet jouent-ils entre eux dans la durée ?
 
 **Où on en est (23 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Eleanor (anglais), 23 décembre** : trouvée « étouffée, elle marmonne » par le porteur du projet ; elle parlait 40 % plus vite que sa voix d'origine (accélérée dans le fichier puis à la lecture). Version choisie à l'écoute : plus lente (plus d'accélération à la lecture) et plus claire (égaliseur et compression sur ses 1 213 fichiers).
 - **Classement dans les recherches du Play Store (relevé par le porteur du projet)** : « chifoumi » : 35ᵉ le 22 décembre, 14ᵉ le 23 ; « pierre-feuille-ciseaux » : absent le 22, très loin le 23. À suivre. Le nom reste « HandSlam » (décision du 23 décembre). Nouvelle description courte choisie : « Le temple du chifoumi : Pierre-Feuille-Ciseaux en duel, en ligne et entre amis » (78 caractères), à envoyer avec la mise à jour de la fiche du 18 décembre, devant l'ordinateur. Pour l'anglais : une fiche anglaise dans la Play Console (traduction de la fiche, montrée selon la langue du téléphone), et à la sortie, passer `LANGUE_DU_TELEPHONE` à true dans `app/js/langue.js`.
 - **Gant « Pull moche HandSlam » (23 décembre, case du jour du calendrier de l'Avent)** : le bonnet de Noël retiré du logo, à la demande du porteur du projet (le logo reste).
 - **Cris de victoire en anglais (22 décembre, idées du porteur du projet)** : 11 cris proposés seulement en anglais (Yippee ki yay!,
