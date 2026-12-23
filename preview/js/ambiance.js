@@ -606,8 +606,8 @@ export class Ambiance {
       k = l.find(id => perso.indexOf(id) > i) || l[0] || null;
     }
     // (l'alternance ne compte que les pauses : le chant du début de match n'y entre pas ; 6 novembre, demande du porteur du projet)
-    if (alterner && k && this.dernierPerso) k = null;
-    if (alterner) this.dernierPerso = !!k;
+    // (24 décembre, demande du porteur du projet : plus rares) un chant sur trois, soit 1 pause sur 4 (le chant y passe 3 fois sur 4)
+    if (alterner && Math.random() >= 1 / 3) k = null;
     let b;
     if (k) {
       this.persoSuivant = k; b = this.persoBuf[k];
