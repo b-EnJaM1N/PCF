@@ -6,6 +6,7 @@
 import { BPM_COEUR, vibrer as vibrerTelephone } from "./effets.js";
 import { applaudissements, coupDeRaquette, echoStade, FOULES, normaliser, creteDe, debutDuSon, dechirure, claqueFeuille, smashBloque, smashRate, grondement, coupDeVent, cling, pschitt, crepitement, etincelle, battementCoeur, jingleReplay } from "./sons.js";
 import { balle, pointDecisif } from "./regles.js";
+import { enAnglais } from "./langue.js";
 
 const AC = typeof window !== "undefined" ? window.AudioContext || window.webkitAudioContext : null;
 
@@ -93,19 +94,44 @@ export const FICHIERS_STADE = {
   // Le grand stade de foot (19 novembre, choisis par le porteur du projet) : la montée du stade à l'entrée des joueurs, le kop
   // et ses tambours (entre deux points), les clappements en rythme (une série), l'explosion (la balle de match), la ola (entre les sets).
   entree: "stade_entree_01", kop: "stade_kop_01", clappements: "stade_clappements_01", explosion: "stade_explosion_01", ola: "stade_ola_01",
+  // Les chants de la version anglaise (Suno, porteur du projet, 23 décembre) : « Let's go Scissors », « We want Rock », « MVP »,
+  // « Big bad Rock » (coupé avant les rires de la fin), « We'll carry you home » ; « Fists to the Sky », l'hymne anglais
+  // (« Long live our heroes… », l'adaptation de « Que vivent nos héros »).
+  chantEn1: "stade_chant_en_01", chantEn2: "stade_chant_en_02", chantEn3: "stade_chant_en_03", chantEn4: "stade_chant_en_04", chantEn5: "stade_chant_en_05",
+  chantEn6: "stade_chant_en_06",
+  // Cinq chants pour la présentation et la pause entre les sets (Suno, porteur du projet, 23 décembre) : « Hand-Slam » (deux
+  // versions), « Stand up for the HandSlam », « Rock! Paper! Scissors! Slam! », « HandSlam, here we are ».
+  chantEn7: "stade_chant_en_07", chantEn8: "stade_chant_en_08", chantEn9: "stade_chant_en_09", chantEn10: "stade_chant_en_10", chantEn11: "stade_chant_en_11",
 };
+// (23 décembre, demande du porteur du projet) En anglais : plus de chants avec des paroles en français (« Pierre, feuille,
+// ciseaux… », les extraits courts, l'hymne « Que vivent nos héros », « Défense ! »…) ; on garde les sons sans paroles (le chœur et
+// la clameur du début, le kop, la ola, le « Olé », la trompette…), « Let's go, Hand-Slam » (chant3, déjà en anglais) et
+// « Hand-Slam ! » (chant10, le seul nom du jeu) ; les chants anglais prennent la place des autres.
+// « Fists to the Sky » sert d'hymne (avant une finale, à la cérémonie du champion).
+const PAROLES_FR = ["hymne", "defense", "chantCourt1", "chantCourt2", "chantCourt3", ...Array.from({ length: 14 }, (_, i) => `chant${i + 1}`).filter(k => k !== "chant3" && k !== "chant10")];
+export const SANS_PAROLES_FR = new Set(PAROLES_FR.map(k => FICHIERS_STADE[k]));
+const HYMNE = enAnglais ? "chantEn6" : "hymne";
+const CHANTS_EN = Array.from({ length: 11 }, (_, i) => `chantEn${i + 1}`);
 
 // Ceux qui sont joués : la trompette (« charge ») et le « Olé », avant une balle de set ou de match (et le « Olé » après une série) ;
 // « Défense ! » quand je dois sauver une balle de set ou de match.
 // Les gros fichiers (chants entiers, hymne, stade du début de match) ne sont pas chargés au démarrage : chacun est téléchargé
 // la première fois qu'on en a besoin, et le suivant de chaque tour est préparé à l'avance (5 novembre : 6,4 Mo au premier match
 // avant, environ 2,5 Mo maintenant, pour les nouveaux joueurs en 4G).
-export const STADE_A_LA_DEMANDE = new Set(["hymne", "chant1", "chant2", "chant3", "chant4", "chant5", "chant6", "chant7", "chant8", "chant9", "chant10", "chant11", "chant12", "chant13", "chant14", "debut1", "debut2", "entree", "kop", "ola"]);
+export const STADE_A_LA_DEMANDE = new Set([...CHANTS_EN, "hymne", "chant1", "chant2", "chant3", "chant4", "chant5", "chant6", "chant7", "chant8", "chant9", "chant10", "chant11", "chant12", "chant13", "chant14", "debut1", "debut2", "entree", "kop", "ola"]);
 // (6 novembre, demande du porteur du projet : tous les chants à égalité ; « Pour les vainqueurs », chant4, n'a plus une pause sur deux)
-const TOUR_PAUSE = ["chant10", "chant12", "chant5", "chant6", "chant4", "chant13", "chant1", "chant11", "chant7", "chant14", "chant2", "chant8", "chant3", "chant9"];
-const TOUR_EXTRAITS = ["chant10", "chant12", "chant6", "chant5", "chant11", "chant13", "chant7", "debut1", "chant8", "chant14", "chant1", "chant9", "chant4", "debut2", "chant2", "chant3"];
-const TOUR_DEBUT = ["debut1", "chant10", "debut2", "chant11"];   // (le stade pendant la présentation d'un match ordinaire)
-export const STADE_JOUES = ["charge", "ole", "defense", "hymne", "chant1", "chant2", "chant3", "chant4", "chant5", "chant6", "chant7", "chant8", "chant9", "chant10", "chant11", "chant12", "chant13", "chant14", "debut1", "debut2", "chantCourt1", "chantCourt2", "chantCourt3", "entree", "kop", "clappements", "explosion", "ola"];
+const TOUR_PAUSE_FR = ["chant10", "chant12", "chant5", "chant6", "chant4", "chant13", "chant1", "chant11", "chant7", "chant14", "chant2", "chant8", "chant3", "chant9"];
+const TOUR_EXTRAITS_FR = ["chant10", "chant12", "chant6", "chant5", "chant11", "chant13", "chant7", "debut1", "chant8", "chant14", "chant1", "chant9", "chant4", "debut2", "chant2", "chant3"];
+const TOUR_DEBUT_FR = ["debut1", "chant10", "debut2", "chant11"];   // (le stade pendant la présentation d'un match ordinaire)
+// (23 décembre, demande du porteur du projet) En anglais, « Let's go Scissors », « We want Rock », « MVP » et « Big bad Rock »
+// seulement pendant le match (les extraits) ; « We'll carry you home » partout (présentation, match, pause entre les sets) ;
+// « Fists to the Sky » et les chants 7 à 11 à la présentation et entre les sets.
+const TOUR_PAUSE = enAnglais ? ["chantEn6", "chantEn8", "chantEn11", "chantEn5", "chantEn9", "chant10", "chantEn10", "chantEn7", "chant3"] : TOUR_PAUSE_FR;
+// (23 décembre, choix du porteur du projet) aussi en match : « Rock! Paper! Scissors! Slam! », « HandSlam, here we are » et la version
+// courte de « Hand-Slam » (courts, ils accrochent tout de suite).
+const TOUR_EXTRAITS = enAnglais ? ["chantEn1", "chantEn10", "chantEn2", "debut1", "chantEn11", "chantEn4", "chant3", "chantEn7", "chantEn3", "debut2", "chantEn5", "chant10"] : TOUR_EXTRAITS_FR;
+const TOUR_DEBUT = enAnglais ? ["debut1", "chantEn11", "chantEn10", "debut2", "chantEn9", "chantEn6", "chantEn7", "chantEn5", "chantEn8", "chant10"] : TOUR_DEBUT_FR;
+export const STADE_JOUES = [...CHANTS_EN, "charge", "ole", "defense", "hymne", "chant1", "chant2", "chant3", "chant4", "chant5", "chant6", "chant7", "chant8", "chant9", "chant10", "chant11", "chant12", "chant13", "chant14", "debut1", "debut2", "chantCourt1", "chantCourt2", "chantCourt3", "entree", "kop", "clappements", "explosion", "ola"];
 
 // Volume du murmure de fond : entre les points, et pendant l'échange (le public baisse la voix, sans se taire tout à fait :
 // les commentaires ne doivent jamais sortir du silence).
@@ -218,7 +244,7 @@ export class Ambiance {
   }
 
   // Liste des enregistrements disponibles (lue dans audio/index.json).
-  utiliserFichiers(ids) { this.fichiers = ids; if (this.ctx) this.chargerFichiers(); }
+  utiliserFichiers(ids) { this.fichiers = enAnglais ? ids.filter(id => !SANS_PAROLES_FR.has(id)) : ids; if (this.ctx) this.chargerFichiers(); }
 
   // À appeler après un geste de l'utilisateur (règle des navigateurs mobiles).
   initialiser() {
@@ -561,7 +587,7 @@ export class Ambiance {
   // Prépare le prochain son de chaque tour (pause, extraits, début de match ; l'hymne si on approche d'une finale).
   prechargerChants({ hymne = false } = {}) {
     for (const k of [this.suivantDans(TOUR_PAUSE, this.chantSuivant), this.suivantDans(TOUR_EXTRAITS, this.extraitSuivant),
-      this.suivantDans(TOUR_DEBUT, this.debutSuivant), hymne && "hymne", "entree", "ola"]) if (k) this.preparer(k);
+      this.suivantDans(TOUR_DEBUT, this.debutSuivant), hymne && HYMNE, "entree", "ola"]) if (k) this.preparer(k);
   }
   // Le prochain chant personnalisé de la liste (au hasard la première fois ; en duel, la liste alterne les deux joueurs, 6 novembre).
   persoProchain(perso = []) {
@@ -580,8 +606,8 @@ export class Ambiance {
       k = l.find(id => perso.indexOf(id) > i) || l[0] || null;
     }
     // (l'alternance ne compte que les pauses : le chant du début de match n'y entre pas ; 6 novembre, demande du porteur du projet)
-    if (alterner && k && this.dernierPerso) k = null;
-    if (alterner) this.dernierPerso = !!k;
+    // (24 décembre, demande du porteur du projet : plus rares) un chant sur trois, soit 1 pause sur 4 (le chant y passe 3 fois sur 4)
+    if (alterner && Math.random() >= 1 / 3) k = null;
     let b;
     if (k) {
       this.persoSuivant = k; b = this.persoBuf[k];
@@ -678,14 +704,14 @@ export class Ambiance {
   // ou quand on l'arrête (arreterChant).
   // attendre : s'il n'est pas encore téléchargé, il part dès qu'il est prêt (si encore() le permet toujours) ; renvoie true.
   hymne({ vol = 0.55, delai = 0.5, attendre = false, encore = () => true } = {}) {
-    if (!this.buf.hymne) {
-      if (!this.disponible("hymne")) return false;
+    if (!this.buf[HYMNE]) {
+      if (!this.disponible(HYMNE)) return false;
       const debut = Date.now();
-      this.preparer("hymne").then(b => { if (b && attendre && encore()) this.hymne({ vol, delai: Math.max(0, delai - (Date.now() - debut) / 1000) }); });
+      this.preparer(HYMNE).then(b => { if (b && attendre && encore()) this.hymne({ vol, delai: Math.max(0, delai - (Date.now() - debut) / 1000) }); });
       return attendre;
     }
     this.arreterChant();
-    const b = this.buf.hymne, son = b && this.jouer(b, vol, true, { delai, fondu: 1.5 });
+    const b = this.buf[HYMNE], son = b && this.jouer(b, vol, true, { delai, fondu: 1.5 });
     if (!son) return false;
     this.chantEnCours = son;
     this.porter(delai + b.duration);

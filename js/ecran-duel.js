@@ -131,6 +131,10 @@ export function installerDuels(ctx) {
     // (20 novembre, parcours validé par le porteur du projet) Un horaire à accepter ; un défi programmé, avant son heure.
     const aRepondre = d => { const c = creneaux.get(d.id); return !!c && c.statut === "propose" && c.propose_par !== uid; };
     const avantLHeure = d => { const c = creneaux.get(d.id); return !!c && (c.statut === "propose" || (c.statut === "fixe" && Date.now() < Date.parse(c.rdv) - 5 * 60e3)); };
+    // (23 décembre, demande du porteur du projet) Un défi programmé, accepté par les deux, a sa rubrique « 📅 Duels programmés » ;
+    // on peut entrer dans sa salle d'attente à tout moment (étape SQL 103) : le match démarre si les deux y sont, même avant
+    // l'heure ; être tous les deux dans l'appli, sans être dans la salle, ne le démarre pas.
+    const programme = d => creneaux.get(d.id)?.statut === "fixe";
     const cleProposition = d => `${d.id}:${JSON.stringify(creneaux.get(d.id)?.plages || [])}`;
     defiesA = new Map(duels.filter(d => d.phase === "attente" && d.j0 === uid && d.j1).map(d => [d.j1, d.id]));
     creneauxDe = creneaux;
@@ -161,7 +165,7 @@ export function installerDuels(ctx) {
     // Sinon (j'ouvre l'appli plus tard, ou l'autre m'attend) : une fenêtre me le propose.
     else if (libre) {
       const attendu = rdvs.find(d => { const adv = joueurs.get(adversaireDe(d, uid)), vu = rdvProposes.get(d.id) || 0;
-        if (avantLHeure(d)) return false;   // (un défi programmé : rien avant l'heure)
+        if (avantLHeure(d) && !lAutreAttend(d)) return false;   // (un défi programmé : rien avant l'heure, sauf si l'autre est déjà dans la salle)
         return adv && Date.now() - vu > 10 * 60000 && (d.j0 === uid ? !defisVus.has(`${d.id}:ok`) || lAutreAttend(d) : lAutreAttend(d)); });
       if (attendu) proposerRdv(attendu, joueurs.get(adversaireDe(attendu, uid)));
     }
@@ -176,8 +180,12 @@ export function installerDuels(ctx) {
     };
     $("duelEnCoursCard").hidden = !enCours.length;
     $("duelEnCours").innerHTML = enCours.map(d => ligne(d, joueurs.get(adversaireDe(d, uid)), `<button class="petit" data-a="reprendre">Reprendre</button>`)).join("");
-    $("duelRdvCard").hidden = !rdvs.length;
-    $("duelRdv").innerHTML = rdvs.map(d => ligne(d, joueurs.get(adversaireDe(d, uid)),
+    const progs = rdvs.filter(programme).sort((a, b) => Date.parse(creneaux.get(a.id).rdv) - Date.parse(creneaux.get(b.id).rdv)), aJouer = rdvs.filter(d => !programme(d));
+    $("duelProgCard").hidden = !progs.length;
+    $("duelProg").innerHTML = progs.map(d => ligne(d, joueurs.get(adversaireDe(d, uid)),
+      `<button class="petit" data-a="rejoindre">${salle?.duel.id === d.id ? "En attente…" : "⏳ Salle d'attente"}</button><button class="petit alt" data-a="annuler">Annuler</button>`)).join("");
+    $("duelRdvCard").hidden = !aJouer.length;
+    $("duelRdv").innerHTML = aJouer.map(d => ligne(d, joueurs.get(adversaireDe(d, uid)),
       `${aRepondre(d) ? `<button class="petit" data-a="repondre">Répondre</button>` : avantLHeure(d) ? "" : `<button class="petit" data-a="rejoindre">${salle?.duel.id === d.id ? "En attente…" : "Rejoindre"}</button>`}<button class="petit alt" data-a="annuler">Annuler</button>`,
       `✅ Accepté · encore ${texteRdvRestant(d)} pour vous retrouver`)).join("");
     $("duelRecusCard").hidden = !recus.length;

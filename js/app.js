@@ -315,9 +315,10 @@ function retenirCommentaires(lignes) {
   const ids = lignes.filter(l => l.role === "commentateur" || l.role === "commentatrice").map(l => baseDe(l.id));
   if (ids.length) try { ecrire("commentairesRecents", [...new Set([...ids, ...commentairesRecents()])].slice(0, 120)); } catch { /* rien */ }
 }
-function annoncer(lignes, silencieux = false, { enJeu = false, coup = 0 } = {}) {
+function annoncer(lignes, silencieux = false, { enJeu = false, coup = 0, enSuite = false } = {}) {
   if (!lignes.length || silencieux) return;
-  if (!enJeu) { retenirCommentaires(lignes); voix.dire(lignes); return; }
+  // (enSuite : après la réplique en cours, sans la couper ; le début du match, 23 décembre)
+  if (!enJeu) { retenirCommentaires(lignes); if (enSuite) voix.direEnSuite(lignes); else voix.dire(lignes); return; }
   const recent = S && coup - (S.commentaireAuCoup ?? -9) < 2;
   // (les répliques personnalisées passent même juste après un commentaire : en duel, les deux joueurs doivent les entendre)
   // (et l'accueil des nouveaux joueurs, même long : c'est leur premier match, ils ont le temps ; 19 novembre)
@@ -2432,7 +2433,8 @@ const persoDuelCommun = () => chantsPersoCommuns(...joueursDuMatch());
 function chantPauseDuel(p) {
   if (tirageDuel(`pause${p}`) % 100 >= 75) return null;
   const perso = persoDuelCommun();
-  if (perso.length && p % 2 === 1) return perso[(tirageDuel("debut") + p) % perso.length];
+  // (24 décembre, demande du porteur du projet : plus rares) un chant personnalisé pour un chant sur trois, soit 1 pause sur 4
+  if (perso.length && tirageDuel(`persoPause${p}`) % 3 === 0) return perso[(tirageDuel("debut") + p) % perso.length];
   const l = ambiance.listePause();
   return l.length ? l[tirageDuel(`pauseChant${p}`) % l.length] : null;
 }
@@ -2479,6 +2481,7 @@ function presenterSpeaker() {
   // On retient les phrases dites, pour ne pas les répéter aux prochains matchs.
   ecrire("speakerRecents", av.commentaires.map(l => l.id).concat(recents).slice(0, 80));
   clearTimeout(voixIntro);
+  let introLancee = false;   // (la présentation a-t-elle commencé à parler ? voir le duel plus bas)
   // Avant un grand match (quarts, demies, finale, match décisif de la carrière) : les supporters chantent pendant la présentation,
   // et Roland ou Monique en parlent d'abord (3 novembre, idée du porteur du projet).
   // Un joueur du match a ses chants personnalisés (chants-perso.js) : son chant au début de chacun de ses matchs, et Roland ou
@@ -2502,13 +2505,20 @@ function presenterSpeaker() {
       if (!encore()) return;
       const perso = persoDuelCommun(), f = soutenu(...joueursDuMatch());
       let id = null, ligne = null, vol = 0.5, fondu = 1.5;
-      if (perso.length) { id = perso[tirageDuel("debut") % perso.length]; ligne = f && unDe("perso_supporters", f.genre); }
+      // (24 décembre, demande du porteur du projet : plus rares) un chant personnalisé 1 fois sur 3 avant le match
+      if (perso.length && tirageDuel("debutPerso") % 3 === 0) { id = perso[tirageDuel("debut") % perso.length]; ligne = f && unDe("perso_supporters", f.genre); }
       else if (S.annonces?.enjeu) { const l = ambiance.listePause(); id = l.length ? l[tirageDuel("debutChant") % l.length] : null; ligne = unDe("avant_ambiance"); }
       else if (tirageDuel("debutChante") % 100 < 60) { const l = ambiance.listeDebut(); id = l.length ? l[tirageDuel("debutChant") % l.length] : null; vol = 0.4; fondu = 1.2; ligne = Math.random() < 0.5 ? unDe("avant_ambiance") : null; }
       if (id) ambiance.chanterChoisi(id, { vol, delai: 0.3, fondu, encore });
-      if (ligne) voix.finiDeParler(() => { if (encore()) voix.dire([ligne]); }, 4000);
+      // (23 décembre, remarque du porteur du projet : « Eleanor commence, ça se coupe et Boomer commence ») la réplique partait tout
+      // de suite (personne ne parlait encore), puis la présentation, 1,3 s après, la coupait. Elle passe maintenant en tête de la
+      // présentation ; si celle-ci a déjà commencé, elle attend qu'elle soit finie, sans jamais couper personne.
+      if (ligne) {
+        if (!introLancee) av.commentaires.unshift(ligne);
+        else voix.finiDeParler(() => { if (encore() && !voix.occupe) voix.dire([ligne]); }, 20000);
+      }
     });
-  } else if (fan) {
+  } else if (fan && Math.random() < 1 / 3) {   // (24 décembre, demande du porteur du projet : 1 fois sur 3, avant : toujours)
     const l = unDe("perso_supporters", fan.genre);
     if (l) av.commentaires.unshift(l);
     // (seulement le chant qui va passer, pour qu'il soit prêt avant la fin de la présentation ; les autres au premier point)
@@ -2522,7 +2532,7 @@ function presenterSpeaker() {
     const l = Math.random() < 0.5 ? unDe("avant_ambiance") : null;
     if (l) av.commentaires.unshift(l);
   }
-  voixIntro = setTimeout(() => { if (faceAFaceOuvert && !S.passe) voix.dire(av.commentaires); }, reduitMouvement() ? 0 : 1300);
+  voixIntro = setTimeout(() => { introLancee = true; if (faceAFaceOuvert && !S.passe) voix.dire(av.commentaires); }, reduitMouvement() ? 0 : 1300);
 }
 // Les nombres défilent jusqu'à leur valeur, comme au tableau d'affichage.
 function compter(el) {
@@ -2560,7 +2570,8 @@ function commencerSoloMaintenant() {
   if (S.matchJour) noterMatchDuJour({ abandon: true });   // un seul essai : quitter en route compte comme un abandon
   S.enJeu = true; majModeMatch();
   $("status").textContent = "Set 1, coup 1";
-  annoncer([annonceDebutSet(S.match)]);
+  // (23 décembre, remarque du porteur du projet) la présentation finit sa phrase, puis l'arbitre ; « Passer » coupe tout, lui
+  annoncer([annonceDebutSet(S.match)], false, { enSuite: true });
   decompteSolo();
 }
 // « Passer » : on coupe le speaker. Contre un bot, le match commence tout de suite ;
@@ -3614,7 +3625,7 @@ function majDuel(duel) {
   if (duel.phase === "presentation") {
     if (!D.presente) { D.presente = true; ouvrirFaceAFace(); }
   } else if (duel.phase === "jeu") {
-    if (faceAFaceOuvert) { faceAFaceOuvert = false; volet(() => { fermerFaceAFace(); montrerSignes(); annoncer([annonceDebutSet(S.match)]); bullesDepart(duel); }); }
+    if (faceAFaceOuvert) { faceAFaceOuvert = false; volet(() => { fermerFaceAFace(); montrerSignes(); annoncer([annonceDebutSet(S.match)], false, { enSuite: true }); bullesDepart(duel); }); }
     if (!$("msgFenetre").hidden && $("msgFenetre").dataset.moment === "avant") fermerMessages();   // le match commence : trop tard pour le mot d'avant-match
     // Set suivant lancé par le serveur : on ferme le panneau et on reprend la main tout de suite
     // (sinon le premier coup du set pouvait partir au hasard).
