@@ -60,7 +60,9 @@ Object.assign(VITESSES_REPLIQUE, VITESSES_5_DECEMBRE);
 export const vitesseDe = r => VITESSES_REPLIQUE[r.id] ?? VITESSES[r.role] ?? 1;
 // (21 décembre) Les voix anglaises (app/audio-en/, enregistrées le 16 et le 18 décembre) : plus lentes que les françaises
 // à 1×, d'environ 20 % (mesuré sur 220 répliques) ; Eleanor et l'arbitre sont déjà accélérés de 22 % dans le fichier.
-export const VITESSES_EN = { arbitre: 1, commentateur: 1.2, commentatrice: 1.15, speaker: 1.1, journaliste: 1 };
+// (23 décembre, porteur du projet : « elle marmonne ») Eleanor n'est plus accélérée à la lecture (1,15 avant) : elle l'était déjà
+// dans le fichier, soit 40 % de plus au total ; choisie à l'écoute (« plus lente et plus claire »).
+export const VITESSES_EN = { arbitre: 1, commentateur: 1.2, commentatrice: 1, speaker: 1.1, journaliste: 1 };
 export const vitesseDeEn = r => VITESSES_EN[r.role] ?? 1;
 // (21 décembre, demande du porteur du projet : « la voix de l'arbitre est trop basse ») L'arbitre anglais, enregistré 2 à 3 dB
 // plus bas que le français, monte presque au maximum.
@@ -68,6 +70,8 @@ export const vitesseDeEn = r => VITESSES_EN[r.role] ?? 1;
 // Monique, ont été remis à son niveau (loudnorm, -17,9 LUFS) ; et un peu plus fort que Monique.
 // (22 décembre, porteur du projet : toujours couverte par les chants) sa voix, aussi forte mais plus sourde que celle de Monique
 // (2,2 dB de moins entre 1 et 4 kHz), éclaircie dans les fichiers : égaliseur +5 dB à 2,5 kHz, puis loudnorm à -17,9 LUFS.
+// (23 décembre, choisi à l'écoute) puis plus claire encore : coupe sous 110 Hz, -4 dB à 300 Hz, +3 dB à 3,5 kHz, légère
+// compression (seuil -22 dB, 3:1), loudnorm à -17,9 LUFS. À refaire, après le traitement du 22, sur toute nouvelle réplique d'Eleanor.
 export const VOLUMES_EN = { ...VOLUMES, arbitre: 0.95, commentatrice: 0.95 };
 // Les fichiers de voix (les autres, comme les bruits du stade, restent dans app/audio/ en anglais aussi).
 export const estUneVoix = id => /^(commentateur|commentatrice|arbitre|speaker|journaliste)_/.test(id);
