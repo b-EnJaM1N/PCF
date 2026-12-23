@@ -205,7 +205,7 @@ test("lot 11 : Ma fiche avec des matchs (stats, dossier, vestiaire) et l'accueil
   const cas = [
     ["✅ Victoire 7–0 · nouveau match demain", "✅ Win 7–0 · new match tomorrow"],
     ["🔥 2 jours", "🔥 2 days"],
-    ["· encore 1 pour le poignet Braise", "· 1 more for the Embers wrist"],
+    ["· encore 1 pour le poignet Braise", "· 1 more for the Embers wristband"],
     ["🔒 Boutique · 🪙 800", "🔒 Shop · 🪙 800"],
     ["1,5 coup", "1.5 throws"],
     ["218 matchs contre des joueurs.", "218 matches against players."],
