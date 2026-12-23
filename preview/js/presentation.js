@@ -1,6 +1,7 @@
 // Présentation d'avant-match, façon boxe : les deux fiches face à face
 // et quelques statistiques marquantes, ligne par ligne.
 import { EMOJI, NOM, texteFormat } from "./regles.js";
+import { enAnglais, t as tr } from "./langue.js";   // (23 décembre : les guillemets anglais autour de la devise du bot)
 import { indiceImprevisibilite } from "./analyse.js";
 import { nomAffiche, dernierTitre, titresObtenus, signeFavori, tauxSmash } from "./profil.js";
 
@@ -44,8 +45,8 @@ export function presentation(P, bot, { tour = null, pointsParSet = 11, setsGagna
       nom: nomAffiche(P), sous: `${P.drapeau} ${dernierTitre(P)}`,
       bilan: P.matchs ? `${P.victoires} V – ${P.matchs - P.victoires} D · ${pct} % de victoires` : "Premier match",
     },
-    adversaire: { nom: bot.nom, sous: bot.style, bilan: bot.humain ? bot.desc : `« ${bot.desc.charAt(0).toUpperCase() + bot.desc.slice(1)} »` },
+    adversaire: { nom: bot.nom, sous: bot.style, bilan: bot.humain ? bot.desc : (enAnglais ? `“${bot.desc.charAt(0).toUpperCase() + bot.desc.slice(1)}”` : `« ${bot.desc.charAt(0).toUpperCase() + bot.desc.slice(1)} »`) },
     lignes,
-    cle: f.v + f.d ? `${f.v + f.d}ᵉ face-à-face.` : "Premier face-à-face.",
+    cle: f.v + f.d ? tr("{n}ᵉ face-à-face.", { n: f.v + f.d }) : tr("Premier face-à-face."),   // (23 décembre : en anglais aussi)
   };
 }

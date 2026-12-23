@@ -2392,7 +2392,7 @@ const botAuFeminin = b => /^La |^L'adaptative$/.test(b.styleFr ?? b.style ?? "")
 // Le dossier d'un bot d'entraînement : d'après mes matchs contre lui (compteurs gardés dans la fiche).
 function corpsDossierBot(b) {
   return corpsDossier(dossier(P.faceAFace[b.id]?.lect, { elle: botAuFeminin(b) }),
-    d => `D'après tes ${d.matchs} match${d.matchs > 1 ? "s" : ""} contre ${b.nom} (${d.coups} coups).`,
+    d => tr(d.matchs > 1 ? "D'après tes {n} matchs contre {nom} ({m} coups)." : "D'après tes {n} match contre {nom} ({m} coups).", { n: d.matchs, nom: b.nom, m: d.coups }),   // (23 décembre : en anglais aussi)
     `Pas encore assez de matchs contre ${b.nom} pour établir son dossier : joue-le pour le découvrir.`);
 }
 // Le dossier de l'adversaire, avant le match : ses habitudes de jeu.
