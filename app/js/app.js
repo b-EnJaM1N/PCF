@@ -315,9 +315,10 @@ function retenirCommentaires(lignes) {
   const ids = lignes.filter(l => l.role === "commentateur" || l.role === "commentatrice").map(l => baseDe(l.id));
   if (ids.length) try { ecrire("commentairesRecents", [...new Set([...ids, ...commentairesRecents()])].slice(0, 120)); } catch { /* rien */ }
 }
-function annoncer(lignes, silencieux = false, { enJeu = false, coup = 0 } = {}) {
+function annoncer(lignes, silencieux = false, { enJeu = false, coup = 0, enSuite = false } = {}) {
   if (!lignes.length || silencieux) return;
-  if (!enJeu) { retenirCommentaires(lignes); voix.dire(lignes); return; }
+  // (enSuite : après la réplique en cours, sans la couper ; le début du match, 23 décembre)
+  if (!enJeu) { retenirCommentaires(lignes); if (enSuite) voix.direEnSuite(lignes); else voix.dire(lignes); return; }
   const recent = S && coup - (S.commentaireAuCoup ?? -9) < 2;
   // (les répliques personnalisées passent même juste après un commentaire : en duel, les deux joueurs doivent les entendre)
   // (et l'accueil des nouveaux joueurs, même long : c'est leur premier match, ils ont le temps ; 19 novembre)
@@ -2567,7 +2568,8 @@ function commencerSoloMaintenant() {
   if (S.matchJour) noterMatchDuJour({ abandon: true });   // un seul essai : quitter en route compte comme un abandon
   S.enJeu = true; majModeMatch();
   $("status").textContent = "Set 1, coup 1";
-  annoncer([annonceDebutSet(S.match)]);
+  // (23 décembre, remarque du porteur du projet) la présentation finit sa phrase, puis l'arbitre ; « Passer » coupe tout, lui
+  annoncer([annonceDebutSet(S.match)], false, { enSuite: true });
   decompteSolo();
 }
 // « Passer » : on coupe le speaker. Contre un bot, le match commence tout de suite ;
@@ -3621,7 +3623,7 @@ function majDuel(duel) {
   if (duel.phase === "presentation") {
     if (!D.presente) { D.presente = true; ouvrirFaceAFace(); }
   } else if (duel.phase === "jeu") {
-    if (faceAFaceOuvert) { faceAFaceOuvert = false; volet(() => { fermerFaceAFace(); montrerSignes(); annoncer([annonceDebutSet(S.match)]); bullesDepart(duel); }); }
+    if (faceAFaceOuvert) { faceAFaceOuvert = false; volet(() => { fermerFaceAFace(); montrerSignes(); annoncer([annonceDebutSet(S.match)], false, { enSuite: true }); bullesDepart(duel); }); }
     if (!$("msgFenetre").hidden && $("msgFenetre").dataset.moment === "avant") fermerMessages();   // le match commence : trop tard pour le mot d'avant-match
     // Set suivant lancé par le serveur : on ferme le panneau et on reprend la main tout de suite
     // (sinon le premier coup du set pouvait partir au hasard).

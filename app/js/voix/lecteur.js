@@ -190,6 +190,18 @@ export class LecteurVoix {
     suivante(0);
   }
 
+  // (23 décembre, remarque du porteur du projet : « Eleanor coupée au début d'un match ») Dire ces répliques après la réplique en
+  // cours, sans la couper : la suite prévue (les répliques d'après) est abandonnée. Personne ne parle : tout de suite.
+  direEnSuite(repliques, max = 8000) {
+    const a = this.enCours;
+    if (!this.occupe || !a || a.paused || a.ended) { this.dire(repliques); return; }
+    const jeton = ++this.jeton;
+    let fait = false;
+    const ensuite = () => { if (fait) return; fait = true; clearTimeout(t); a.removeEventListener("ended", ensuite); if (jeton === this.jeton) this.dire(repliques); };
+    a.addEventListener("ended", ensuite);
+    const t = setTimeout(ensuite, max);
+  }
+
   // L'élément <audio> d'une réplique enregistrée (créé à la première utilisation), ou null.
   audio(id) {
     if (!this.fichiers.has(id)) return null;
