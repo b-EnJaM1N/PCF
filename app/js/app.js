@@ -2433,7 +2433,8 @@ const persoDuelCommun = () => chantsPersoCommuns(...joueursDuMatch());
 function chantPauseDuel(p) {
   if (tirageDuel(`pause${p}`) % 100 >= 75) return null;
   const perso = persoDuelCommun();
-  if (perso.length && p % 2 === 1) return perso[(tirageDuel("debut") + p) % perso.length];
+  // (24 décembre, demande du porteur du projet : plus rares) un chant personnalisé pour un chant sur trois, soit 1 pause sur 4
+  if (perso.length && tirageDuel(`persoPause${p}`) % 3 === 0) return perso[(tirageDuel("debut") + p) % perso.length];
   const l = ambiance.listePause();
   return l.length ? l[tirageDuel(`pauseChant${p}`) % l.length] : null;
 }
@@ -2504,7 +2505,8 @@ function presenterSpeaker() {
       if (!encore()) return;
       const perso = persoDuelCommun(), f = soutenu(...joueursDuMatch());
       let id = null, ligne = null, vol = 0.5, fondu = 1.5;
-      if (perso.length) { id = perso[tirageDuel("debut") % perso.length]; ligne = f && unDe("perso_supporters", f.genre); }
+      // (24 décembre, demande du porteur du projet : plus rares) un chant personnalisé 1 fois sur 3 avant le match
+      if (perso.length && tirageDuel("debutPerso") % 3 === 0) { id = perso[tirageDuel("debut") % perso.length]; ligne = f && unDe("perso_supporters", f.genre); }
       else if (S.annonces?.enjeu) { const l = ambiance.listePause(); id = l.length ? l[tirageDuel("debutChant") % l.length] : null; ligne = unDe("avant_ambiance"); }
       else if (tirageDuel("debutChante") % 100 < 60) { const l = ambiance.listeDebut(); id = l.length ? l[tirageDuel("debutChant") % l.length] : null; vol = 0.4; fondu = 1.2; ligne = Math.random() < 0.5 ? unDe("avant_ambiance") : null; }
       if (id) ambiance.chanterChoisi(id, { vol, delai: 0.3, fondu, encore });
@@ -2516,7 +2518,7 @@ function presenterSpeaker() {
         else voix.finiDeParler(() => { if (encore() && !voix.occupe) voix.dire([ligne]); }, 20000);
       }
     });
-  } else if (fan) {
+  } else if (fan && Math.random() < 1 / 3) {   // (24 décembre, demande du porteur du projet : 1 fois sur 3, avant : toujours)
     const l = unDe("perso_supporters", fan.genre);
     if (l) av.commentaires.unshift(l);
     // (seulement le chant qui va passer, pour qu'il soit prêt avant la fin de la présentation ; les autres au premier point)
