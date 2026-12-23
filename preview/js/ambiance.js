@@ -127,7 +127,9 @@ const TOUR_DEBUT_FR = ["debut1", "chant10", "debut2", "chant11"];   // (le stade
 // seulement pendant le match (les extraits) ; « We'll carry you home » partout (présentation, match, pause entre les sets) ;
 // « Fists to the Sky » et les chants 7 à 11 à la présentation et entre les sets.
 const TOUR_PAUSE = enAnglais ? ["chantEn6", "chantEn8", "chantEn11", "chantEn5", "chantEn9", "chant10", "chantEn10", "chantEn7", "chant3"] : TOUR_PAUSE_FR;
-const TOUR_EXTRAITS = enAnglais ? ["chantEn1", "chantEn2", "debut1", "chantEn4", "chant3", "chantEn3", "debut2", "chantEn5", "chant10"] : TOUR_EXTRAITS_FR;
+// (23 décembre, choix du porteur du projet) aussi en match : « Rock! Paper! Scissors! Slam! », « HandSlam, here we are » et la version
+// courte de « Hand-Slam » (courts, ils accrochent tout de suite).
+const TOUR_EXTRAITS = enAnglais ? ["chantEn1", "chantEn10", "chantEn2", "debut1", "chantEn11", "chantEn4", "chant3", "chantEn7", "chantEn3", "debut2", "chantEn5", "chant10"] : TOUR_EXTRAITS_FR;
 const TOUR_DEBUT = enAnglais ? ["debut1", "chantEn11", "chantEn10", "debut2", "chantEn9", "chantEn6", "chantEn7", "chantEn5", "chantEn8", "chant10"] : TOUR_DEBUT_FR;
 export const STADE_JOUES = [...CHANTS_EN, "charge", "ole", "defense", "hymne", "chant1", "chant2", "chant3", "chant4", "chant5", "chant6", "chant7", "chant8", "chant9", "chant10", "chant11", "chant12", "chant13", "chant14", "debut1", "debut2", "chantCourt1", "chantCourt2", "chantCourt3", "entree", "kop", "clappements", "explosion", "ola"];
 
