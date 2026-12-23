@@ -379,6 +379,36 @@
       "vrai": true,
       "note": "Choisi par le porteur du projet le 19 novembre (essai « grand stade de foot ») : ne pas régénérer.",
       "salle": false
+    },
+    "stade_chant_en_01": {
+      "texte": "Chant de supporters de la version anglaise « Let's go Scissors » (Suno, porteur du projet, 23 décembre) : ne pas régénérer.",
+      "duree": 22.9,
+      "salle": false,
+      "vrai": true
+    },
+    "stade_chant_en_02": {
+      "texte": "Chant de supporters de la version anglaise « We want Rock » (Suno, porteur du projet, 23 décembre) : ne pas régénérer.",
+      "duree": 17.6,
+      "salle": false,
+      "vrai": true
+    },
+    "stade_chant_en_03": {
+      "texte": "Chant de supporters de la version anglaise « MVP » (Suno, porteur du projet, 23 décembre) : ne pas régénérer.",
+      "duree": 13.4,
+      "salle": false,
+      "vrai": true
+    },
+    "stade_chant_en_04": {
+      "texte": "Chant de supporters de la version anglaise « Big bad Rock » (coupé avant les rires de la fin) (Suno, porteur du projet, 23 décembre) : ne pas régénérer.",
+      "duree": 16.9,
+      "salle": false,
+      "vrai": true
+    },
+    "stade_chant_en_05": {
+      "texte": "Chant de supporters de la version anglaise « We'll carry you home » (aussi l'hymne en anglais) (Suno, porteur du projet, 23 décembre) : ne pas régénérer.",
+      "duree": 30,
+      "salle": false,
+      "vrai": true
     }
   },
   "_salle": "Same venue for every sound: a large indoor tennis arena with about 5,000 spectators, evening final, warm natural hall reverb, heard from the TV broadcast microphones near the court, consistent loudness, no music."
