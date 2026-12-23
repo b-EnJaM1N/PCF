@@ -6,7 +6,8 @@ Appli : https://handslam.fr/ · version de test : https://handslam.fr/preview/ �
 l'entonnoir d'entrée seront regardés à l'ouverture au public ; la seule vraie inconnue restante : des groupes qui ne connaissent pas
 le porteur du projet jouent-ils entre eux dans la durée ?
 
-**Où on en est (22 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+**Où on en est (23 décembre) — à tenir à jour à chaque décision importante, c'est ce que lit la session suivante** :
+- **Gant « Pull moche HandSlam » (23 décembre, case du jour du calendrier de l'Avent)** : le bonnet de Noël retiré du logo, à la demande du porteur du projet (le logo reste).
 - **Cris de victoire en anglais (22 décembre, idées du porteur du projet)** : 11 cris proposés seulement en anglais (Yippee ki yay!,
   No, no, no!, Get back, baby!, Cry, baby, cry!, Boomshakalaka!, Piece of cake!, In your face!, You shall not pass!, Hail to the
   Hand King!, No pain, no gain!, Winner takes all!) ; « Next » existait déjà (Suivant.). Retirés en anglais car trop littéraux :
