@@ -99,6 +99,9 @@ export const FICHIERS_STADE = {
   // (« Long live our heroes… », l'adaptation de « Que vivent nos héros »).
   chantEn1: "stade_chant_en_01", chantEn2: "stade_chant_en_02", chantEn3: "stade_chant_en_03", chantEn4: "stade_chant_en_04", chantEn5: "stade_chant_en_05",
   chantEn6: "stade_chant_en_06",
+  // Cinq chants pour la présentation et la pause entre les sets (Suno, porteur du projet, 23 décembre) : « Hand-Slam » (deux
+  // versions), « Stand up for the HandSlam », « Rock! Paper! Scissors! Slam! », « HandSlam, here we are ».
+  chantEn7: "stade_chant_en_07", chantEn8: "stade_chant_en_08", chantEn9: "stade_chant_en_09", chantEn10: "stade_chant_en_10", chantEn11: "stade_chant_en_11",
 };
 // (23 décembre, demande du porteur du projet) En anglais : plus de chants avec des paroles en français (« Pierre, feuille,
 // ciseaux… », les extraits courts, l'hymne « Que vivent nos héros », « Défense ! »…) ; on garde les sons sans paroles (le chœur et
@@ -108,7 +111,7 @@ export const FICHIERS_STADE = {
 const PAROLES_FR = ["hymne", "defense", "chantCourt1", "chantCourt2", "chantCourt3", ...Array.from({ length: 14 }, (_, i) => `chant${i + 1}`).filter(k => k !== "chant3" && k !== "chant10")];
 export const SANS_PAROLES_FR = new Set(PAROLES_FR.map(k => FICHIERS_STADE[k]));
 const HYMNE = enAnglais ? "chantEn6" : "hymne";
-const CHANTS_EN = ["chantEn1", "chantEn2", "chantEn3", "chantEn4", "chantEn5", "chantEn6"];
+const CHANTS_EN = Array.from({ length: 11 }, (_, i) => `chantEn${i + 1}`);
 
 // Ceux qui sont joués : la trompette (« charge ») et le « Olé », avant une balle de set ou de match (et le « Olé » après une série) ;
 // « Défense ! » quand je dois sauver une balle de set ou de match.
@@ -122,11 +125,10 @@ const TOUR_EXTRAITS_FR = ["chant10", "chant12", "chant6", "chant5", "chant11", "
 const TOUR_DEBUT_FR = ["debut1", "chant10", "debut2", "chant11"];   // (le stade pendant la présentation d'un match ordinaire)
 // (23 décembre, demande du porteur du projet) En anglais, « Let's go Scissors », « We want Rock », « MVP » et « Big bad Rock »
 // seulement pendant le match (les extraits) ; « We'll carry you home » partout (présentation, match, pause entre les sets) ;
-// « Fists to the Sky » à la présentation et entre les sets. D'autres chants pour la présentation et la pause viendront (le
-// porteur du projet les prépare).
-const TOUR_PAUSE = enAnglais ? ["chantEn6", "chant10", "chantEn5", "chant3"] : TOUR_PAUSE_FR;
+// « Fists to the Sky » et les chants 7 à 11 à la présentation et entre les sets.
+const TOUR_PAUSE = enAnglais ? ["chantEn6", "chantEn8", "chantEn11", "chantEn5", "chantEn9", "chant10", "chantEn10", "chantEn7", "chant3"] : TOUR_PAUSE_FR;
 const TOUR_EXTRAITS = enAnglais ? ["chantEn1", "chantEn2", "debut1", "chantEn4", "chant3", "chantEn3", "debut2", "chantEn5", "chant10"] : TOUR_EXTRAITS_FR;
-const TOUR_DEBUT = enAnglais ? ["debut1", "chantEn6", "debut2", "chantEn5", "chant10"] : TOUR_DEBUT_FR;
+const TOUR_DEBUT = enAnglais ? ["debut1", "chantEn11", "chantEn10", "debut2", "chantEn9", "chantEn6", "chantEn7", "chantEn5", "chantEn8", "chant10"] : TOUR_DEBUT_FR;
 export const STADE_JOUES = [...CHANTS_EN, "charge", "ole", "defense", "hymne", "chant1", "chant2", "chant3", "chant4", "chant5", "chant6", "chant7", "chant8", "chant9", "chant10", "chant11", "chant12", "chant13", "chant14", "debut1", "debut2", "chantCourt1", "chantCourt2", "chantCourt3", "entree", "kop", "clappements", "explosion", "ola"];
 
 // Volume du murmure de fond : entre les points, et pendant l'échange (le public baisse la voix, sans se taire tout à fait :
