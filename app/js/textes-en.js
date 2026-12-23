@@ -3185,6 +3185,10 @@ export const EN = {
   "provisoire, encore {n} duels de calibrage": "provisional, {n} calibration duels left",
   "provisoire, encore {n} duel de calibrage": "provisional, {n} calibration duel left",
   "à rattraper": "to catch up",
+  "⚖️ COMPARAISON DES CARTES": "⚖️ CARD COMPARISON",
+  "D'après tes {n} matchs contre {nom} ({m} coups).": "Based on your {n} matches against {nom} ({m} throws).",
+  "D'après tes {n} match contre {nom} ({m} coups).": "Based on your {n} match against {nom} ({m} throws).",
+  "{n}ᵉ face-à-face.": "Head-to-head no. {n}.",
   // ---------------------------------------------------------------- Options
   "💬 Ton avis sur HandSlam": "💬 Your feedback on HandSlam",
   "Une idée, un bug, un coup de cœur : dis-nous tout": "An idea, a bug, something you love: tell us everything",
