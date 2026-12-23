@@ -4,6 +4,7 @@
 // le meilleur en couleur (or pour moi, corail pour l'autre). Les calculs sont dans carte-logique.js (comparer).
 import { comparer } from "./carte-logique.js";
 import { MARQUE } from "./marque.js";
+import { t as tr } from "./langue.js";
 
 const $ = id => document.getElementById(id);
 const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -36,6 +37,7 @@ function image(svg) {
   });
 }
 
+// (23 décembre : le titre, « GÉNÉRAL » et le type de niveau passent par le dictionnaire anglais)
 // L'image à partager (21 novembre, demande du porteur du projet ; 27 novembre : le face-à-face) : 1080 × 1520, avec les deux
 // pseudos (pas « Toi »).
 export async function dessinerComparaison(canvas, moi, lui) {
@@ -51,7 +53,7 @@ export async function dessinerComparaison(canvas, moi, lui) {
     if (largeur) { let taille = parseInt(police.match(/(\d+)px/)[1], 10); while (ctx.measureText(t).width > largeur && taille > 20) { taille -= 2; ctx.font = police.replace(/\d+px/, `${taille}px`); } }
     ctx.fillText(t, x, y);
   };
-  ecrire("⚖️ COMPARAISON DES CARTES", L / 2, 110, `800 60px ${COND}`, OR);
+  ecrire(tr("⚖️ COMPARAISON DES CARTES"), L / 2, 110, `800 60px ${COND}`, OR);
   // Les deux mains face à face, « VS », les notes générales
   const xa = 270, xb = L - 270, mieuxA = ga !== null && (gb === null || ga > gb), mieuxB = gb !== null && (ga === null || gb > ga);
   const [ia, ib] = await Promise.all([image(moi.av), image(lui.av)]), R = 125, ym = 300;
@@ -64,11 +66,11 @@ export async function dessinerComparaison(canvas, moi, lui) {
   ctx.save(); ctx.shadowColor = "rgba(244,197,66,.7)"; ctx.shadowBlur = 24; ecrire("VS", L / 2, ym + 30, `800 90px ${COND}`, OR); ctx.restore();
   ecrire(String(ga ?? "–"), xa, 560, `800 140px ${COND}`, mieuxA ? OR : BLANC);
   ecrire(String(gb ?? "–"), xb, 560, `800 140px ${COND}`, mieuxB ? OR : BLANC);
-  ecrire("GÉNÉRAL", L / 2, 530, `700 36px ${COND}`, GRIS);
+  ecrire(tr("GÉNÉRAL"), L / 2, 530, `700 36px ${COND}`, GRIS);
   ecrire(moi.nom.toLocaleUpperCase("fr-FR"), xa, 620, `700 46px ${COND}`, BLANC, "center", 420);
   ecrire(lui.nom.toLocaleUpperCase("fr-FR"), xb, 620, `700 46px ${COND}`, BLANC, "center", 420);
-  ecrire(`${moi.typeNiveau.toLowerCase()} ${moi.niveau}`, xa, 662, `500 28px ${TXT}`, GRIS, "center", 420);
-  ecrire(`${lui.typeNiveau.toLowerCase()} ${lui.niveau}`, xb, 662, `500 28px ${TXT}`, GRIS, "center", 420);
+  ecrire(`${tr(moi.typeNiveau).toLowerCase()} ${moi.niveau}`, xa, 662, `500 28px ${TXT}`, GRIS, "center", 420);
+  ecrire(`${tr(lui.typeNiveau).toLowerCase()} ${lui.niveau}`, xb, 662, `500 28px ${TXT}`, GRIS, "center", 420);
   // Les notes : le chiffre, une barre de chaque côté (le meilleur en couleur), le nom de la note au milieu
   const BL = 250, BH = 18, ba = 200, bb = L - 200 - BL, pas = r.lignes.length > 6 ? 84 : 100;
   const barre = (x, v, couleur, versLaDroite) => {
@@ -82,8 +84,8 @@ export async function dessinerComparaison(canvas, moi, lui) {
     ecrire(String(l.b), L - 140, y + 66, `800 62px ${COND}`, l.mieux === 1 ? CORAIL : BLANC);
     barre(ba, l.a, l.mieux === 0 ? OR : "#5D7799", false);
     barre(bb, l.b, l.mieux === 1 ? CORAIL : "#5D7799", true);
-    ecrire(l.code, L / 2, y + 48, `700 40px ${COND}`, BLANC);
-    ecrire(l.nom, L / 2, y + 76, `500 22px ${TXT}`, GRIS);
+    ecrire(tr(l.code), L / 2, y + 48, `700 40px ${COND}`, BLANC);
+    ecrire(tr(l.nom), L / 2, y + 76, `500 22px ${TXT}`, GRIS);
     y += pas;
   });
   ecrire(MARQUE.nom.toLocaleUpperCase("fr-FR"), L / 2, H - 56, `800 34px ${COND}`, OR);

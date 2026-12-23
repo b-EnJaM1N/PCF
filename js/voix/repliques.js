@@ -49,6 +49,8 @@ export const MOMENTS = {
     { r: "c", t: "Oula, il avait le set dans les mains !", f: "Oula, elle avait le set dans les mains !", quand: "set" },
     { r: "c", t: "Il vendange une deuxième occasion de conclure !", f: "Elle vendange une deuxième occasion de conclure !", quand: "set", si: "deuxieme_balle" },   // (5 décembre, écrite par le porteur du projet)
     { r: "d", t: "Encore une occasion vendangée.", quand: "set", si: "deuxieme_balle" },   // (5 décembre, écrite par le porteur du projet)
+    { r: "c", t: "He chokes, he chokes!", f: "She chokes, she chokes!", en: true, quand: "match" },   // (22 décembre, en anglais seulement : liste du porteur du projet)
+    { r: "d", t: "Worst moment for the worst decision.", en: true, quand: "match" },
   ],
   // Une balle de match sauvée, ou le point qui donne le titre : la main entre dans la légende.
   main_legendaire: [
@@ -92,6 +94,7 @@ export const MOMENTS = {
     { r: "c", t: "Attention, il ne baisse pas la garde !", f: "Attention, elle ne baisse pas la garde !" },
     { r: "c", t: "Sauvée ! Le public est debout !" },   // (18 novembre, gros lot 2, choisie par le porteur du projet)
     { r: "d", t: "Il refuse de partir. Têtu, en plus d'être doué.", f: "Elle refuse de partir. Têtue, en plus d'être douée." },
+    { r: "c", t: ["He rocks his way out!", "He scissors his way out!", "He papers his way out!"], f: ["She rocks her way out!", "She scissors her way out!", "She papers her way out!"], en: true },   // (22 décembre, en anglais seulement : liste du porteur du projet)
   ],
   remontee: [
     { r: "c", t: "Quelle remontée extraordinaire !" },
@@ -171,6 +174,8 @@ export const MOMENTS = {
     { r: "c", t: "Il enchaîne, il enchaîne !", f: "Elle enchaîne, elle enchaîne !" },
     { r: "d", t: "Une série comme ça, on la garde en mémoire. Et en vidéo." },
     { r: "c", t: "Il a trouvé la clé !", f: "Elle a trouvé la clé !" },
+    { r: "c", t: "For the threepeat, yes!", en: true, long: 3 },   // (22 décembre, en anglais seulement : liste du porteur du projet)
+    { r: "c", t: "He's cooking now!", f: "She's cooking now!", en: true },
   ],
   serie_contre: [
     { r: "c", t: "Quelqu'un peut arrêter ça ?!" },
@@ -239,6 +244,7 @@ export const MOMENTS = {
     { r: "c", t: "Il est dans le dur ! Il souffre, il souffre !", f: "Elle est dans le dur ! Elle souffre, elle souffre !" },   // (5 décembre, écrite par le porteur du projet)
     { r: "d", t: "Il est complètement aux fraises.", f: "Elle est complètement aux fraises." },   // (5 décembre, écrite par le porteur du projet)
     { r: "d", t: "Encore une sortie très hasardeuse. Il accumule les bourdes.", f: "Encore une sortie très hasardeuse. Elle accumule les bourdes." },   // (5 décembre, écrite par le porteur du projet)
+    { r: "c", t: "He's running on fumes!", f: "She's running on fumes!", en: true },   // (22 décembre, en anglais seulement : liste du porteur du projet)
   ],
   obstination: [
     { r: "c", t: ["Troisième Pierre d'affilée ! C'est audacieux !", "Troisièmes Ciseaux d'affilée ! C'est audacieux !", "Troisième Feuille d'affilée ! C'est audacieux !"] },
@@ -259,6 +265,8 @@ export const MOMENTS = {
     { r: "d", t: "Allô ? Non mais allô, quoi !", clin: "cine", retiree: true },   // (retirée le 12 novembre, demande du porteur du projet)
     { r: "d", t: "Bon. Il est décidé à mourir avec ses idées.", f: "Bon. Elle est décidée à mourir avec ses idées." },   // (17 novembre, écrite par le porteur du projet)
     { r: "d", t: "Il faut savoir varier ses sorties." },   // (19 novembre, bibliothèque du porteur du projet)
+    { r: "d", t: "Scissors won't pay, big fellow: didn't you get the memo?!", f: "Scissors won't pay, young lady: didn't you get the memo?!", en: true, seul: 1, point: "perdu" },   // (22 décembre, en anglais seulement : liste du porteur du projet)
+    { r: "d", t: "Back to school, paperboy!", f: "Back to school, papergirl!", en: true, seul: 2, point: "perdu" },
   ],
   // Il change enfin de signe après une obstination.
   changement: [
@@ -361,6 +369,8 @@ export const MOMENTS = {
     { r: "d", t: "Il joue aux échecs. L'autre joue aux dames.", f: "Elle joue aux échecs. L'autre joue aux dames." },
     { r: "c", t: "Pris la main dans le sac !" },   // (16 novembre, les expressions avec « main », choisies par le porteur du projet)
     { r: "d", t: "Il y a une vraie lecture du jeu." },   // (19 novembre, bibliothèque du porteur du projet)
+    { r: "c", t: "High roshambo IQ on this play!", en: true },   // (22 décembre, en anglais seulement : liste du porteur du projet)
+    { r: "c", t: "He fools his opponent like a real puppet master!", f: "She fools her opponent like a real puppet master!", en: true },
   ],
   temps_ecoule: [
     { r: "c", t: "Il a oublié de jouer !", f: "Elle a oublié de jouer !" },
@@ -378,6 +388,7 @@ export const MOMENTS = {
     { r: "d", t: "Il réfléchissait encore. Le chrono, lui, a décidé.", f: "Elle réfléchissait encore. Le chrono, lui, a décidé." },   // (18 novembre, gros lot 1, choisie par le porteur du projet)
     { r: "c", t: "Oh, il a laissé filer le temps !", f: "Oh, elle a laissé filer le temps !" },
     { r: "d", t: "La montre a joué pour lui. Pas sûr qu'elle joue bien.", f: "La montre a joué pour elle. Pas sûr qu'elle joue bien." },
+    { r: "c", t: "Finders keepers!", en: true },   // (22 décembre, en anglais seulement : liste du porteur du projet)
   ],
   // Balle de match (dite à voix basse, avant le point).
   tension: [
@@ -431,6 +442,7 @@ export const MOMENTS = {
   set_point_decisif: [
     { r: "c", t: "Quinze à quatorze ! Ça passe sur le fil !", si: "quinze" },
     { r: "c", t: "Oh ! Il arrache le point décisif !", f: "Oh ! Elle arrache le point décisif !", si: "gagne" },
+    { r: "c", t: "It looks good… and it's good!", en: true, si: "gagne" },   // (22 décembre, en anglais seulement : liste du porteur du projet)
   ],
   // Le match gagné au point décisif :
   match_point_decisif: [
@@ -481,6 +493,7 @@ export const MOMENTS = {
     { r: "c", t: "Haut la main !" },   // (16 novembre, les expressions avec « main », choisies par le porteur du projet)
     { r: "d", t: "C'est une parodie de chifoumi à laquelle nous assistons." },   // (17 novembre, écrite par le porteur du projet)
     { r: "c", t: "Oh, il est passé complètement à travers !", f: "Oh, elle est passée complètement à travers !", si: "perdu" },
+    { r: "c", t: "A tanking masterclass!", en: true, si: "perdu" },   // (22 décembre, en anglais seulement : liste du porteur du projet)
   ],
   set_couteau: [
     { r: "c", t: "Irrespirable !" },
@@ -617,6 +630,7 @@ export const MOMENTS = {
     { r: "c", t: "Et c'est fini ! Il conclut avec autorité !", f: "Et c'est fini ! Elle conclut avec autorité !" },   // (18 novembre, gros lot 3, choisie par le porteur du projet)
     { r: "d", t: "Une balle de match, une seule. Efficace." },
     { r: "c", t: "Oh, la balle de match est transformée !" },
+    { r: "c", t: "He's got that killer mentality!", f: "She's got that killer mentality!", en: true },   // (22 décembre, en anglais seulement : liste du porteur du projet)
   ],
   // Une victoire en deux sets à zéro, dans un match en 2 sets gagnants (18 novembre, répliques d'un testeur, ajoutées à la
   // demande du porteur du projet ; Monique, en experte). « Il » : le vainqueur (moi).
@@ -670,6 +684,7 @@ export const MOMENTS = {
     { r: "d", t: "Une bonne décision au bon moment." },
     { r: "d", t: "Il a su exploiter la faiblesse adverse.", f: "Elle a su exploiter la faiblesse adverse." },
     { r: "d", t: "C'est une victoire qui récompense une certaine discipline." },
+    { r: "c", t: "He's got the whole package!", f: "She's got the whole package!", en: true },   // (22 décembre, en anglais seulement : liste du porteur du projet)
   ],
   defaite: [
     { r: "d", t: "Au revoir.", clin: "cine", retiree: true },
@@ -1148,7 +1163,7 @@ export const MOMENTS = {
     { r: "c", t: "Un coup magnifiquement ciselé !", seul: 1 },
     { r: "c", t: "C'est l'effet ciseaux !", seul: 1 },
     { r: "c", t: "Un coup de ciseaux chirurgical !", seul: 1 },
-    { r: "c", t: "Magnifique ciseau retourné !", seul: 1, clin: "sport", si: "ciseau_retourne" },   // (Ciseaux gagnants juste après les Ciseaux de l'adversaire)
+    { r: "c", t: "Magnifique ciseau retourné !", seul: 1, clin: "sport", si: "ciseau_retourne", fr: true },   // (fr : pas en anglais, « bicycle kick » retiré le 21 décembre)   // (Ciseaux gagnants juste après les Ciseaux de l'adversaire)
     { r: "c", t: "Une coupe parfaite ! Sanction immédiate !", seul: 1 },
     { r: "c", t: "Il vient de raccourcir les ambitions de son rival !", f: "Elle vient de raccourcir les ambitions de son rival !", seul: 1 },
     { r: "c", t: "La feuille est en deux, et les espoirs aussi !", seul: 1 },
@@ -1180,6 +1195,13 @@ export const MOMENTS = {
     { r: "d", t: "Celui-là, on le mettra dans le résumé." },
     { r: "d", t: "Classique, mais efficace." },   // (19 novembre, bibliothèque du porteur du projet)
     { r: "c", t: "Il a sorti une pierre ! Une pierre de caractère !", f: "Elle a sorti une pierre ! Une pierre de caractère !", seul: 0 },
+    { r: "c", t: "If you don't like this, you don't like HandSlam!", en: true },   // (22 décembre, en anglais seulement : liste du porteur du projet)
+    { r: "c", t: "A spectacular move!", en: true },
+    { r: "c", t: "An MVP-calibre play!", en: true },
+    { r: "c", t: "Half hand, half amazing!", en: true },
+    { r: "c", t: "Slicing his opponent up!", f: "Slicing her opponent up!", en: true, seul: 1 },
+    { r: "c", t: "It's Paper time on national television!", en: true, seul: 2 },
+    { r: "c", t: "Paper: bull's eye!", en: true, seul: 2 },
   ],
   // Trois points d'affilée gagnés avec la Pierre.
   trois_pierres: [
@@ -1195,6 +1217,7 @@ export const MOMENTS = {
     { r: "c", t: "Trois fois les Ciseaux ! Ça coupe, ça coupe, ça coupe !" },   // (18 novembre, gros lot 1, choisie par le porteur du projet)
     { r: "d", t: "Trois Ciseaux gagnants. On sent le travail de précision." },
     { r: "c", t: "Oh, trois Ciseaux d'affilée ! Coupe nette !" },
+    { r: "c", t: "Scissors again, and it's in!", en: true },   // (22 décembre, en anglais seulement : liste du porteur du projet)
   ],
   trois_feuilles: [
     { r: "c", t: "Trois Feuilles gagnantes ! Il écrit son roman !", f: "Trois Feuilles gagnantes ! Elle écrit son roman !" },
@@ -1233,6 +1256,8 @@ export const MOMENTS = {
     { r: "d", t: "Un pari. Réussi, mais un pari." },
     { r: "d", t: "Il n'y avait rien à voir. Il a joué quand même.", f: "Il n'y avait rien à voir. Elle a joué quand même." },
     { r: "d", t: "Honnêtement ? Il n'y avait rien à lire. Il a eu raison d'oser.", f: "Honnêtement ? Il n'y avait rien à lire. Elle a eu raison d'oser." },
+    { r: "c", t: "Pump fake, pump fake again, and he scores!", f: "Pump fake, pump fake again, and she scores!", en: true },   // (22 décembre, en anglais seulement : liste du porteur du projet)
+    { r: "c", t: "That's a bank shot!", en: true },
   ],
   apres_egalites_perdu: [
     { r: "c", t: "Oh, la feinte de la feinte de la feinte… ça a failli passer !" },
@@ -1277,6 +1302,7 @@ export const MOMENTS = {
     { r: "c", t: "Il stoppe l'hémorragie ! Et au bon moment !", f: "Elle stoppe l'hémorragie ! Et au bon moment !" },
     { r: "d", t: "Un point qui ne compte qu'un, mais qui pèse lourd." },
     { r: "c", t: "La série est brisée ! Tout est relancé !" },
+    { r: "d", t: "Bad move, nice result.", en: true },   // (22 décembre, en anglais seulement : liste du porteur du projet)
   ],
   // Un point repris juste après en avoir perdu un.
   riposte: [
@@ -1287,6 +1313,8 @@ export const MOMENTS = {
     { r: "d", t: "Un point perdu, un point repris. L'équilibre est rétabli." },
     { r: "c", t: "Pas le temps de gamberger, il recolle aussitôt !", f: "Pas le temps de gamberger, elle recolle aussitôt !" },
     { r: "c", t: "Coup pour coup ! Quel duel !" },
+    { r: "c", t: "In transition!", en: true },   // (22 décembre, en anglais seulement : liste du porteur du projet)
+    { r: "c", t: "Good defence, better offence!", en: true },
   ],
   // (5 décembre, répliques du porteur du projet) Deux points perdus de suite avec le même signe, puis un point gagné à Pierre.
   clignotant: [
@@ -1296,6 +1324,9 @@ export const MOMENTS = {
   deux_signes: [
     { r: "c", t: "Oh, la virgule ! La virgule qui mystifie la main d'en face !" },
     { r: "c", t: "Magnifiquement joué ! Il a enrhumé la main adverse !", f: "Magnifiquement joué ! Elle a enrhumé la main adverse !" },
+    { r: "c", t: "Back to back!", en: true },   // (22 décembre, en anglais seulement : liste du porteur du projet)
+    { r: "c", t: "Oh, he crosses his opponent over!", f: "Oh, she crosses her opponent over!", en: true },
+    { r: "c", t: "Sidestep and bang!", en: true },
   ],
   // Feuille gagnante, puis Pierre gagnante.
   cadrage: [
@@ -1386,6 +1417,7 @@ export const MOMENTS = {
     { r: "c", t: "Il a tenté le coup de maître… raté !", f: "Elle a tenté le coup de maître… raté !" },
     { r: "d", t: "L'idée était bonne. L'adversaire, meilleur." },
     { r: "c", t: "Oula, il s'est fait lire à son tour !", f: "Oula, elle s'est fait lire à son tour !" },
+    { r: "d", t: "Nice move, bad result.", en: true },   // (22 décembre, en anglais seulement : liste du porteur du projet)
   ],
   // Quand rien d'autre n'est à dire (rarement) ; « varie » : mes trois derniers signes sont différents ; « mene » : je suis mené.
   divers: [
@@ -1536,6 +1568,12 @@ export const MOMENTS = {
     { r: "d", t: "Ça claque. Et ça compte." },
     { r: "c", t: "Oh, le smash dévastateur !" },
     { r: "d", t: "Il fallait le sortir. Il l'a sorti.", f: "Il fallait le sortir. Elle l'a sorti.", deMoi: true },
+    { r: "c", t: "What a banger!", en: true },   // (22 décembre, en anglais seulement : liste du porteur du projet)
+    { r: "c", t: "From downtown!", en: true },
+    { r: "c", t: "From deep!", en: true },
+    { r: "c", t: "And he slams it home with authority!", f: "And she slams it home with authority!", en: true },
+    { r: "c", t: "Watch out, that's gonna hurt!", en: true },
+    { r: "c", t: "Boomshakalaka!", en: true },
   ],
   // Le smash de l'adversaire gagne le point : je suis sonné.
   smash_sonne: [
@@ -1562,6 +1600,8 @@ export const MOMENTS = {
     { r: "d", t: "Trop appuyé." },
     { r: "c", t: "Et le smash fait pschitt !" },   // (17 novembre, écrite par le porteur du projet)
     { r: "d", t: "Ça manque un peu de percussion." },
+    { r: "c", t: "He just pulled the chair, and his opponent fell backwards!", f: "She just pulled the chair, and her opponent fell backwards!", en: true, adv: true },   // (22 décembre, en anglais seulement : liste du porteur du projet)
+    { r: "d", t: "Unlucky shot on this play.", en: true },
   ],
   // Un smash sur une égalité.
   smash_bloque: [
@@ -1576,6 +1616,9 @@ export const MOMENTS = {
     { r: "c", t: "Rien ne passe ! Le mur a tenu !" },   // (18 novembre, gros lot 1, choisie par le porteur du projet)
     { r: "d", t: "Toute cette énergie pour une égalité. Quel gâchis." },
     { r: "c", t: "Oh, le smash s'écrase sur une défense de fer !" },
+    { r: "c", t: "With the rejection!", en: true, adv: true },   // (22 décembre, en anglais seulement : liste du porteur du projet)
+    { r: "c", t: "No, no, no, not in my house!", en: true, adv: true },
+    { r: "c", t: "Oh, he gives his opponent the finger wag!", f: "Oh, she gives her opponent the finger wag!", en: true, adv: true },
   ],
   // Les deux joueurs smashent le même coup.
   smash_double: [
@@ -1617,6 +1660,7 @@ export const MOMENTS = {
     { r: "c", t: ["Oh, la Pierre, toujours la Pierre ! Et ça marche !", "Oh, les Ciseaux, toujours les Ciseaux ! Et ça marche !", "Oh, la Feuille, toujours la Feuille ! Et ça marche !"] },
     { r: "d", t: ["Cinq points avec la Pierre. L'adversaire devrait peut-être s'en apercevoir.", "Cinq points avec les Ciseaux. L'adversaire devrait peut-être s'en apercevoir.", "Cinq points avec la Feuille. L'adversaire devrait peut-être s'en apercevoir."] },
     { r: "c", t: "Ah, ce signe-là, il le maîtrise sur le bout des doigts !", f: "Ah, ce signe-là, elle le maîtrise sur le bout des doigts !", deMoi: true },
+    { r: "c", t: "This hand is my hand, my dear friend!", en: true, deMoi: true },   // (22 décembre, en anglais seulement : liste du porteur du projet)
   ],
   match_long: [
     { r: "c", t: "Quel marathon, mesdames et messieurs !" },   // (18 novembre, gros lot 3, choisie par le porteur du projet)
@@ -1751,6 +1795,7 @@ export const MOMENTS = {
     { r: "d", t: "Silence. On joue." },
     { r: "c", t: "Le match est lancé, mesdames et messieurs !" },
     { r: "c", t: "En avant pour un grand moment de HandSlam !" },
+    { r: "c", t: "It's showtime on the court!", en: true },   // (22 décembre, en anglais seulement : liste du porteur du projet)
   ],
   // « Quelle attaque ! » / « Roland, il a simplement fait une feuille. » : Roland s'emballe sur un point gagné, Monique le
   // ramène au signe joué (19 novembre) ; les deux listes vont ensemble (même rang).
