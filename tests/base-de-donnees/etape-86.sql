@@ -29,12 +29,9 @@ begin
   perform pg_temp.en_tant_que(pg_temp.u(2));
   perform pg_temp.refuse(format('select repondre_duel(%L, true)', d), 'un défi programmé ne s''accepte pas sans horaire');
   r := choisir_creneau_duel(d, now() + interval '2 hours');
-  perform pg_temp.refuse(format('select rendez_vous(%L)', d), 'pas de salle d''attente deux heures avant');
-  reset role;
-  update creneaux_duel set rdv = now() + interval '4 minutes' where duel_id = d;
-  perform pg_temp.en_tant_que(pg_temp.u(2));
+  -- (étape 103, 23 décembre : la salle d'attente ouvre dès que le défi est accepté, voir tests/base-de-donnees/etape-103.sql)
   x := rendez_vous(d);
-  perform pg_temp.verifier(x.rdv1 is not null and x.phase = 'attente', '4 minutes avant : la salle d''attente est ouverte');
+  perform pg_temp.verifier(x.rdv1 is not null and x.phase = 'attente', 'deux heures avant : la salle d''attente est ouverte, seul on attend');
   -- Décliner refuse le défi.
   perform pg_temp.en_tant_que(pg_temp.u(1));
   r := proposer_creneaux_duel(d2, jsonb_build_array(jsonb_build_object('debut', now() + interval '1 hour', 'fin', now() + interval '3 hours')));

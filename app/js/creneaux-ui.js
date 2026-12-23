@@ -19,7 +19,8 @@ const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "
 export function etatCourt(c, uid, adv) {
   const e = etatRdv(c, uid), a = esc(adv);
   const lesPlages = () => (c.plages.length === 1 ? esc(textePlage(c.plages[0])) : `${c.plages.length} créneaux`);
-  if (e === "fixe") return `📅 Rendez-vous ${esc(texteRdv(c.rdv))}${Date.now() < Date.parse(c.rdv) - 5 * 60e3 ? " · la salle d'attente ouvre 5 min avant" : ""}`;
+  // (23 décembre, demande du porteur du projet : la salle d'attente ouvre dès que le défi est accepté ; étape SQL 103)
+  if (e === "fixe") return `📅 Duel programmé ${esc(texteRdv(c.rdv))}`;
   if (e === "j_ai_propose") return `📅 Tu as proposé ${lesPlages()} · en attente de ${a}`;
   if (e === "a_choisir") return `📅 <b>${a} propose ${lesPlages()}</b>`;
   if (e === "decline_par_lui") return `📅 ${a} ne peut pas sur tes créneaux`;

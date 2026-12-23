@@ -379,6 +379,72 @@
       "vrai": true,
       "note": "Choisi par le porteur du projet le 19 novembre (essai « grand stade de foot ») : ne pas régénérer.",
       "salle": false
+    },
+    "stade_chant_en_01": {
+      "texte": "Chant de supporters de la version anglaise « Let's go Scissors » (Suno, porteur du projet, 23 décembre) : ne pas régénérer.",
+      "duree": 22.9,
+      "salle": false,
+      "vrai": true
+    },
+    "stade_chant_en_02": {
+      "texte": "Chant de supporters de la version anglaise « We want Rock » (Suno, porteur du projet, 23 décembre) : ne pas régénérer.",
+      "duree": 17.6,
+      "salle": false,
+      "vrai": true
+    },
+    "stade_chant_en_03": {
+      "texte": "Chant de supporters de la version anglaise « MVP » (Suno, porteur du projet, 23 décembre) : ne pas régénérer.",
+      "duree": 13.4,
+      "salle": false,
+      "vrai": true
+    },
+    "stade_chant_en_04": {
+      "texte": "Chant de supporters de la version anglaise « Big bad Rock » (coupé avant les rires de la fin) (Suno, porteur du projet, 23 décembre) : ne pas régénérer.",
+      "duree": 16.9,
+      "salle": false,
+      "vrai": true
+    },
+    "stade_chant_en_05": {
+      "texte": "Chant de supporters de la version anglaise « We'll carry you home » (Suno, porteur du projet, 23 décembre) : ne pas régénérer.",
+      "duree": 30,
+      "salle": false,
+      "vrai": true
+    },
+    "stade_chant_en_06": {
+      "texte": "Hymne de la version anglaise « Fists to the Sky » (« Long live our heroes… » ; Suno, porteur du projet, 23 décembre) : ne pas régénérer.",
+      "duree": 22.3,
+      "salle": false,
+      "vrai": true
+    },
+    "stade_chant_en_07": {
+      "texte": "Chant de la version anglaise « Hand-Slam » (version courte), pour la présentation et la pause entre les sets (Suno, porteur du projet, 23 décembre) : ne pas régénérer.",
+      "duree": 11.1,
+      "salle": false,
+      "vrai": true
+    },
+    "stade_chant_en_08": {
+      "texte": "Chant de la version anglaise « Hand-Slam » (coupé avant la reprise de la fin), pour la présentation et la pause entre les sets (Suno, porteur du projet, 23 décembre) : ne pas régénérer.",
+      "duree": 37.4,
+      "salle": false,
+      "vrai": true
+    },
+    "stade_chant_en_09": {
+      "texte": "Chant de la version anglaise « Stand up for the HandSlam », pour la présentation et la pause entre les sets (Suno, porteur du projet, 23 décembre) : ne pas régénérer.",
+      "duree": 14.9,
+      "salle": false,
+      "vrai": true
+    },
+    "stade_chant_en_10": {
+      "texte": "Chant de la version anglaise « Rock! Paper! Scissors! Slam! », pour la présentation et la pause entre les sets (Suno, porteur du projet, 23 décembre) : ne pas régénérer.",
+      "duree": 18.6,
+      "salle": false,
+      "vrai": true
+    },
+    "stade_chant_en_11": {
+      "texte": "Chant de la version anglaise « HandSlam, here we are », pour la présentation et la pause entre les sets (Suno, porteur du projet, 23 décembre) : ne pas régénérer.",
+      "duree": 14.9,
+      "salle": false,
+      "vrai": true
     }
   },
   "_salle": "Same venue for every sound: a large indoor tennis arena with about 5,000 spectators, evening final, warm natural hall reverb, heard from the TV broadcast microphones near the court, consistent loudness, no music."

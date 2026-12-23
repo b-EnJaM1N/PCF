@@ -72,7 +72,11 @@ export const vitesseDeEn = r => VITESSES_EN[r.role] ?? 1;
 // (2,2 dB de moins entre 1 et 4 kHz), éclaircie dans les fichiers : égaliseur +5 dB à 2,5 kHz, puis loudnorm à -17,9 LUFS.
 // (23 décembre, choisi à l'écoute) puis plus claire encore : coupe sous 110 Hz, -4 dB à 300 Hz, +3 dB à 3,5 kHz, légère
 // compression (seuil -22 dB, 3:1), loudnorm à -17,9 LUFS. À refaire, après le traitement du 22, sur toute nouvelle réplique d'Eleanor.
-export const VOLUMES_EN = { ...VOLUMES, arbitre: 0.95, commentatrice: 0.95 };
+// (23 décembre au soir, porteur du projet : « on dirait qu'ils ne sont pas ensemble », version C choisie à l'écoute) Boomer et
+// Eleanor dans la même cabine : Eleanor rapprochée du timbre de Boomer (-5 dB à 160 Hz, +4 dB à 1,5 kHz), puis pour les deux la
+// même petite salle (aecho=1:0.85:11|19|29:0.16|0.11|0.07) ; Eleanor remise à -17,9 LUFS, Boomer limité à -1,5 dB (1,6 dB plus
+// bas en moyenne, d'où son volume 0,6 au lieu de 0,5). À refaire sur toute nouvelle réplique anglaise de Boomer ou d'Eleanor.
+export const VOLUMES_EN = { ...VOLUMES, arbitre: 0.95, commentateur: 0.6, commentatrice: 0.95 };
 // Les fichiers de voix (les autres, comme les bruits du stade, restent dans app/audio/ en anglais aussi).
 export const estUneVoix = id => /^(commentateur|commentatrice|arbitre|speaker|journaliste)_/.test(id);
 
@@ -184,6 +188,18 @@ export class LecteurVoix {
       else this.parler(r, debut, fin);
     };
     suivante(0);
+  }
+
+  // (23 décembre, remarque du porteur du projet : « Eleanor coupée au début d'un match ») Dire ces répliques après la réplique en
+  // cours, sans la couper : la suite prévue (les répliques d'après) est abandonnée. Personne ne parle : tout de suite.
+  direEnSuite(repliques, max = 8000) {
+    const a = this.enCours;
+    if (!this.occupe || !a || a.paused || a.ended) { this.dire(repliques); return; }
+    const jeton = ++this.jeton;
+    let fait = false;
+    const ensuite = () => { if (fait) return; fait = true; clearTimeout(t); a.removeEventListener("ended", ensuite); if (jeton === this.jeton) this.dire(repliques); };
+    a.addEventListener("ended", ensuite);
+    const t = setTimeout(ensuite, max);
   }
 
   // L'élément <audio> d'une réplique enregistrée (créé à la première utilisation), ou null.
