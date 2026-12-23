@@ -494,7 +494,7 @@ const MOTIFS_PULL = {
   pullpain: `<path d="M0 -11 C3 -11 4 -8 3.2 -6 L7.6 -4.4 C9.4 -3.6 8.6 -1 6.8 -1.4 L3.4 -2 L4.2 4 L7 9.4 C7.8 11 5.6 12.2 4.6 10.8 L0 5 L-4.6 10.8 C-5.6 12.2 -7.8 11 -7 9.4 L-4.2 4 L-3.4 -2 L-6.8 -1.4 C-8.6 -1 -9.4 -3.6 -7.6 -4.4 L-3.2 -6 C-4 -8 -3 -11 0 -11 Z" fill="#B8733A"/>`
     + `<circle cx="-1.2" cy="-8.4" r=".6" fill="#fff"/><circle cx="1.2" cy="-8.4" r=".6" fill="#fff"/><path d="M-1.4 -7 Q0 -6 1.4 -7" fill="none" stroke="#fff" stroke-width=".5"/>`
     + `${[-2.6, .2, 3].map(y => `<circle cx="0" cy="${y}" r=".8" fill="#E3122F"/>`).join("")}<path d="M-7.2 -3.8 l1 .8 l1 -.8 M5.2 -3.8 l1 .8 l1 -.8 M-6.4 9.2 l1 -.6 l.6 1 M4.8 8.6 l.6 1 l1 -.6" fill="none" stroke="#fff" stroke-width=".5"/>`,
-  pullhandslam: symboleHandSlam(0, 1.6, 9.6) + `<g transform="rotate(18 4 -8)"><path d="M-4 -5.4 C-3 -12 5 -14 10 -9 L7 -7.6 C5 -9.6 0 -10 -.6 -6.4 Z" fill="#E3122F"/><circle cx="10.4" cy="-9" r="1.7" fill="#fff"/><rect x="-5" y="-7" width="11" height="2.6" rx="1.3" fill="#fff"/></g>`,
+  pullhandslam: symboleHandSlam(0, 1.6, 9.6),   // (23 décembre : le bonnet retiré, à la demande du porteur du projet ; le logo seul)
 };
 const motifPull = (id, gant, x, y, r) => { const k = (Math.max(r, 8.4) / 10).toFixed(3);
   return `<g transform="translate(${x} ${y}) scale(${k})">${MOTIFS_PULL[gant]}</g><circle cx="${x}" cy="${y}" r="${(13 * k).toFixed(1)}" fill="url(#${id}m)"/>`; };

@@ -8,7 +8,6 @@ import { indiceImprevisibilite } from "./analyse.js";
 import { normaliserProfil, signeFavori, dernierTitre, titresObtenus, tauxSmash } from "./profil.js";
 import { surnomDe } from "./surnoms.js";
 import { ouverturesDuel, ajouterOuvertures, setsApresOuvertureDuel } from "./ouvertures.js";
-import { t as tr } from "./langue.js";
 
 export const maPlace = (duel, uid) => (duel.j0 === uid ? 0 : duel.j1 === uid ? 1 : null);
 export const adversaireDe = (duel, uid) => (duel.j0 === uid ? duel.j1 : duel.j0);
@@ -111,7 +110,7 @@ export const formatCourt = (points, sets) => sets === 1 || points < 7;
 
 // Le format d'un duel (colonnes du serveur) pour les règles de l'application.
 export const formatDuel = d => ({ pointsParSet: d.points_par_set, setsGagnants: d.sets_gagnants });
-export const FORMAT = d => `${tr(texteFormat(formatDuel(d)))} · ${tr(d.classe === false ? "amical" : "officiel")}${d.mise ? ` · ${tr(`🪙 mise de ${d.mise} jetons`)}` : ""}`;
+export const FORMAT = d => `${texteFormat(formatDuel(d))}${d.classe === false ? " · amical" : " · officiel"}${d.mise ? ` · 🪙 mise de ${d.mise} jetons` : ""}`;
 
 // Face-à-face avec un joueur : le bilan de tous nos duels terminés (vus de mon côté ; derniers : tous, du plus récent au plus ancien).
 // duels : lignes de la table « duels » (j0, j1, vainqueur, fin, scores_sets, coups, classe, tournoi_id, maj_le).

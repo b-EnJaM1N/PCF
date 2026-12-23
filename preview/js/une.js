@@ -1,7 +1,6 @@
 // Dessine « La Une » : une image au format 4:5 (1080 × 1350), prête à partager.
 // Les mots viennent de une-logique.js ; ici, seulement la mise en page.
 import { MARQUE } from "./marque.js";
-import { enAnglais, t as tr } from "./langue.js";
 
 const L = 1080, H = 1350, M = 64;                  // largeur, hauteur, marge
 const PAPIER = "#F2ECDF", ENCRE = "#15171C", GRIS = "#5E6168", JAUNE = "#F4C542", ROUGE = "#D8412F", COURT = "#173F73";
@@ -66,9 +65,9 @@ export async function dessinerUne(canvas, h, joueurs, score) {
   ctx.font = `800 104px ${COND}`; ctx.fillText(MAJ(MARQUE.journal), L / 2, y + 122);
   y += 146; filet(ctx, y, 2);
   ctx.font = `500 28px ${COND}`; ctx.fillStyle = GRIS;
-  ctx.textAlign = "left"; ctx.fillText(`${enAnglais ? "NO." : "N°"} ${score.numero}`, M, y + 36);
+  ctx.textAlign = "left"; ctx.fillText(`N° ${score.numero}`, M, y + 36);
   ctx.textAlign = "center"; ctx.fillText(MAJ(score.date), L / 2, y + 36);
-  ctx.textAlign = "right"; ctx.fillText(enAnglais ? "SPECIAL EDITION" : "ÉDITION SPÉCIALE", L - M, y + 36);
+  ctx.textAlign = "right"; ctx.fillText("ÉDITION SPÉCIALE", L - M, y + 36);
   y += 52; filet(ctx, y, 6);
 
   // En partant du bas : pied de page, colonnes, chapô, photo. Le titre prend la place qui reste.
@@ -81,7 +80,7 @@ export async function dessinerUne(canvas, h, joueurs, score) {
   // L'étape (en rouge) et le grand titre
   y += 62;
   ctx.textAlign = "left"; ctx.fillStyle = ROUGE; ctx.font = `700 36px ${COND}`;
-  ctx.fillText(MAJ(tr(h.etape)), M, y);
+  ctx.fillText(MAJ(h.etape), M, y);
   const t = titreAjuste(ctx, h.titre, L - 2 * M, hautPhoto - 30 - (y + 10));
   ctx.fillStyle = ENCRE;
   const hTitre = t.lignes.length * t.taille * 0.92, place = hautPhoto - 30 - y;
@@ -107,7 +106,7 @@ export async function dessinerUne(canvas, h, joueurs, score) {
   ctx.textAlign = "center"; ctx.fillStyle = "#F5F7FA";
   ctx.font = `800 120px ${COND}`; ctx.fillText(score.sets, L / 2, y + 162);
   ctx.font = `500 30px ${COND}`; ctx.fillStyle = "#C9D6E8";
-  const det = lignes(ctx, tr(score.detail), 220).slice(0, 3);
+  const det = lignes(ctx, score.detail, 220).slice(0, 3);
   det.forEach((l, i) => ctx.fillText(l, L / 2, y + 212 + i * 34));
   // (5 décembre) sous le score, entre parenthèses : les points joués et la durée réelle
   if (score.extra) { ctx.font = `500 24px ${COND}`; ctx.fillStyle = "#9FB3CC"; ctx.fillText(score.extra, L / 2, y + 212 + det.length * 34); }
@@ -122,15 +121,15 @@ export async function dessinerUne(canvas, h, joueurs, score) {
   const haut = hautColonnes + 20, col = (L - 2 * M - 40) / 2, x2 = M + col + 40;
   ctx.fillStyle = "rgba(21,23,28,.25)"; ctx.fillRect(M + col + 19, haut, 2, basColonnes - haut - 10);
   ctx.fillStyle = ROUGE; ctx.font = `700 28px ${COND}`;
-  ctx.fillText(enAnglais ? "QUOTE OF THE MATCH" : "LA PHRASE DU MATCH", M, haut + 30);
-  ctx.fillText(enAnglais ? (h.cle ? "KEY TO THE MATCH" : "THE NUMBER") : h.cle ? "LA CLÉ DU MATCH" : "LE CHIFFRE", x2, haut + 30);
+  ctx.fillText("LA PHRASE DU MATCH", M, haut + 30);
+  ctx.fillText(h.cle ? "LA CLÉ DU MATCH" : "LE CHIFFRE", x2, haut + 30);
   if (h.citation) {
     ctx.fillStyle = ENCRE; ctx.font = `italic 400 31px ${TEXTE}`;
     let yc = haut + 76;
-    lignes(ctx, enAnglais ? `“${h.citation.texte}”` : `« ${h.citation.texte} »`, col).slice(0, 4).forEach(l => { ctx.fillText(l, M, yc); yc += 40; });
+    lignes(ctx, `« ${h.citation.texte} »`, col).slice(0, 4).forEach(l => { ctx.fillText(l, M, yc); yc += 40; });
     ctx.fillStyle = GRIS; ctx.font = `500 26px ${COND}`; ctx.fillText(`— ${h.citation.auteur}`, M, yc + 6);
   } else {
-    ctx.fillStyle = GRIS; ctx.font = `italic 400 31px ${TEXTE}`; ctx.fillText(enAnglais ? "The commentators" : "Les commentateurs", M, haut + 76); ctx.fillText(enAnglais ? "were left speechless." : "sont restés sans voix.", M, haut + 116);
+    ctx.fillStyle = GRIS; ctx.font = `italic 400 31px ${TEXTE}`; ctx.fillText("Les commentateurs", M, haut + 76); ctx.fillText("sont restés sans voix.", M, haut + 116);
   }
   // (5 décembre) la clé du match : les chiffres des deux joueurs (moi – l'adversaire), sinon le chiffre marquant
   const grand = h.cle ? `${h.cle.valeurs[0]} – ${h.cle.valeurs[1]}` : String(h.chiffre.valeur), legende = h.cle ? h.cle.legende : h.chiffre.legende;
@@ -141,7 +140,7 @@ export async function dessinerUne(canvas, h, joueurs, score) {
   // Le pied de page
   filet(ctx, H - 96, 6);
   ctx.textAlign = "center"; ctx.fillStyle = ENCRE; ctx.font = `700 32px ${COND}`;
-  ctx.fillText(MAJ(enAnglais ? `Come and challenge me: ${score.adresse}` : `Viens me défier : ${score.adresse}`), L / 2, H - 44);
+  ctx.fillText(MAJ(`Viens me défier : ${score.adresse}`), L / 2, H - 44);
   return canvas;
 }
 

@@ -1,6 +1,5 @@
 // Les tournois programmés (supabase/etape-18-tournois-programmes.sql) : ce que le téléphone déduit de l'état du serveur.
 // Aucune connexion réseau ici : ces fonctions sont testées automatiquement.
-import { enAnglais } from "./langue.js";
 
 // Le programme, pour l'affichage (le serveur fait foi : heures de Paris, entrées, garantie, et les tournois actifs :
 // depuis l'étape 21, seulement le Grand Chelem ; les autres sont en pause en attendant plus de joueurs).
@@ -19,12 +18,9 @@ const paris = d => {
   return { jour: `${p.year}-${p.month}-${p.day}`, h: Number(p.hour) % 24, m: p.minute };
 };
 
-const JOURS_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-const ecartJours = (a, n) => Math.round((Date.parse(`${a.jour}T12:00:00Z`) - Date.parse(`${n.jour}T12:00:00Z`)) / 86400000);
 // « aujourd'hui à 12 h 30 », « demain à 18 h », « dimanche à 21 h » (heure de Paris).
 export function texteDepart(depart, maintenant = Date.now()) {
   const d = new Date(depart), a = paris(d), n = paris(new Date(maintenant));
-  if (enAnglais) return `${ecartJours(a, n) === 0 ? "today" : ecartJours(a, n) === 1 ? "tomorrow" : JOURS_EN[new Date(`${a.jour}T12:00:00Z`).getUTCDay()]} at ${a.h}:${a.m}`;
   const heure = `${a.h} h${a.m === "00" ? "" : ` ${a.m}`}`;
   const ecart = Math.round((Date.parse(`${a.jour}T12:00:00Z`) - Date.parse(`${n.jour}T12:00:00Z`)) / 86400000);
   const jour = ecart === 0 ? "aujourd'hui" : ecart === 1 ? "demain" : JOURS[new Date(`${a.jour}T12:00:00Z`).getUTCDay()];
@@ -55,10 +51,7 @@ export const dotations = (cagnotte, n) => GRILLES[placesPayees(n)].map((bp, k) =
   places: PLACES[k], nb: k < 2 ? 1 : 2 ** (k - 1), montant: Math.floor((cagnotte * bp) / 10000),
 }));
 // « 8 premiers payés · 1er : 1 944, 2e : 1 069, 3e-4e : 534, 5e-8e : 194 »
-const PLACES_EN = ["1st", "2nd", "3rd-4th", "5th-8th", "9th-16th", "17th-32nd", "33rd-64th"];
-export const texteDotations = (cagnotte, n) => enAnglais ? `top ${placesPayees(n)} paid · `
-  + dotations(cagnotte, n).map((d, k) => `${PLACES_EN[k]}: ${d.montant.toLocaleString("en-GB")}`).join(", ")
-  : `${placesPayees(n)} premiers payés · `
+export const texteDotations = (cagnotte, n) => `${placesPayees(n)} premiers payés · `
   + dotations(cagnotte, n).map(d => `${d.places} : ${d.montant.toLocaleString("fr-FR").replace(/\s/g, "\u00a0")}`).join(", ");
 
 // Faut-il surveiller ce tournoi de près (signe de vie fréquent) ? Inscrit, départ dans moins de 3 minutes, ou en lice.
