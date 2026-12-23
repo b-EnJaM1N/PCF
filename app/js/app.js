@@ -2479,6 +2479,7 @@ function presenterSpeaker() {
   // On retient les phrases dites, pour ne pas les répéter aux prochains matchs.
   ecrire("speakerRecents", av.commentaires.map(l => l.id).concat(recents).slice(0, 80));
   clearTimeout(voixIntro);
+  let introLancee = false;   // (la présentation a-t-elle commencé à parler ? voir le duel plus bas)
   // Avant un grand match (quarts, demies, finale, match décisif de la carrière) : les supporters chantent pendant la présentation,
   // et Roland ou Monique en parlent d'abord (3 novembre, idée du porteur du projet).
   // Un joueur du match a ses chants personnalisés (chants-perso.js) : son chant au début de chacun de ses matchs, et Roland ou
@@ -2506,7 +2507,13 @@ function presenterSpeaker() {
       else if (S.annonces?.enjeu) { const l = ambiance.listePause(); id = l.length ? l[tirageDuel("debutChant") % l.length] : null; ligne = unDe("avant_ambiance"); }
       else if (tirageDuel("debutChante") % 100 < 60) { const l = ambiance.listeDebut(); id = l.length ? l[tirageDuel("debutChant") % l.length] : null; vol = 0.4; fondu = 1.2; ligne = Math.random() < 0.5 ? unDe("avant_ambiance") : null; }
       if (id) ambiance.chanterChoisi(id, { vol, delai: 0.3, fondu, encore });
-      if (ligne) voix.finiDeParler(() => { if (encore()) voix.dire([ligne]); }, 4000);
+      // (23 décembre, remarque du porteur du projet : « Eleanor commence, ça se coupe et Boomer commence ») la réplique partait tout
+      // de suite (personne ne parlait encore), puis la présentation, 1,3 s après, la coupait. Elle passe maintenant en tête de la
+      // présentation ; si celle-ci a déjà commencé, elle attend qu'elle soit finie, sans jamais couper personne.
+      if (ligne) {
+        if (!introLancee) av.commentaires.unshift(ligne);
+        else voix.finiDeParler(() => { if (encore() && !voix.occupe) voix.dire([ligne]); }, 20000);
+      }
     });
   } else if (fan) {
     const l = unDe("perso_supporters", fan.genre);
@@ -2522,7 +2529,7 @@ function presenterSpeaker() {
     const l = Math.random() < 0.5 ? unDe("avant_ambiance") : null;
     if (l) av.commentaires.unshift(l);
   }
-  voixIntro = setTimeout(() => { if (faceAFaceOuvert && !S.passe) voix.dire(av.commentaires); }, reduitMouvement() ? 0 : 1300);
+  voixIntro = setTimeout(() => { introLancee = true; if (faceAFaceOuvert && !S.passe) voix.dire(av.commentaires); }, reduitMouvement() ? 0 : 1300);
 }
 // Les nombres défilent jusqu'à leur valeur, comme au tableau d'affichage.
 function compter(el) {
