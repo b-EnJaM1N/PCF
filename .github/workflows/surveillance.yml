@@ -83,7 +83,8 @@ jobs:
             printf '%s\n\n%s\n' "⚠️ CECI EST UN ESSAI, il n'y a aucun problème : c'est à ça que ressemblera une vraie alerte." \
               "Résultats de ce passage : site ${{ steps.site.outcome }}, serveur ${{ steps.serveur.outcome }}, matchs ${{ steps.matchs.outcome }}." > message.md
             gh label create surveillance --color B60205 --description "Problème trouvé par le robot de surveillance" --force
-            gh issue create --title "🚨 Problème trouvé sur handslam.fr (ESSAI)" --label surveillance --body-file message.md
+            echo "@${{ github.repository_owner }}" >> message.md
+            gh issue create --title "🚨 Problème trouvé sur handslam.fr (ESSAI)" --label surveillance --assignee "${{ github.repository_owner }}" --body-file message.md
             exit 0
           fi
           {
@@ -95,6 +96,7 @@ jobs:
               echo '```'; grep -v "^>" matchs.txt | tail -25; echo '```'
             fi
             echo
+            echo "@${{ github.repository_owner }}"   # (le nommer et lui attribuer le signalement : GitHub prévient alors à coup sûr)
             echo "Détails : ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           } > message.md
           gh label create surveillance --color B60205 --description "Problème trouvé par le robot de surveillance" --force
@@ -102,6 +104,6 @@ jobs:
           if [ -n "$OUVERT" ]; then
             gh issue comment "$OUVERT" --body-file message.md
           else
-            gh issue create --title "🚨 Problème trouvé sur handslam.fr" --label surveillance --body-file message.md
+            gh issue create --title "🚨 Problème trouvé sur handslam.fr" --label surveillance --assignee "${{ github.repository_owner }}" --body-file message.md
           fi
           exit 1
