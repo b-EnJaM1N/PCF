@@ -26,3 +26,5 @@ jeu en anglais), « In English and French ».
 
 **Le jour de la sortie anglaise** : dans la fiche française, « En français. » devient « En français et en anglais. » ; et
 `LANGUE_DU_TELEPHONE` passe à true dans `app/js/langue.js`.
+
+**Image de présentation (bannière, 1 024 × 500)** : `banniere-1024x500.png` (24 décembre, demande du porteur du projet : la française traduite, « Rock, Paper, Scissors. Game, set and match. Can you read your opponent? »).
