@@ -65,7 +65,7 @@ export function installerChallenge(ctx) {
     el.innerHTML = `<h2 class="challenge-titre">🏆 Challenge de Noël</h2><p class="hint">Du 20 décembre au 6 janvier.</p>`
       // (5 décembre, demande du porteur du projet : moins d'explications ; la bague en grand, une accroche, le reste à déplier)
       + `<div class="challenge-prix"><span class="challenge-bague">${bagueGrande(datesChallenge(jourParis()).debut.slice(0, 4))}</span><p class="challenge-accroche">Une seule bague. Un seul Champion de Noël. Ce sera toi ?</p></div>`
-      + `<details class="challenge-recompenses"><summary>🎁 Les autres récompenses</summary><p class="hint">Pour le 1er, à garder toute l'année :</p><ul><li>Le décor de camp <b>Nuit étoilée</b></li><li>Le trophée <b>Champion de Noël</b></li><li>Le <b>poignet brodé à ton pseudo</b></li><li>Un <b>chant de supporters à ton nom</b></li></ul><p class="hint">Et pour tout le podium : son article dans les Cahiers.</p></details>`
+      + `<details class="challenge-recompenses"><summary>🎁 Les autres récompenses</summary><p class="hint">Pour le 1er, à garder toute l'année :</p><ul><li>Le décor de camp <b>Nuit étoilée</b></li><li>Le trophée <b>Champion de Noël</b></li><li>Le <b>poignet brodé à ton pseudo</b></li><li>Un <b>chant de supporters à ton nom</b></li></ul>${enAnglais ? "" : `<p class="hint">Et pour tout le podium : son article dans les Cahiers.</p>`}</details>`
       + corps
       + `<details class="challenge-bareme"><summary>Comment gagner des points ?</summary><ul>${BAREME.map(([t, x]) => `<li><b>${t}</b>${enAnglais ? ":" : " :"} ${esc(tr(x))}</li>`).join("")}</ul></details>`;
   }

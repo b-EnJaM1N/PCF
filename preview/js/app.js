@@ -160,6 +160,8 @@ let panneauOuvert = null, faceAFaceOuvert = false;
 // Les commentaires ne choisissent que des dialogues déjà enregistrés (voir dialogue() dans annonces.js).
 const avecAudible = etat => Object.assign(etat, { audible: id => !voix.fichiers.size || voix.fichiers.has(id) });
 const voix = new LecteurVoix({ anglais: enAnglais });
+// (24 décembre, décision du porteur du projet) Les Cahiers du HandSlam ne sont ni traduits ni relus en anglais : cachés en anglais.
+if (enAnglais) document.querySelector(".revue-lien")?.remove();
 // (21 décembre) En anglais, les répliques prennent leur texte anglais (celui qui est dit : sa longueur décide si une réplique
 // a le temps de passer pendant l'échange). « en » : la réplique a son texte anglais (La Une ne cite que celles-là).
 if (enAnglais) fetch("audio-en/textes.json").then(r => r.json()).then(textes => {
