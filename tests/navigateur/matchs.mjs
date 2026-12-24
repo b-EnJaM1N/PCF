@@ -18,8 +18,11 @@ const serveur = createServer(async (req, res) => {
     res.writeHead(200, { "content-type": TYPES[extname(fichier)] || "application/octet-stream", "content-length": corps.length }); res.end(corps);
   } catch { res.writeHead(404); res.end(); }
 });
-await new Promise(ok => serveur.listen(0, ok));
-const adresse = `http://localhost:${serveur.address().port}/`;
+// (24 décembre, accord du porteur du projet) SITE=https://handslam.fr/ : le même robot joue sur le vrai site (la surveillance
+// toutes les 2 heures, .github/workflows/surveillance.yml) au lieu des fichiers du dépôt.
+const SITE = process.env.SITE;
+if (!SITE) await new Promise(ok => serveur.listen(0, ok));
+const adresse = SITE || `http://localhost:${serveur.address().port}/`;
 
 const navigateur = await chromium.launch();
 const page = await navigateur.newPage({ viewport: { width: 400, height: 860 }, reducedMotion: "reduce" });
@@ -28,7 +31,8 @@ page.on("pageerror", e => erreurs.push(`erreur dans la page : ${e.message}`));
 // (pour information : ce que pèsent les sons téléchargés pendant le premier match d'un nouveau joueur)
 let sons = 0, sonsPremierMatch = null;
 page.on("response", async r => { if (r.url().endsWith(".mp3")) sons += Number(r.headers()["content-length"] || 0); });
-// (le serveur en ligne n'est pas joignable ici : on coupe ces appels, sans que ce soit une erreur de l'appli)
+// (le serveur en ligne n'est pas joignable ici : on coupe ces appels, sans que ce soit une erreur de l'appli ; sur le vrai site
+// aussi, pour ne créer aucun compte et ne rien compter dans les statistiques)
 await page.route(url => !url.href.startsWith(adresse), route => route.abort());
 
 async function jouerJusquALaFin(nom, limite) {
@@ -54,6 +58,7 @@ async function jouerJusquALaFin(nom, limite) {
 
 try {
   await page.goto(adresse);
+  if (SITE) { const v = await page.evaluate(() => import("./js/version.js").then(m => JSON.stringify(m)).catch(() => "?")); console.log(`  version en ligne : ${v}`); }
   // (l'écran titre, à la première ouverture de la journée : on touche l'écran pour entrer)
   const titre = page.locator("#demarrage.titre");
   if (await titre.isVisible({ timeout: 3000 }).catch(() => false)) { await titre.click(); await page.waitForTimeout(4000); }
@@ -82,7 +87,7 @@ try {
 } catch (e) {
   erreurs.push(`le robot n'a pas pu jouer : ${e.message.split("\n")[0]}`);
 } finally {
-  await navigateur.close(); serveur.close();
+  await navigateur.close(); if (!SITE) serveur.close();
 }
 if (erreurs.length) { console.error("ÉCHEC :\n" + erreurs.map(e => "  " + e).join("\n")); process.exit(1); }
 console.log(`  (sons téléchargés : ${(sonsPremierMatch / 1e6).toFixed(1)} Mo au premier match, ${(sons / 1e6).toFixed(1)} Mo en tout)`);
