@@ -6,14 +6,15 @@
 // s'écrivent dans le dictionnaire avec des trous : « Contre {nom} » → « Against {nom} ».
 // Dans le code, t("…") sert aux textes qui ne passent pas par la page (fenêtres de confirmation, partages, images…).
 //
-// Pour l'instant l'anglais est caché : il ne s'active qu'avec le lien ?langue=en (retour au français : ?langue=fr), et le
-// choix est gardé sur le téléphone. Quand tout sera traduit, il suivra la langue du téléphone (LANGUE_DU_TELEPHONE).
+// Le lien ?langue=en (retour au français : ?langue=fr) choisit la langue, gardée sur le téléphone. Sinon, l'appli suit la
+// langue du téléphone (LANGUE_DU_TELEPHONE) : en français sur un téléphone en français, en anglais partout ailleurs
+// (24 décembre, sortie de l'anglais, décision du porteur du projet). Hors du navigateur (tests, outils) : en français.
 import { EN, BOTS_EN, GABARITS_EN } from "./textes-en.js";
 import { lire, ecrire } from "./stockage.js";
 
-export const LANGUE_DU_TELEPHONE = false;
+export const LANGUE_DU_TELEPHONE = true;
 
-export function choisirLangue(adresse = typeof location !== "undefined" ? location.search : "", telephone = typeof navigator !== "undefined" ? navigator.language : "fr") {
+export function choisirLangue(adresse = typeof location !== "undefined" ? location.search : "", telephone = typeof window !== "undefined" && typeof navigator !== "undefined" ? navigator.language : "fr") {
   const demandee = new URLSearchParams(adresse).get("langue");
   if (demandee === "en" || demandee === "fr") { ecrire("langue", demandee); return demandee; }
   const gardee = lire("langue", null);

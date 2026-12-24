@@ -347,6 +347,8 @@ export const EN = {
   "Défaite {s}": "Loss {s}",
   "Victoire {a} sets à {b}": "Won {a} sets to {b}",
   "Défaite {a} sets à {b}": "Lost {a} sets to {b}",
+  "Victoire {a} set à {b}": "Won {a} set to {b}",
+  "Défaite {a} set à {b}": "Lost {a} set to {b}",
   "Victoire par forfait : {nom} a quitté le duel": "Win by forfeit: {nom} left the duel",
   "Défaite par forfait": "Loss by forfeit",
   "Victoire : {nom} a abandonné": "Win: {nom} forfeited",

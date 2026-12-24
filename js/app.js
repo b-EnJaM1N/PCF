@@ -116,6 +116,7 @@ const $ = id => document.getElementById(id);
 }
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const ORD = ["Premier", "Deuxième", "Troisième", "Quatrième", "Cinquième"];
+const ORD_EN = ["first", "second", "third", "fourth", "fifth"];
 const reduitMouvement = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // ---------------------------------------------------------------- état
@@ -160,6 +161,8 @@ let panneauOuvert = null, faceAFaceOuvert = false;
 // Les commentaires ne choisissent que des dialogues déjà enregistrés (voir dialogue() dans annonces.js).
 const avecAudible = etat => Object.assign(etat, { audible: id => !voix.fichiers.size || voix.fichiers.has(id) });
 const voix = new LecteurVoix({ anglais: enAnglais });
+// (24 décembre, décision du porteur du projet) Les Cahiers du HandSlam ne sont ni traduits ni relus en anglais : cachés en anglais.
+if (enAnglais) document.querySelector(".revue-lien")?.remove();
 // (21 décembre) En anglais, les répliques prennent leur texte anglais (celui qui est dit : sa longueur décide si une réplique
 // a le temps de passer pendant l'échange). « en » : la réplique a son texte anglais (La Une ne cite que celles-là).
 if (enAnglais) fetch("audio-en/textes.json").then(r => r.json()).then(textes => {
@@ -1118,12 +1121,13 @@ function apresPoint(evt, a, cel, rp) {
       const apresReplay = S.apresReplay || []; S.apresReplay = null;
       if (apresReplay.length) voix.finiDeParler(() => { if (S === seanceSet) annoncer(apresReplay); }, 15000);
       ouvrirPanneau({
-      kick: `Fin du ${ORD[n - 1].toLowerCase()} set`,
-      big: g === 0 ? "Set pour toi" : `Set pour ${OPP.nom}`, bigCls: g === 0 ? "me" : "bot",
+      // (24 décembre, remarque d'un testeur : la pause entre les sets restait en français en anglais)
+      kick: enAnglais ? `End of the ${ORD_EN[n - 1]} set` : `Fin du ${ORD[n - 1].toLowerCase()} set`,
+      big: g === 0 ? tr("Set pour toi") : enAnglais ? `Set to ${OPP.nom}` : `Set pour ${OPP.nom}`, bigCls: g === 0 ? "me" : "bot",
       sc: `${pa}–${pb}`,
-      tally: `Sets : toi ${m.sets[0]}, ${OPP.nom} ${m.sets[1]}`,
+      tally: enAnglais ? `Sets: you ${m.sets[0]}, ${OPP.nom} ${m.sets[1]}` : `Sets : toi ${m.sets[0]}, ${OPP.nom} ${m.sets[1]}`,
       next: suivant.texte.replace(/\.$/, ""),
-      go: `Lancer le ${decisif ? "set décisif" : ORD[n].toLowerCase() + " set"}`,
+      go: enAnglais ? `Start the ${decisif ? "deciding" : ORD_EN[n]} set` : `Lancer le ${decisif ? "set décisif" : ORD[n].toLowerCase() + " set"}`,
       resteOuvert: !!S.duel,
       onGo: S.duel ? duelPret : () => { nouveauSet(); decompteSolo(); },
     });
@@ -1346,7 +1350,7 @@ function finir() {
   $("endTitle").textContent = special === "forfait" ? (gagne ? `Victoire par forfait : ${OPP.nom} a quitté le duel` : "Défaite par forfait")
     : special === "abandon" ? (gagne ? `Victoire : ${OPP.nom} a abandonné` : "Tu as abandonné")
     : m.format.setsGagnants === 1 ? `${gagne ? "Victoire" : "Défaite"} ${m.scoresSets[0]?.join("–") ?? ""}`
-    : `${gagne ? "Victoire" : "Défaite"} ${m.sets[0]} sets à ${m.sets[1]}`;
+    : `${gagne ? "Victoire" : "Défaite"} ${m.sets[0]} set${m.sets[0] > 1 ? "s" : ""} à ${m.sets[1]}`;   // (« 1 set à 2 », 24 décembre)
   const egalites = c.filter(x => x.gagnant === null).length;
   $("endLine").textContent = n ? `Sets : ${m.scoresSets.map(([a, b]) => `${a}–${b}`).join(", ") || "aucun terminé"}. ${n} coups joués, dont ${egalites} égalité${egalites > 1 ? "s" : ""}. Ta répartition :` : "Aucun coup joué.";
   const cpt = [0, 0, 0]; c.forEach(x => cpt[x.a]++);
@@ -2293,7 +2297,10 @@ function renderFormat() {
   const arrondi = x => (x >= 20 ? Math.round(x / 5) * 5 : Math.max(1, Math.round(x)));
   const court = arrondi(w * parSet), long = arrondi((2 * w - 1) * parSet * 1.25);
   const officiel = fmt.len === 11;
-  $("fmtHint").textContent = `${texteFormat({ pointsParSet: fmt.len, setsGagnants: w })}${officiel ? " (format officiel)" : ""}, environ ${court} à ${long} coups.${officiel ? "" : " Le format officiel, c'est 11 points par set."}`;
+  // (24 décembre : en anglais, la phrase entière restait en français)
+  $("fmtHint").textContent = enAnglais
+    ? `Sets of ${fmt.len} point${fmt.len > 1 ? "s" : ""} · ${w === 1 ? "one-set match" : `first to ${w} sets`}${officiel ? " (official format)" : ""}, about ${court} to ${long} throws.${officiel ? "" : " The official format is 11 points per set."}`
+    : `${texteFormat({ pointsParSet: fmt.len, setsGagnants: w })}${officiel ? " (format officiel)" : ""}, environ ${court} à ${long} coups.${officiel ? "" : " Le format officiel, c'est 11 points par set."}`;
   $("ruleTxt").textContent = texteFormat({ pointsParSet: T ? lenTournoi() : fmt.len, setsGagnants: WIN });
 }
 const matchEnCours = () => S && S.enJeu && S.match.coups.length > 0 && !S.match.termine;
