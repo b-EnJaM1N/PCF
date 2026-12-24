@@ -23,12 +23,19 @@ loin) : description courte avec « pierre-feuille-ciseaux » et, en dernière li
 « Hand Slam ») : le club de pierre-feuille-ciseaux. » (pour ceux qui l'écrivent en deux mots). Le nom ne change pas. **Pas encore
 envoyée** : à faire en un seul examen avec la vidéo (https://www.youtube.com/watch?v=lBSkkvpaXKA) et les pays manquants.
 
-**Description courte** (80 caractères au plus, choisie le 18 décembre ; « pierre-feuille-ciseaux » n'y était pas, et l'appli
-n'apparaissait pas dans cette recherche) :
+**Mise à jour à envoyer le jour de la sortie de l'anglais (24 décembre, décisions du porteur du projet)** : en un seul examen,
+la mise à jour du 18 décembre (restée en attente), la nouvelle description courte du 23 décembre, la vidéo
+(https://www.youtube.com/watch?v=lBSkkvpaXKA), « En français et en anglais. » dans « Bon à savoir », **tous les pays**, et la
+fiche anglaise (`en/`).
 
-> Pierre-feuille-ciseaux (chifoumi) devient un sport : duels en ligne commentés.
+**Description courte** (80 caractères au plus, choisie le 23 décembre) :
 
-(77 caractères. **À envoyer à l'examen avec la vidéo YouTube et les pays manquants.** Avant : « Le chifoumi (shifumi) devient un sport : duels en ligne et matchs commentés. » (2 décembre) ; « Le chifoumi devient un sport : duels, carrière et matchs commentés en direct. » (6 novembre) ; « Pierre-Feuille-Ciseaux devient un sport : duels et tournois commentés en direct. » (22 octobre).)
+> Le temple du chifoumi : Pierre-Feuille-Ciseaux en duel, en ligne et entre amis
+
+(78 caractères. Avant : « Pierre-feuille-ciseaux (chifoumi) devient un sport : duels en ligne commentés. » (18 décembre, jamais envoyée) ;
+« Le chifoumi (shifumi) devient un sport : duels en ligne et matchs commentés. » (2 décembre) ; « Le chifoumi devient un sport :
+duels, carrière et matchs commentés en direct. » (6 novembre) ; « Pierre-Feuille-Ciseaux devient un sport : duels et tournois
+commentés en direct. » (22 octobre).)
 
 **Description complète** (4 000 caractères au plus ; le texte seul, prêt à copier, est dans `description.txt`) :
 
@@ -71,7 +78,7 @@ n'apparaissait pas dans cette recherche) :
 > • Gratuit, sans publicité.
 > • Les jetons du jeu sont fictifs : ils se gagnent en jouant, ne s'achètent pas et ne se revendent pas. Aucun argent n'est jamais en jeu.
 > • Tu peux jouer sans compte. Le compte, gratuit et sans mot de passe, sert à jouer en ligne et à garder ta fiche.
-> • En français.
+> • En français et en anglais.
 
 ## Images (dans ce dossier)
 
