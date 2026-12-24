@@ -40,9 +40,12 @@ test("les rangs en français et en anglais", () => {
   assert.deepEqual([1, 2, 3, 4, 11, 12, 13, 21, 22, 101, 111].map(n => ordinal(n, true)), ["1st", "2nd", "3rd", "4th", "11th", "12th", "13th", "21st", "22nd", "101st", "111th"]);
 });
 
-test("l'anglais reste caché : seulement avec ?langue=en", () => {
-  assert.equal(LANGUE_DU_TELEPHONE, false, "on n'ouvre l'anglais selon le téléphone que quand tout sera traduit");
-  assert.equal(choisirLangue("", "en-US"), "fr");
+test("la langue suit celle du téléphone (sortie de l'anglais, 24 décembre) ; ?langue= la choisit", () => {
+  assert.equal(LANGUE_DU_TELEPHONE, true);
+  assert.equal(choisirLangue("", "en-US"), "en");
+  assert.equal(choisirLangue("", "hi-IN"), "en", "toute autre langue que le français : en anglais");
+  assert.equal(choisirLangue("", "fr-FR"), "fr");
+  assert.equal(choisirLangue("", "fr-CA"), "fr");
   assert.equal(choisirLangue("?langue=en", "fr-FR"), "en");
   assert.equal(choisirLangue("?langue=fr", "en-US"), "fr");
 });
