@@ -1,5 +1,6 @@
 // Le panneau « 📅 Programmer » d'un défi (20 novembre ; étape SQL 85) : proposer des plages, ou choisir une heure dans celles de
 // l'autre, proposer d'autres plages, décliner. Les calculs sont dans creneaux.js. (Les matchs de tournoi ont le leur, ecran-tournois.js.)
+import { t as tr } from "./langue.js";
 import { heureFixe, textePlage, texteRdv, joursPossibles, HEURES, texteHeure, plage, plagesRapides, heuresDansPlage, etatRdv } from "./creneaux.js";
 
 // Chaque ligne : « Une plage » (de … à …) ou « Une heure fixe » (20 novembre, demande du porteur du projet : l'heure fixe, cachée
@@ -14,6 +15,9 @@ export function changerMode(b) {
 export const finDe = l => (l.dataset.mode === "fixe" ? "fixe" : l.querySelector(".ra").value);
 
 const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// Le bouton qui fixe le rendez-vous : « ✅ Rendez-vous demain à 20 h 30 ».
+const boutonRdv = h => tr("✅ Rendez-vous {quand}", { quand: texteRdv(h) });
 
 // La petite ligne d'état sous un défi (ou "" s'il n'est pas programmé).
 export function etatCourt(c, uid, adv) {
@@ -37,22 +41,27 @@ export function ouvrirPanneau(zone, { c, uid, adv, actions, fini, texteEnvoyer =
   const msg = (t, erreur = false) => { const m = zone.querySelector(".rdv-msg"); if (m) { m.textContent = t; m.classList.toggle("erreur", erreur); } };
   const agir = async (f, ok) => { try { await f(); fini(ok); } catch (e) { msg(e.message, true); } };
   zone.hidden = false;
-  // (20 novembre, parcours validé par le porteur du projet) Chaque proposition, avec son bouton « ✅ Accepter » (pour une plage :
-  // « À quelle heure ? ») ; puis « 🕐 Proposer un autre horaire » et « Décliner ».
+  // (20 novembre, parcours validé par le porteur du projet) Chaque proposition, avec son bouton (pour une plage : l'heure à
+  // choisir) ; puis « 🕐 Proposer un autre horaire » et « Décliner ».
+  // (24 décembre, demande du porteur du projet : on ne fait pas qu'« accepter » un créneau, on fixe une heure) « Choisis l'heure
+  // du match » ; le bouton dit l'heure choisie (« ✅ Rendez-vous demain à 20 h 30 ») et change avec elle.
   if (etat === "a_choisir") {
     const blocs = c.plages.map((p, i) => {
       const h = heuresDansPlage(p), plage = !heureFixe(p);
       if (!h.length) return `<div class="rdv-prop passee"><b>${esc(textePlage(p))}</b><span class="hint"> · passé</span></div>`;
       return `<div class="rdv-prop"><b>${esc(textePlage(p))}</b>`
-        + (plage ? `<label class="rdv-choix">À quelle heure ? <select class="rdv-heure" data-i="${i}">${h.map(o => `<option value="${esc(o.valeur)}">${esc(o.texte)}</option>`).join("")}</select></label>` : "")
-        + `<button class="btn" data-accepter="${i}" data-heure="${esc(h[0].valeur)}">✅ Accepter</button></div>`;
+        + (plage ? `<label class="rdv-choix">${esc(tr("Choisis l'heure du match :"))} <select class="rdv-heure" data-i="${i}">${h.map(o => `<option value="${esc(o.valeur)}">${esc(o.texte)}</option>`).join("")}</select></label>` : "")
+        + `<button class="btn" data-accepter="${i}" data-heure="${esc(h[0].valeur)}">${esc(boutonRdv(h[0].valeur))}</button></div>`;
     }).join("");
     zone.innerHTML = blocs + `<div class="rdv-actions"><button class="btn alt" data-r="autres">🕐 Proposer un autre horaire</button><button class="btn alt danger" data-r="decliner">${esc(texteDecliner)}</button></div>`
       + (sansFermer ? "" : `<button class="linkbtn" data-r="fermer">Fermer</button>`) + `<p class="hint rdv-msg"></p>`;
+    zone.querySelectorAll(".rdv-heure").forEach(sel => sel.addEventListener("change", () => {
+      const b = zone.querySelector(`[data-accepter="${sel.dataset.i}"]`); if (b) b.textContent = boutonRdv(sel.value);
+    }));
     zone.querySelectorAll("[data-accepter]").forEach(b => b.addEventListener("click", () => {
-      const sel = zone.querySelector(`.rdv-heure[data-i="${b.dataset.accepter}"]`);
+      const sel = zone.querySelector(`.rdv-heure[data-i="${b.dataset.accepter}"]`), h = sel ? sel.value : b.dataset.heure;
       b.disabled = true;
-      agir(() => actions.choisir(sel ? sel.value : b.dataset.heure), "C'est accepté : il est prévenu. Rendez-vous à l'heure !").finally(() => { b.disabled = false; });
+      agir(() => actions.choisir(h), tr("Rendez-vous fixé : {quand}. On a prévenu {nom}.", { quand: texteRdv(h), nom: adv })).finally(() => { b.disabled = false; });
     }));
     zone.querySelector("[data-r=decliner]").addEventListener("click", () => { if (!confirmerDecliner || confirm(confirmerDecliner)) agir(() => actions.decliner(), "C'est décliné : il est prévenu."); });
     zone.querySelector("[data-r=autres]").addEventListener("click", () => formulaire());
