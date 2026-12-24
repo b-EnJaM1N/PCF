@@ -1,0 +1,95 @@
+# La surveillance du vrai site (24 décembre, accord du porteur du projet, avant ses vacances) : toutes les 2 heures, le robot des
+# matchs (tests/navigateur/matchs.mjs) joue sur https://handslam.fr/ comme un nouveau joueur (premier match contre Boomerang, puis
+# un entraînement en 11 points), et on vérifie que Supabase répond. Il ne se connecte pas au serveur pendant les matchs : aucun
+# compte créé, rien de compté dans les statistiques.
+# Au moindre problème : un signalement (« issue ») « 🚨 Problème trouvé sur handslam.fr » est ouvert, ce qui envoie un e-mail et
+# une notification GitHub au porteur du projet. Si le problème dure, le robot commente le même signalement au lieu d'en ouvrir un
+# autre. Quand tout va bien, rien n'est envoyé. Pour arrêter : onglet « Actions » → « Surveillance du site » → « Disable workflow ».
+# (GitHub arrête aussi les tâches programmées d'un dépôt sans aucun envoi de code pendant 60 jours.)
+name: Surveillance du site
+
+on:
+  schedule:
+    - cron: "43 */2 * * *"   # toutes les 2 heures (à la 43e minute : les tâches lancées pile à l'heure sont souvent retardées)
+  workflow_dispatch:          # et à la demande, depuis l'onglet « Actions »
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: surveillance
+  cancel-in-progress: false
+
+jobs:
+  surveiller:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: timeout 180 npx playwright install --with-deps chromium || npx playwright install chromium
+
+      - name: Le serveur (Supabase) répond-il ?
+        id: serveur
+        continue-on-error: true
+        run: |
+          URL=$(grep -o 'https://[a-z0-9]*\.supabase\.co' app/js/config.js | head -1)
+          CLE=$(grep -o 'sb_publishable_[A-Za-z0-9_-]*' app/js/config.js | head -1)
+          for essai in 1 2 3; do
+            REPONSE=$(curl -fsS -m 20 -X POST "$URL/rest/v1/rpc/ping" -H "apikey: $CLE" -H "Content-Type: application/json" -d '{}' || echo "")
+            [ "$REPONSE" = '"pong"' ] && { echo "Supabase répond."; exit 0; }
+            sleep 30
+          done
+          echo "Le serveur (Supabase) ne répond pas (3 essais) : réponse « $REPONSE »." | tee probleme-serveur.txt
+          exit 1
+
+      - name: Le site s'ouvre-t-il ?
+        id: site
+        continue-on-error: true
+        run: |
+          for essai in 1 2 3; do
+            curl -fsS -m 20 -o /dev/null https://handslam.fr/ && { echo "Le site s'ouvre."; exit 0; }
+            sleep 30
+          done
+          echo "Le site https://handslam.fr/ ne s'ouvre pas (3 essais)." | tee probleme-site.txt
+          exit 1
+
+      - name: Le robot joue deux matchs sur le vrai site
+        id: matchs
+        if: steps.site.outcome == 'success'
+        continue-on-error: true
+        run: |
+          # (un deuxième essai si le premier échoue : un réseau lent ne doit pas faire sonner l'alarme)
+          SITE=https://handslam.fr/ npm run test:navigateur 2>&1 | tee matchs.txt && exit 0
+          echo "Premier essai raté, deuxième essai dans 1 minute." ; sleep 60
+          SITE=https://handslam.fr/ npm run test:navigateur 2>&1 | tee matchs.txt && exit 0
+          exit 1
+
+      - name: Prévenir le porteur du projet
+        if: steps.serveur.outcome == 'failure' || steps.site.outcome == 'failure' || steps.matchs.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "Le robot de surveillance a trouvé un problème ($(TZ=Europe/Paris date '+%d/%m à %H h %M'), heure de Paris) :"
+            echo
+            cat probleme-serveur.txt probleme-site.txt 2>/dev/null
+            if [ "${{ steps.matchs.outcome }}" = "failure" ]; then
+              echo "Les matchs du robot sur https://handslam.fr/ ont échoué :"
+              echo '```'; grep -v "^>" matchs.txt | tail -25; echo '```'
+            fi
+            echo
+            echo "Détails : ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          } > message.md
+          gh label create surveillance --color B60205 --description "Problème trouvé par le robot de surveillance" --force
+          OUVERT=$(gh issue list --label surveillance --state open --json number --jq '.[0].number')
+          if [ -n "$OUVERT" ]; then
+            gh issue comment "$OUVERT" --body-file message.md
+          else
+            gh issue create --title "🚨 Problème trouvé sur handslam.fr" --label surveillance --body-file message.md
+          fi
+          exit 1
