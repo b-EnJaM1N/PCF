@@ -12,6 +12,11 @@ on:
   schedule:
     - cron: "43 */2 * * *"   # toutes les 2 heures (à la 43e minute : les tâches lancées pile à l'heure sont souvent retardées)
   workflow_dispatch:          # et à la demande, depuis l'onglet « Actions »
+    inputs:
+      essai:
+        description: "Fausse alerte d'essai (pour voir à quoi ressemble le message)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -70,10 +75,18 @@ jobs:
           exit 1
 
       - name: Prévenir le porteur du projet
-        if: steps.serveur.outcome == 'failure' || steps.site.outcome == 'failure' || steps.matchs.outcome == 'failure'
+        if: steps.serveur.outcome == 'failure' || steps.site.outcome == 'failure' || steps.matchs.outcome == 'failure' || inputs.essai
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [ "${{ inputs.essai }}" = "true" ]; then
+            printf '%s\n\n%s\n' "⚠️ CECI EST UN ESSAI, il n'y a aucun problème : c'est à ça que ressemblera une vraie alerte." \
+              "Résultats de ce passage : site ${{ steps.site.outcome }}, serveur ${{ steps.serveur.outcome }}, matchs ${{ steps.matchs.outcome }}." > message.md
+            gh label create surveillance --color B60205 --description "Problème trouvé par le robot de surveillance" --force
+            echo "@${{ github.repository_owner }}" >> message.md
+            gh issue create --title "🚨 Problème trouvé sur handslam.fr (ESSAI)" --label surveillance --assignee "${{ github.repository_owner }}" --body-file message.md
+            exit 0
+          fi
           {
             echo "Le robot de surveillance a trouvé un problème ($(TZ=Europe/Paris date '+%d/%m à %H h %M'), heure de Paris) :"
             echo
@@ -83,6 +96,7 @@ jobs:
               echo '```'; grep -v "^>" matchs.txt | tail -25; echo '```'
             fi
             echo
+            echo "@${{ github.repository_owner }}"   # (le nommer et lui attribuer le signalement : GitHub prévient alors à coup sûr)
             echo "Détails : ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           } > message.md
           gh label create surveillance --color B60205 --description "Problème trouvé par le robot de surveillance" --force
@@ -90,6 +104,6 @@ jobs:
           if [ -n "$OUVERT" ]; then
             gh issue comment "$OUVERT" --body-file message.md
           else
-            gh issue create --title "🚨 Problème trouvé sur handslam.fr" --label surveillance --body-file message.md
+            gh issue create --title "🚨 Problème trouvé sur handslam.fr" --label surveillance --assignee "${{ github.repository_owner }}" --body-file message.md
           fi
           exit 1
