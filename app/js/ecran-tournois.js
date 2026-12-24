@@ -623,7 +623,8 @@ export function installerTournois(ctx) {
     else if (etat === "decline_par_lui") html = `<p><b>📅 ${adv} ne peut pas sur tes créneaux.</b></p>${action("proposer", "📅 Proposer d'autres créneaux", "btn alt")}`;
     else if (etat === "j_ai_decline") html = `<p><b>📅 Tu as décliné ses créneaux.</b></p>${action("proposer", "📅 Proposer mes créneaux", "btn alt")}`;
     else if (etat === "a_choisir") {
-      // (20 novembre : comme pour un défi, chaque proposition avec « ✅ Accepter », puis « Proposer un autre horaire » et « Décliner »)
+      // (20 novembre : comme pour un défi, chaque proposition avec son bouton « ✅ Rendez-vous … » (24 décembre), puis « Proposer un
+      // autre horaire » et « Décliner »)
       zone.innerHTML = `<p><b>📅 ${adv} te propose un horaire :</b></p><div class="rdv-reponse" id="tRdvReponse"></div><div id="tRdvForm" hidden></div>`;
       ouvrirPanneau($("tRdvReponse"), { c, uid, adv: mm.adversaire.pseudo, sansFermer: true, texteDecliner: "Décliner cet horaire",
         actions: { proposer: pl => social.proposerCreneaux(id, pl), choisir: h => social.choisirCreneau(id, h), decliner: () => social.declinerCreneaux(id) },

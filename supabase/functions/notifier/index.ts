@@ -115,7 +115,8 @@ export function message(evenement: string, duel: any, adv: { pseudo: string; num
       : { titre: `📅 ${qui} te propose un horaire${un ? ` : ${un}` : p.length > 1 ? ` : ${p.length} créneaux` : ""}`, texte: `Pour votre match${du}. Touche pour accepter, proposer un autre horaire ou décliner.`, url: ouvrirRdv, tag };
   }
   if (evenement === "rdv_fixe") return {
-    titre: `✅ ${qui} a accepté${quand ? ` : ${jourHeureParis(quand)}` : ""}`, texte: `Rendez-vous pour ${leDefi}. Tu recevras un rappel 10 minutes avant.`, url: ouvrirRdv, tag,
+    // (24 décembre, demande du porteur du projet : « a fixé le rendez-vous », plutôt qu'« a accepté »)
+    titre: quand ? `✅ ${qui} a fixé le rendez-vous : ${jourHeureParis(quand)}` : `✅ ${qui} a fixé le rendez-vous`, texte: `Rendez-vous pour ${leDefi}. Tu recevras un rappel 10 minutes avant.`, url: ouvrirRdv, tag,
   };
   if (evenement === "rdv_decline") return defi
     ? { titre: `❌ ${qui} a décliné ton défi`, texte: "Tu peux lui en proposer un autre quand tu veux.", url: ouvrirRdv, tag }
