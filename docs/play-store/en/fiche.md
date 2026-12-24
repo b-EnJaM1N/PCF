@@ -16,7 +16,7 @@ de la fiche française : Google montre l'une ou l'autre selon la langue du tél�
 
 (70 caractères.)
 
-**Description complète** : le texte seul, prêt à copier, est dans `description.txt` (2 583 caractères). Par rapport à la fiche
+**Description complète** : le texte seul, prêt à copier, est dans `description.txt` (2 620 caractères environ ; « Also known as Roshambo (Rochambeau). » ajouté le 24 décembre, accord du porteur du projet : le nom américain du jeu, pour la recherche). Par rapport à la fiche
 française : sans les Cahiers (en français), « over 2,500 recorded lines » (les répliques anglaises), « roshambo » (l'autre nom du
 jeu en anglais), « In English and French ».
 
@@ -26,3 +26,5 @@ jeu en anglais), « In English and French ».
 
 **Le jour de la sortie anglaise** : dans la fiche française, « En français. » devient « En français et en anglais. » ; et
 `LANGUE_DU_TELEPHONE` passe à true dans `app/js/langue.js`.
+
+**Image de présentation (bannière, 1 024 × 500)** : `banniere-1024x500.png` (24 décembre, demande du porteur du projet : la française traduite, « Rock, Paper, Scissors. Game, set and match. Can you read your opponent? »).
