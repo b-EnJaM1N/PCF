@@ -46,7 +46,7 @@ import { lire, ecrire } from "./stockage.js";
 import { noterMain, mainDuel, mainDossier, htmlMains, MAX_MAINS, memoireDuDernier, classeCoup, contenuCoup } from "./historique-mains.js";
 import { messagesPossibles, momentApres, texteMessage, erreurMessageLibre, nettoyerMessage, PREFIXE_LIBRE, MESSAGE_LIBRE_MAX } from "./messages-rapides.js";
 import { VERSION } from "./version.js";
-import { enAnglais, t as tr, ordinal } from "./langue.js";
+import { enAnglais, langue, t as tr, ordinal } from "./langue.js";
 import { installerCompte } from "./ecran-compte.js";
 import { clientSupabase } from "./compte.js";
 import { suivreEnLigne } from "./en-ligne.js";
@@ -1599,6 +1599,15 @@ async function styleAdversaire(moi, debut = Date.now()) {
 // ---------------------------------------------------------------- les messages rapides (duel)
 // Un message tout fait avant le match (pendant la présentation) et un après (écran de fin).
 // Le chambrage n'est proposé qu'entre amis ; le serveur le vérifie aussi (étape 22).
+// La langue (26 décembre, accord du porteur du projet) : le choix est gardé sur le téléphone, puis l'appli se recharge.
+document.querySelectorAll("#segLangue button").forEach(b => {
+  b.setAttribute("aria-pressed", String(b.dataset.langue === langue));
+  b.addEventListener("click", () => {
+    if (b.dataset.langue === langue) return;
+    ecrire("langue", b.dataset.langue);
+    const u = new URL(location.href); u.searchParams.delete("langue"); u.hash = ""; location.replace(u.href);
+  });
+});
 const masquerMessages = () => !!lire("masquerMessages");
 $("masquerMessages").checked = masquerMessages();
 $("masquerMessages").addEventListener("change", e => { ecrire("masquerMessages", e.target.checked); if (D?.duel) afficherMessages(D.duel); });
