@@ -3,6 +3,8 @@
 // le serveur) ; « Tous ses matchs » (joueurs en ligne) : ses 10 derniers matchs en ligne, sans le nom de ses adversaires.
 // Les coups vus de mon côté : a = mon signe, b = le sien ; 0 = Pierre, 1 = Ciseaux, 2 = Feuille ; x bat y quand (x + 1) % 3 === y.
 
+import { vainqueurSet } from "./regles.js";
+
 export const MAX_MAINS = 10;
 const EMOJIS = ["🪨", "✂️", "📄"];
 const gagnant = (a, b) => (a === b ? null : (a + 1) % 3 === b ? 0 : 1);
@@ -56,10 +58,23 @@ export function mainDuel(duel, match, moi) {
     c: encoderCoups(match.coups, match.debutsSet, match.penalites) };
 }
 // Un match du dossier (vu de son côté par le serveur : b = son signe, a = celui d'en face) → une entrée, lui en premier.
+// (26 décembre, remarque du porteur du projet : le trait de fin de set manquait) Le serveur donne le format du match sur le
+// premier coup (p : points par set) : on rejoue les points pour retrouver les fins de set, et le vainqueur aux sets.
 export function mainDossier(coups) {
-  const cs = (coups || []).filter(c => [0, 1, 2].includes(c.a) && [0, 1, 2].includes(c.b)).map(c => ({ a: c.b, b: c.a }));
-  const pts = [0, 0]; cs.forEach(c => { const g = gagnant(c.a, c.b); if (g !== null) pts[g]++; });
-  return { d: null, g: pts[0] > pts[1], s: `${cs.length} coups`, c: encoderCoups(cs) };
+  const liste = coups || [], p = liste[0]?.p;
+  const cs = [], debuts = [0], pts = [0, 0], sets = [0, 0];
+  for (const c of liste) {
+    const signes = [0, 1, 2].includes(c.a) && [0, 1, 2].includes(c.b);
+    if (signes) cs.push({ a: c.b, b: c.a });
+    // le point, vu de son côté (0 : lui) : g du serveur (1 : pour lui), sinon d'après les signes ; une pénalité n'a que g
+    const w = c.g === 1 ? 0 : c.g === 0 ? 1 : signes ? gagnant(c.b, c.a) : null;
+    if (w === null) continue;
+    pts[w]++;
+    const v = p ? vainqueurSet(pts[0], pts[1], p) : null;
+    if (v !== null) { sets[v]++; pts[0] = pts[1] = 0; debuts.push(cs.length); }
+  }
+  const gagne = p ? sets[0] > sets[1] : cs.filter(c => gagnant(c.a, c.b) === 0).length > cs.filter(c => gagnant(c.a, c.b) === 1).length;
+  return { d: null, g: gagne, s: `${cs.length} coups`, c: encoderCoups(cs, debuts.filter(i => i < cs.length)) };
 }
 
 // La couleur d'un signe dans le bandeau des coups (16 novembre, idée d'un testeur) : vert s'il a gagné le point, rouge s'il
