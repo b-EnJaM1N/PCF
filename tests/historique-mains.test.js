@@ -123,3 +123,16 @@ test("l'historique garde les smashs (entourés) et les points de pénalité (une
   const html = htmlMains([ajouterMain([], { gagne: true, coups, debutsSet: [0, 2], penalites: [{ apres: 1, fautif: 1 }] })[0]]);
   assert.match(html, /coup-smash/); assert.match(html, /❌/);
 });
+
+test("mainDossier retrouve les fins de set grâce au format (26 décembre : le trait blanc de fin de set)", () => {
+  // vu de son côté : b = son signe ; sets de 3 points (1 point d'écart) ; il gagne 3-0, perd 0-3, gagne 3-0
+  const G = { a: 1, b: 0, g: 1 }, P = { a: 0, b: 1, g: 0 }, E = { a: 2, b: 2 };
+  const e = mainDossier([{ ...G, p: 3, n: 2 }, E, G, G, P, P, P, G, G, G]);
+  assert.deepEqual(decoderCoups(e.c).map(s => s.length), [4, 3, 3]);
+  assert.equal(e.g, true);
+  assert.match(htmlMains([e]), /newset/);
+  // le vainqueur aux sets, pas aux points : 3-0, 2-3, 2-3 → il perd, avec plus de points (7 contre 6)
+  const f = mainDossier([{ ...G, p: 3 }, G, G, G, G, P, P, P, G, G, P, P, P]);
+  assert.deepEqual(decoderCoups(f.c).map(s => s.length), [3, 5, 5]);
+  assert.equal(f.g, false);
+});

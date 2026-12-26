@@ -1522,11 +1522,12 @@ function montrerStatsFin(apres, { silencieux = false } = {}) {
   };
   if (silencieux) return;
   // Puis Roland et Monique commentent les chiffres de ce match, comparés à ses habitudes (une fois sur deux ; commentaireStats).
-  const tr = S.tempsReponse || [];
+  // (26 décembre : « tr » s'appelait comme la traduction ; le bouton 📤 Partager des statistiques ne marchait plus depuis l'anglais)
+  const temps = S.tempsReponse || [];
   const dlgStats = commentaireStats({
     st, mes, gagne: m.vainqueur === 0, outsider: S.annonces?.outsider ?? null, scoresSets: m.scoresSets, pointsParSet: m.format.pointsParSet,
     carriere: { signes: P.signes, devines: P.devines, lisibles: P.lisibles }, reserveUtilisee: RESERVE_MS - (m.reserve?.[0] ?? RESERVE_MS),
-    tempsMoyen: tr.length >= 8 ? tr.reduce((a, b) => a + b, 0) / tr.length : null,
+    tempsMoyen: temps.length >= 8 ? temps.reduce((a, b) => a + b, 0) / temps.length : null,
   }, { genre: P.genre, audible: id => voix.fichiers.has(id), anciens: commentairesRecents() });
   voix.finiDeParler(() => {
     if (fait) return;
@@ -3185,9 +3186,9 @@ function renderTableau() {
     $("tPlay").textContent = "Nouveau tournoi"; $("tQuit").textContent = "Retour à l'accueil";
   } else if (mm) {
     const adv = infoJoueur(mm.a === "moi" ? mm.b : mm.a);
-    const tr = tourDe(T);
-    $("tMsg").textContent = `${tr.singulier} contre ${adv.nom}, ${adv.style.toLowerCase()}. ${tr.sets} sets gagnants.`;
-    $("tPlay").textContent = `Jouer ${tr.mon}`;
+    const tour = tourDe(T);
+    $("tMsg").textContent = `${tour.singulier} contre ${adv.nom}, ${adv.style.toLowerCase()}. ${tour.sets} sets gagnants.`;
+    $("tPlay").textContent = `Jouer ${tour.mon}`;
     $("tQuit").textContent = "Abandonner le tournoi";
   }
 }
