@@ -3197,6 +3197,8 @@ export const EN = {
   "Rendez-vous fixé : {quand}. On a prévenu {nom}.": "Match time set: {quand}. {nom} has been notified.",
   "📅 Duel programmé {quand}": "📅 Scheduled duel {quand}",
   "Entre dans la salle d'attente quand tu veux : si vous y êtes tous les deux, le match démarre, même avant l'heure.": "Enter the waiting room whenever you like: if you're both there, the match starts, even before the scheduled time.",
+  "Français ou anglais (French or English)": "French or English",
+  "Par défaut, HandSlam suit la langue du téléphone.": "By default, HandSlam follows your phone's language.",
   // ---------------------------------------------------------------- Options
   "💬 Ton avis sur HandSlam": "💬 Your feedback on HandSlam",
   "Une idée, un bug, un coup de cœur : dis-nous tout": "An idea, a bug, something you love: tell us everything",
