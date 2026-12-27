@@ -32,7 +32,7 @@ test("au 2e smash du set, l'usure grandit : lames ébréchées (ou bleu et panse
   const lames = n => avatarSVG({ ...base, symbole: "ciseaux-dos", degats: { tordu: n } });
   assert.notEqual(lames(2), lames(1));
   assert.match(lames(2), /rgba\(25,12,8,\.85\)/, "les entailles");
-  assert.match(avatarSVG({ ...base, gant: "nu", symbole: "ciseaux-dos", degats: { tordu: 2 } }), /rgba\(110,60,150/, "main nue : un bleu");
+  assert.match(avatarSVG({ ...base, gant: "nu", symbole: "ciseaux-dos", degats: { tordu: 2 } }), /#6E3C8C/, "main nue : un bleu (sous le pansement, 27 décembre)");
   const feuille = n => avatarSVG({ ...base, symbole: "feuille-dos", degats: { dechire: n } });
   assert.ok(feuille(2).length > feuille(1).length + 200, "le lambeau qui pend");
   assert.doesNotMatch(lames(2) + feuille(2), /NaN|undefined/);

@@ -496,8 +496,20 @@ export function installerDuels(ctx) {
   if (codeLien) {
     ecrire("duelLien", codeLien);   // (l'adresse garde « ?duel=… » : le lien de connexion par e-mail le conserve)
     ctx.ouvrirOnglet("duel");
-    $("duelHorsTexte").innerHTML = "<b>Tu as été défié !</b> Pour relever le défi, crée ton compte gratuit ou connecte-toi (sans mot de passe). Tu reviendras ici ensuite.";
+    // (27 décembre, demande du porteur du projet : « il faut tout simplifier ») il choisit un pseudo et joue tout de suite, sans
+    // e-mail ; « J'ai déjà un compte » reste possible.
+    $("duelHorsTexte").innerHTML = "<b>Tu as été défié !</b> Choisis ton pseudo et relève le défi tout de suite.";
+    $("duelInvite").hidden = false;
+    $("inPseudoInvite").value = ctx.lireP?.().pseudo || "";
+    $("duelVersCompte").className = "linkbtn"; $("duelVersCompte").textContent = "J'ai déjà un compte : me connecter";
   }
+  $("duelSansCompte").addEventListener("click", async () => {
+    const b = $("duelSansCompte"); if (b.disabled) return;
+    b.disabled = true; $("duelInviteMsg").textContent = "";
+    try { await ctx.compte.jouerSansCompte($("inPseudoInvite").value); }
+    catch (e) { $("duelInviteMsg").textContent = e.message; }
+    finally { b.disabled = false; }
+  });
   async function rejoindreLienEnAttente() {
     const code = lire("duelLien", null);
     if (!code || !uid) return;
