@@ -1,6 +1,7 @@
 // Dessine la carte de joueur (1080 × 1512, le format d'une carte à collectionner).
 // Les valeurs viennent de carte-logique.js ; ici, seulement la mise en page.
 import { MARQUE } from "./marque.js";
+import { avecPhotosDesMains } from "./avatar.js";
 import { enAnglais, t as tr } from "./langue.js";
 
 const L = 1080, H = 1512;
@@ -29,7 +30,8 @@ async function chargerPolices() {
       "italic 400 30px Barlow", "600 30px Barlow"].map(f => document.fonts.load(f)));
   } catch { /* police de secours */ }
 }
-function image(svg) {
+async function image(svg) {
+  svg = await avecPhotosDesMains(svg);   // (les photos des mains nues, dans le dessin)
   return new Promise(ok => {
     const img = new Image();
     img.onload = () => ok(img); img.onerror = () => ok(null);
