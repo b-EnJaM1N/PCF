@@ -1502,6 +1502,8 @@ body.noel-fete .reserve-temps, body.noel.match-noel .reserve-temps { color: #ffe
 .challenge-top .a svg { width: 30px; height: 30px; }
 .challenge-top .n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 .challenge-top .n small { opacity: .6; margin-left: 2px; font-weight: 400; }
+/* (27 décembre) le pseudo se touche : la page de l'ami, ou la fiche du joueur */
+.challenge-top .n .nom-adv { font: inherit; color: inherit; padding: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .35); text-underline-offset: 3px; }
 .challenge-top .p { font-weight: 700; color: var(--me); }
 .challenge-bareme summary { cursor: pointer; font-weight: 600; }
 .challenge-bareme ul { padding-left: 18px; margin: 6px 0 0; font-size: .9rem; }
