@@ -362,16 +362,24 @@ export function installerCercles(ctx) {
       try {
         const res = await chercher(t);
         if ($("inAmi").value.trim() !== t) return;
+        trouves = res;
         $("amiResultats").innerHTML = res.length ? res.map(p => {
           const deja = amis.find(a => a.id === p.id);
           const etat = !deja ? `<button class="petit" data-a="demander">Ajouter</button>`
             : `<span class="jd">${deja.statut === "amis" ? "Déjà ami ✓" : deja.recue ? "T'a demandé" : "Demandé ✓"}</span>`;
-          return ligneJoueur(p, `Niveau ${p.niveau}`, etat);
+          return ligneJoueur(p, `Niveau ${p.niveau}`, etat).replace('<div class="joueur"', '<div class="joueur cliquable"');
         }).join("") : `<p class="hint">Aucun joueur trouvé.</p>`;
       } catch (err) { dire("socMsg", err.message, true); }
     }, 350);
   });
+  // (27 décembre, demande du porteur du projet) toucher un joueur trouvé (ailleurs que sur le bouton) : la page de l'ami, sinon sa fiche
+  let trouves = [];
   $("amiResultats").addEventListener("click", async e => {
+    if (!e.target.closest("button")) {
+      const l = e.target.closest(".joueur"), p = l && trouves.find(x => x.id === l.dataset.id);
+      if (p) ctx.ouvrirJoueur?.(p);
+      return;
+    }
     const b = e.target.closest("button[data-a=demander]"); if (!b) return;
     const ligne = b.closest(".joueur");
     b.disabled = true;

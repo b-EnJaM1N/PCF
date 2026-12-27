@@ -3872,6 +3872,7 @@ $("revanche").addEventListener("click", async () => {
 try { installerNoel(); } catch { /* sans décor de Noël */ }   // (24 novembre : le court de Noël, noel.js)
 duelsUI = installerDuels({
   compte: compteUI,
+  ouvrirJoueur: j => ouvrirJoueur(j),   // (27 décembre : un joueur trouvé par la recherche)
   apresDefis: () => cerclesUI?.majDefiAmi?.(),   // (21 novembre : le bouton de la page d'un ami dit l'horaire du défi programmé)
   signaler,
   lancerDuel,
@@ -3883,6 +3884,7 @@ duelsUI = installerDuels({
 // ---------------------------------------------------------------- amis et cercles
 cerclesUI = installerCercles({
   compte: compteUI,
+  ouvrirJoueur: j => ouvrirJoueur(j),   // (27 décembre : un joueur trouvé par la recherche)
   signaler, aller, vueCourante: () => vueCourante,
   ouvrirOnglet,
   defier: (p, o) => duelsUI.defier(p, o),
