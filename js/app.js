@@ -1369,7 +1369,7 @@ function finir() {
   $("end").hidden = false;
   $("btnTempsForts").hidden = !(replayVisible() && (S.moments || []).length);   // le replay des temps forts (replay.js)
   $("nomFin").hidden = !!P.pseudo; $("inNomFin").value = "";   // pas encore de pseudo : on le propose ici
-  $("compteFin").hidden = !!compteUI.session()?.user;          // pas encore de compte : on le propose aussi
+  $("compteFin").hidden = avecEmail();          // pas encore de compte : on le propose aussi
   if (S.duel && D) { afficherMessages(D.duel); guetterMessageFin(); }   // le mot de la fin (messages rapides)
   $("bar").style.transform = "scaleX(0)";
 
@@ -2670,6 +2670,8 @@ ongletFiche(["carte", "vestiaire", "stats", "palmares"].includes(lire("ongletFic
 // Sans compte : un bouton bien visible dans le menu Jouer, un encadré à la fin des matchs, et « Mon compte » en haut de Ma fiche.
 // Connecté : « Mon compte » rejoint les Options (audit du 10 octobre, point D).
 const placeCompte = $("placeCompteOptions");
+// (27 décembre) un compte invité (sans e-mail) est traité comme « pas encore de compte » : on l'invite à ajouter son e-mail
+const avecEmail = () => !!compteUI?.session()?.user && !compteUI.invite();
 function placerCompte(connecte) {
   $("hubHors").hidden = connecte;
   if (connecte) $("compteFin").hidden = true;
@@ -2677,7 +2679,7 @@ function placerCompte(connecte) {
   else $("viewProfile").querySelector("section.card").after($("cCompte"));   // juste sous l'en-tête de la fiche
 }
 function versCompte() {
-  aller(compteUI?.session()?.user ? "viewOptions" : "viewProfile");
+  aller(avecEmail() ? "viewOptions" : "viewProfile");
   $("cCompte").open = true;
   $("cCompte").scrollIntoView({ block: "start" });
   setTimeout(() => $("inEmail")?.focus(), 300);
@@ -3872,6 +3874,7 @@ $("revanche").addEventListener("click", async () => {
 try { installerNoel(); } catch { /* sans décor de Noël */ }   // (24 novembre : le court de Noël, noel.js)
 duelsUI = installerDuels({
   compte: compteUI,
+  lireP: () => P,   // (27 décembre : le pseudo déjà tapé, pour relever un défi sans compte)
   ouvrirJoueur: j => ouvrirJoueur(j),   // (27 décembre : un joueur trouvé par la recherche)
   apresDefis: () => cerclesUI?.majDefiAmi?.(),   // (21 novembre : le bouton de la page d'un ami dit l'horaire du défi programmé)
   signaler,
@@ -4104,7 +4107,7 @@ sngUI = installerSng({
 // ---------------------------------------------------------------- démarrage
 renderAdversaires();
 nouvelleSeance();
-compteUI.surConnexion(session => { placerCompte(!!session?.user); if (session?.user) rattacherAbonnement(); renderNotifs(); });
+compteUI.surConnexion(session => { placerCompte(avecEmail()); if (session?.user) rattacherAbonnement(); renderNotifs(); });
 
 // ---------------------------------------------------------------- le compteur de visites (étape 43), anonyme
 compterVisite(envoyerVisite, premiereFois, envoyerParcours);
@@ -4204,7 +4207,7 @@ const ouvrirDepuisNotification = cible => { if (cible === "avent") aller("viewAv
   });
 }
 renderNotifs();
-placerCompte(!!compteUI.session()?.user);
+placerCompte(avecEmail());
 
 // ---------------------------------------------------------------- partager l'appli, donner son avis (2 décembre)
 // (retours des testeurs du test fermé) 📤 en haut : partager HandSlam ; dans l'appli Android seulement : ⭐ en haut, un bandeau

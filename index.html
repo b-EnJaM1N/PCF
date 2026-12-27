@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="8741512 du 27/12/2026">
+<meta name="version" content="462b18f du 27/12/2026">
 <!-- (15 novembre, choix du porteur du projet : le titre et la description montrés par Google et dans les aperçus de partage ;
      2 décembre : avec « chifoumi » et « shifumi », les mots que les gens cherchent) -->
 <title>HandSlam – Le chifoumi devient un sport</title>
@@ -75,10 +75,10 @@
     </div>
     <div id="hubAlertes"></div>
     <section class="card accueil" id="accueil" hidden>
-      <img class="accueil-logo" src="icons/logo.svg" alt="HandSlam, club de Pierre · Feuille · Ciseaux, fondé en 2026" width="220" height="220">
+      <!-- (27 décembre : sans le grand logo, qu'on vient de voir à l'entrée ; le bouton remonte en haut de l'écran) -->
       <h2>Bienvenue sur HandSlam !</h2>
       <p>Le pierre-feuille-ciseaux façon match de tennis : des sets, un arbitre, des commentateurs… et un adversaire à lire.</p>
-      <button class="btn" id="premierMatch">▶ Jouer mon premier match</button>
+      <button class="btn accueil-go" id="premierMatch">▶ Jouer mon premier match</button>
       <p class="hint">Contre Boomerang 🤖, le réactif · un set de 7 points, environ 2 minutes · sans compte.</p>
       <p class="hint"><button class="linkbtn" id="toutLeMenu">J'ai déjà joué : afficher tout le menu</button></p>
     </section>
@@ -107,10 +107,10 @@
     </div>
     <button class="hub alerte" id="hubHors" data-palier="1" hidden><span class="hub-i">🔑</span><span><b>Créer mon compte</b><small>Gratuit, sans mot de passe : défie tes amis, joue en ligne et garde ta fiche</small></span></button>
     <button class="hub" data-aller="viewRapide" data-palier="1"><span class="hub-i">⚡</span><span><b>Partie rapide</b><small>Un adversaire de ton niveau, en un clic</small></span></button>
-    <button class="hub" data-aller="viewDuel"><span class="hub-i">🤝</span><span><b>Défier un ami</b><small>Un duel en direct, par pseudo ou par lien</small></span></button>
+    <button class="hub" data-palier="1" data-aller="viewDuel"><span class="hub-i">🤝</span><span><b>Défier un ami</b><small>Un duel en direct, par pseudo ou par lien</small></span></button>
     <button class="hub cache-lancement" data-aller="viewCompet" data-palier="5"><span class="hub-i">🏆</span><span><b>Tournois</b><small class="cache-lancement">Sit &amp; Go, freeroll du soir, Grand Chelem du dimanche, tournois entre amis</small><small class="seul-lancement">Le freeroll gratuit de 20 h, heads-up et Sit &amp; Go, tournois entre amis</small></span></button>
-    <button class="hub" data-aller="viewCarriere"><span class="hub-i">🏅</span><span><b>Carrière solo</b><small>Seul contre les bots : 5 circuits, de l'Amateur à l'Élite, et la Coupe Monique-Latour</small></span></button>
-    <button class="hub" data-aller="viewMatch"><span class="hub-i">🎯</span><span><b>Entraînement</b><small class="cache-lancement">Contre les bots d'entraînement</small><small class="seul-lancement">Un match amical contre le bot de ton choix</small></span></button>
+    <button class="hub" data-palier="1" data-aller="viewCarriere"><span class="hub-i">🏅</span><span><b>Carrière solo</b><small>Seul contre les bots : 5 circuits, de l'Amateur à l'Élite, et la Coupe Monique-Latour</small></span></button>
+    <button class="hub" data-palier="1" data-aller="viewMatch"><span class="hub-i">🎯</span><span><b>Entraînement</b><small class="cache-lancement">Contre les bots d'entraînement</small><small class="seul-lancement">Un match amical contre le bot de ton choix</small></span></button>
     <a class="hub revue-lien" href="revue.html" data-palier="1"><span class="hub-i">📜</span><span><b>Les Cahiers du HandSlam</b><small>La revue : philosophie, technique et chroniques du Pierre-Feuille-Ciseaux</small></span></a>
     <p class="hint" id="menuSuite" hidden style="text-align:center;margin-top:14px">Le reste du menu s'ouvre au fil de tes matchs. <button class="linkbtn" id="toutLeMenu2">Tout afficher</button></p>
   </div>
@@ -265,6 +265,14 @@
     <section class="card" id="duelHors">
       <h2>Défier un ami</h2>
       <p class="hint" id="duelHorsTexte">Défie tes amis en direct ! Pour jouer en ligne, il faut un compte (gratuit, sans mot de passe).</p>
+      <!-- (27 décembre) Invité par un lien : il relève le défi tout de suite, avec un pseudo, sans e-mail (compte invité) -->
+      <div id="duelInvite" class="edit" hidden>
+        <label class="lbl" for="inPseudoInvite">Ton pseudo</label>
+        <input type="text" id="inPseudoInvite" maxlength="16" autocomplete="nickname" placeholder="Ex. Benji">
+        <button class="btn accueil-go" id="duelSansCompte" style="margin-top:12px">⚔️ Relever le défi</button>
+        <p class="hint">Sans e-mail ni mot de passe. Ton pseudo est définitif. Tu pourras ajouter ton e-mail ensuite, pour garder ta fiche.</p>
+        <p class="locknote" id="duelInviteMsg" role="status"></p>
+      </div>
       <button class="btn" id="duelVersCompte" style="margin-top:12px">Créer mon compte ou me connecter</button>
     </section>
     <div id="duelOn" hidden>
@@ -864,7 +872,7 @@
     <details class="card edit pli" id="cCompte">
       <summary><h2>🔑 Mon compte</h2><span class="pli-resume" id="compteResume"></span></summary>
       <div id="compteHors">
-        <p class="hint">Crée ton compte gratuit pour <b>sauvegarder ta fiche en ligne</b> et la retrouver sur n'importe quel téléphone. Pas de mot de passe : tu reçois un code de connexion par e-mail.</p>
+        <p class="hint" id="compteHorsTexte">Crée ton compte gratuit pour <b>sauvegarder ta fiche en ligne</b> et la retrouver sur n'importe quel téléphone. Pas de mot de passe : tu reçois un code de connexion par e-mail.</p>
         <label class="lbl" for="inEmail">Ton adresse e-mail</label>
         <input type="email" id="inEmail" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="toi@exemple.fr">
         <button class="btn" id="btnCode" style="margin-top:12px">Recevoir mon code de connexion</button>

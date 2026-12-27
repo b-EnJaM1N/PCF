@@ -3,6 +3,7 @@
 import * as compte from "./compte.js";
 import { choisirFiche, pseudoValide, pseudoComplet } from "./synchro.js";
 import { lire, ecrire } from "./stockage.js";
+import { t as tr } from "./langue.js";
 
 const $ = id => document.getElementById(id);
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -10,18 +11,22 @@ const heure = d => d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-d
 
 // ctx : { lireP(), remplacerP(fiche), sauverLocal(), rafraichir(), ouvrirFiche() }
 export function installerCompte(ctx) {
-  let session = null, email = lire("compteEmail", ""), minuterie = 0, occupe = false, choisi = false, comparee = false;   // (comparee : fiche du téléphone comparée avec celle en ligne)
+  let session = null, email = lire("compteEmail", ""), minuterie = 0, occupe = false, choisi = false, comparee = false, ajout = false;   // (ajout : l'e-mail ajouté à un compte invité)   // (comparee : fiche du téléphone comparée avec celle en ligne)
   // Qui veut savoir quand on est connecté (avec une fiche en ligne) ou déconnecté : l'écran des duels.
   const auditeurs = [];
   const prevenir = () => auditeurs.forEach(f => { try { f(session); } catch { /* rien */ } });
 
+  // (27 décembre) « invite » : un compte invité (sans e-mail) ; on lui propose d'ajouter son e-mail, avec le même formulaire.
+  const texteHors = $("compteHorsTexte").innerHTML;
   const montrer = etat => {
-    for (const [id, e] of [["compteHors", "hors"], ["compteCode", "code"], ["comptePseudo", "pseudo"], ["compteOn", "on"]]) $(id).hidden = etat !== e;
+    for (const [id, e] of [["compteHors", "hors"], ["compteCode", "code"], ["comptePseudo", "pseudo"], ["compteOn", "on"]]) $(id).hidden = etat !== e && !(id === "compteHors" && etat === "invite");
+    if (etat === "invite") $("compteHorsTexte").textContent = tr("Tu joues sans compte, sous le pseudo {nom}. Ajoute ton e-mail pour garder ta fiche et la retrouver sur n'importe quel téléphone. Pas de mot de passe : tu reçois un code par e-mail.", { nom: pseudoComplet(ctx.lireP()) });
+    else if (etat === "hors") $("compteHorsTexte").innerHTML = texteHors;
     $("supprimerCompte").hidden = etat !== "on";
     $("infoConnexion").hidden = etat === "on";
     // Dans « Ma fiche », le bloc reste ouvert tant qu'on n'est pas connecté (créer son compte), replié ensuite.
     $("cCompte").open = etat !== "on";
-    $("compteResume").textContent = etat === "on" ? "" : "Pas encore de compte : sauvegarde ta fiche, c'est gratuit";
+    $("compteResume").textContent = etat === "on" ? "" : etat === "invite" ? tr("Sans e-mail : ajoute-le pour garder ta fiche") : tr("Pas encore de compte : sauvegarde ta fiche, c'est gratuit");
   };
   const dire = (t, erreur = false) => { $("compteMsg").textContent = t; $("compteMsg").classList.toggle("erreur", erreur); };
   const attendre = async (bouton, f) => {
@@ -33,6 +38,7 @@ export function installerCompte(ctx) {
     const P = ctx.lireP();
     $("compteNom").textContent = `✅ Connecté : ${pseudoComplet(P)}`;
     $("compteEmailAff").textContent = session?.user?.email || "";
+    if (compte.estInvite(session)) { montrer("invite"); return; }
     montrer("on");
     $("compteResume").textContent = `✅ ${pseudoComplet(P)}`;
   }
@@ -81,6 +87,8 @@ export function installerCompte(ctx) {
     ctx.remplacerP(choix.fiche);
     comparee = true;
     afficherConnecte();
+    // (27 décembre) une fiche toute neuve est d'abord créée en ligne : le serveur refuse un duel à qui n'a pas encore de fiche
+    if (!ligne && choix.envoyer) { await envoyer(); prevenir(); return; }
     prevenir();   // les écrans en ligne (partie rapide, duels…) n'attendent pas l'envoi de la fiche
     if (choix.envoyer) await envoyer();
     else $("compteEtat").textContent = "☁️ Fiche en ligne retrouvée et chargée sur ce téléphone.";
@@ -89,7 +97,15 @@ export function installerCompte(ctx) {
   $("btnCode").addEventListener("click", () => attendre($("btnCode"), async () => {
     const e = $("inEmail").value.trim().toLowerCase();
     if (!EMAIL.test(e)) throw new Error("Cette adresse e-mail ne semble pas valide.");
-    await compte.envoyerCode(e);
+    ajout = false;
+    if (compte.estInvite(session)) {   // (un compte invité : on lui ajoute l'e-mail, il garde sa fiche)
+      try { await compte.ajouterEmail(e); ajout = true; }
+      catch (err) {
+        if (err.message !== "DEJA_UN_COMPTE") throw err;
+        if (!confirm(tr("Cette adresse a déjà un compte HandSlam. Te connecter à ce compte ? Sa fiche remplacera celle de ton compte sans e-mail."))) return;
+      }
+    }
+    if (!ajout) await compte.envoyerCode(e);
     email = e; ecrire("compteEmail", e);
     $("codeInfo").innerHTML = `E-mail envoyé à <b>${e.replace(/[<>&"]/g, "")}</b> (regarde aussi les indésirables ; il peut mettre une minute à arriver). <b>Tape ici le code qu'il contient</b> : c'est le plus sûr, surtout si HandSlam est installé sur ton écran d'accueil. Tu peux aussi toucher le lien de l'e-mail.`;
     $("inCode").value = ""; montrer("code"); $("inCode").focus();
@@ -97,13 +113,18 @@ export function installerCompte(ctx) {
   $("btnValider").addEventListener("click", () => attendre($("btnValider"), async () => {
     const code = $("inCode").value.replace(/\D/g, "");
     if (code.length < 6) throw new Error("Le code contient 6 chiffres (parfois 8).");
+    if (ajout) {
+      session = await compte.validerCodeAjout(email, code); ajout = false;
+      afficherConnecte(); prevenir(); dire(tr("E-mail ajouté : ta fiche est gardée."));
+      return;
+    }
     await apresConnexion(await compte.validerCode(email, code));
   }));
   $("inCode").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 8); });
   $("btnRenvoyer").addEventListener("click", () => attendre($("btnRenvoyer"), async () => {
-    await compte.envoyerCode(email); dire("Nouvel e-mail envoyé.");
+    await (ajout ? compte.ajouterEmail(email) : compte.envoyerCode(email)); dire("Nouvel e-mail envoyé.");
   }));
-  $("btnAutreEmail").addEventListener("click", () => { dire(""); montrer("hors"); $("inEmail").focus(); });
+  $("btnAutreEmail").addEventListener("click", () => { dire(""); ajout = false; montrer(compte.estInvite(session) ? "invite" : "hors"); $("inEmail").focus(); });
   $("btnCreer").addEventListener("click", () => attendre($("btnCreer"), async () => {
     const p = $("inPseudoCompte").value.trim();
     if (!pseudoValide(p)) throw new Error("Choisis un pseudo de 2 à 16 caractères, sans « # ».");
@@ -141,5 +162,15 @@ export function installerCompte(ctx) {
   }).catch(() => prevenir());   // (sans réseau : les écrans en ligne proposent de se connecter)
   compte.surChangement(s => { if (!s && session) { session = null; montrer("hors"); prevenir(); } });
 
-  return { planifier, connecte: () => !!session, session: () => session, surConnexion: f => auditeurs.push(f) };
+  // (27 décembre) Relever un défi tout de suite : un compte invité, avec ce pseudo (définitif, comme pour un compte avec e-mail).
+  async function jouerSansCompte(p) {
+    p = String(p || "").trim();
+    if (!pseudoValide(p)) throw new Error(tr("Choisis un pseudo de 2 à 16 caractères, sans « # »."));
+    const s = await compte.jouerSansCompte();
+    const P = ctx.lireP(); P.pseudo = p; ctx.sauverLocal(); $("inPseudo").value = p;
+    choisi = true;
+    await apresConnexion(s);
+  }
+
+  return { jouerSansCompte, invite: () => compte.estInvite(session), planifier, connecte: () => !!session, session: () => session, surConnexion: f => auditeurs.push(f) };
 }

@@ -277,7 +277,7 @@ function marqueNoel(symbole, bot) {
   const [x, y] = PLACE_MEDAILLON[symbole] || PLACE_MEDAILLON.dos;
   return `<g transform="translate(${x - 50} ${y - 60})">${d}</g>`;
 }
-export function marquesSVG(symbole, degats, nue, gant = "#E8574A", ink = "rgba(30,15,10,.8)") {
+export function marquesSVG(symbole, degats, nue, gant = "#E8574A", ink = "rgba(30,15,10,.8)", photo = null) {
   if (!degats) return "";
   let s = degats.noel && !nue ? marqueNoel(symbole, degats.noel) : "";
   const d = Math.min(2, degats.dechire || 0);
@@ -296,13 +296,31 @@ export function marquesSVG(symbole, degats, nue, gant = "#E8574A", ink = "rgba(3
       + trait("M52.5 89 l.6 3.4 M50.5 85.5 l-.3 3 M48.5 89 l-1 3 M46.5 85 l-1.6 2.4 M57 80 l2.4 1.8", .8);
   }
   const f = Math.min(2, degats.fissure || 0);
-  if (f) {   // la fissure sur le dos de la main, depuis un petit creux : sur tous les signes (12 novembre, remarque du porteur du projet)
+  if (f && photo) s += plaie(photo.dos, f);   // (la main en photo : une plaie légère au lieu de la fissure, 27 décembre)
+  else if (f) {   // la fissure sur le dos de la main, depuis un petit creux : sur tous les signes (12 novembre, remarque du porteur du projet)
     // (13 novembre, demande du porteur du projet : plus grande ; encore plus au 2e smash du set)
     s += `<ellipse cx="55" cy="56" rx="${4 + f * 1.6}" ry="${3 + f * 1.1}" fill="rgba(30,15,10,.45)" stroke="rgba(255,255,255,.35)" stroke-width=".9"/>`;
     s += trait("M55 56 L50 52 L46 53.5 L41.5 48 L37 47 M55 56 L60 61 L61 66 L66 69.5 L68 74 M55 56 L58.5 49.5 L63.5 48 L67 43.5 M55 56 L52 62 L47.5 64 L44 70", 1.6);
     if (f > 1) s += trait("M41.5 48 L39.5 42.5 L35.5 39 M61 66 L57.5 73 L58.5 79 M63.5 48 L69 50.5 L72 48 M50 52 L49.5 45 L45.5 40.5 M47.5 64 L41 63 L36 66.5 M66 69.5 L71 66", 1.4);
   }
   return s;
+}
+
+// La plaie légère (Feuille contre Pierre, sur la main nue en photo ; 27 décembre, demande du porteur du projet : plutôt qu'une
+// fissure) : une éraflure rouge sur le dos de la main, quelques griffures et croûtes ; plus grande, avec un bleu, au 2e smash.
+let nPlaie = 0;
+function plaie([x, y], f) {
+  const id = "pl" + (++nPlaie), k = f > 1 ? 1.4 : 1, g = v => (v * k).toFixed(2), n = v => v.toFixed(2);
+  // (des bords irréguliers : la tache passe par un bruit qui la déforme, comme une vraie écorchure)
+  const defs = `<defs><filter id="${id}f" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="${3 + f}"/>`
+    + `<feDisplacementMap in="SourceGraphic" scale="${g(2.6)}" xChannelSelector="R" yChannelSelector="G"/></filter>`
+    + `<radialGradient id="${id}"><stop offset="0" stop-color="#9E1622" stop-opacity=".85"/><stop offset=".5" stop-color="#C03A42" stop-opacity=".55"/><stop offset="1" stop-color="#D86A66" stop-opacity="0"/></radialGradient>`
+    + `<radialGradient id="${id}b"><stop offset="0" stop-color="#6E3C8C" stop-opacity=".35"/><stop offset="1" stop-color="#6E3C8C" stop-opacity="0"/></radialGradient></defs>`;
+  const griffures = [[-5, -1.6, 5], [-3, -.2, 6.5], [-.4, -1, 6], [2.4, .5, 5], [-1.6, 1.4, 4], [3.6, -1, 3.4]].map(([dx, dy, l]) =>
+    `<path d="M${n(x + dx * k - l * k / 2)} ${n(y + dy * k)} l${g(l)} ${g(-.4)}" stroke="#7E101A" stroke-width="${g(.5)}" stroke-linecap="round" opacity=".7"/>`).join("");
+  const croutes = [[-2, -.4], [1.4, .3], [3.6, -.7], [-4, .9], [0, 1.1]].map(([dx, dy]) => `<ellipse cx="${n(x + dx * k)}" cy="${n(y + dy * k)}" rx="${g(.6)}" ry="${g(.4)}" fill="#5E0C14" opacity=".7"/>`).join("");
+  return defs + (f > 1 ? `<ellipse cx="${x}" cy="${y + 1}" rx="${g(10)}" ry="${g(7)}" fill="url(#${id}b)"/>` : "")
+    + `<g transform="rotate(-24 ${x} ${y})"><g filter="url(#${id}f)"><ellipse cx="${x}" cy="${y}" rx="${g(8.5)}" ry="${g(3.8)}" fill="url(#${id})"/>${griffures}</g>${croutes}</g>`;
 }
 
 // ---------------------------------------------------------------- la vraie main (main nue), style « cartoon fin »
@@ -354,22 +372,22 @@ const PEAU_PHOTO = [222, 170, 135];
 // (la peau d'une photo garde ses ombres et ses reflets : des teintes un peu plus soutenues que les aplats du dessin)
 const PEAUX_PHOTO = { neutre: "#F0C04A", claire: "#EBC3A6", rosee: "#E0AA88", doree: "#C98F62", mate: "#A06842", brune: "#74462B", ebene: "#47291B" };
 const MAINS_PHOTO = {
-  "homme-pierre": { img: [23.03, 21.52, 49.36, 79.6], poignet: [35.7, 28.7], bague: [49, 24.5, 9.5, 0], ongles: [] },
-  "homme-feuille": { img: [17.36, 7, 55.46, 95.81], poignet: [36.6, 26.5], bague: [47.4, 36, 7.8, 0],
+  "homme-pierre": { dos: [49, 50], img: [23.03, 21.52, 49.36, 79.6], poignet: [35.7, 28.7], bague: [49, 24.5, 9.5, 0], ongles: [] },
+  "homme-feuille": { dos: [47, 60], img: [17.36, 7, 55.46, 95.81], poignet: [36.6, 26.5], bague: [47.4, 36, 7.8, 0],
     ongles: [[35.1, 15.4, 2.6, 3.2, -3], [47.3, 10.6, 2.7, 3.3, 0], [58.7, 14.8, 2.6, 3.1, 4], [69.8, 26.4, 2.3, 2.7, 10], [22, 45, 2.6, 3.1, -58]] },
-  "homme-ciseaux": { img: [27.83, 7, 43.8, 95.97], poignet: [36.4, 27.2], bague: [38.2, 34.5, 8, -10],
+  "homme-ciseaux": { dos: [49, 62], doigts: [[37.6, 27, 8.6, -9], [61.2, 26.5, 8.6, 14]], img: [27.83, 7, 43.8, 95.97], poignet: [36.4, 27.2], bague: [38.2, 34.5, 8, -10],
     ongles: [[35.4, 11.6, 2.8, 3.3, -6], [64.4, 11.2, 2.8, 3.3, 14]] },
-  "femme-pierre": { img: [23.92, 31.66, 48.62, 68.78], poignet: [36.8, 26.6], bague: [50, 34.5, 9, 0], ongles: [[31.1, 40.9, 1.5, 3.35, -18]] },
-  "femme-feuille": { img: [16.96, 11.59, 59.1, 91.13], poignet: [34.3, 30.2], bague: [48.6, 40, 7, 0],
+  "femme-pierre": { dos: [49, 58], img: [23.92, 31.66, 48.62, 68.78], poignet: [36.8, 26.6], bague: [50, 34.5, 9, 0], ongles: [[31.1, 40.9, 1.5, 3.35, -18]] },
+  "femme-feuille": { dos: [48, 63], img: [16.96, 11.59, 59.1, 91.13], poignet: [34.3, 30.2], bague: [48.6, 40, 7, 0],
     ongles: [[35.1, 19.2, 2.3, 3.65, -4], [49.6, 15.1, 2.4, 3.75, 0], [62.1, 19.2, 2.3, 3.65, 4], [73.4, 30.8, 2, 3.25, 14], [20.4, 49.9, 2.2, 3.45, -58]] },
-  "femme-ciseaux": { img: [31.27, 17.41, 37.12, 84.02], poignet: [35, 29.6], bague: [40.4, 41, 7, -11],
+  "femme-ciseaux": { dos: [49, 68], doigts: [[41, 35, 7, -11], [61.8, 35, 7, 15]], img: [31.27, 17.41, 37.12, 84.02], poignet: [35, 29.6], bague: [40.4, 41, 7, -11],
     ongles: [[38.5, 20.7, 2.3, 3.65, -9], [65.2, 20.7, 2.3, 3.65, 14]] },
 };
 const SIGNE_PHOTO = { pierre: "pierre", dos: "pierre", feuille: "feuille", "feuille-dos": "feuille", ciseaux: "ciseaux", "ciseaux-dos": "ciseaux" };
 export const MAINS_EN_PHOTO = true;
 function photoDe(a) {
   const signe = SIGNE_PHOTO[a.symbole || "pierre"];
-  if (!MAINS_EN_PHOTO || !signe || a.degats?.tordu) return null;
+  if (!MAINS_EN_PHOTO || !signe) return null;
   const cle = `${a.genre === "f" ? "femme" : "homme"}-${signe}`;
   return { cle, ...MAINS_PHOTO[cle] };
 }
@@ -383,6 +401,14 @@ function mainPhoto(ph, a) {
     + `<image href="${fichierMain(ph.cle)}" x="${x}" y="${y}" width="${l}" height="${h}" preserveAspectRatio="none" filter="url(#${id})"/>`;
   if (vernis) s += ph.ongles.map(([cx, cy, rx, ry, r]) => `<g transform="rotate(${r} ${cx} ${cy})"><ellipse cx="${cx}" cy="${cy + ry * .12}" rx="${rx}" ry="${ry}" fill="${vernis}" stroke="rgba(0,0,0,.25)" stroke-width=".3"/>`
     + `<ellipse cx="${cx - rx * .35}" cy="${cy - ry * .25}" rx="${rx * .22}" ry="${ry * .45}" fill="#fff" opacity=".55"/></g>`).join("");
+  // (27 décembre, accord du porteur du projet) Les lames tordues (Ciseaux contre Pierre) : sur la photo, les doigts ne se plient
+  // pas ; un pansement autour d'un doigt levé, sur un bleu (les deux doigts au 2e smash). Le poing et la main ouverte restent intacts.
+  const tordu = Math.min(2, a.degats?.tordu || 0);
+  if (tordu && ph.doigts) s += ph.doigts.slice(0, tordu).map(([cx, cy, w, r]) => `<g transform="rotate(${r} ${cx} ${cy})">`
+    + `<defs><radialGradient id="${ph.cle}bl"><stop offset="0" stop-color="#6E3C8C" stop-opacity=".45"/><stop offset="1" stop-color="#6E3C8C" stop-opacity="0"/></radialGradient></defs><ellipse cx="${cx}" cy="${cy}" rx="${w * .7}" ry="${w * .95}" fill="url(#${ph.cle}bl)"/>`
+    + `<rect x="${cx - w / 2 - .4}" y="${cy - 2.6}" width="${w + .8}" height="5.2" rx="1.4" fill="#F1CF9E" stroke="rgba(90,55,20,.5)" stroke-width=".6"/>`
+    + `<rect x="${cx - w / 2 + 1.2}" y="${cy - 1.5}" width="${w - 2.4}" height="3" rx=".8" fill="#FBEBD2"/>`
+    + [-.32, .32].map(k => `<circle cx="${cx + k * w}" cy="${cy}" r=".38" fill="rgba(90,55,20,.4)"/>`).join("") + `</g>`).join("");
   const bg = (BAGUES[a.bague] || [])[3];
   if (bg) { const [bx, by, bw, r] = ph.bague;
     s += `<g transform="rotate(${r} ${bx} ${by + 2})">${bagueSVG(bg, bx - bw / 2, by, bw, 4, a.bague === "symbole" ? (cx, cy) => chaton("symbole", cx, cy) : null)}</g>`; }
@@ -705,7 +731,7 @@ export function avatarSVG(a) {
     <rect x="32" y="71.6" width="36" height="1.6" rx=".8" fill="rgba(255,255,255,.45)"/>` : !poignetIntegre(a) ? `<rect x="37" y="72" width="26" height="16" rx="3" fill="${fillPoignet}" stroke="${ink}" stroke-width="1.5"/>
     ${cle === "club" || cle === "an2026" ? "" : `<rect x="37" y="78" width="26" height="3" fill="rgba(255,255,255,.55)"/>`}` : a.gant === "perenoel" ? FOURRURE : a.gant === "lutin" ? LUTIN : a.gant === "renne" ? RENNE : a.gant === "neige" ? NEIGE : a.gant === "pullmoche" ? COTES : PULLS[a.gant] ? cotes(PULLS[a.gant].b, [PULLS[a.gant].z1, PULLS[a.gant].f]) : `<rect x="37" y="72" width="26" height="16" rx="3" fill="${fillPoignet}" stroke="${ink}" stroke-width="1.5"/>
     ${cle === "club" || cle === "an2026" ? "" : `<rect x="37" y="78" width="26" height="3" fill="rgba(255,255,255,.55)"/>`}`}
-    ${a.gant === "renne" ? BOIS : ""}${nue ? `<g${a.sansFond ? "" : ` clip-path="url(#${id})"`}>` : ""}${couture ? cousu(dessinerMain(a, fillGant, ink, nue), couture) : dessinerMain(a, fillGant, ink, nue)}${deco}${accessoires(a, nue, !!brode && !poignetIntegre(a))}${marquesSVG(a.symbole, a.degats, nue, fillGant, ink)}${nue ? "</g>" : ""}${!brode ? "" : poignetIntegre(a) ? `<g transform="translate(50 ${81.5 + ((FIL_SUR_POIGNET[a.gant] || [])[1] || 0)}) scale(.72) translate(-50 -81.5)">${broderieSVG(brode, id, (FIL_SUR_POIGNET[a.gant] || ["or"])[0])}</g>` : broderieSVG(brode, id)}${centrer ? "</g>" : ""}`}
+    ${a.gant === "renne" ? BOIS : ""}${nue ? `<g${a.sansFond ? "" : ` clip-path="url(#${id})"`}>` : ""}${couture ? cousu(dessinerMain(a, fillGant, ink, nue), couture) : dessinerMain(a, fillGant, ink, nue)}${deco}${accessoires(a, nue, !!brode && !poignetIntegre(a))}${marquesSVG(a.symbole, a.degats, nue, fillGant, ink, nue && photoDe(a))}${nue ? "</g>" : ""}${!brode ? "" : poignetIntegre(a) ? `<g transform="translate(50 ${81.5 + ((FIL_SUR_POIGNET[a.gant] || [])[1] || 0)}) scale(.72) translate(-50 -81.5)">${broderieSVG(brode, id, (FIL_SUR_POIGNET[a.gant] || ["or"])[0])}</g>` : broderieSVG(brode, id)}${centrer ? "</g>" : ""}`}
   </svg>`;
 }
 
