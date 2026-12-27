@@ -41,6 +41,14 @@ export function installerChallenge(ctx) {
 
   // (l'exemple : les avatars des bots, le mien pour « Toi »)
   const avatarExemple = j => j.moi ? ctx.monAvatar?.() : TOUS_LES_BOTS.find(b => (b.nomFr ?? b.nom) === j.pseudo)?.av;
+  // (27 décembre, demande du porteur du projet) un pseudo du classement se touche : la page d'un ami, sinon sa fiche de joueur
+  // (pas le mien, ni ceux du classement d'exemple)
+  const cliquable = j => !!j?.id && !j.moi && j.id !== uid && !!ctx.ouvrirJoueur;
+  const ouvrir = e => {
+    const b = e.target.closest(".nom-adv[data-id]"); if (!b) return;
+    const x = donnees?.top?.find(l => l.joueur?.id === b.dataset.id); if (x) ctx.ouvrirJoueur(x.joueur);
+  };
+  $("challengeNoel")?.addEventListener("click", ouvrir);
   function render() {
     const el = $("challengeNoel"); if (!el) return;
     const etat = donnees?.etat || etatChallenge(jourParis());
@@ -58,7 +66,7 @@ export function installerChallenge(ctx) {
         : `<p class="challenge-etat">${m ? `Tu es <b>${rangTexte(m.rang)}</b> sur ${d.joueurs} avec <b>${m.points} points</b>.` : "Pas encore de points : joue un duel, ouvre ta case ou fais le match du jour !"}</p>`;
       const detail = m ? `<ul class="challenge-detail">${detailPoints(m).map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : "";
       const lignes = d.top.map(x => `<li class="${x.joueur.moi || x.joueur.id === uid ? "moi" : ""}${x.rang <= 3 ? ` podium${x.rang}` : ""}"><span class="r">${x.rang <= 3 ? ["🥇", "🥈", "🥉"][x.rang - 1] : rangTexte(x.rang)}</span>`
-        + `<span class="a">${(x.joueur.avatar || (exemple && avatarExemple(x.joueur))) ? avatarSVG(x.joueur.avatar || avatarExemple(x.joueur)) : ""}</span><span class="n">${nom(x.joueur)}</span><span class="p">${x.points} pts</span></li>`).join("");
+        + `<span class="a">${(x.joueur.avatar || (exemple && avatarExemple(x.joueur))) ? avatarSVG(x.joueur.avatar || avatarExemple(x.joueur)) : ""}</span><span class="n">${cliquable(x.joueur) ? `<button class="linkbtn nom-adv" data-id="${esc(x.joueur.id)}">${nom(x.joueur)}</button>` : nom(x.joueur)}</span><span class="p">${x.points} pts</span></li>`).join("");
       corps = (exemple ? `<p class="hint">🧪 Version de test : un classement d'exemple, rien de vrai.</p>` : "") + tete + detail
         + (lignes ? `<ol class="challenge-top">${lignes}</ol>` : `<p class="hint">Personne n'a encore de points.</p>`);
     }
