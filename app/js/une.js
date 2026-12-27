@@ -1,6 +1,7 @@
 // Dessine « La Une » : une image au format 4:5 (1080 × 1350), prête à partager.
 // Les mots viennent de une-logique.js ; ici, seulement la mise en page.
 import { MARQUE } from "./marque.js";
+import { avecPhotosDesMains } from "./avatar.js";
 import { enAnglais, t as tr } from "./langue.js";
 
 const L = 1080, H = 1350, M = 64;                  // largeur, hauteur, marge
@@ -18,7 +19,8 @@ async function chargerPolices() {
 }
 
 // Un avatar (SVG) devient une image dessinable.
-function image(svg) {
+async function image(svg) {
+  svg = await avecPhotosDesMains(svg);   // (les photos des mains nues, dans le dessin)
   return new Promise(ok => {
     const img = new Image();
     img.onload = () => ok(img); img.onerror = () => ok(null);

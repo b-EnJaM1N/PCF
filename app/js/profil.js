@@ -182,6 +182,7 @@ export function normaliserProfil(brut) {
   // (3 décembre) le décor de camp, en deux : celui du tableau de score et celui de la case de jeu (avant, un seul pour les deux)
   if (brut.av && "camp" in brut.av) { for (const k of ["campScore", "campJeu"]) if (!(k in brut.av)) P.av[k] = brut.av.camp; delete P.av.camp; }
   if (P.genre !== "f") P.genre = "m";
+  P.av.genre = P.genre;   // (27 décembre) dans l'avatar aussi : la main nue en photo est une main d'homme ou de femme
   if (!["franche", "normale", "legere", "froide"].includes(P.poignee)) P.poignee = "normale";
   P.cri = criValide(P.cri);
   P.geste = gesteValide(P.geste); P.celebration = celebrationValide(P.celebration); P.cadre = cadreValide(P.cadre); P.routine = routineChoisie(P.routine);

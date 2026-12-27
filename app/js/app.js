@@ -2875,7 +2875,7 @@ const choisirSurnom = () => { P.surnom = { nom: $("inSurnomNom").value, compleme
 $("surnomHasard").addEventListener("click", () => { P.surnom = surnomAuHasard(P); sauverP(); renderSurnom(); });
 $("inSurnomNom").addEventListener("change", choisirSurnom);
 $("inSurnomComp").addEventListener("change", choisirSurnom);
-document.querySelectorAll("#segGenre button").forEach(b => b.addEventListener("click", () => { P.genre = b.dataset.v; sauverP(); renderSurnom(); }));
+document.querySelectorAll("#segGenre button").forEach(b => b.addEventListener("click", () => { P.genre = P.av.genre = b.dataset.v; sauverP(); renderSurnom(); renderFiche(); }));
 document.querySelectorAll("#segPoignee button").forEach(b => b.addEventListener("click", () => { P.poignee = b.dataset.v; sauverP(); renderSurnom(); }));
 
 function renderFiche() {
