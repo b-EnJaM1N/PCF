@@ -858,6 +858,11 @@ Service d'envoi : **Brevo** (gratuit jusqu'à 300 e-mails par jour), compte cont
 
 L'application accepte les deux : le code (conseillé, surtout pour l'appli installée sur l'écran d'accueil) et le lien.
 
+4. **Jouer sans compte** (27 décembre : un joueur invité par un lien de défi joue tout de suite, avec un pseudo, sans e-mail) :
+   Supabase → **Authentication → Sign In / Providers** → **Allow anonymous sign-ins** : activé. Le joueur ajoute son e-mail
+   plus tard (même compte, même fiche) : il reçoit un code avec le modèle **« Change Email Address »**, à régler comme les
+   deux autres (même sujet, même texte, avec `{{ .Token }}`).
+
 ## Bon à savoir
 
 - **Limite d'e-mails** : Brevo gratuit envoie jusqu'à 300 e-mails par jour. Supabase limite aussi le nombre
