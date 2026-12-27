@@ -385,11 +385,16 @@ export function installerDuels(ctx) {
       try {
         const res = await serveur.chercher(t);
         if ($("inRecherche").value.trim() !== t) return;
-        $("duelResultats").innerHTML = res.length ? res.map(p => `<div class="joueur" data-id="${p.id}">
+        // (27 décembre, demande du porteur du projet) toucher la ligne (ailleurs que sur un bouton) : la page de l'ami, sinon sa fiche
+        $("duelResultats").innerHTML = res.length ? res.map(p => `<div class="joueur cliquable" data-id="${p.id}">
             <span class="mini">${avatarSVG(p.avatar || {})}</span>
             <div style="min-width:0"><div class="jn">${esc(p.drapeau)} ${nomComplet(p)}</div><div class="jd">Niveau ${p.niveau}</div></div>
             <div class="actions"><button class="petit alt" data-a="ami" aria-label="Ajouter en ami">Ami +</button><button class="petit" data-a="defier">Défier</button></div></div>`).join("")
           : `<p class="hint">Aucun joueur trouvé. Invite-le plutôt par un lien.</p>`;
+        $("duelResultats").querySelectorAll(".joueur").forEach(l => l.addEventListener("click", e => {
+          if (e.target.closest("button")) return;
+          const p = res.find(x => x.id === l.dataset.id); if (p) ctx.ouvrirJoueur?.(p);
+        }));
         $("duelResultats").querySelectorAll("button").forEach(b => b.addEventListener("click", async () => {
           const ligne = b.closest(".joueur"), p = res.find(x => x.id === ligne.dataset.id);
           b.disabled = true;
