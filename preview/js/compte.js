@@ -24,6 +24,8 @@ function message(e) {
   if (/expired|invalid.*(otp|token)|token.*(expired|invalid)/i.test(t)) return "Code incorrect ou expiré. Vérifie le dernier e-mail reçu, ou redemande un code.";
   if (/invalid.*email|email.*invalid|unable to validate email/i.test(t)) return "Cette adresse e-mail ne semble pas valide.";
   if (/pseudo_valide|check constraint/i.test(t)) return "Ce pseudo n'est pas accepté : 2 à 16 caractères, sans « # ».";
+  if (/already.*(registered|exists)|email_exists/i.test(t)) return "DEJA_UN_COMPTE";
+  if (/anonymous.*disabled|anonymous_provider_disabled/i.test(t)) return "Le jeu sans compte n'est pas encore ouvert : crée ton compte avec ton e-mail, c'est gratuit.";
   if (/fetch|network|hors ligne|Failed to/i.test(t)) return "Pas de connexion au serveur. Vérifie ton réseau et réessaie.";
   return t || "Une erreur inattendue est survenue.";
 }
@@ -58,6 +60,18 @@ export const envoyerCode = email => essayer(async () =>
 
 export const validerCode = (email, code) => essayer(async () =>
   verifier(await sb().auth.verifyOtp({ email, token: code, type: "email" })).session);
+
+// (27 décembre, demande du porteur du projet : « il faut tout simplifier ») Jouer tout de suite, sans e-mail : un compte invité
+// (connexion anonyme de Supabase, à activer dans Authentication → Sign In / Providers). Le joueur ajoute son e-mail plus tard
+// (même compte, même fiche) : un code arrive par e-mail, comme pour la connexion.
+export const estInvite = session => !!session?.user?.is_anonymous;
+export const jouerSansCompte = () => essayer(async () => verifier(await sb().auth.signInAnonymously()).session);
+export const ajouterEmail = email => essayer(async () =>
+  verifier(await sb().auth.updateUser({ email }, { emailRedirectTo: adresseRetour() })));
+export const validerCodeAjout = (email, code) => essayer(async () => {
+  verifier(await sb().auth.verifyOtp({ email, token: code, type: "email_change" }));
+  return verifier(await sb().auth.refreshSession()).session;
+});
 
 export const deconnecter = () => essayer(async () => verifier(await sb().auth.signOut()));
 

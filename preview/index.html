@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="e3b43d8 du 27/12/2026 (test)">
+<meta name="version" content="0143a5f du 27/12/2026 (test)">
 <!-- (15 novembre, choix du porteur du projet : le titre et la description montrés par Google et dans les aperçus de partage ;
      2 décembre : avec « chifoumi » et « shifumi », les mots que les gens cherchent) -->
 <title>HandSlam – Le chifoumi devient un sport</title>
@@ -265,6 +265,14 @@
     <section class="card" id="duelHors">
       <h2>Défier un ami</h2>
       <p class="hint" id="duelHorsTexte">Défie tes amis en direct ! Pour jouer en ligne, il faut un compte (gratuit, sans mot de passe).</p>
+      <!-- (27 décembre) Invité par un lien : il relève le défi tout de suite, avec un pseudo, sans e-mail (compte invité) -->
+      <div id="duelInvite" class="edit" hidden>
+        <label class="lbl" for="inPseudoInvite">Ton pseudo</label>
+        <input type="text" id="inPseudoInvite" maxlength="16" autocomplete="nickname" placeholder="Ex. Benji">
+        <button class="btn accueil-go" id="duelSansCompte" style="margin-top:12px">⚔️ Relever le défi</button>
+        <p class="hint">Sans e-mail ni mot de passe. Ton pseudo est définitif. Tu pourras ajouter ton e-mail ensuite, pour garder ta fiche.</p>
+        <p class="locknote" id="duelInviteMsg" role="status"></p>
+      </div>
       <button class="btn" id="duelVersCompte" style="margin-top:12px">Créer mon compte ou me connecter</button>
     </section>
     <div id="duelOn" hidden>
@@ -864,7 +872,7 @@
     <details class="card edit pli" id="cCompte">
       <summary><h2>🔑 Mon compte</h2><span class="pli-resume" id="compteResume"></span></summary>
       <div id="compteHors">
-        <p class="hint">Crée ton compte gratuit pour <b>sauvegarder ta fiche en ligne</b> et la retrouver sur n'importe quel téléphone. Pas de mot de passe : tu reçois un code de connexion par e-mail.</p>
+        <p class="hint" id="compteHorsTexte">Crée ton compte gratuit pour <b>sauvegarder ta fiche en ligne</b> et la retrouver sur n'importe quel téléphone. Pas de mot de passe : tu reçois un code de connexion par e-mail.</p>
         <label class="lbl" for="inEmail">Ton adresse e-mail</label>
         <input type="email" id="inEmail" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="toi@exemple.fr">
         <button class="btn" id="btnCode" style="margin-top:12px">Recevoir mon code de connexion</button>
