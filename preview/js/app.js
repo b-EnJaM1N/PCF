@@ -4,7 +4,7 @@ import { BOTS, BOTS_NOEL, TOUS_LES_BOTS, CATEGORIES_BOTS, categorieDe, botDispon
 import { Suivi, indiceImprevisibilite } from "./analyse.js";
 import { nouvelEtatAnnonces, annoncerCoup, annonceDebutSet, annoncesAvantMatch, interview, etiquetteDe, situationsDuMatch, niveauEnjeu, contexteJeu, baseDe, silenceAvantBalle, choisirSilence, commentaireMemoire, commentaireMemeOuverture, annoncerPenalite, annonceAvertissement, commentaireStats } from "./annonces.js";
 import { surnomDe, NOMS, QUALIFICATIFS, FAMILLES as FAMILLES_SURNOM, debloques, aDebloquer, monterRang, surnomAuHasard, surnomValide } from "./surnoms.js";
-import { voirTournoi, mesAmis, classements, dossierJoueur, jeSuisLa, reglerPresence, maPresenceVisible, compterVisite as envoyerVisite, compterTroisMatchs as envoyerTroisMatchs, compterMatch as envoyerMatch, compterParcours as envoyerParcours, donnerAvis, publierUne, ficheJoueur, reglerHistorique, monHistoriqueCache, mesDossards, noterMdjChallenge } from "./social-serveur.js";
+import { voirTournoi, mesAmis, demanderAmi, classements, dossierJoueur, jeSuisLa, reglerPresence, maPresenceVisible, compterVisite as envoyerVisite, compterTroisMatchs as envoyerTroisMatchs, compterMatch as envoyerMatch, compterParcours as envoyerParcours, donnerAvis, publierUne, ficheJoueur, reglerHistorique, monHistoriqueCache, mesDossards, noterMdjChallenge } from "./social-serveur.js";
 import { ficheVisible, htmlStatsEnLigne, htmlFacesAutres, htmlHistorique } from "./fiche-joueur.js";
 import { nouveauxDegats, noterDegats, degatsDe } from "./degats.js";
 import { nouveauFeu, noterFeu, feuDe, feuSVG, egalitesDeSuite, trembleDe, EGALITES_ETINCELLE, effetDouble, niveauCoeur, coeurDiscret, BPM_COEUR, vibrer } from "./effets.js";
@@ -1977,8 +1977,12 @@ $("uneFermer").addEventListener("click", () => $("une").classList.remove("show")
 // Bot d'entraînement : notre bilan (gardé sur le téléphone), ses signes contre moi, son dossier, et un bouton pour le rejouer.
 // Adversaire en ligne (humain ou bot du serveur) : le bilan détaillé de nos duels, comme pour un ami.
 let ficheDemande = 0;
-async function ouvrirFicheAdv(id, nom, { jouer = true } = {}) {
+// (27 décembre, demande du porteur du projet) un joueur en ligne qui n'est pas mon ami : ⚔️ Défier et ➕ Ajouter en ami.
+// joueur : sa carte, si on l'a déjà (classement du Challenge de Noël) ; sinon, elle se complète avec sa fiche en ligne.
+let joueurFiche = null;
+async function ouvrirFicheAdv(id, nom, { jouer = true, joueur = null } = {}) {
   const demande = ++ficheDemande, b = botParId(id), f = P.faceAFace[id];
+  joueurFiche = null; $("faDefier").hidden = true; $("faAmi").hidden = true; $("faMsg").textContent = "";
   const pourcent = t => { const n = t.reduce((x, y) => x + y, 0); return n ? t.map(v => Math.round((100 * v) / n)) : null; };
   $("faJouer").hidden = !b || !jouer;   // (depuis l'entraînement, le bot est déjà choisi)
   if (b) {
@@ -2004,9 +2008,17 @@ async function ouvrirFicheAdv(id, nom, { jouer = true } = {}) {
     $("faInfo").textContent = /🤖/.test(nom) ? "Bot en ligne" : "Joueur en ligne";
     const uid = String(id).replace(/^h:/, ""), moi = compteUI?.session()?.user?.id;
     $("faCarte").hidden = !moi || /🤖/.test(nom); $("faCarte").dataset.uid = uid;
+    if (moi && uid !== moi && !/🤖/.test(nom)) {
+      joueurFiche = { ...(joueur || {}), id: uid, pseudo: joueur?.pseudo || court };
+      cerclesUI?.estAmi(uid).then(ami => {
+        if (demande !== ficheDemande || ami) return;
+        $("faDefier").hidden = false; $("faAmi").hidden = false; $("faAmi").disabled = false; $("faAmi").textContent = tr("➕ Ajouter en ami");
+      }).catch(() => {});
+    }
     // Son vrai gant (avec son pseudo brodé, s'il en a un), dès que sa fiche en ligne est arrivée (4 novembre).
     if (!/🤖/.test(nom)) profilsEnLigne([uid]).then(([l]) => {
       if (l && demande === ficheDemande) $("faAv").innerHTML = avatarSVG({ ...profilDepuisLigne(l).av, brode: clePseudo(l.pseudo, l.numero) });
+      if (l && demande === ficheDemande && joueurFiche) joueurFiche = { pseudo: l.pseudo, numero: l.numero, drapeau: l.drapeau, avatar: l.avatar, ...joueur, id: uid };
     }).catch(() => { /* on garde le petit bonhomme */ });
     const v = f?.v || 0, d = f?.d || 0;
     const local = v + d ? `<div class="ff-tete"><span>Toi</span><b>${v} – ${d}</b><span>${esc(court)}</span></div>` : `<p class="hint">Pas encore de duel enregistré contre ${esc(court)}.</p>`;
@@ -2163,6 +2175,28 @@ $("faCarte").addEventListener("click", async () => {
   if (msg) $("faInfo").textContent = msg; else $("ficheAdv").classList.remove("show");
 });
 $("faFermer").addEventListener("click", () => $("ficheAdv").classList.remove("show"));
+// (27 décembre) Défier un joueur qui n'est pas mon ami : la fenêtre de défi habituelle, par-dessus la fiche.
+$("faDefier").addEventListener("click", async () => {
+  const p = joueurFiche; if (!p || !duelsUI) return;
+  $("faDefier").disabled = true;
+  try { const t = await duelsUI.defier(p); if (t) $("faMsg").textContent = t; } catch (e) { $("faMsg").textContent = e.message; }
+  $("faDefier").disabled = false;
+});
+$("faAmi").addEventListener("click", async () => {
+  const p = joueurFiche; if (!p) return;
+  $("faAmi").disabled = true;
+  try {
+    const r = await demanderAmi(p.id);
+    $("faAmi").textContent = r === "amis" ? tr("Amis ✓") : tr("Demandé ✓");
+    $("faMsg").textContent = r === "amis" ? tr("{nom} et toi êtes maintenant amis.", { nom: p.pseudo }) : tr("Demande d'ami envoyée à {nom}.", { nom: p.pseudo });
+  } catch (e) { $("faMsg").textContent = e.message; $("faAmi").disabled = false; }
+});
+// Un pseudo touché dans le classement du Challenge de Noël : la page d'un ami, sinon sa fiche de joueur en ligne.
+async function ouvrirJoueur(j) {
+  if (!j?.id || j.id === compteUI?.session()?.user?.id) return;
+  if (await cerclesUI?.estAmi(j.id).catch(() => false)) { cerclesUI.ouvrirAmi(j.id); return; }
+  ouvrirFicheAdv(`h:${j.id}`, j.pseudo, { joueur: j });
+}
 $("faJouer").addEventListener("click", () => {
   const id = $("faJouer").dataset.bot; $("ficheAdv").classList.remove("show");
   if (!botParId(id) || matchEnCours()) return;
@@ -4040,7 +4074,7 @@ aventUI = installerAvent({ compte: compteUI, lireP: () => P, sauverP, aller,
   ligneChallenge: () => challengeUI?.texteLigne(),
 });
 aventUI.ligne();
-challengeUI = installerChallenge({ compte: compteUI, monAvatar: () => P.av, apresChargement: () => aventUI?.ligne(), titres: ids => { const t = accorderTitres(P, ids); if (t.length) { sauverP(); renderFiche(); } } });
+challengeUI = installerChallenge({ compte: compteUI, ouvrirJoueur: j => ouvrirJoueur(j), monAvatar: () => P.av, apresChargement: () => aventUI?.ligne(), titres: ids => { const t = accorderTitres(P, ids); if (t.length) { sauverP(); renderFiche(); } } });
 aventUI.ligne();   // (avec la ligne du Challenge)
 // Au départ d'un Sit & Go, du freeroll ou d'un tournoi programmé, la page du tournoi s'ouvre… sauf si mon premier match
 // est déjà lancé : elle passait sous la présentation du match, et « Passer » faisait alors quitter le match.

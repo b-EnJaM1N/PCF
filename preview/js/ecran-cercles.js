@@ -799,6 +799,11 @@ export function installerCercles(ctx) {
       if (cercleOuvert || !$("socAmi").hidden) fermerCercle();
       rafraichir().then(() => { const c = $("socInvitCard"); if (!c.hidden) { c.scrollIntoView({ block: "start", behavior: "smooth" }); c.classList.remove("a-voir"); void c.offsetWidth; c.classList.add("a-voir"); } });
     },
+    // (27 décembre) Est-ce un ami (demande acceptée) ? La liste est rechargée si on ne le connaît pas encore.
+    estAmi: async id => {
+      if (!amis.some(a => a.id === id)) await rafraichir().catch(() => {});
+      return amis.find(a => a.id === id)?.statut === "amis";
+    },
     // Notre face-à-face avec un ami (depuis un autre écran, ex. Défier un ami).
     ouvrirAmi: async id => {
       const depuis = ctx.vueCourante();
