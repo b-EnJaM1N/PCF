@@ -244,6 +244,8 @@ const motifUnSigne = (id, signe, gant, c = OR_SIGNE) => `<pattern id="${id}g" wi
 let n = 0;
 function dessinerMain(a, fill, ink, nue) {
   const tordu = a.degats?.tordu || 0;
+  const photo = nue && photoDe(a);
+  if (photo) return mainPhoto(photo, a);
   if (nue) return mainNue(SIGNE_DE_BASE(a.symbole), (PEAUX[a.peau] || PEAUX.neutre)[1], (ONGLES[a.ongles] || [])[1] || null, (BAGUES[a.bague] || [])[3] || null, a.bague, tordu);
   return main(a.symbole, fill, ink, tordu);
 }
@@ -342,6 +344,62 @@ function mainNue(symbole, peau, vernis, bague, cleBague, tordu = 0) {
   if (symbole === "pouce") return `<path d="M40 72 L40 100 L61 100 L61 72 Z" fill="${peau}" stroke="${tr}" stroke-width="${T}"/>` + pouceLeve(peau, tr, tr, T, ongle) + `<g transform="rotate(-5 41 35)">${anneau(35.6, 31.6, 11.5)}</g>`;
   return poing + doigt(31, 61, 28, 80);   // pierre : le pouce replié devant les doigts
 }
+// ---------------------------------------------------------------- la main nue en photo (27 décembre, essai demandé par le porteur
+// du projet : des mains plus réalistes, d'après ses propres photos retravaillées). Les trois signes, vus de dos, en homme et en
+// femme (selon le genre du joueur, « il » ou « elle »). Une seule photo par signe, ramenée à une couleur de peau commune (PEAU_PHOTO),
+// puis teintée à la couleur de peau choisie. Les autres gestes (pouce, index, routines, lames tordues) restent dessinés.
+// Les mesures, en unités de l'avatar (100 × 100) : la photo (x, y, l, h) ; le poignet au niveau du bracelet (gauche, largeur) ;
+// la bague (centre x, haut y, largeur, rotation) ; les ongles (centre x, centre y, demi-largeur, demi-hauteur, rotation).
+const PEAU_PHOTO = [222, 170, 135];
+// (la peau d'une photo garde ses ombres et ses reflets : des teintes un peu plus soutenues que les aplats du dessin)
+const PEAUX_PHOTO = { neutre: "#F0C04A", claire: "#EBC3A6", rosee: "#E0AA88", doree: "#C98F62", mate: "#A06842", brune: "#74462B", ebene: "#47291B" };
+const MAINS_PHOTO = {
+  "homme-pierre": { img: [23.03, 21.52, 49.36, 79.6], poignet: [35.7, 28.7], bague: [49, 24.5, 9.5, 0], ongles: [] },
+  "homme-feuille": { img: [17.36, 7, 55.46, 95.81], poignet: [36.6, 26.5], bague: [47.4, 36, 7.8, 0],
+    ongles: [[35.1, 15.4, 2.6, 3.2, -3], [47.3, 10.6, 2.7, 3.3, 0], [58.7, 14.8, 2.6, 3.1, 4], [69.8, 26.4, 2.3, 2.7, 10], [22, 45, 2.6, 3.1, -58]] },
+  "homme-ciseaux": { img: [27.83, 7, 43.8, 95.97], poignet: [36.4, 27.2], bague: [38.2, 34.5, 8, -10],
+    ongles: [[35.4, 11.6, 2.8, 3.3, -6], [64.4, 11.2, 2.8, 3.3, 14]] },
+  "femme-pierre": { img: [23.92, 31.66, 48.62, 68.78], poignet: [36.8, 26.6], bague: [50, 34.5, 9, 0], ongles: [[31.1, 40.9, 1.5, 3.35, -18]] },
+  "femme-feuille": { img: [16.96, 11.59, 59.1, 91.13], poignet: [34.3, 30.2], bague: [48.6, 40, 7, 0],
+    ongles: [[35.1, 19.2, 2.3, 3.65, -4], [49.6, 15.1, 2.4, 3.75, 0], [62.1, 19.2, 2.3, 3.65, 4], [73.4, 30.8, 2, 3.25, 14], [20.4, 49.9, 2.2, 3.45, -58]] },
+  "femme-ciseaux": { img: [31.27, 17.41, 37.12, 84.02], poignet: [35, 29.6], bague: [40.4, 41, 7, -11],
+    ongles: [[38.5, 20.7, 2.3, 3.65, -9], [65.2, 20.7, 2.3, 3.65, 14]] },
+};
+const SIGNE_PHOTO = { pierre: "pierre", dos: "pierre", feuille: "feuille", "feuille-dos": "feuille", ciseaux: "ciseaux", "ciseaux-dos": "ciseaux" };
+export const MAINS_EN_PHOTO = true;
+function photoDe(a) {
+  const signe = SIGNE_PHOTO[a.symbole || "pierre"];
+  if (!MAINS_EN_PHOTO || !signe || a.degats?.tordu) return null;
+  const cle = `${a.genre === "f" ? "femme" : "homme"}-${signe}`;
+  return { cle, ...MAINS_PHOTO[cle] };
+}
+export const fichierMain = cle => `mains/${cle}.webp`;
+let nPhoto = 0;
+function mainPhoto(ph, a) {
+  const id = "mp" + (++nPhoto), [x, y, l, h] = ph.img, peau = rvb(PEAUX_PHOTO[a.peau] || PEAUX_PHOTO.neutre);
+  const m = peau.map((v, i) => (v / PEAU_PHOTO[i]).toFixed(3));
+  const vernis = (ONGLES[a.ongles] || [])[1];
+  let s = `<defs><filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${m[0]} 0 0 0 0 0 ${m[1]} 0 0 0 0 0 ${m[2]} 0 0 0 0 0 1 0"/></filter></defs>`
+    + `<image href="${fichierMain(ph.cle)}" x="${x}" y="${y}" width="${l}" height="${h}" preserveAspectRatio="none" filter="url(#${id})"/>`;
+  if (vernis) s += ph.ongles.map(([cx, cy, rx, ry, r]) => `<g transform="rotate(${r} ${cx} ${cy})"><ellipse cx="${cx}" cy="${cy + ry * .12}" rx="${rx}" ry="${ry}" fill="${vernis}" stroke="rgba(0,0,0,.25)" stroke-width=".3"/>`
+    + `<ellipse cx="${cx - rx * .35}" cy="${cy - ry * .25}" rx="${rx * .22}" ry="${ry * .45}" fill="#fff" opacity=".55"/></g>`).join("");
+  const bg = (BAGUES[a.bague] || [])[3];
+  if (bg) { const [bx, by, bw, r] = ph.bague;
+    s += `<g transform="rotate(${r} ${bx} ${by + 2})">${bagueSVG(bg, bx - bw / 2, by, bw, 4, a.bague === "symbole" ? (cx, cy) => chaton("symbole", cx, cy) : null)}</g>`; }
+  return s;
+}
+// Pour les images à partager (un SVG lu comme une image ne charge pas les fichiers) : les photos des mains, mises dans le SVG.
+const photosChargees = new Map();
+export async function avecPhotosDesMains(svg) {
+  const cles = [...new Set([...String(svg || "").matchAll(/href="mains\/([a-z-]+)\.webp"/g)].map(x => x[1]))];
+  for (const cle of cles) {
+    if (!photosChargees.has(cle)) photosChargees.set(cle, fetch(fichierMain(cle)).then(r => r.blob()).then(b => new Promise(ok => {
+      const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = () => ok(null); f.readAsDataURL(b); })).catch(() => null));
+    const url = await photosChargees.get(cle);
+    if (url) svg = svg.split(`href="${fichierMain(cle)}"`).join(`href="${url}"`);
+  }
+  return svg;
+}
 // La bague sur un gant : sur le doigt du milieu, à sa base (là où il sort de la paume), selon la forme de la main ;
 // pour les ciseaux, sur l'index (9 novembre, demande du porteur du projet : sur le majeur, elle chevauchait les doigts repliés).
 // (Sur la main nue, elle est dessinée avec la main : voir mainNue.)
@@ -375,8 +433,8 @@ export function placeBague(symbole) {
 function accessoires(a, nue = false, brodeLarge = false) {
   let s = "";
   const yb = nue ? 84 : brodeLarge ? 70.5 : 76;   // le bracelet : au poignet (sur la main nue, juste au-dessus du bandeau)
-  const br = (BRACELETS[a.bracelet] || [])[3];
-  if (br) s += braceletSVG(br, nue ? 37.5 : 35.5, yb, nue ? 25 : 29, BRACELETS_COLORABLES.has(a.bracelet) ? (MOTIF_COULEURS[a.braceletCouleur] || [])[1] || null : null);
+  const br = (BRACELETS[a.bracelet] || [])[3], photo = nue && photoDe(a);   // (la main en photo : à la largeur de son poignet)
+  if (br) s += braceletSVG(br, photo ? photo.poignet[0] - 1.5 : nue ? 37.5 : 35.5, yb, photo ? photo.poignet[1] + 3 : nue ? 25 : 29, BRACELETS_COLORABLES.has(a.bracelet) ? (MOTIF_COULEURS[a.braceletCouleur] || [])[1] || null : null);
   const bg = (BAGUES[a.bague] || [])[3];
   if (bg && !nue) {
     const [x, y, rot] = placeBague(a.symbole);

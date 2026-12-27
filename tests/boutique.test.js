@@ -69,8 +69,14 @@ test("main nue : toutes les peaux et les petits accessoires simples sont gratuit
     for (const k of Object.keys(table).filter(k => !articleDe(type, k) && !["capitaine", "champion", "perenoel"].includes(k))) { assert.ok(!estVerrouille(P, type, k), `${type} ${k} : gratuit`); assert.equal(articleDe(type, k), null, `${type} ${k} : pas à la boutique`); }
   for (const symbole of ["pierre", "feuille", "ciseaux", "index", "pouce", "dos", "ciseaux-dos", "feuille-dos"]) {
     const svg = avatarSVG({ ...P.av, symbole, peau: "brune", ongles: "rouge", bracelet: "perles", bague: "rubis" });
-    assert.match(svg, /#7A4A2A/, `${symbole} : la peau`); assert.match(svg, /#C2183A/, `${symbole} : la bague`);
+    // (27 décembre : les trois signes, de face ou de dos, sont des photos teintées à la couleur de peau ; les autres gestes, dessinés)
+    if (["index", "pouce"].includes(symbole)) assert.match(svg, /#7A4A2A/, `${symbole} : la peau`);
+    else assert.match(svg, /href="mains\/homme-(pierre|feuille|ciseaux)\.webp"[^>]*filter=/, `${symbole} : la photo, teintée`);
+    assert.match(svg, /#C2183A/, `${symbole} : la bague`);
   }
+  assert.match(avatarSVG({ ...P.av, symbole: "ciseaux-dos", genre: "f" }), /mains\/femme-ciseaux\.webp/, "une main de femme pour une joueuse");
+  assert.match(avatarSVG({ ...P.av, symbole: "ciseaux-dos", degats: { tordu: 1 } }), /#FFCC4D/, "les lames tordues restent dessinées");
+  assert.equal(normaliserProfil({ genre: "f", av: { gant: "nu" } }).av.genre, "f", "le genre du joueur suit dans son avatar");
   assert.match(avatarSVG({ ...P.av, symbole: "feuille", ongles: "rouge" }), /#D7263D/, "le vernis sur la main nue");
   assert.doesNotMatch(avatarSVG({ ...P.av, gant: "blanc", symbole: "feuille", ongles: "rouge" }), /#D7263D/, "pas de vernis sur un gant");
 });
