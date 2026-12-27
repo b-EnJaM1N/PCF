@@ -75,7 +75,14 @@ test("main nue : toutes les peaux et les petits accessoires simples sont gratuit
     assert.match(svg, /#C2183A/, `${symbole} : la bague`);
   }
   assert.match(avatarSVG({ ...P.av, symbole: "ciseaux-dos", genre: "f" }), /mains\/femme-ciseaux\.webp/, "une main de femme pour une joueuse");
-  assert.match(avatarSVG({ ...P.av, symbole: "ciseaux-dos", degats: { tordu: 1 } }), /#FFCC4D/, "les lames tordues restent dessinées");
+  // (27 décembre) les lames tordues : la photo reste, avec un pansement sur un doigt levé ; la fissure devient une plaie légère
+  const tordu = avatarSVG({ ...P.av, symbole: "ciseaux-dos", degats: { tordu: 2 } });
+  assert.match(tordu, /mains\/homme-ciseaux\.webp/, "les lames tordues : toujours la photo");
+  assert.equal((tordu.match(/fill="#F1CF9E"/g) || []).length, 2, "un pansement sur chacun des deux doigts au 2e smash");
+  assert.match(avatarSVG({ ...P.av, symbole: "dos", degats: { tordu: 1 } }), /mains\/homme-pierre\.webp/, "le poing reste en photo");
+  const fissure = avatarSVG({ ...P.av, symbole: "dos", degats: { fissure: 1 } });
+  assert.match(fissure, /feTurbulence/, "une plaie légère sur la photo");
+  assert.doesNotMatch(fissure, /rgba\(30,15,10,\.45\)/, "pas de creux de fissure sur la photo");
   assert.equal(normaliserProfil({ genre: "f", av: { gant: "nu" } }).av.genre, "f", "le genre du joueur suit dans son avatar");
   assert.match(avatarSVG({ ...P.av, symbole: "feuille", ongles: "rouge" }), /#D7263D/, "le vernis sur la main nue");
   assert.doesNotMatch(avatarSVG({ ...P.av, gant: "blanc", symbole: "feuille", ongles: "rouge" }), /#D7263D/, "pas de vernis sur un gant");
