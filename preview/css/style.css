@@ -870,9 +870,11 @@ body[data-decouverte="0"] [data-palier="1"], body[data-decouverte="0"] [data-pal
 body[data-decouverte="1"] [data-palier="3"], body[data-decouverte="1"] [data-palier="5"],
 body[data-decouverte="3"] [data-palier="5"] { display: none !important; }
 .accueil { text-align: center; margin-bottom: 14px; border-color: #F2C14E; }
-.accueil-logo { display: block; width: 190px; height: 190px; margin: 0 auto 6px; }
 .accueil p { margin: 8px 0; line-height: 1.4; }
 .accueil .btn { margin: 8px 0 4px; }
+/* (27 décembre : le bouton du premier match en couleur vive ; seul choix proposé avant le premier match, les autres cases
+   du menu (Défier un ami, Carrière solo, Entraînement) n'apparaissent qu'après) */
+.accueil .btn.accueil-go { background: #F2C14E; color: #1B2140; border-color: #F2C14E; font-size: 1.15em; padding: 14px 18px; width: 100%; box-shadow: 0 4px 14px rgba(242,193,78,.35); }
 .coach { margin: 8px 0 0; padding: 10px 12px; border-radius: 8px; background: rgba(242, 193, 78, .14); border: 1px solid #F2C14E; font-size: .92rem; line-height: 1.4; }
 .coach[hidden] { display: none; }
 
