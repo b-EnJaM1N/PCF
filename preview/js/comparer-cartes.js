@@ -4,6 +4,7 @@
 // le meilleur en couleur (or pour moi, corail pour l'autre). Les calculs sont dans carte-logique.js (comparer).
 import { comparer } from "./carte-logique.js";
 import { MARQUE } from "./marque.js";
+import { avecPhotosDesMains } from "./avatar.js";
 import { t as tr } from "./langue.js";
 
 const $ = id => document.getElementById(id);
@@ -28,7 +29,8 @@ export function htmlComparaison(moi, lui) {
     // (21 novembre, demande du porteur du projet : sans « Tu gagnes 2 notes sur 6 », qui n'apportait rien)
 }
 // Le dessin d'une main en image (pour l'image à partager).
-function image(svg) {
+async function image(svg) {
+  svg = await avecPhotosDesMains(svg);   // (les photos des mains nues, dans le dessin)
   return new Promise(ok => {
     if (!svg) { ok(null); return; }
     const img = new Image();
