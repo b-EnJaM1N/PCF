@@ -1507,6 +1507,10 @@ body.noel-fete .reserve-temps, body.noel.match-noel .reserve-temps { color: #ffe
 /* (27 décembre) le pseudo se touche : la page de l'ami, ou la fiche du joueur */
 .challenge-top .n .nom-adv { font: inherit; color: inherit; padding: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .35); text-underline-offset: 3px; }
 .challenge-top .p { font-weight: 700; color: var(--me); }
+/* (30 décembre) le classement entier à dérouler, sous les 5 premiers ; ma ligne à part si je suis plus loin (cachée quand tout est déroulé) */
+.challenge-tout > summary { cursor: pointer; text-align: center; padding: 8px; color: var(--muted); font-weight: 600; }
+.challenge-tout[open] + .challenge-moi { display: none; }
+.challenge-moi { border-top: 2px dashed rgba(255, 255, 255, .18); padding-top: 8px; }
 .challenge-bareme summary { cursor: pointer; font-weight: 600; }
 .challenge-bareme ul { padding-left: 18px; margin: 6px 0 0; font-size: .9rem; }
 .challenge-bareme li { margin-bottom: 4px; }
