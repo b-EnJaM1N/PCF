@@ -8,7 +8,7 @@ import { voirTournoi, mesAmis, demanderAmi, classements, dossierJoueur, jeSuisLa
 import { ficheVisible, htmlStatsEnLigne, htmlFacesAutres, htmlHistorique } from "./fiche-joueur.js";
 import { nouveauxDegats, noterDegats, degatsDe } from "./degats.js";
 import { nouveauFeu, noterFeu, feuDe, feuSVG, egalitesDeSuite, trembleDe, EGALITES_ETINCELLE, effetDouble, niveauCoeur, coeurDiscret, BPM_COEUR, vibrer } from "./effets.js";
-import { compterVisite, compterTroisMatchs, compterMatchJoue, compterPremierMatch, compterEtapePremier, origineIci, sansEcranTitre } from "./visites.js";
+import { compterVisite, compterTroisMatchs, compterMatchJoue, compterPremierMatch, compterEtapePremier, origineIci, sansEcranTitre, appliPlusAncienne, DERNIERE_APPLI } from "./visites.js";
 import { texteDureeUne, histoireDuMatch } from "./une-logique.js";
 import { filVisible, matchDuDuel, hasardFixe, etapeDuDuel } from "./fil-cercle.js";
 import { dessinerUne } from "./une.js";
@@ -4229,7 +4229,15 @@ $("btnPartagerAppli").addEventListener("click", async () => {
     if (!jours.includes(jour)) { jours.push(jour); ecrire("avisJours", jours.slice(-3)); }
     const plusTard = lire("avisPlusTard", 0) || 0;
     const montrer = jours.length >= 2 && !lire("avisDonne", false) && Date.now() - plusTard > 3 * 864e5;
-    $("avisBandeau").hidden = !montrer;
+    // (31 décembre, demande du porteur du projet) la mise à jour proposée si l'appli est plus ancienne que la dernière publiée.
+    // ⚠️ DERNIERE_APPLI ne change qu'une fois la nouvelle version en ligne sur le Play Store (sinon : une mise à jour introuvable).
+    const vieille = appliPlusAncienne(navigator.userAgent, DERNIERE_APPLI);
+    const majPlusTard = lire("majPlusTard", 0) || 0;
+    const montrerMaj = vieille && Date.now() - majPlusTard > 3 * 864e5;
+    $("majBandeau").hidden = !montrerMaj;
+    $("majBandeauOui").addEventListener("click", () => { ecrire("majPlusTard", Date.now()); $("majBandeau").hidden = true; });
+    $("majBandeauPlusTard").addEventListener("click", () => { ecrire("majPlusTard", Date.now()); $("majBandeau").hidden = true; });
+    $("avisBandeau").hidden = !montrer || montrerMaj;   // (un seul bandeau à la fois)
     const donne = () => { ecrire("avisDonne", true); $("avisBandeau").hidden = true; };
     $("avisBandeauOui").addEventListener("click", donne);
     $("btnAvisPlay").addEventListener("click", donne);

@@ -100,3 +100,14 @@ test("le nouveau venu du site n'a pas d'écran titre ; les autres (appli, joueur
   assert.equal(sansEcranTitre({ origine: "android", matchs: 0 }), false);
   assert.equal(sansEcranTitre({ origine: "installee", matchs: 0 }), false);
 });
+
+test("l'appli Android plus ancienne que la dernière publiée : la mise à jour est proposée", async () => {
+  const { appliPlusAncienne } = await import("../app/js/visites.js");
+  const ua = v => `Mozilla/5.0 (Linux; Android 14) Chrome/131 Mobile Safari/537.36 HandSlamApp/${v}`;
+  assert.equal(appliPlusAncienne(ua("1.1.0"), "1.2.0"), true);
+  assert.equal(appliPlusAncienne(ua("1.1.4"), "1.2.0"), true);
+  assert.equal(appliPlusAncienne(ua("1.2.0"), "1.2.0"), false);
+  assert.equal(appliPlusAncienne(ua("1.2.0-essai"), "1.2.0"), false);
+  assert.equal(appliPlusAncienne(ua("1.10.0"), "1.2.0"), false);
+  assert.equal(appliPlusAncienne("Mozilla/5.0 Chrome/131", "1.2.0"), false);
+});
