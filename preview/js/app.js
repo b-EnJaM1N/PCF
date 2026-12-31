@@ -2270,6 +2270,25 @@ const comparaison = installerComparaison({
 $("carteComparer").addEventListener("click", () => { if (!compteUI?.session()?.user?.id) { $("carteMsg").textContent = "Connecte-toi pour comparer ta carte."; return; } comparaison.ouvrir(); });
 $("uneComparer").addEventListener("click", () => { $("une").classList.remove("show"); comparaison.ouvrir($("uneComparer").dataset.uid); });
 
+// (31 décembre, demande du porteur du projet) la carte de joueur (et La Une) en grand, sur tout l'écran ; toucher, ✕ ou le
+// bouton retour referment. Le vrai plein écran du navigateur si possible (l'appli Android, elle, est déjà sur tout l'écran).
+function agrandir(img) {
+  if (!img?.getAttribute("src")) return;
+  $("zoomImg").src = img.src; $("zoomImg").alt = img.alt || "";
+  $("zoom").hidden = false;
+  try { history.pushState({ vue: vueCourante, zoom: true }, "", location.href); } catch { /* sans historique */ }
+  try { document.documentElement.requestFullscreen?.().catch(() => {}); } catch { /* pas de plein écran */ }
+}
+function fermerZoom() {
+  $("zoom").hidden = true; $("zoomImg").removeAttribute("src");
+  try { if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); } catch { /* rien */ }
+}
+$("zoom").addEventListener("click", () => { if (history.state?.zoom) history.back(); else fermerZoom(); });
+$("carteGrand").addEventListener("click", () => agrandir($("carteImg")));
+$("uneImg").addEventListener("click", () => agrandir($("uneImg")));
+// la carte déjà dépliée : la toucher l'agrandit (au lieu de la replier)
+$("carteImg").addEventListener("click", e => { if ($("cartePli").open) { e.preventDefault(); agrandir($("carteImg")); } });
+
 // ---------------------------------------------------------------- interview d'après-finale
 function ouvrirInterview(gagne) {
   const iv = interview(gagne);
@@ -3086,6 +3105,7 @@ function aller(vue) {
 // comme d'habitude. Pendant un match, il ne fait rien (un message dit comment quitter le match).
 try { history.replaceState({ ...(history.state || {}), vue: vueCourante }, "", location.href); } catch { /* sans historique */ }
 window.addEventListener("popstate", e => {
+  if (!$("zoom").hidden) { fermerZoom(); return; }   // (le bouton retour ferme d'abord l'image en grand)
   if (document.body.classList.contains("en-match")) {
     try { history.pushState({ vue: vueCourante }, "", location.href); } catch { /* rien */ }
     const t = $("toast");

@@ -3218,6 +3218,9 @@ export const EN = {
   "Nouvelle version de l'appli disponible !": "New version of the app available!",
   "Avec les notifications, et les liens de défi qui s'ouvrent dans l'appli.": "With notifications, and challenge links that open in the app.",
   "Mettre à jour": "Update",
+  "🔍 Voir en plein écran": "🔍 View full screen",
+  "Touche pour voir en plein écran": "Tap to view full screen",
+  "L'image en grand": "The image, full size",
   // ---------------------------------------------------------------- Options
   "💬 Ton avis sur HandSlam": "💬 Your feedback on HandSlam",
   "Une idée, un bug, un coup de cœur : dis-nous tout": "An idea, a bug, something you love: tell us everything",
