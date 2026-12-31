@@ -854,6 +854,7 @@
         <ul id="carteNotes"></ul>
       </details>
       <p class="hint" id="carteMsg" role="status"></p>
+      <button class="btn alt" id="carteGrand" type="button">🔍 Voir en plein écran</button>
       <button class="btn" id="cartePartager">Partager ma carte</button>
       <a class="btn alt" id="carteEnregistrer" download="ma-carte.png" href="#">Enregistrer l'image</a>
       <button class="btn alt" id="carteComparer">⚖️ Comparer avec un joueur</button>
@@ -1092,9 +1093,14 @@
     <button class="btn alt" id="rpPasser">Passer ⏭</button>
   </div>
 </div>
+<!-- (31 décembre, demande du porteur du projet) la carte de joueur (et La Une) en grand, sur tout l'écran : toucher pour fermer -->
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="L'image en grand" hidden>
+  <img id="zoomImg" alt="">
+  <button class="zoom-fermer" id="zoomFermer" type="button" aria-label="Fermer">✕</button>
+</div>
 <div class="inter" id="une" role="dialog" aria-modal="true" aria-label="La Une du journal">
   <div class="panel une-panel">
-    <img id="uneImg" alt="">
+    <img id="uneImg" alt="" title="Touche pour voir en plein écran">
     <p class="hint" id="uneMsg" role="status"></p>
     <button class="btn" id="unePartager">Partager</button>
     <button class="btn alt" id="uneComparer" hidden>⚖️ Comparer avec moi</button>
