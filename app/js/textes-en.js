@@ -3211,6 +3211,10 @@ export const EN = {
   "Le jeu sans compte n'est pas encore ouvert : crée ton compte avec ton e-mail, c'est gratuit.": "Playing without an account isn't available yet: create your account with your e-mail, it's free.",
   "Voir tout le classement ({n} joueurs)": "See the full ranking ({n} players)",
   "Voir les {n} premiers": "See the top {n}",
+  "As-tu déjà un compte HandSlam ?": "Do you already have a HandSlam account?",
+  "Non, je joue tout de suite": "No, let me play right away",
+  "Oui, je me connecte": "Yes, sign me in",
+  "Tu as l'appli HandSlam ? Mets-la à jour : les liens s'ouvriront directement dedans.": "Got the HandSlam app? Update it: links will open straight in the app.",
   // ---------------------------------------------------------------- Options
   "💬 Ton avis sur HandSlam": "💬 Your feedback on HandSlam",
   "Une idée, un bug, un coup de cœur : dis-nous tout": "An idea, a bug, something you love: tell us everything",
