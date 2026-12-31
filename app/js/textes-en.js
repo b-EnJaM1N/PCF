@@ -3215,6 +3215,9 @@ export const EN = {
   "Non, je joue tout de suite": "No, let me play right away",
   "Oui, je me connecte": "Yes, sign me in",
   "Tu as l'appli HandSlam ? Mets-la à jour : les liens s'ouvriront directement dedans.": "Got the HandSlam app? Update it: links will open straight in the app.",
+  "Nouvelle version de l'appli disponible !": "New version of the app available!",
+  "Avec les notifications, et les liens de défi qui s'ouvrent dans l'appli.": "With notifications, and challenge links that open in the app.",
+  "Mettre à jour": "Update",
   // ---------------------------------------------------------------- Options
   "💬 Ton avis sur HandSlam": "💬 Your feedback on HandSlam",
   "Une idée, un bug, un coup de cœur : dis-nous tout": "An idea, a bug, something you love: tell us everything",

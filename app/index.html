@@ -69,6 +69,11 @@
 
   <div class="view" id="viewJouer">
     <!-- (2 décembre) Dans l'appli Android, dès la 2e journée d'ouverture : donner son avis sur le Play Store (app.js, avisPlay) -->
+    <!-- (31 décembre, demande du porteur du projet) l'appli Android est plus ancienne que la dernière du Play Store : on propose la mise à jour -->
+    <div class="avis-bandeau" id="majBandeau" hidden>
+      <p>📲 <b>Nouvelle version de l'appli disponible !</b> Avec les notifications, et les liens de défi qui s'ouvrent dans l'appli.</p>
+      <div><a class="btn" id="majBandeauOui" href="https://play.google.com/store/apps/details?id=fr.handslam.app" target="_blank" rel="noopener">Mettre à jour</a><button class="btn alt" id="majBandeauPlusTard" type="button">Plus tard</button></div>
+    </div>
     <div class="avis-bandeau" id="avisBandeau" hidden>
       <p>⭐ <b>Ton avis compte !</b> Dis-nous ce que tu penses de HandSlam sur le Play Store.</p>
       <div><a class="btn" id="avisBandeauOui" href="https://play.google.com/store/apps/details?id=fr.handslam.app" target="_blank" rel="noopener">Donner mon avis</a><button class="btn alt" id="avisBandeauPlusTard" type="button">Plus tard</button></div>

@@ -37,5 +37,7 @@ New repository secret :
 - `ANDROID_CLE_MOT_DE_PASSE_ALIAS` : le mot de passe de l'alias (« key password », souvent le même).
 
 ## Nouvelle version
+**Après la publication sur le Play Store** (et seulement après), mettre le nouveau `versionName` dans `DERNIERE_APPLI`
+(`app/js/visites.js`) : les téléphones qui ont une version plus ancienne voient le bandeau « Mettre à jour » (31 décembre).
 Augmenter `versionCode` (et `versionName`) dans `android/app/build.gradle` : 6 = 1.1.0 (première version WebView ; le
 paquet 5, 1.0.0.4, était le dernier de PWABuilder) ; 11 = 1.2.0 (les notifications).
