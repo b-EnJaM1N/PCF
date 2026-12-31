@@ -49,6 +49,11 @@ export function installerChallenge(ctx) {
     const x = donnees?.top?.find(l => l.joueur?.id === b.dataset.id); if (x) ctx.ouvrirJoueur(x.joueur);
   };
   $("challengeNoel")?.addEventListener("click", ouvrir);
+  // (30 décembre, demande du porteur du projet) les 5 premiers seulement, et le classement entier à dérouler ; ma ligne reste en
+  // vue si je suis plus loin. (On garde le dépliage ouvert quand le classement se rafraîchit.) Le serveur envoie les 20 premiers.
+  const EN_VUE = 5;
+  let toutOuvert = false;
+  $("challengeNoel")?.addEventListener("toggle", e => { if (e.target.classList?.contains("challenge-tout")) toutOuvert = e.target.open; }, true);
   function render() {
     const el = $("challengeNoel"); if (!el) return;
     const etat = donnees?.etat || etatChallenge(jourParis());
@@ -65,10 +70,16 @@ export function installerChallenge(ctx) {
         : d.a_departager ? `<p class="challenge-etat">⚔️ Égalité en tête entre ${d.a_departager.map(j => `<b>${nom(j)}</b>`).join(" et ")} : un duel entre eux désignera le Champion de Noël !</p>` : "")
         : `<p class="challenge-etat">${m ? `Tu es <b>${rangTexte(m.rang)}</b> sur ${d.joueurs} avec <b>${m.points} points</b>.` : "Pas encore de points : joue un duel, ouvre ta case ou fais le match du jour !"}</p>`;
       const detail = m ? `<ul class="challenge-detail">${detailPoints(m).map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : "";
-      const lignes = d.top.map(x => `<li class="${x.joueur.moi || x.joueur.id === uid ? "moi" : ""}${x.rang <= 3 ? ` podium${x.rang}` : ""}"><span class="r">${x.rang <= 3 ? ["🥇", "🥈", "🥉"][x.rang - 1] : rangTexte(x.rang)}</span>`
-        + `<span class="a">${(x.joueur.avatar || (exemple && avatarExemple(x.joueur))) ? avatarSVG(x.joueur.avatar || avatarExemple(x.joueur)) : ""}</span><span class="n">${cliquable(x.joueur) ? `<button class="linkbtn nom-adv" data-id="${esc(x.joueur.id)}">${nom(x.joueur)}</button>` : nom(x.joueur)}</span><span class="p">${x.points} pts</span></li>`).join("");
+      const ligne = x => `<li class="${x.joueur.moi || x.joueur.id === uid ? "moi" : ""}${x.rang <= 3 ? ` podium${x.rang}` : ""}"><span class="r">${x.rang <= 3 ? ["🥇", "🥈", "🥉"][x.rang - 1] : rangTexte(x.rang)}</span>`
+        + `<span class="a">${(x.joueur.avatar || (exemple && avatarExemple(x.joueur))) ? avatarSVG(x.joueur.avatar || avatarExemple(x.joueur)) : ""}</span><span class="n">${cliquable(x.joueur) ? `<button class="linkbtn nom-adv" data-id="${esc(x.joueur.id)}">${nom(x.joueur)}</button>` : nom(x.joueur)}</span><span class="p">${x.points} pts</span></li>`;
+      const tete5 = d.top.slice(0, EN_VUE), reste = d.top.slice(EN_VUE);
+      const estMoi = x => x.joueur.moi || x.joueur.id === uid;
+      const moiPlusLoin = m && m.rang > EN_VUE ? (d.top.find(estMoi) || { rang: m.rang, points: m.points, joueur: { moi: true, pseudo: tr("Toi"), avatar: ctx.monAvatar?.() } }) : null;
+      const lignes = tete5.length ? `<ol class="challenge-top">${tete5.map(ligne).join("")}</ol>`
+        + (reste.length ? `<details class="challenge-tout"${toutOuvert ? " open" : ""}><summary>${(d.joueurs || 0) > d.top.length ? tr("Voir les {n} premiers", { n: d.top.length }) : tr("Voir tout le classement ({n} joueurs)", { n: d.top.length })}</summary><ol class="challenge-top">${reste.map(ligne).join("")}</ol></details>` : "")
+        + (moiPlusLoin ? `<ol class="challenge-top challenge-moi">${ligne(moiPlusLoin)}</ol>` : "") : "";
       corps = (exemple ? `<p class="hint">🧪 Version de test : un classement d'exemple, rien de vrai.</p>` : "") + tete + detail
-        + (lignes ? `<ol class="challenge-top">${lignes}</ol>` : `<p class="hint">Personne n'a encore de points.</p>`);
+        + (lignes || `<p class="hint">Personne n'a encore de points.</p>`);
     }
     el.innerHTML = `<h2 class="challenge-titre">🏆 Challenge de Noël</h2><p class="hint">Du 20 décembre au 6 janvier.</p>`
       // (5 décembre, demande du porteur du projet : moins d'explications ; la bague en grand, une accroche, le reste à déplier)

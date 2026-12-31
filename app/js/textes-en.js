@@ -3209,6 +3209,8 @@ export const EN = {
   "Cette adresse a déjà un compte HandSlam. Te connecter à ce compte ? Sa fiche remplacera celle de ton compte sans e-mail.": "This address already has a HandSlam account. Sign in to it? Its profile will replace the one from your account without e-mail.",
   "E-mail ajouté : ta fiche est gardée.": "E-mail added: your profile is saved.",
   "Le jeu sans compte n'est pas encore ouvert : crée ton compte avec ton e-mail, c'est gratuit.": "Playing without an account isn't available yet: create your account with your e-mail, it's free.",
+  "Voir tout le classement ({n} joueurs)": "See the full ranking ({n} players)",
+  "Voir les {n} premiers": "See the top {n}",
   // ---------------------------------------------------------------- Options
   "💬 Ton avis sur HandSlam": "💬 Your feedback on HandSlam",
   "Une idée, un bug, un coup de cœur : dis-nous tout": "An idea, a bug, something you love: tell us everything",
