@@ -75,3 +75,9 @@ Personne ne joue vraiment au hasard. On rejoue le signe qui vient de gagner, on 
 - **Défie un ami avec un lien : il joue tout de suite, sans créer de compte.**
 
 Gratuit, sans téléchargement, sur téléphone et ordinateur. Aussi sur Google Play.
+
+## L'en-tête et les couleurs de la page (« Edit theme »)
+
+- Banner : `entete-960x240.png` (les trois mains et le titre).
+- Hide game title : coché (le titre est déjà dans l'en-tête).
+- Couleurs : BG `#0B3524`, BG2 `#123F2B`, Text `#F2F5F1`, Link `#E9C46A`, Button `#E9C46A`.
