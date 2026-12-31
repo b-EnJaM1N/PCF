@@ -1650,3 +1650,6 @@ body.noel-fete .reserve-temps, body.noel.match-noel .reserve-temps { color: #ffe
 /* (9 décembre) la mention « Tous droits réservés » en bas des pages des Cahiers */
 .droits { text-align: center; font-size: .8em; opacity: .7; margin: 24px 0 8px; }
 .droits a { color: inherit; }
+
+/* (31 décembre) arrivée par un lien de défi : la question « As-tu déjà un compte ? » */
+.duel-question { font-weight: 700; font-size: 1.1em; text-align: center; margin: 6px 0 12px; }

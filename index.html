@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="version" content="6e1fa7c du 31/12/2026">
+<meta name="version" content="8e3ec4c du 31/12/2026">
 <!-- (15 novembre, choix du porteur du projet : le titre et la description montrés par Google et dans les aperçus de partage ;
      2 décembre : avec « chifoumi » et « shifumi », les mots que les gens cherchent) -->
 <title>HandSlam – Le chifoumi devient un sport</title>
@@ -266,6 +266,14 @@
       <h2>Défier un ami</h2>
       <p class="hint" id="duelHorsTexte">Défie tes amis en direct ! Pour jouer en ligne, il faut un compte (gratuit, sans mot de passe).</p>
       <!-- (27 décembre) Invité par un lien : il relève le défi tout de suite, avec un pseudo, sans e-mail (compte invité) -->
+      <!-- (31 décembre, demande du porteur du projet) la question d'abord : une joueuse qui avait déjà un compte (l'appli pas à jour,
+           le lien ouvert dans le navigateur) s'était créé un second compte sous le même pseudo -->
+      <div id="duelQuestion" hidden>
+        <p class="duel-question">As-tu déjà un compte HandSlam ?</p>
+        <button class="btn accueil-go" id="duelNouveau">Non, je joue tout de suite</button>
+        <button class="btn" id="duelDejaCompte" style="margin-top:10px">Oui, je me connecte</button>
+        <p class="hint">Tu as l'appli HandSlam ? Mets-la à jour : les liens s'ouvriront directement dedans.</p>
+      </div>
       <div id="duelInvite" class="edit" hidden>
         <label class="lbl" for="inPseudoInvite">Ton pseudo</label>
         <input type="text" id="inPseudoInvite" maxlength="16" autocomplete="nickname" placeholder="Ex. Benji">

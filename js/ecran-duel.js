@@ -498,11 +498,18 @@ export function installerDuels(ctx) {
     ctx.ouvrirOnglet("duel");
     // (27 décembre, demande du porteur du projet : « il faut tout simplifier ») il choisit un pseudo et joue tout de suite, sans
     // e-mail ; « J'ai déjà un compte » reste possible.
-    $("duelHorsTexte").innerHTML = "<b>Tu as été défié !</b> Choisis ton pseudo et relève le défi tout de suite.";
-    $("duelInvite").hidden = false;
+    // (31 décembre, demande du porteur du projet) d'abord « As-tu déjà un compte ? », pour ne pas s'en créer un second par erreur
+    $("duelHorsTexte").innerHTML = "<b>Tu as été défié !</b>";
+    $("duelQuestion").hidden = false;
+    $("duelVersCompte").hidden = true;
     $("inPseudoInvite").value = ctx.lireP?.().pseudo || "";
-    $("duelVersCompte").className = "linkbtn"; $("duelVersCompte").textContent = "J'ai déjà un compte : me connecter";
   }
+  $("duelNouveau").addEventListener("click", () => {
+    $("duelQuestion").hidden = true; $("duelInvite").hidden = false;
+    $("duelHorsTexte").innerHTML = "<b>Tu as été défié !</b> Choisis ton pseudo et relève le défi tout de suite.";
+    $("inPseudoInvite").focus();
+  });
+  $("duelDejaCompte").addEventListener("click", () => ctx.ouvrirOnglet("profile"));
   $("duelSansCompte").addEventListener("click", async () => {
     const b = $("duelSansCompte"); if (b.disabled) return;
     b.disabled = true; $("duelInviteMsg").textContent = "";
