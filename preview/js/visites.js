@@ -15,6 +15,17 @@ export function origineVisite({ referrer = "", standalone = false, androidVu = f
   return standalone ? "installee" : "site";
 }
 
+// (31 décembre, demande du porteur du projet : le bandeau « Mettre à jour » de app.js)
+// La dernière version de l'appli Android publiée sur le Play Store (voir android/app/build.gradle, versionName).
+export const DERNIERE_APPLI = "1.2.0";
+// « HandSlamApp/1.1.0 » dans la carte d'identité du navigateur : plus ancienne que la dernière ? (hors de l'appli : non)
+export function appliPlusAncienne(agent, derniere) {
+  const m = / HandSlamApp\/([\d.]+)/.exec(agent || ""); if (!m) return false;
+  const a = m[1].split(".").map(Number), b = derniere.split(".").map(Number);
+  for (let i = 0; i < Math.max(a.length, b.length); i++) { const x = a[i] || 0, y = b[i] || 0; if (x !== y) return x < y; }
+  return false;
+}
+
 // (8 décembre, accord du porteur du projet) Le nouveau venu du site (aucun match joué) ne voit pas l'écran titre « Touche l'écran
 // pour entrer » : du 3 au 8 décembre, 1 seul nouveau du site sur 6 l'avait touché (colonne `entre` du parcours, étape 94) ; les
 // autres repartaient sans entrer. Le logo passe vite (1 s) et l'accueil apparaît, avec « Jouer mon premier match ».
