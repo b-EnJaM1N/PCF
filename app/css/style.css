@@ -1653,3 +1653,11 @@ body.noel-fete .reserve-temps, body.noel.match-noel .reserve-temps { color: #ffe
 
 /* (31 décembre) arrivée par un lien de défi : la question « As-tu déjà un compte ? » */
 .duel-question { font-weight: 700; font-size: 1.1em; text-align: center; margin: 6px 0 12px; }
+
+/* (31 décembre) l'image en grand (carte de joueur, La Une), sur tout l'écran */
+.zoom { position: fixed; inset: 0; z-index: 9999; background: rgba(4, 10, 22, .96); display: flex; align-items: center; justify-content: center; padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); box-sizing: border-box; cursor: zoom-out; }
+.zoom[hidden] { display: none; }
+.zoom img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 10px 30px rgba(0, 0, 0, .6)); }
+.zoom-fermer { position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .35); background: rgba(0, 0, 0, .45); color: #fff; font-size: 1.3rem; cursor: pointer; }
+#uneImg { cursor: zoom-in; }
+.carte-pli[open] .carte-img { cursor: zoom-in; }
